@@ -72,9 +72,9 @@ Hazard terbaca saat turn signal kiri dan kanan menyala bersamaan.
 
 ### Tema yang menampilkan turn signal
 
-Tidak semua tema punya indikator turn signal. Yang punya: **Street**, **Car Status**,
-**Classic Beetle**, **Vintage Speedo**, **Vintage Tach**, dan **Vintage Trio**. Di tema
-lain, pin yang sudah benar tetap tidak terlihat di layar.
+Tidak semua tema punya indikator turn signal. Lihat gambar tema di DashTune
+untuk memastikan indikatornya ada. Di tema tanpa indikator, pin yang sudah benar
+tetap tidak terlihat di layar.
 
 ### Memeriksa sinyal di pin
 
@@ -166,7 +166,7 @@ diukur, dan peringatannya hilang setelah **Jadikan penuh**.
 | Gejala | Penyebab yang mungkin | Yang dicek |
 | :---- | :---- | :---- |
 | Indikator tidak pernah menyala | Salah pin, sinyal tidak sampai ke pin, atau **Aktif saat** di **Ada tegangan** | Pilihan pin di DashTune, sambungan kabel, set **Ke ground** |
-| Status **Menyala**, tetapi indikator tidak tampil | Tema aktif tidak punya indikator turn signal | Ganti ke tema di [daftar di atas](#tema-yang-menampilkan-turn-signal) |
+| Status **Menyala**, tetapi indikator tidak tampil | Tema aktif tidak punya indikator turn signal | Ganti ke [tema yang punya indikatornya](#tema-yang-menampilkan-turn-signal) |
 | Turn signal menyala terus | Sinyal diambil sebelum relay flasher | Pindahkan ke kabel setelah relay |
 | Hazard tidak terbaca | Hanya satu sisi yang tersambung | Sambungkan kiri dan kanan |
 | Kartu **Tombol ganti tema** tidak muncul | DashTune atau firmware dash belum mendukungnya | Perbarui DashTune ke 1.2.10 atau lebih baru, dan perbarui firmware dash |

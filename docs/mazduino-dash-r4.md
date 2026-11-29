@@ -4,8 +4,7 @@
 
 ![Dash R4 berganti-ganti tema](img/dash/dash-r4-themes.gif)
 
-*Beberapa tema Dash R4: Street (bawaan), Wangan Night, Classic Beetle,
-Motorsport, Car Status, Retro VFD, Synthwave, Halo, Ink Wave, dan Classic*
+*Beberapa tema Dash R4, dari gauge balap sampai gauge klasik*
 
 Mazduino Dash R4 adalah dash display **bulat 4 inch** dengan layar sentuh.
 Tampilannya berupa **tema**, yang bisa dipasang, dilepas, dan diatur sendiri
@@ -19,7 +18,7 @@ balap, gauge klasik, sampai tema dengan foto mobil Anda sendiri.
 ## Fitur Utama
 
 - Puluhan tema siap pasang dari **Theme Store** di DashTune, dan **sampai 10
-  tema** tersimpan di dash sekaligus. Tema **Street** sudah tertanam di
+  tema** tersimpan di dash sekaligus. Satu tema bawaan sudah tertanam di
   firmware dan selalu ada.
 - Isi panel data di tiap tema bisa diganti sendiri, misalnya dari Oil
   Pressure menjadi IAT.
@@ -141,15 +140,15 @@ bisa diatur berbeda-beda per tema:
 - **Isi panel data**: tiap panel diberi nama **Data 1**, **Data 2**, dan
   seterusnya. Pilih data yang ingin ditampilkan di panel itu, misalnya Oil
   Pressure, Fuel Pressure, CLT, IAT, AFR, Battery, atau KM/L.
-- **Foto mobil** (tema Car Status): ganti foto mobil bawaan dengan foto mobil
+- **Foto mobil** (pada tema yang menampilkan foto mobil): ganti foto mobil bawaan dengan foto mobil
   Anda sendiri.
-- **Tulisan** (misalnya tema Ink Wave dan Sticker Bomb): ganti tulisan pada
+- **Tulisan** (pada tema yang menampilkan tulisan): ganti tulisan pada
   tema dengan nama mobil atau tim Anda.
 - **Warna** dan pilihan lain yang disediakan tema.
 
 Perubahan dikirim ke dash dan tetap tersimpan meski dash dimatikan.
 
-#### Memasang foto mobil sendiri (Car Status)
+#### Memasang foto mobil sendiri
 
 1. Di **Sesuaikan**, pilih **Ganti foto**, lalu **Ambil foto** atau **Pilih
    dari galeri**. Foto mobil dari samping depan memberi hasil terbaik.

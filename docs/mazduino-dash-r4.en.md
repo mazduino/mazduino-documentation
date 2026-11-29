@@ -4,8 +4,7 @@
 
 ![Dash R4 cycling through themes](img/dash/dash-r4-themes.gif)
 
-*Some Dash R4 themes: Street (default), Wangan Night, Classic Beetle,
-Motorsport, Car Status, Retro VFD, Synthwave, Halo, Ink Wave, and Classic*
+*Some Dash R4 themes, from racing gauges to classic gauges*
 
 Mazduino Dash R4 is a **round 4 inch** dash display with a touch screen.
 What it shows comes as **themes**, which you can install, remove, and adjust
@@ -19,7 +18,7 @@ racing gauges and classic gauges to themes with a photo of your own car.
 ## Key Features
 
 - Dozens of ready-to-install themes from the **Theme Store** in DashTune, with
-  **up to 10 themes** stored on the dash at once. The **Street** theme is built
+  **up to 10 themes** stored on the dash at once. One default theme is built
   into the firmware and is always there.
 - You can change what each data panel in a theme shows, for example from Oil
   Pressure to IAT.
@@ -142,15 +141,15 @@ can be adjusted differs per theme:
 - **Data panel contents**: the panels are named **Data 1**, **Data 2**, and so
   on. Choose the data to show in that panel, for example Oil Pressure, Fuel
   Pressure, CLT, IAT, AFR, Battery, or KM/L.
-- **Car photo** (Car Status theme): replace the default car photo with a photo
+- **Car photo** (in themes that show a car photo): replace the default car photo with a photo
   of your own car.
-- **Text** (for example the Ink Wave and Sticker Bomb themes): replace the text
+- **Text** (in themes that show text): replace the text
   on the theme with the name of your car or team.
 - **Colors** and other options the theme provides.
 
 Changes are sent to the dash and stay saved even when the dash is turned off.
 
-#### Using a photo of your own car (Car Status)
+#### Using a photo of your own car
 
 1. In **Customize**, choose **Change photo**, then **Take a photo** or
    **Choose from gallery**. A photo of the car from the front side gives the

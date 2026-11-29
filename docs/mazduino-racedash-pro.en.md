@@ -353,7 +353,7 @@ by itself the next time it is opened.
 ![DashTune home and the Racedash Pro M7 screen](img/dash/dashtune-pro-home.png)
 
 *Left: the DashTune home screen while connected to a Racedash Pro M7. Right: the dash screen
-with the Apex theme.*
+with the default theme.*
 
 Order of the menus on the DashTune home screen:
 
@@ -373,7 +373,7 @@ Order of the menus on the DashTune home screen:
 ![Themes menu and Theme Store in DashTune](img/dash/dashtune-pro-themes.png)
 
 Open **Themes** to see the themes on the dash and choose the one to show.
-The **Apex** theme is always installed by default. Tap **Theme Store** to see
+One default theme is always installed. Tap **Theme Store** to see
 other themes with their previews, then choose a theme and tap **Install**. During
 installation the phone briefly joins the dash's **Mazduino-Dash** WiFi; the dashboard keeps
 running as usual.

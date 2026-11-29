@@ -73,10 +73,9 @@ Hazard is read when the left and right turn signals are on at the same time.
 
 ### Themes that show the turn signals
 
-Not every theme has a turn signal indicator. The ones that do: **Street**,
-**Car Status**, **Classic Beetle**, **Vintage Speedo**, **Vintage Tach**, and
-**Vintage Trio**. In other themes, a correctly working pin still does not show
-on the screen.
+Not every theme has a turn signal indicator. Check the theme's image in
+DashTune to see whether it has one. In a theme without the indicator, a
+correctly working pin still does not show on the screen.
 
 ### Checking the signal at the pin
 
@@ -171,7 +170,7 @@ full value was measured, and the warning goes away after **Use now as full**.
 | Symptom | Possible cause | What to check |
 | :---- | :---- | :---- |
 | Indicator never comes on | Wrong pin, the signal does not reach the pin, or **On when** is at **Voltage in** | Pin choice in DashTune, wiring connections, set **Grounded** |
-| Status **On**, but the indicator does not show | The active theme has no turn signal indicator | Change to a theme in the [list above](#themes-that-show-the-turn-signals) |
+| Status **On**, but the indicator does not show | The active theme has no turn signal indicator | Change to a [theme that has the indicator](#themes-that-show-the-turn-signals) |
 | Turn signal stays on | Signal taken before the flasher relay | Move it to a wire after the relay |
 | Hazard not read | Only one side is connected | Connect both left and right |
 | **Theme button** card does not appear | DashTune or the dash firmware does not support it yet | Update DashTune to 1.2.10 or newer, and update the dash firmware |

@@ -353,7 +353,7 @@ sendiri saat dibuka berikutnya.
 ![Beranda DashTune dan layar Racedash Pro M7](img/dash/dashtune-pro-home.png)
 
 *Kiri: beranda DashTune saat tersambung ke Racedash Pro M7. Kanan: layar dash
-dengan tema Apex.*
+dengan tema bawaan.*
 
 Urutan menu di beranda DashTune:
 
@@ -373,7 +373,7 @@ Urutan menu di beranda DashTune:
 ![Menu Tema dan Theme Store di DashTune](img/dash/dashtune-pro-themes.png)
 
 Buka **Tema** untuk melihat tema yang ada di dash dan memilih yang ditampilkan.
-Tema **Apex** selalu terpasang bawaan. Tekan **Theme Store** untuk melihat
+Satu tema bawaan selalu terpasang. Tekan **Theme Store** untuk melihat
 tema lain beserta preview-nya, lalu pilih tema dan tekan **Pasang**. Selama
 pemasangan HP masuk sebentar ke WiFi dash **Mazduino-Dash**; dashboard tetap
 berjalan seperti biasa.
