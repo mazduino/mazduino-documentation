@@ -17,6 +17,10 @@ Hampir semua fitur di sini **mati secara default**. Field di dialog abu-abu samp
 | Script | [Lua](#lua), [Lua Calibrations](#lua) |
 | Transmisi | [Transmission Settings](#transmission-alpha) dan halaman lain bertanda (alpha) |
 
+Isi menu Advanced berbeda antar board. Contoh di bawah dari Mazduino Mini 6CH, yang punya H-bridge sehingga menampilkan item DC motor dan Electronic Throttle Body. Di LITE dan Compact item itu tidak ada.
+
+![Menu Advanced pada Mini 6CH](img/tunerstudio/advanced-menu-mini6ch.jpg)
+
 ---
 
 ## Launch Control
@@ -179,17 +183,37 @@ Untuk output yang hanya ON/OFF berdasarkan kondisi logika, lihat juga [Logic Out
 
 ## DC Motor dan Throttle Elektronik
 
-Item motor DC dan ETB hanya berguna pada board yang punya H-bridge.
+Item motor DC dan ETB hanya bisa dipakai pada board yang punya H-bridge, yaitu **Mazduino Core** dan **Mazduino Mini 6CH**.
 
 | Board | Menu | Catatan |
 |---|---|---|
 | Mazduino Core, Mini 6CH | **DC motor actuator(s) function**, ETB, EWG | Ada H-bridge. ETB **off secara default**. Menu hardware DC disembunyikan karena pin sudah ter-preset. |
 | Mazduino LITE, Compact | Hanya kurva ETB tanpa dialog ETB | Tidak ada H-bridge. Fungsi throttle selalu dikosongkan, termasuk pada tune yang dibuat di board lain. |
+| Mazduino Mega100 | Menu ETB ikut tampil | Board tidak punya H-bridge, jadi ETB tidak didukung. |
 | Mazduino Mega100-512 | Tidak ada ETB | ETB tidak dibangun di firmware ini. |
+
+### Sensor TPS dan Pedal untuk ETB
+
+ETB butuh empat input sensor, semuanya diatur di menu Sensors:
+
+| Sensor | Dialog | Field |
+|---|---|---|
+| **TPS1** | Sensors → TPS | **Primary sensor input** |
+| **TPS2** (sensor kedua di throttle body yang sama) | Sensors → TPS | **Secondary sensor input** |
+| **PPS1** | Sensors → Accelerator pedal | **Accelerator position primary sensor** |
+| **PPS2** | Sensors → Accelerator pedal | **Accelerator position secondary sensor** |
+
+- Throttle body elektronik dan pedal elektronik masing-masing punya **dua sensor**. Firmware membandingkan keduanya. Kalau salah satu tidak diisi, atau selisihnya melebihi **TPS/PPS Error Detection Threshold**, ETB tidak mau bergerak (status error *Redundancy*).
+- Kedua sensor harus dikabel ke input terpisah. Kalau kalibrasi keduanya hampir sama persis, firmware menganggap satu sensor tersambung ke dua input dan menampilkan error.
+- Kalibrasi pedal dengan tombol Grab di [Accelerator Pedal](tunerstudio-sensors.md#accelerator-pedal). Kalibrasi TPS memakai **Auto Calibrate ETB 1** di dialog ETB, bukan tombol Grab di dialog TPS. Lihat [TPS](tunerstudio-sensors.md#tps).
+- Throttle body dengan sensor kedua berskala khusus memakai **Ford/Toyota redundant TPS mode** di dialog TPS.
+- Throttle body kedua (ETB 2) memakai **Throttle Body #2 Sensor(s)** di dialog yang sama.
 
 ### DC Motor Actuator(s) Function
 
 **Advanced → DC motor actuator(s) function**
+
+![DC motor actuator(s) function](img/tunerstudio/advanced-dc-motor-function.jpg)
 
 **H-Bridge #1 function** dan **H-Bridge #2 function**: **None**, **Throttle 1**, **Throttle 2**, **Idle Valve**, atau **Wastegate**.
 
@@ -198,6 +222,8 @@ Sejak firmware 24 November 2026, Core dan Mini 6CH keluar dengan kedua fungsi = 
 ### Electronic Throttle Body
 
 **Advanced → Electronic Throttle Body actuator**
+
+![Electronic Throttle Body](img/tunerstudio/advanced-etb.jpg)
 
 Urutan setup:
 
@@ -302,7 +328,3 @@ Halaman lain:
 | **Line Pressure Per Gear** / **Per Shift** | Tekanan line |
 | **3-2 Shift Solenoid Percent by Speed** | Duty solenoid 3-2 |
 | **Range Selector Input Matrix** | Kombinasi pin untuk P/R/N/D/M. 0 = pin harus low, 1 = high, 2 = diabaikan |
-
----
-
-**Sebelumnya**: [Menu Idle](tunerstudio-idle.md)

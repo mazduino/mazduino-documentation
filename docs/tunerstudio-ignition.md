@@ -279,7 +279,3 @@ Tabel gain per silinder dalam dB (RPM x load). Muncul setelah Knock sensing enab
 - **Harian**: timing konservatif, prioritaskan idle halus dan tidak ada knock. Aktifkan knock control kalau board punya input knock.
 - **Performa / balap**: tambah timing bertahap dengan logging terus-menerus, dan pakai komponen pengapian yang sesuai.
 - **Turbo / supercharger**: timing konservatif di area boost, aktifkan koreksi IAT, dan beri margin aman lebih besar.
-
----
-
-**Selanjutnya**: [Menu Cranking](tunerstudio-cranking.md)

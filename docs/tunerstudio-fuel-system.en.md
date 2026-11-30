@@ -457,7 +457,3 @@ Only used in **MAP Prediction** mode (MAP estimate is also only shown with Speed
 **Fuel → Wall wetting AE → Evap time / Impact fraction**
 
 Curves for tau (evaporation time) and beta (the share that sticks) against CLT and MAP. Only shown when **Wall fueling model type** is **Advanced (tables)**. To start, Basic mode is enough.
-
----
-
-**Next**: [Ignition Menu](tunerstudio-ignition.md)

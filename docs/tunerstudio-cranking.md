@@ -137,7 +137,3 @@ Pengali bahan bakar cranking terhadap posisi TPS (atau pedal). Default 1.0 di se
 **Cranking → Cranking ignition advance**
 
 Kurva timing saat cranking terhadap RPM (4 titik). Hanya tampil dan dipakai kalau **Timing Advance mode** = **Table**. Default firmware 0° di semua titik. Kalau memakai mode **Fixed (auto taper)**, kurva ini tidak dipakai.
-
----
-
-**Sebelumnya**: [Menu Ignition](tunerstudio-ignition.md) | **Selanjutnya**: [Menu Idle](tunerstudio-idle.md)

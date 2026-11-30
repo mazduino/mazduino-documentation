@@ -216,7 +216,3 @@ Every setting (cut mode, triggers, CLT/TPS/RPM limits, accumulators, presets, li
 5. **RPM drops with A/C or fans**: fill **A/C adder** and **Fan #1/#2 adder**, and turn on closed-loop ignition idle timing.
 6. **RPM drops when returning from coasting**: set the **Dashpot** adder and hold time, or enable **Ramp target on return to idle**.
 7. **After changing Idle hardware**: the ECU has been rebooted.
-
----
-
-**Previous**: [Cranking Menu](tunerstudio-cranking.md) | **Next**: [Advanced Menu](tunerstudio-advanced.md)

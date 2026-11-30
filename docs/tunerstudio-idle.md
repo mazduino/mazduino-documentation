@@ -216,7 +216,3 @@ Semua pengaturan (cut mode, pemicu, batas CLT/TPS/RPM, accumulator, preset, live
 5. **RPM drop saat A/C atau kipas**: isi **A/C adder**, **Fan #1/#2 adder**, dan aktifkan closed-loop ignition idle timing.
 6. **RPM drop saat kembali dari coasting**: isi **Dashpot** adder dan hold time, atau aktifkan **Ramp target on return to idle**.
 7. **Setelah ubah Idle hardware**: ECU sudah di-reboot.
-
----
-
-**Sebelumnya**: [Menu Cranking](tunerstudio-cranking.md) | **Selanjutnya**: [Menu Advanced](tunerstudio-advanced.md)

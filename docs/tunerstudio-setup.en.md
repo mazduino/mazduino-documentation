@@ -527,7 +527,3 @@ A check with min 0 and max 0 is treated as disabled. For voltage limits, use val
 ## Status LEDs
 
 **Setup → Status LEDs**: pins of the status LEDs on the board, preset per board. **Community Comms LED** blinks with communication, **Trigger error LED** is for trigger debugging. Leave the defaults. On Mega100 and Mega100-512 the comms LED is unassigned by default because its pin is used by the error LED.
-
----
-
-**Next**: [Fuel Menu](tunerstudio-fuel-system.md)

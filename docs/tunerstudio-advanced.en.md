@@ -17,6 +17,10 @@ Almost every feature here is **off by default**. Dialog fields stay greyed out u
 | Scripts | [Lua](#lua), [Lua Calibrations](#lua) |
 | Transmission | [Transmission Settings](#transmission-alpha) and the other pages marked (alpha) |
 
+The Advanced menu differs between boards. The example below is from a Mazduino Mini 6CH, which has an H-bridge and so shows the DC motor and Electronic Throttle Body items. LITE and Compact do not have them.
+
+![Advanced menu on a Mini 6CH](img/tunerstudio/advanced-menu-mini6ch.jpg)
+
 ---
 
 ## Launch Control
@@ -179,17 +183,37 @@ For outputs that only switch ON/OFF from logic conditions, see also [Logic Outpu
 
 ## DC Motors and Electronic Throttle
 
-The DC motor and ETB items are only useful on boards with an H-bridge.
+The DC motor and ETB items can only be used on boards with an H-bridge: **Mazduino Core** and **Mazduino Mini 6CH**.
 
 | Board | Menus | Notes |
 |---|---|---|
 | Mazduino Core, Mini 6CH | **DC motor actuator(s) function**, ETB, EWG | Has an H-bridge. ETB is **off by default**. The DC hardware menu is hidden because the pins are preset. |
 | Mazduino LITE, Compact | Only the ETB curves, no ETB dialog | No H-bridge. The throttle function is always cleared, also for a tune made on another board. |
+| Mazduino Mega100 | ETB menus still shown | The board has no H-bridge, so ETB is not supported. |
 | Mazduino Mega100-512 | No ETB | ETB is not built into this firmware. |
+
+### TPS and Pedal Sensors for ETB
+
+An ETB needs four sensor inputs, all set in the Sensors menu:
+
+| Sensor | Dialog | Field |
+|---|---|---|
+| **TPS1** | Sensors → TPS | **Primary sensor input** |
+| **TPS2** (second sensor on the same throttle body) | Sensors → TPS | **Secondary sensor input** |
+| **PPS1** | Sensors → Accelerator pedal | **Accelerator position primary sensor** |
+| **PPS2** | Sensors → Accelerator pedal | **Accelerator position secondary sensor** |
+
+- An electronic throttle body and an electronic pedal each have **two sensors**. The firmware compares the pair. If one is not set, or they differ by more than **TPS/PPS Error Detection Threshold**, the ETB will not move (error status *Redundancy*).
+- Wire the two sensors to separate inputs. If their calibrations are almost identical, the firmware assumes one sensor is wired to both inputs and shows an error.
+- Calibrate the pedal with the Grab buttons in [Accelerator Pedal](tunerstudio-sensors.md#accelerator-pedal). Calibrate the TPS with **Auto Calibrate ETB 1** in the ETB dialog, not the Grab buttons in the TPS dialog. See [TPS](tunerstudio-sensors.md#tps).
+- Throttle bodies whose second sensor has a special scale use **Ford/Toyota redundant TPS mode** in the TPS dialog.
+- A second throttle body (ETB 2) uses **Throttle Body #2 Sensor(s)** in the same dialog.
 
 ### DC Motor Actuator(s) Function
 
 **Advanced → DC motor actuator(s) function**
+
+![DC motor actuator(s) function](img/tunerstudio/advanced-dc-motor-function.jpg)
 
 **H-Bridge #1 function** and **H-Bridge #2 function**: **None**, **Throttle 1**, **Throttle 2**, **Idle Valve** or **Wastegate**.
 
@@ -198,6 +222,8 @@ Since the 24 November 2026 firmware, Core and Mini 6CH ship with both functions 
 ### Electronic Throttle Body
 
 **Advanced → Electronic Throttle Body actuator**
+
+![Electronic Throttle Body](img/tunerstudio/advanced-etb.jpg)
 
 Setup order:
 
@@ -302,7 +328,3 @@ Other pages:
 | **Line Pressure Per Gear** / **Per Shift** | Line pressure |
 | **3-2 Shift Solenoid Percent by Speed** | 3-2 solenoid duty |
 | **Range Selector Input Matrix** | Pin combinations for P/R/N/D/M. 0 = pin must be low, 1 = high, 2 = ignored |
-
----
-
-**Previous**: [Idle Menu](tunerstudio-idle.md)

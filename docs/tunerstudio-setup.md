@@ -525,7 +525,3 @@ Pemeriksaan dengan batas min 0 dan max 0 dianggap tidak aktif. Untuk batas tegan
 ## Status LEDs
 
 **Setup → Status LEDs**: pin LED status di board, sudah terisi sesuai board. **Community Comms LED** berkedip saat ada komunikasi, **Trigger error LED** untuk debugging trigger. Biarkan nilai bawaan. Pada Mega100 dan Mega100-512, LED komunikasi kosong secara bawaan karena pin-nya dipakai LED error.
-
----
-
-**Selanjutnya**: [Menu Fuel](tunerstudio-fuel-system.md)

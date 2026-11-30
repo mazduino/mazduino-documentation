@@ -137,7 +137,3 @@ Cranking fuel multiplier against TPS (or pedal) position. Default 1.0 at every p
 **Cranking → Cranking ignition advance**
 
 Timing curve while cranking against RPM (4 points). Only shown and used when **Timing Advance mode** is **Table**. Firmware default 0° at every point. With **Fixed (auto taper)** mode this curve is not used.
-
----
-
-**Previous**: [Ignition Menu](tunerstudio-ignition.md) | **Next**: [Idle Menu](tunerstudio-idle.md)

@@ -221,9 +221,6 @@ Ketika TunerStudio terbuka, Anda akan melihat beberapa opsi untuk memulai atau m
    - Pastikan versi firmware cocok dengan versi TunerStudio
    - Baca release notes untuk kompatibilitas
 
----
-
-**Selanjutnya**: [Manual TunerStudio](tunerstudio-manual.md)
 
 <!-- Image References -->
 [image12]: # "TunerStudio Welcome Screen"

@@ -279,7 +279,3 @@ Per-cylinder gain tables in dB (RPM x load). Shown once Knock sensing is enabled
 - **Daily driving**: conservative timing, a smooth idle and no knock first. Turn knock control on if the board has a knock input.
 - **Performance / racing**: add timing step by step with constant logging, and use suitable ignition parts.
 - **Turbo / supercharger**: conservative timing in boost, IAT correction on, and a larger safety margin.
-
----
-
-**Next**: [Cranking Menu](tunerstudio-cranking.md)

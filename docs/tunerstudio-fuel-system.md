@@ -451,7 +451,3 @@ Hanya dipakai di mode **MAP Prediction** (MAP estimate juga hanya tampil di Spee
 **Fuel → Wall wetting AE → Evap time / Impact fraction**
 
 Kurva tau (waktu menguap) dan beta (bagian yang menempel) terhadap CLT dan MAP. Hanya tampil kalau **Wall fueling model type** = **Advanced (tables)**. Untuk mulai, cukup pakai mode Basic.
-
----
-
-**Selanjutnya**: [Menu Ignition](tunerstudio-ignition.md)
