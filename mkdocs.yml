@@ -53,6 +53,7 @@ nav:
     - Update Firmware: mazduino-tuner-update-firmware.md
     - Logger dan Real Time: mazduino-tuner-logger.md
     - Diagnostik: mazduino-tuner-diagnostik.md
+  - Mazduino Flasher: mazduino-flasher.md
   - Manual TunerStudio:
     - Ringkasan: tunerstudio-manual.md
     - Instalasi: tunerstudio-instalasi.md

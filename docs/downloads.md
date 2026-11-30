@@ -183,6 +183,10 @@ Mini 6CH v1.4 punya banyak pin yang berbeda (MAP, TPS, O2, ETB kedua, VVT, boost
 
 ### Metode Flash Firmware
 
+#### Mazduino Flasher (Update Firmware, macOS alpha)
+
+Aplikasi desktop yang memasukkan ECU ke mode update sendiri lalu menulis rilis Mazduino FW untuk board Anda, tanpa jumper BOOT0. Langkahnya ada di [Update Firmware dengan Mazduino Flasher](mazduino-flasher.md). Update juga bisa dilakukan dari [Mazduino Tuner](mazduino-tuner-update-firmware.md).
+
 #### ST-Link via SWD (Instalasi Pertama)
 
 Metode ini digunakan saat ECU belum pernah di-flash sebelumnya, atau perlu full flash dari awal.

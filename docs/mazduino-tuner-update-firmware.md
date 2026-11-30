@@ -3,6 +3,8 @@
 Firmware ECU Mazduino bisa diupdate langsung dari Mazduino Tuner lewat kabel USB, tanpa jumper
 BOOT0 dan tanpa software lain.
 
+Cara lain tanpa Mazduino Tuner: [Update Firmware dengan Mazduino Flasher](mazduino-flasher.md).
+
 ## Sebelum Mulai
 
 - **Mesin harus mati.** Update ditolak jika RPM terbaca.
