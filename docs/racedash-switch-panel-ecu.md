@@ -14,6 +14,7 @@ membahas pengaturan yang dibutuhkan ECU.
 ## Isi
 
 - [Sebelum mulai](#before-you-start)
+- [Ringkasan pengaturan](#setup-summary)
 - [Cara kerja](#how-it-works)
 - [Rencana CAN ID](#can-id-plan)
 - [Langkah umum di TunerStudio](#ecu-common-steps)
@@ -41,6 +42,36 @@ membahas pengaturan yang dibutuhkan ECU.
   firmware Mazduino FW yang lebih baru dari Nightly 2026-11-29. Di firmware
   yang lebih lama kedua kolom itu diabaikan; lihat
   [Firmware lama](#older-firmware).
+
+## Ringkasan pengaturan {#setup-summary}
+
+Mengisi **CAN Switch inputs** saja belum membuat tombol di dash mengontrol
+fitur. Slot itu hanya membuat ECU membaca bit dari dash. Tune bawaan tidak
+menyambungkan CAN Switch ke fitur mana pun, jadi ada tiga tempat yang diatur:
+
+1. **Di dash**: ubah jenis Rotation Idle, DFCO, STFT, Launch dan Antilag dari
+   **PUSH** (bawaan) menjadi **SWITCH**. Start Engine tetap PUSH.
+2. **Di TunerStudio, CAN Switch inputs**: isi CAN ID, byte, bit, Timeout dan
+   Default value. Lihat [Langkah umum di TunerStudio](#ecu-common-steps).
+3. **Di TunerStudio, dialog tiap fitur**: nyalakan fiturnya, pilih CAN
+   Switch-nya, dan set mode pin ke **DEFAULT**.
+
+| Fitur | Menu | Yang diisi |
+| :--- | :--- | :--- |
+| [Start Engine](#start-engine) | Setup → Outputs | **Start/Stop Button input** = CAN Switch 1, **Starter Control** = output relay starter |
+| [Rotational Idle](#rotational-idle) | Idle → Rotational Idle | **Enable** = enabled, **Switch pin** = CAN Switch 2 |
+| [DFCO](#dfco) | Fuel → Deceleration fuel cutoff (DFCO) | **Enable Coasting Fuel Cutoff** = enabled, **Enable switch pin** = CAN Switch 3 |
+| [STFT](#stft) | Fuel → Short term fuel trim/Closed loop | **Short term fuel trim** = enabled, **Enable switch pin** = CAN Switch 4 |
+| [Launch Control](#launch-control) | Advanced → Launch Control | **Launch Control** = enabled, **Activation Mode** = **Launch Button**, **Launch Button** = CAN Switch 5 |
+| [Anti-Lag (ALS)](#anti-lag-als) | Advanced → Anti-Lag ALS | **AntiLag** = enabled, **Activation Mode** = **Switch Input**, **Switch Input** = CAN Switch 6 |
+
+Setelah Burn:
+
+- Start Engine butuh ECU dimatikan dan dinyalakan lagi sekali.
+- Switch ON hanya *mengizinkan* fitur bekerja. Fitur baru aktif kalau
+  syaratnya sendiri terpenuhi: batas CLT, TPS dan RPM untuk Rotational Idle,
+  RPM dan TPS untuk Launch, RPM, TPS dan CLT untuk ALS, serta syarat RPM,
+  TPS, MAP dan CLT untuk DFCO.
 
 ## Cara kerja {#how-it-works}
 

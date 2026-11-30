@@ -14,6 +14,7 @@ the settings the ECU needs.
 ## Contents
 
 - [Before you start](#before-you-start)
+- [Setup summary](#setup-summary)
 - [How it works](#how-it-works)
 - [CAN ID plan](#can-id-plan)
 - [Common steps in TunerStudio](#ecu-common-steps)
@@ -40,6 +41,38 @@ the settings the ECU needs.
   **Timeout** and **Default value** columns in CAN Switch inputs work from
   Mazduino FW firmware newer than Nightly 2026-11-29. Older firmware ignores
   both columns; see [Older firmware](#older-firmware).
+
+## Setup summary {#setup-summary}
+
+Filling in **CAN Switch inputs** alone does not make the dash buttons control
+anything. Those slots only make the ECU read bits from the dash. The default
+tune does not connect any CAN Switch to a feature, so three places need
+settings:
+
+1. **On the dash**: change Rotation Idle, DFCO, STFT, Launch and Antilag from
+   **PUSH** (the default) to **SWITCH**. Start Engine stays PUSH.
+2. **In TunerStudio, CAN Switch inputs**: fill in the CAN ID, byte, bit,
+   Timeout and Default value. See
+   [Common steps in TunerStudio](#ecu-common-steps).
+3. **In TunerStudio, each feature's dialog**: turn the feature on, pick its
+   CAN Switch, and set the pin mode to **DEFAULT**.
+
+| Feature | Menu | Set |
+| :--- | :--- | :--- |
+| [Start Engine](#start-engine) | Setup → Outputs | **Start/Stop Button input** = CAN Switch 1, **Starter Control** = starter relay output |
+| [Rotational Idle](#rotational-idle) | Idle → Rotational Idle | **Enable** = enabled, **Switch pin** = CAN Switch 2 |
+| [DFCO](#dfco) | Fuel → Deceleration fuel cutoff (DFCO) | **Enable Coasting Fuel Cutoff** = enabled, **Enable switch pin** = CAN Switch 3 |
+| [STFT](#stft) | Fuel → Short term fuel trim/Closed loop | **Short term fuel trim** = enabled, **Enable switch pin** = CAN Switch 4 |
+| [Launch Control](#launch-control) | Advanced → Launch Control | **Launch Control** = enabled, **Activation Mode** = **Launch Button**, **Launch Button** = CAN Switch 5 |
+| [Anti-Lag (ALS)](#anti-lag-als) | Advanced → Anti-Lag ALS | **AntiLag** = enabled, **Activation Mode** = **Switch Input**, **Switch Input** = CAN Switch 6 |
+
+After the Burn:
+
+- Start Engine needs the ECU powered off and on once.
+- A switch that is ON only *allows* the feature. The feature engages only when
+  its own conditions are met: the CLT, TPS and RPM limits for Rotational Idle,
+  RPM and TPS for Launch, RPM, TPS and CLT for ALS, and the RPM, TPS, MAP and
+  CLT conditions for DFCO.
 
 ## How it works {#how-it-works}
 
