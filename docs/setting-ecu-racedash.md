@@ -30,7 +30,8 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.
 | rusEFI | Ya | Ya | 500 kbps |
 | Haltech | Ya | Ya | **1 Mbps** |
 | MaxxECU | Ya | Ya | 500 kbps |
-| aRacer | Ya | — | **250 kbps** |
+| aRacer | Ya | Ya (firmware 2026-11-30 atau lebih baru) | **250 kbps** |
+| Megasquirt | — | Ya (eksperimental, firmware 2026-11-30 atau lebih baru) | 500 kbps |
 | ECUMASTER EMU Black | Ya (Racedash M2) | Ya | **1 Mbps** |
 | Link G4+/G4X/G5 | Ya (Racedash M2, eksperimental) | Ya (eksperimental) | **1 Mbps** |
 | OBD-II (ECU standar) | Tidak di firmware standar | Ya | 500 kbps |
@@ -47,7 +48,9 @@ dilakukan lewat DashTune.
 
 - **Kecepatan CAN:** 500 kbps
 - **Yang harus aktif di ECU:** broadcast rusEFI. Pada tune baru broadcast ini
-  **mati**, jadi harus dinyalakan dulu.
+  **mati**, jadi harus dinyalakan dulu. Tanpa broadcast, dash tidak menampilkan
+  data apa pun, dan tombol Start Engine tidak berubah menjadi START / CRANK /
+  STOP.
 
 ### Menyalakan broadcast di Mazduino FW
 
@@ -59,7 +62,7 @@ Di TunerStudio, buka **CAN-bus → CAN Bus Settings** lalu isi:
 | **CAN write enabled** | true |
 | **Enable rusEFI CAN broadcast** | true |
 | **rusEFI CAN data bus** | first (pilih second hanya kalau dash disambung ke CAN kedua ECU) |
-| **rusEFI CAN data base address** | 512 (sama dengan `0x200`) |
+| **rusEFI CAN data base address** | 512 (sama dengan `0x200`). Jangan diubah: dash hanya membaca ID `0x200`–`0x20B` |
 | **rusEFI CAN data address type** | 11 bit |
 | **rusEFI CAN data period** | biarkan bawaan |
 | **CAN dash type** | None |
@@ -97,12 +100,25 @@ ditampilkan lewat Custom Channel — lihat [bagian Custom](#ecu-yang-tidak-ada-d
 
 ## aRacer
 
-**Hanya untuk Racedash 3.5" dan 4".** Racedash Pro tidak punya profil aRacer.
+**Untuk Racedash 3.5", 4", dan Racedash Pro** (Racedash Pro mulai firmware
+2026-11-30). Di Racedash Pro, pilih protokol **aRacer**.
 
 - **Kecepatan CAN:** **250 kbps**
 
 aRacer hanya mengirim kecepatan roda per gardan, sehingga channel roda kanan
 depan dan kanan belakang memang tidak terisi.
+
+## Megasquirt
+
+**Untuk Racedash Pro, mulai firmware 2026-11-30. Masih eksperimental**: belum
+dicoba dengan ECU Megasquirt asli.
+
+- **Kecepatan CAN:** 500 kbps
+- **Yang harus aktif di ECU:** CAN broadcast Megasquirt dengan base ID bawaan:
+  **Simplified Dash Broadcast** di `0x5E8` (1512) atau **Advanced Real-Time
+  Data Broadcast** di `0x5F0` (1520).
+
+Di dash, pilih protokol **Megasquirt**.
 
 ## ECUMASTER EMU Black
 

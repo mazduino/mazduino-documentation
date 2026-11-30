@@ -32,7 +32,9 @@ nothing.
 ## Before you start {#before-you-start}
 
 - The dash and the ECU are on the same CAN bus, and ECU data already shows on
-  the dash. See [ECU Configuration for Racedash](setting-ecu-racedash.md#rusefi).
+  the dash. On the ECU, **Enable rusEFI CAN broadcast** must be on (it is off
+  in a new tune) and **CAN read enabled** on. See
+  [Turning on the broadcast in Mazduino FW](setting-ecu-racedash.md#rusefi).
 - The dash protocol is **not OBD-II**, and **Setting → CAN → Listen only** on
   the dash is **OFF**. In either case the dash sends nothing from the Switch
   Panel.
@@ -42,8 +44,14 @@ nothing.
 ## Step 1: The switch on the dash {#step-dash}
 
 The dash already has default switches with the names below. Their CAN ID, byte
-and bit are already right. Only the **Mode** needs changing: every default
-switch is **PUSH**, while features that must stay on use **SWITCH**.
+and bit are already right. Only the **Mode** needs changing: features that
+must stay on use **SWITCH**.
+
+- A dash on firmware **2026-11-30 or newer** that has never saved Switch Panel
+  settings (a new dash or after a reset): Rotation Idle, DFCO, STFT, Launch,
+  Antilag and FAN are already **SWITCH**.
+- An older dash, or one whose Switch Panel settings were saved before: every
+  switch is still **PUSH**. Change the Mode as in the table.
 
 ![The Switch Panel page with the 8 default switches](img/dash/switch-panel-list.png)
 
@@ -185,6 +193,18 @@ To use it: engine stopped, hold **Start Engine** for 1 second, and the starter
 runs until the engine starts. Engine running, hold it again for 1 second, and
 the engine stops.
 
+From Racedash Pro firmware 2026-11-30, the text on the Start Engine button
+follows the engine state (rusEFI protocol only):
+
+| Text | State | When pressed |
+| :--- | :--- | :--- |
+| **START** | Engine stopped | The starter turns |
+| **CRANK** | Starter turning, engine not running yet | Nothing happens |
+| **STOP** | Engine running | The engine stops |
+
+When the dash receives no ECU data, the button shows its own name (Start
+Engine).
+
 ## Other features that can use a switch {#more-features}
 
 Besides the six switches above, the features below can also be turned on from
@@ -259,21 +279,24 @@ on the right of the dialog shows the switch state:
 ## If it does not work {#troubleshooting}
 
 1. **ECU data does not show on the dash**: the CAN connection is not right
-   yet. Finish [ECU Configuration for Racedash](setting-ecu-racedash.md#rusefi)
-   first.
-2. **CAN ID**: in TunerStudio it must be `0x100` or `256`, not `100`.
-3. **Byte and bit** must match on the dash and in CAN Switch inputs. In
+   yet, or the rusEFI broadcast is not turned on in the ECU. Finish
+   [ECU Configuration for Racedash](setting-ecu-racedash.md#rusefi) first.
+2. **The message "This ECU takes no buttons" shows** and the buttons are dim:
+   the dash protocol is Speeduino or OBD-II, or **Listen only** is on. Pick
+   the rusEFI protocol and turn Listen only off.
+3. **CAN ID**: in TunerStudio it must be `0x100` or `256`, not `100`.
+4. **Byte and bit** must match on the dash and in CAN Switch inputs. In
    DashTune, check **Value when ON** (1, 2, 4, 8, 16, 32).
-4. **Mode** in the feature's dialog must be **DEFAULT**.
-5. **Launch and ALS**: **Activation Mode** must be Launch Button / Switch
+5. **Mode** in the feature's dialog must be **DEFAULT**.
+6. **Launch and ALS**: **Activation Mode** must be Launch Button / Switch
    Input.
-6. **A feature drops out for a moment**: the Timeout is too small, set 1.0.
-7. **A feature does not turn off with the switch OFF**: the switch on the dash
+7. **A feature drops out for a moment**: the Timeout is too small, set 1.0.
+8. **A feature does not turn off with the switch OFF**: the switch on the dash
    is still **PUSH**, change it to **SWITCH**. Or the Timeout is still 0, set
    1.0.
-8. **Several features turn on together**: several switches use the same bit
+9. **Several features turn on together**: several switches use the same bit
    (or Value when ON).
-9. You have **Burned**, and powered the ECU off and on once.
+10. You have **Burned**, and powered the ECU off and on once.
 
 ## Need another CAN ID? {#can-id-range}
 

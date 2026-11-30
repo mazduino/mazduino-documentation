@@ -32,7 +32,9 @@ apa-apa.
 ## Sebelum mulai {#before-you-start}
 
 - Dash dan ECU tersambung di bus CAN yang sama, dan data ECU sudah tampil di
-  dash. Lihat [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md#rusefi).
+  dash. Di ECU, **Enable rusEFI CAN broadcast** harus menyala (pada tune baru
+  masih mati) dan **CAN read enabled** menyala. Lihat
+  [Menyalakan broadcast di Mazduino FW](setting-ecu-racedash.md#rusefi).
 - Protokol dash **bukan OBD-II**, dan **Setting → CAN → Listen only** di dash
   **OFF**. Dalam dua kondisi itu dash tidak mengirim apa pun dari Switch Panel.
 - Firmware Mazduino FW versi terbaru (lebih baru dari Nightly 2026-11-29) dan
@@ -41,8 +43,14 @@ apa-apa.
 ## Langkah 1: Switch di dash {#step-dash}
 
 Dash sudah punya switch bawaan dengan nama di bawah ini. CAN ID, byte dan
-bit-nya sudah benar. Yang perlu diubah hanya **Mode**: semua switch bawaan
-memakai **PUSH**, sedangkan fitur yang harus tetap ON memakai **SWITCH**.
+bit-nya sudah benar. Yang perlu dicek hanya **Mode**: fitur yang harus tetap
+ON memakai **SWITCH**.
+
+- Dash dengan firmware **2026-11-30 atau lebih baru** yang belum pernah
+  menyimpan setting Switch Panel (dash baru atau setelah reset): Rotation
+  Idle, DFCO, STFT, Launch, Antilag dan FAN sudah **SWITCH**.
+- Dash yang lebih lama, atau yang setting Switch Panel-nya pernah disimpan:
+  semua switch masih **PUSH**. Ubah Mode-nya sesuai tabel.
 
 ![Halaman Switch Panel dengan 8 switch bawaan](img/dash/switch-panel-list.png)
 
@@ -185,6 +193,18 @@ starter berputar sebentar.
 Cara pakai: mesin mati, tahan **Start Engine** 1 detik, starter jalan sampai
 mesin hidup. Mesin hidup, tahan lagi 1 detik, mesin mati.
 
+Mulai firmware Racedash Pro 2026-11-30, tulisan di tombol Start Engine
+mengikuti kondisi mesin (protokol rusEFI saja):
+
+| Tulisan | Kondisi | Kalau ditekan |
+| :--- | :--- | :--- |
+| **START** | Mesin mati | Starter berputar |
+| **CRANK** | Starter berputar, mesin belum hidup | Tidak terjadi apa-apa |
+| **STOP** | Mesin hidup | Mesin mati |
+
+Kalau dash tidak menerima data ECU, tombol menampilkan namanya sendiri
+(Start Engine).
+
 ## Fitur lain yang bisa memakai switch {#more-features}
 
 Selain enam switch di atas, fitur di bawah ini juga bisa dinyalakan dari
@@ -256,20 +276,24 @@ kanan dialog menampilkan status switch:
 
 ## Kalau tidak bekerja {#troubleshooting}
 
-1. **Data ECU tidak tampil di dash**: sambungan CAN belum benar. Selesaikan
-   dulu [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md#rusefi).
-2. **CAN ID**: di TunerStudio harus `0x100` atau `256`, bukan `100`.
-3. **Byte dan bit** di dash dan di CAN Switch inputs harus sama. Di
+1. **Data ECU tidak tampil di dash**: sambungan CAN belum benar, atau
+   broadcast rusEFI di ECU belum dinyalakan. Selesaikan dulu
+   [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md#rusefi).
+2. **Muncul pesan "This ECU takes no buttons"** dan tombol redup: protokol
+   dash Speeduino atau OBD-II, atau **Listen only** menyala. Pilih protokol
+   rusEFI dan matikan Listen only.
+3. **CAN ID**: di TunerStudio harus `0x100` atau `256`, bukan `100`.
+4. **Byte dan bit** di dash dan di CAN Switch inputs harus sama. Di
    DashTune, cek **Nilai saat ON** (1, 2, 4, 8, 16, 32).
-4. **Mode** di dialog fitur harus **DEFAULT**.
-5. **Launch dan ALS**: **Activation Mode** harus Launch Button / Switch
+5. **Mode** di dialog fitur harus **DEFAULT**.
+6. **Launch dan ALS**: **Activation Mode** harus Launch Button / Switch
    Input.
-6. **Fitur mati sendiri sesaat**: Timeout terlalu kecil, isi 1.0.
-7. **Fitur tidak mati saat switch OFF**: switch di dash masih **PUSH**, ubah
+7. **Fitur mati sendiri sesaat**: Timeout terlalu kecil, isi 1.0.
+8. **Fitur tidak mati saat switch OFF**: switch di dash masih **PUSH**, ubah
    ke **SWITCH**. Atau Timeout masih 0, isi 1.0.
-8. **Beberapa fitur ikut menyala bersamaan**: beberapa switch memakai bit
+9. **Beberapa fitur ikut menyala bersamaan**: beberapa switch memakai bit
    (atau Nilai saat ON) yang sama.
-9. Sudah **Burn**, dan ECU sudah dimatikan-nyalakan sekali.
+10. Sudah **Burn**, dan ECU sudah dimatikan-nyalakan sekali.
 
 ## Butuh CAN ID lain? {#can-id-range}
 

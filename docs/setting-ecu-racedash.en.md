@@ -29,7 +29,8 @@ read with the rusEFI profile will not give correct data.
 | rusEFI | Yes | Yes | 500 kbps |
 | Haltech | Yes | Yes | **1 Mbps** |
 | MaxxECU | Yes | Yes | 500 kbps |
-| aRacer | Yes | — | **250 kbps** |
+| aRacer | Yes | Yes (firmware 2026-11-30 or newer) | **250 kbps** |
+| Megasquirt | — | Yes (experimental, firmware 2026-11-30 or newer) | 500 kbps |
 | ECUMASTER EMU Black | Yes (Racedash M2) | Yes | **1 Mbps** |
 | Link G4+/G4X/G5 | Yes (Racedash M2, experimental) | Yes (experimental) | **1 Mbps** |
 | OBD-II (stock ECU) | Not in standard firmware | Yes | 500 kbps |
@@ -46,7 +47,8 @@ which can be done through DashTune.
 
 - **CAN speed:** 500 kbps
 - **What must be enabled on the ECU:** the rusEFI broadcast. It is **off** in a
-  new tune, so turn it on first.
+  new tune, so turn it on first. Without it the dash shows no data at all, and
+  the Start Engine button does not change to START / CRANK / STOP.
 
 ### Turning on the broadcast in Mazduino FW
 
@@ -58,7 +60,7 @@ In TunerStudio, open **CAN-bus → CAN Bus Settings** and set:
 | **CAN write enabled** | true |
 | **Enable rusEFI CAN broadcast** | true |
 | **rusEFI CAN data bus** | first (pick second only if the dash is wired to the ECU's second CAN) |
-| **rusEFI CAN data base address** | 512 (the same as `0x200`) |
+| **rusEFI CAN data base address** | 512 (the same as `0x200`). Do not change it: the dash only reads IDs `0x200`–`0x20B` |
 | **rusEFI CAN data address type** | 11 bit |
 | **rusEFI CAN data period** | leave the default |
 | **CAN dash type** | None |
@@ -97,12 +99,25 @@ through Custom Channel; see [the Custom section](#ecus-not-on-the-list).
 
 ## aRacer
 
-**Only for Racedash 3.5" and 4".** Racedash Pro has no aRacer profile.
+**For Racedash 3.5", 4", and Racedash Pro** (Racedash Pro from firmware
+2026-11-30). On the Racedash Pro, pick the **aRacer** protocol.
 
 - **CAN speed:** **250 kbps**
 
 aRacer only sends wheel speed per axle, so the right front and right rear wheel
 channels are not filled.
+
+## Megasquirt
+
+**For Racedash Pro, from firmware 2026-11-30. Still experimental**: not yet
+tried with a real Megasquirt ECU.
+
+- **CAN speed:** 500 kbps
+- **What must be enabled on the ECU:** the Megasquirt CAN broadcast at its
+  default base ID: **Simplified Dash Broadcast** at `0x5E8` (1512) or
+  **Advanced Real-Time Data Broadcast** at `0x5F0` (1520).
+
+On the dash, pick the **Megasquirt** protocol.
 
 ## ECUMASTER EMU Black
 
