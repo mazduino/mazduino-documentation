@@ -310,10 +310,27 @@ The ECU can drive two radiator fans separately. Fan 2 is usually used for high s
 | **Enable with AC** | The fan runs whenever AC is active. Recommended **yes** when the car has AC. |
 | **Disable when engine stopped** | The fan does not run while the engine is off, so the battery does not drain. |
 | **Disable above vehicle speed** | The fan is switched off above this speed (km/h), since airflow is enough. 0 = not used. Needs a vehicle speed sensor (VSS). |
+| **Manual switch** / **Manual switch mode** | A switch to turn the fan on by hand, for example **CAN Switch N** from the Racedash Switch Panel. Switch ON = the fan runs whatever the temperature. Switch OFF or NONE = automatic control as usual. See [Manual fan](#kipas-manual). |
 | **Idle adder** | Extra idle valve opening (%) while the fan runs, so RPM does not drop. |
 | **On temperature** / **Off temperature** | The fan turns on above On and off below Off. Make Off 3-5 °C below On so the fan does not cycle often. Fan 2 is usually a few degrees above Fan 1. |
 
 The fan never runs while cranking, and runs when the CLT sensor fails. The **Status** column in the middle shows why: **cranking**, **notRunning**, **brokenClt**, **enabledForAc**, **hot**, **cold**, **disabledBySpeed**, **pwmActive**. The **Test Fan 1** / **Test Fan 2** buttons check the wiring.
+
+### Manual fan {#kipas-manual}
+
+With **Manual switch**, the fan can be turned on from a switch, separately for Fan 1 and Fan 2:
+
+- **Switch ON**: the fan runs even with a cold engine, with the engine off (as long as the ECU is powered), or above **Disable above vehicle speed**.
+- **While cranking** the fan stays off, so the battery goes to the starter.
+- **Switch OFF**: the fan goes back to automatic, so it still turns on by itself when the engine is hot.
+- In PWM mode, switch ON runs the fan at **Maximum PWM**.
+- **Idle adder** still applies, the same as when the fan runs automatically.
+- Fan 1 and Fan 2 can share the same switch.
+
+For a wired switch that connects the pin to ground, pick mode **INVERTED PULLUP**. For a CAN Switch, pick **DEFAULT**. An example with the Racedash Pro is in [Racedash Pro Switch Panel](racedash-switch-panel-ecu.md#more-features).
+
+!!! note "Firmware version"
+    **Manual switch** is available from Mazduino FW firmware newer than Nightly 2026-11-30.
 
 ### PWM Mode
 

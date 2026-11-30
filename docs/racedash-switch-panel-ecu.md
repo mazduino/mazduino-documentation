@@ -215,6 +215,7 @@ Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
 | Fitur | Menu di TunerStudio | Field | Mode di dash |
 | :--- | :--- | :--- | :---: |
 | Pindah ke map kedua | Fuel → Second VE Table dan Ignition → Second Ignition Table | **Second VE table input pin** dan **Second Ignition table input pin** | SWITCH |
+| Kipas manual (Fan 1, Fan 2) | Setup → Cooling Fans | **Manual switch** di kolom Fan 1 dan/atau Fan 2 | SWITCH |
 | Nitrous | Advanced → Nitrous Control | **Arming Method** = Digital Switch Input, **Nitrous Control Button** | SWITCH |
 | A/C | Setup → Air Conditioning | **A/C switch** | SWITCH |
 | Rekam log ke SD card | Controller → SD Card Logger | **Toggle button pin** | PUSH |
@@ -225,6 +226,12 @@ Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
 - **Pindah ke map kedua**: satu switch boleh dipakai untuk VE dan Ignition
   sekaligus. Penjelasan lengkap di
   [Map Switching dan Second Table](tunerstudio-examples.md#second-ve-table-dan-second-ignition-table).
+- **Kipas manual**: dash sudah punya switch bawaan **FAN** (`0x100`, Byte 1,
+  Bit 0). Ubah mode-nya ke SWITCH. Switch ON = kipas menyala walaupun mesin
+  dingin; switch OFF = kipas kembali otomatis dari suhu. Untuk Fan 2 terpisah,
+  buat switch baru, misalnya Byte 1 Bit 3. Saat cranking kipas tetap mati.
+  Butuh firmware Mazduino FW yang lebih baru dari Nightly 2026-11-30. Lihat
+  [Kipas manual](tunerstudio-setup.md#kipas-manual).
 - **Nitrous**: dash sudah punya switch bawaan **NOS** (`0x100`, Byte 1,
   Bit 1). Ubah mode-nya ke SWITCH. Nitrous tetap hanya aktif kalau syarat
   RPM, TPS, suhu dan lainnya di dialog Nitrous Control terpenuhi.
@@ -254,10 +261,9 @@ switch bawaan FAN dan NOS.
     dan switch Antilag di dash dipakai untuk fitur lain). Satu baris boleh dipakai beberapa fitur kalau
     semuanya memang harus menyala bersamaan.
 
-!!! note "Kipas, fuel pump dan output lain"
-    Firmware belum punya pilihan switch untuk menyalakan kipas, fuel pump atau
-    output lain secara manual. Switch bawaan **FAN** di dash belum punya
-    pasangan di ECU, jadi boleh diganti untuk fitur lain. Untuk sekarang, pakai script Lua atau CAN IO Extender
+!!! note "Fuel pump dan output lain"
+    Firmware belum punya pilihan switch untuk menyalakan fuel pump atau output
+    lain secara manual. Untuk sekarang, pakai script Lua atau CAN IO Extender
     lewat Triggered CAN Output.
 
 ## Cek hasilnya {#check}

@@ -215,6 +215,7 @@ feature's field with mode **DEFAULT**.
 | Feature | Menu in TunerStudio | Field | Mode on the dash |
 | :--- | :--- | :--- | :---: |
 | Switch to the second map | Fuel → Second VE Table and Ignition → Second Ignition Table | **Second VE table input pin** and **Second Ignition table input pin** | SWITCH |
+| Manual fan (Fan 1, Fan 2) | Setup → Cooling Fans | **Manual switch** in the Fan 1 and/or Fan 2 column | SWITCH |
 | Nitrous | Advanced → Nitrous Control | **Arming Method** = Digital Switch Input, **Nitrous Control Button** | SWITCH |
 | A/C | Setup → Air Conditioning | **A/C switch** | SWITCH |
 | Record a log to the SD card | Controller → SD Card Logger | **Toggle button pin** | PUSH |
@@ -225,6 +226,12 @@ feature's field with mode **DEFAULT**.
 - **Switch to the second map**: one switch can serve VE and Ignition
   together. Full description in
   [Map Switching and Second Table](tunerstudio-examples.md#second-ve-table-dan-second-ignition-table).
+- **Manual fan**: the dash already has a default **FAN** switch (`0x100`,
+  Byte 1, Bit 0). Change its mode to SWITCH. Switch ON = the fan runs even
+  with a cold engine; switch OFF = the fan goes back to automatic control from
+  temperature. For a separate Fan 2, create a new switch, for example Byte 1
+  Bit 3. The fan stays off while cranking. Needs Mazduino FW firmware newer
+  than Nightly 2026-11-30. See [Manual fan](tunerstudio-setup.md#kipas-manual).
 - **Nitrous**: the dash already has a default **NOS** switch (`0x100`,
   Byte 1, Bit 1). Change its mode to SWITCH. Nitrous still turns on only when
   the RPM, TPS, temperature and other conditions in the Nitrous Control dialog
@@ -256,11 +263,10 @@ FAN and NOS switches.
     and the Antilag switch on the dash for another feature). One row can serve several features if they must all turn
     on together.
 
-!!! note "Fan, fuel pump and other outputs"
-    The firmware has no switch option yet to turn the fan, fuel pump or other
-    outputs on by hand. The default **FAN** switch on the dash has no match in
-    the ECU yet, so it can be replaced for another feature. For now, use a Lua script, or a CAN IO Extender through
-    Triggered CAN Output.
+!!! note "Fuel pump and other outputs"
+    The firmware has no switch option yet to turn the fuel pump or other
+    outputs on by hand. For now, use a Lua script, or a CAN IO Extender
+    through Triggered CAN Output.
 
 ## Check the result {#check}
 

@@ -310,10 +310,27 @@ ECU bisa mengendalikan dua kipas radiator secara terpisah. Fan 2 biasanya dipaka
 | **Enable with AC** | Kipas menyala setiap AC aktif. Disarankan **yes** kalau ada AC. |
 | **Disable when engine stopped** | Kipas tidak menyala saat mesin mati, supaya aki tidak terkuras. |
 | **Disable above vehicle speed** | Kipas dimatikan di atas kecepatan ini (km/jam), karena aliran udara sudah cukup. 0 = tidak dipakai. Butuh sensor kecepatan (VSS). |
+| **Manual switch** / **Manual switch mode** | Switch untuk menyalakan kipas secara manual, misalnya **CAN Switch N** dari Switch Panel Racedash. Switch ON = kipas menyala berapa pun suhunya. Switch OFF atau NONE = kipas diatur otomatis seperti biasa. Lihat [Kipas manual](#kipas-manual). |
 | **Idle adder** | Tambahan bukaan katup idle (%) saat kipas menyala, supaya RPM tidak turun. |
 | **On temperature** / **Off temperature** | Kipas menyala di atas On dan mati di bawah Off. Buat Off 3-5 °C di bawah On supaya kipas tidak sering on-off. Fan 2 biasanya beberapa derajat di atas Fan 1. |
 
 Kipas tidak pernah menyala saat cranking, dan menyala kalau sensor CLT error. Kolom **Status** di tengah menunjukkan alasannya: **cranking**, **notRunning**, **brokenClt**, **enabledForAc**, **hot**, **cold**, **disabledBySpeed**, **pwmActive**. Tombol **Test Fan 1** / **Test Fan 2** untuk cek wiring.
+
+### Kipas manual {#kipas-manual}
+
+Dengan **Manual switch**, kipas bisa dinyalakan dari switch, terpisah untuk Fan 1 dan Fan 2:
+
+- **Switch ON**: kipas menyala walaupun mesin dingin, mesin mati (selama ECU menyala), atau di atas **Disable above vehicle speed**.
+- **Saat cranking** kipas tetap mati, supaya aki fokus ke starter.
+- **Switch OFF**: kipas kembali otomatis, jadi tetap menyala sendiri saat mesin panas.
+- Dengan PWM mode, switch ON membuat kipas berputar di **Maximum PWM**.
+- **Idle adder** tetap ikut, sama seperti saat kipas menyala otomatis.
+- Fan 1 dan Fan 2 boleh memakai switch yang sama.
+
+Untuk switch fisik yang menghubungkan pin ke ground, pilih mode **INVERTED PULLUP**. Untuk CAN Switch, pilih **DEFAULT**. Contoh dengan Racedash Pro ada di [Switch Panel Racedash Pro](racedash-switch-panel-ecu.md#more-features).
+
+!!! note "Versi firmware"
+    **Manual switch** ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-11-30.
 
 ### PWM Mode
 
