@@ -148,6 +148,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#start-engine">Start Engine dan relay starter</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#more-features">Fitur lain yang bisa memakai switch</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#check">Cek hasilnya</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Kalau tidak bekerja</a>
@@ -293,7 +295,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/racedash-switch-panel-ecu/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:16:49 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:47:59 UTC">30 November 2026</span></em></p>
   <h1 id="switch-panel-racedash-pro-untuk-fitur-ecu">Switch Panel Racedash Pro untuk Fitur ECU<a class="headerlink" href="#switch-panel-racedash-pro-untuk-fitur-ecu" title="Permanent link">&para;</a></h1>
 <p>Dengan Switch Panel di layar sentuh Racedash Pro, fitur ECU Mazduino bisa
 dinyalakan dan dimatikan dari dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -316,6 +318,7 @@ apa-apa.</p>
 <li><a href="#step-can-switch">Langkah 2: CAN Switch inputs</a></li>
 <li><a href="#step-features">Langkah 3: Pilih switch di tiap fitur</a></li>
 <li><a href="#start-engine">Start Engine dan relay starter</a></li>
+<li><a href="#more-features">Fitur lain yang bisa memakai switch</a></li>
 <li><a href="#check">Cek hasilnya</a></li>
 <li><a href="#troubleshooting">Kalau tidak bekerja</a></li>
 <li><a href="#can-id-range">Butuh CAN ID lain?</a></li>
@@ -689,6 +692,106 @@ satu <strong>output low-side</strong> ECU yang belum dipakai untuk menyalakan re
 starter berputar sebentar.</p>
 <p>Cara pakai: mesin mati, tahan <strong>Start Engine</strong> 1 detik, starter jalan sampai
 mesin hidup. Mesin hidup, tahan lagi 1 detik, mesin mati.</p>
+<h2 id="more-features">Fitur lain yang bisa memakai switch<a class="headerlink" href="#more-features" title="Permanent link">&para;</a></h2>
+<p>Selain enam switch di atas, fitur di bawah ini juga bisa dinyalakan dari
+Switch Panel. Caranya sama: buat switch di dash, isi satu baris di <strong>CAN
+Switch inputs</strong>, lalu pilih <strong>CAN Switch N</strong> di field fitur itu dengan mode
+<strong>DEFAULT</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fitur</th>
+<th style="text-align: left;">Menu di TunerStudio</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: center;">Mode di dash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pindah ke map kedua</td>
+<td style="text-align: left;">Fuel → Second VE Table dan Ignition → Second Ignition Table</td>
+<td style="text-align: left;"><strong>Second VE table input pin</strong> dan <strong>Second Ignition table input pin</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nitrous</td>
+<td style="text-align: left;">Advanced → Nitrous Control</td>
+<td style="text-align: left;"><strong>Arming Method</strong> = Digital Switch Input, <strong>Nitrous Control Button</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">A/C</td>
+<td style="text-align: left;">Setup → Air Conditioning</td>
+<td style="text-align: left;"><strong>A/C switch</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rekam log ke SD card</td>
+<td style="text-align: left;">Controller → SD Card Logger</td>
+<td style="text-align: left;"><strong>Toggle button pin</strong></td>
+<td style="text-align: center;">PUSH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pindah gigi (transmisi dikontrol ECU)</td>
+<td style="text-align: left;">Advanced → Transmission Settings</td>
+<td style="text-align: left;"><strong>Upshift Pin</strong> dan <strong>Downshift Pin</strong></td>
+<td style="text-align: center;">PUSH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kirim perintah CAN ke modul lain</td>
+<td style="text-align: left;">CAN-bus → Triggered CAN Outputs</td>
+<td style="text-align: left;">Pin pemicu</td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Script Lua sendiri</td>
+<td style="text-align: left;">Advanced → Lua</td>
+<td style="text-align: left;"><strong>Lua Digital Inputs</strong> (Digital #1–#8)</td>
+<td style="text-align: center;">sesuai script</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Pindah ke map kedua</strong>: satu switch boleh dipakai untuk VE dan Ignition
+  sekaligus. Penjelasan lengkap di
+  <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Map Switching dan Second Table</a>.</li>
+<li><strong>Nitrous</strong>: dash sudah punya switch bawaan <strong>NOS</strong> (<code>0x100</code>, Byte 1,
+  Bit 1). Ubah mode-nya ke SWITCH. Nitrous tetap hanya aktif kalau syarat
+  RPM, TPS, suhu dan lainnya di dialog Nitrous Control terpenuhi.</li>
+<li><strong>A/C</strong>: kompresor A/C menyala dan idle naik. Kalau <strong>Enable with AC</strong> di
+  Setup → Cooling Fans aktif, kipas ikut menyala.</li>
+<li><strong>Rekam log ke SD card</strong>: tekan sekali mulai merekam, tekan lagi berhenti.
+  Field ini baru muncul kalau SD card logging aktif.</li>
+<li><strong>Kirim perintah CAN</strong>: tombol di dash membuat ECU mengirim frame ke modul
+  lain, misalnya CAN IO Extender untuk menyalakan relay. Lihat
+  <a href="../firmware/can-output/#triggered-can-output">Triggered CAN Output</a>.</li>
+</ul>
+<p>Alamat yang masih kosong di <code>0x100</code>: Byte 1 Bit 2 sampai Bit 7 (di DashTune,
+<strong>Nilai saat ON</strong> 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 dan Bit 1 dipakai
+switch bawaan FAN dan NOS.</p>
+<div class="admonition tip">
+<p class="admonition-title">Switch bawaan boleh diganti</p>
+<p>Switch bawaan di dash yang tidak dipakai boleh diubah untuk fitur lain.
+Misalnya mobil tanpa nitrous: ganti nama switch <strong>NOS</strong> menjadi <strong>MAP 2</strong>,
+ubah mode-nya ke SWITCH, lalu pakai alamatnya (<code>0x100</code>, Byte 1, Bit 1)
+untuk pindah ke map kedua. Yang penting CAN ID, Byte dan Bit di dash sama
+dengan baris CAN Switch di TunerStudio.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Hanya 8 CAN Switch</p>
+<p>ECU punya 8 baris CAN Switch, dan enam switch di atas sudah memakai enam.
+Untuk fitur tambahan, pakai CAN Switch 7 dan 8, atau ganti baris yang
+fiturnya tidak dipakai (misalnya mobil tanpa Antilag: baris CAN Switch 6
+dan switch Antilag di dash dipakai untuk fitur lain). Satu baris boleh dipakai beberapa fitur kalau
+semuanya memang harus menyala bersamaan.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Kipas, fuel pump dan output lain</p>
+<p>Firmware belum punya pilihan switch untuk menyalakan kipas, fuel pump atau
+output lain secara manual. Switch bawaan <strong>FAN</strong> di dash belum punya
+pasangan di ECU, jadi boleh diganti untuk fitur lain. Untuk sekarang, pakai script Lua atau CAN IO Extender
+lewat Triggered CAN Output.</p>
+</div>
 <h2 id="check">Cek hasilnya<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Buka dialog fiturnya di TunerStudio saat terhubung ke ECU. Panel di sebelah
 kanan dialog menampilkan status switch:</p>

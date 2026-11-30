@@ -148,6 +148,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#start-engine">Start Engine and the starter relay</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#more-features">Other features that can use a switch</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#check">Check the result</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">If it does not work</a>
@@ -293,7 +295,7 @@
     <a href="../../racedash-switch-panel-ecu/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:16:49 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:47:59 UTC">November 30, 2026</span></em></p>
   <h1 id="racedash-pro-switch-panel-for-ecu-features">Racedash Pro Switch Panel for ECU Features<a class="headerlink" href="#racedash-pro-switch-panel-for-ecu-features" title="Permanent link">&para;</a></h1>
 <p>With the Switch Panel on the Racedash Pro touchscreen, you can turn Mazduino
 ECU features on and off from the dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -316,6 +318,7 @@ nothing.</p>
 <li><a href="#step-can-switch">Step 2: CAN Switch inputs</a></li>
 <li><a href="#step-features">Step 3: Pick the switch in each feature</a></li>
 <li><a href="#start-engine">Start Engine and the starter relay</a></li>
+<li><a href="#more-features">Other features that can use a switch</a></li>
 <li><a href="#check">Check the result</a></li>
 <li><a href="#troubleshooting">If it does not work</a></li>
 <li><a href="#can-id-range">Need another CAN ID?</a></li>
@@ -690,6 +693,108 @@ and the starter must turn briefly.</p>
 <p>To use it: engine stopped, hold <strong>Start Engine</strong> for 1 second, and the starter
 runs until the engine starts. Engine running, hold it again for 1 second, and
 the engine stops.</p>
+<h2 id="more-features">Other features that can use a switch<a class="headerlink" href="#more-features" title="Permanent link">&para;</a></h2>
+<p>Besides the six switches above, the features below can also be turned on from
+the Switch Panel. The steps are the same: create a switch on the dash, fill in
+one row in <strong>CAN Switch inputs</strong>, then pick <strong>CAN Switch N</strong> in that
+feature's field with mode <strong>DEFAULT</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Menu in TunerStudio</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: center;">Mode on the dash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Switch to the second map</td>
+<td style="text-align: left;">Fuel → Second VE Table and Ignition → Second Ignition Table</td>
+<td style="text-align: left;"><strong>Second VE table input pin</strong> and <strong>Second Ignition table input pin</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nitrous</td>
+<td style="text-align: left;">Advanced → Nitrous Control</td>
+<td style="text-align: left;"><strong>Arming Method</strong> = Digital Switch Input, <strong>Nitrous Control Button</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">A/C</td>
+<td style="text-align: left;">Setup → Air Conditioning</td>
+<td style="text-align: left;"><strong>A/C switch</strong></td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Record a log to the SD card</td>
+<td style="text-align: left;">Controller → SD Card Logger</td>
+<td style="text-align: left;"><strong>Toggle button pin</strong></td>
+<td style="text-align: center;">PUSH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gear shift (ECU-controlled transmission)</td>
+<td style="text-align: left;">Advanced → Transmission Settings</td>
+<td style="text-align: left;"><strong>Upshift Pin</strong> and <strong>Downshift Pin</strong></td>
+<td style="text-align: center;">PUSH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Send a CAN command to another module</td>
+<td style="text-align: left;">CAN-bus → Triggered CAN Outputs</td>
+<td style="text-align: left;">Trigger pin</td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
+<td style="text-align: left;">Your own Lua script</td>
+<td style="text-align: left;">Advanced → Lua</td>
+<td style="text-align: left;"><strong>Lua Digital Inputs</strong> (Digital #1–#8)</td>
+<td style="text-align: center;">as the script needs</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Switch to the second map</strong>: one switch can serve VE and Ignition
+  together. Full description in
+  <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Map Switching and Second Table</a>.</li>
+<li><strong>Nitrous</strong>: the dash already has a default <strong>NOS</strong> switch (<code>0x100</code>,
+  Byte 1, Bit 1). Change its mode to SWITCH. Nitrous still turns on only when
+  the RPM, TPS, temperature and other conditions in the Nitrous Control dialog
+  are met.</li>
+<li><strong>A/C</strong>: the A/C compressor turns on and the idle goes up. If <strong>Enable with
+  AC</strong> in Setup → Cooling Fans is on, the fan runs as well.</li>
+<li><strong>Record a log to the SD card</strong>: press once to start recording, press again
+  to stop. The field shows only when SD card logging is on.</li>
+<li><strong>Send a CAN command</strong>: a button on the dash makes the ECU send a frame to
+  another module, for example a CAN IO Extender that switches a relay. See
+  <a href="../firmware/can-output/#triggered-can-output">Triggered CAN Output</a>.</li>
+</ul>
+<p>Free addresses on <code>0x100</code>: Byte 1 Bit 2 to Bit 7 (in DashTune, <strong>Value when
+ON</strong> 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 and Bit 1 are used by the default
+FAN and NOS switches.</p>
+<div class="admonition tip">
+<p class="admonition-title">Default switches can be replaced</p>
+<p>A default switch on the dash that you do not use can be changed for
+another feature. For example, in a car without nitrous: rename the <strong>NOS</strong>
+switch to <strong>MAP 2</strong>, change its mode to SWITCH, and use its address
+(<code>0x100</code>, Byte 1, Bit 1) to switch to the second map. What matters is that
+the CAN ID, Byte and Bit on the dash match the CAN Switch row in
+TunerStudio.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Only 8 CAN Switches</p>
+<p>The ECU has 8 CAN Switch rows, and the six switches above already use six.
+For extra features, use CAN Switch 7 and 8, or reuse a row whose feature
+you do not use (for example, a car without Antilag: use CAN Switch row 6
+and the Antilag switch on the dash for another feature). One row can serve several features if they must all turn
+on together.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Fan, fuel pump and other outputs</p>
+<p>The firmware has no switch option yet to turn the fan, fuel pump or other
+outputs on by hand. The default <strong>FAN</strong> switch on the dash has no match in
+the ECU yet, so it can be replaced for another feature. For now, use a Lua script, or a CAN IO Extender through
+Triggered CAN Output.</p>
+</div>
 <h2 id="check">Check the result<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Open the feature's dialog in TunerStudio while connected to the ECU. The panel
 on the right of the dialog shows the switch state:</p>
