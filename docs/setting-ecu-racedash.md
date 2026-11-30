@@ -46,13 +46,32 @@ dilakukan lewat DashTune.
 ## rusEFI
 
 - **Kecepatan CAN:** 500 kbps
-- **Yang harus aktif di ECU:** CAN bus menyala, dan **broadcast (verbose) CAN**
-  diaktifkan dengan **base address `0x200`** (512 desimal) — itu nilai bawaan
-  rusEFI
+- **Yang harus aktif di ECU:** broadcast rusEFI. Pada tune baru broadcast ini
+  **mati**, jadi harus dinyalakan dulu.
 
-Di TunerStudio, pengaturannya ada di bagian CAN bus. Nama menunya berbeda-beda
-antar versi rusEFI, tetapi yang harus benar selalu sama: CAN aktif, baud 500
-kbps, broadcast/verbose menyala, base address `0x200`.
+### Menyalakan broadcast di Mazduino FW
+
+Di TunerStudio, buka **CAN-bus → CAN Bus Settings** lalu isi:
+
+| Field | Isi |
+| :--- | :--- |
+| **CAN read enabled** | true (dibutuhkan Switch Panel untuk menerima tombol dari dash) |
+| **CAN write enabled** | true |
+| **Enable rusEFI CAN broadcast** | true |
+| **rusEFI CAN data bus** | first (pilih second hanya kalau dash disambung ke CAN kedua ECU) |
+| **rusEFI CAN data base address** | 512 (sama dengan `0x200`) |
+| **rusEFI CAN data address type** | 11 bit |
+| **rusEFI CAN data period** | biarkan bawaan |
+| **CAN dash type** | None |
+
+Di panel **Primary CAN** di halaman yang sama, set **Bitrate** ke **500kbps**.
+**Burn**, lalu matikan dan nyalakan ECU.
+
+Di dash, buka **Setting → CAN → ECU Protocol** dan pilih **rusEFI**. Di
+DashTune, pilih rusEFI sebagai protokol ECU.
+
+Pada rusEFI versi lain, nama menunya bisa sedikit berbeda, tetapi yang harus
+benar tetap sama: CAN aktif, 500 kbps, broadcast menyala, base address `0x200`.
 
 Racedash 3.5"/4" juga membaca frame bench test rusEFI, sehingga fitur bench
 test di dash hanya tersedia pada ECU rusEFI.
