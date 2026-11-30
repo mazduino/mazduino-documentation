@@ -86,10 +86,42 @@ timeout that is too short makes a switch blink OFF when one frame is late.
 
 ## CAN ID plan {#can-id-plan}
 
-This page uses the Switch Panel's default set: every switch on CAN ID `0x100`
-(256 decimal), one bit per switch. This ID does not collide with the rusEFI
-broadcast (`0x200`–`0x20B`), TunerStudio over CAN (`0x710`/`0x720`), or the
-CAN IO Extender (`0x640`–`0x67F`).
+This page uses the Switch Panel's default set: every switch on CAN ID
+**`0x100` hex = `256` decimal**, a standard 11-bit ID, one bit per switch.
+`0x100` and `256` are the same number written two ways.
+
+| Written in | Hex | Decimal |
+| :--- | :---: | :---: |
+| Dash screen and DashTune (**Hexadecimal** format, the default) | `0x100` | — |
+| Dash screen and DashTune (**Decimal** format) | — | `256` |
+| TunerStudio, **CAN ID** column | `0x100` | `256` |
+
+- The dash's CAN ID format is set in DashTune: **Settings → CAN ID format**,
+  then **Hexadecimal** or **Decimal**. DashTune sends the choice to the dash,
+  and the dash's edit screen then uses that format. On the dash, a `0x`
+  prefix always means hex.
+- In TunerStudio, type `0x100` or `256`. Do not type plain `100`: that is 100
+  decimal (`0x64`), not `0x100`.
+
+### IDs already in use
+
+Neither the Mazduino FW ECU nor the dash uses `0x100` with default settings.
+If you pick another ID, avoid these:
+
+| Used by | CAN ID (hex) | Decimal |
+| :--- | :---: | :---: |
+| ECU data broadcast to the dash (default) | `0x200`–`0x20B` | 512–523 |
+| Wideband controller | `0x180`–`0x19F` | 384–415 |
+| TunerStudio over CAN | `0x710`, `0x720` | 1808, 1824 |
+| OBD-II | `0x7DF`, `0x7E0`–`0x7EF` | 2015, 2016–2031 |
+| CAN IO Extender and M-Link | `0x640`–`0x67F` | 1600–1663 |
+| Other ECU protocols on the dash (Haltech, Link, MaxxECU, ECUmaster) | `0x360`–`0x3E9`, `0x469`–`0x474`, `0x520`–`0x542`, `0x600`–`0x607` | — |
+
+Also avoid IDs already set in **CAN Sensor inputs**, **CAN Analog inputs** or
+**CAN Outputs** in TunerStudio. 29-bit frames (such as bench test over CAN) do
+not collide with 11-bit IDs.
+
+### Switch layout
 
 | Switch on the dash | Type | Hold to activate | CAN ID | Byte | Bit | ON value in DashTune | ECU slot |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -166,6 +198,8 @@ Open **Switch Panel**, tap the pencil icon, then fill in:
     The **Default value** is the feature's state when the dash is off or
     removed: DFCO and STFT stay allowed (1), the other features turn off (0).
 
+    ![CAN Switch inputs with six Racedash Pro switches](img/tunerstudio/canbus-switch-inputs.jpg)
+
 2. **Burn**.
 3. In the feature's dialog, pick **CAN Switch N** in its switch pin field. CAN
    Switch 1–8 appear in the input pin list, like physical pins.
@@ -181,11 +215,68 @@ About the CAN Switch inputs dialog:
 
 Starts the engine through an ECU-controlled starter (push start).
 
+In short: the dash sends bit 0 on CAN ID `0x100` (`256`) when Start Engine is
+held for 1 second, the ECU reads it as **CAN Switch 1**, and CAN Switch 1 is
+used as the start button.
+
+### Starter relay wiring {#starter-relay-wiring}
+
+The ECU does not drive the starter motor directly. **Starter Control** is a
+**low-side** ECU output that connects the relay coil to ground. The relay
+then feeds the starter solenoid.
+
+| Relay pin | Connect to |
+| :--- | :--- |
+| **85** (coil) | The low-side ECU output picked in **Starter Control** |
+| **86** (coil) | +12 V from the ignition switch ON position |
+| **30** (contact) | +12 V from the battery, through a fuse |
+| **87** (contact) | The starter solenoid wire (the one that normally gets +12 V from the ignition switch START position) |
+
+- Use an ECU output that is **not in use**. For example, if the **Main relay**
+  output is not used, set **Output** in the **Main relay output** panel
+  (**Setup → Outputs**) to **NONE**, then pick the same pin in **Starter Control**. One pin can serve
+  only one function; a pin used twice makes the ECU show an error at start.
+- Use a standard 12 V automotive relay. Never wire the starter solenoid
+  straight to an ECU output: it draws far more current than the output can
+  handle.
+- The START wire from the ignition switch can stay connected, so the engine
+  can still be started with the key.
+- On manual or automatic gearboxes, keep the car's own neutral/clutch safety,
+  or set **Require Foot On Pedal To Crank**.
+
+Once wired, press **Test Starter Relay** in the Starter Control panel with the
+car in neutral: the relay must click and the starter must turn briefly.
+
 ### On the Dash
 
-- Type **PUSH**, CAN ID `0x100`, byte 0, bit 0 (DashTune: ON value 1).
-- **Hold to activate**: 1 s. Stops the starter running from an accidental
-  touch.
+The default **Start Engine** switch already uses these settings. Just check
+them.
+
+**On the dash screen**: **Menu → Setting → CAN → Switch Panel → Start Engine**.
+
+| Row | Value |
+| :--- | :--- |
+| **Label** | Start Engine |
+| **CAN ID** | `0x100` (decimal format: `256`) |
+| **Mode** | **PUSH** |
+| **Byte** | 0 |
+| **Bit** | 0 |
+| **Value** | 1 |
+| **Hold to activate** | 1 s |
+
+**In DashTune**: **Switch Panel**, pencil icon on Start Engine.
+
+| Field | Value |
+| :--- | :--- |
+| **Type** | **Push** |
+| **Hold to activate** | 1 second |
+| **CAN ID** | `0x100` (decimal format: `256`) |
+| **Byte (position in the message)** | Byte 0 |
+| **Value when ON (decimal)** | 1 |
+| **Value when OFF (decimal)** | 0 |
+
+A 1 second **Hold to activate** stops the starter running from an accidental
+touch.
 
 Do not use the SWITCH type. The ECU reacts only to an OFF → ON change. If the
 bit stays 1, the ECU treats the button as held down and reads a new press every
@@ -193,14 +284,28 @@ bit stays 1, the ECU treats the button as held down and reads a new press every
 
 ### In TunerStudio
 
-**Setup → Outputs**, **Starter Control** panel:
+**1. CAN-bus → CAN Switch inputs**, row **CAN Switch 1**:
+
+| Column | Value |
+| :--- | :--- |
+| **CAN ID** | `0x100` or `256` |
+| **Byte** | 0 |
+| **Bit** | 0 |
+| **Timeout (sec)** | 1.0 |
+| **Default value** | 0 |
+
+Burn.
+
+**2. Setup → Outputs**, **Starter Control** panel:
+
+![Starter Control with Start/Stop Button input set to CAN Switch 1](img/tunerstudio/setup-starter-can-switch.jpg)
 
 | Field | Value |
 | :--- | :--- |
 | **Start/Stop Button input** | CAN Switch 1 |
 | **Start/Stop Button input mode** | DEFAULT |
 | **Start Button** | Normal |
-| **Starter Control** | Starter relay output |
+| **Starter Control** | The low-side output that drives the starter relay (see [Starter relay wiring](#starter-relay-wiring); pin names differ per board) |
 | **Start cranking maximum time** | Cranking time limit (default 3 seconds) |
 | **Require Foot On Pedal To Crank** | Optional: **Brake**, **Clutch Up** or **Clutch Down** as an extra safeguard |
 

@@ -90,9 +90,42 @@ terlambat.
 ## Rencana CAN ID {#can-id-plan}
 
 Halaman ini memakai susunan bawaan Switch Panel: semua switch di CAN ID
-`0x100` (desimal 256), satu bit per switch. ID ini tidak bentrok dengan
-broadcast rusEFI (`0x200`–`0x20B`), TunerStudio lewat CAN (`0x710`/`0x720`),
-dan CAN IO Extender (`0x640`–`0x67F`).
+**`0x100` heksadesimal = `256` desimal**, ID standar 11-bit, satu bit per
+switch. `0x100` dan `256` adalah angka yang sama, hanya cara tulisnya yang
+berbeda.
+
+| Ditulis di | Heksadesimal | Desimal |
+| :--- | :---: | :---: |
+| Layar dash dan DashTune (format **Heksadesimal**, bawaan) | `0x100` | — |
+| Layar dash dan DashTune (format **Desimal**) | — | `256` |
+| TunerStudio, kolom **CAN ID** | `0x100` | `256` |
+
+- Format tampilan CAN ID di dash diatur di DashTune: **Settings → Format CAN
+  ID**, pilih **Heksadesimal** atau **Desimal**. Pilihan ini dikirim ke dash,
+  lalu layar edit dash ikut memakai format itu. Di layar dash, awalan `0x`
+  selalu berarti heksadesimal.
+- Di TunerStudio, tulis `0x100` atau `256`. Jangan tulis `100` saja: itu
+  berarti 100 desimal (`0x64`), bukan `0x100`.
+
+### ID yang sudah dipakai
+
+`0x100` tidak dipakai ECU Mazduino FW maupun dash dengan pengaturan bawaan.
+Kalau ingin memakai ID lain, hindari ID berikut:
+
+| Pemakai | CAN ID (heksadesimal) | Desimal |
+| :--- | :---: | :---: |
+| Broadcast data ECU ke dash (bawaan) | `0x200`–`0x20B` | 512–523 |
+| Wideband controller | `0x180`–`0x19F` | 384–415 |
+| TunerStudio lewat CAN | `0x710`, `0x720` | 1808, 1824 |
+| OBD-II | `0x7DF`, `0x7E0`–`0x7EF` | 2015, 2016–2031 |
+| CAN IO Extender dan M-Link | `0x640`–`0x67F` | 1600–1663 |
+| Protokol ECU lain di dash (Haltech, Link, MaxxECU, ECUmaster) | `0x360`–`0x3E9`, `0x469`–`0x474`, `0x520`–`0x542`, `0x600`–`0x607` | — |
+
+Juga jangan pakai ID yang sudah diisi di **CAN Sensor inputs**, **CAN Analog
+inputs** atau **CAN Outputs** di TunerStudio. Frame 29-bit (misalnya bench
+test lewat CAN) tidak bentrok dengan ID 11-bit.
+
+### Susunan switch
 
 | Switch di dash | Jenis | Hold to activate | CAN ID | Byte | Bit | Nilai ON di DashTune | Slot di ECU |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -168,6 +201,8 @@ Buka **Switch Panel**, tekan ikon pensil, lalu isi:
     (`256`). **Default value** adalah status fitur saat dash mati atau
     dilepas: DFCO dan STFT tetap boleh bekerja (1), fitur lain mati (0).
 
+    ![CAN Switch inputs berisi enam switch Racedash Pro](img/tunerstudio/canbus-switch-inputs.jpg)
+
 2. **Burn**.
 3. Di dialog fitur, pilih **CAN Switch N** di field pin switch-nya. CAN Switch
    1–8 muncul di daftar pin input, sama seperti pin fisik.
@@ -184,11 +219,70 @@ Penjelasan dialog CAN Switch inputs:
 
 Menyalakan mesin dengan starter yang dikendalikan ECU (push start).
 
+Ringkasnya: dash mengirim bit 0 di CAN ID `0x100` (`256`) saat Start Engine
+ditahan 1 detik, ECU membacanya sebagai **CAN Switch 1**, dan CAN Switch 1
+dipakai sebagai tombol start.
+
+### Wiring relay starter {#starter-relay-wiring}
+
+ECU tidak menggerakkan dinamo starter langsung. **Starter Control** adalah
+output **low-side** ECU yang menghubungkan kaki koil relay ke ground. Relay
+itulah yang mengalirkan arus ke solenoid starter.
+
+| Kaki relay | Sambung ke |
+| :--- | :--- |
+| **85** (koil) | Output low-side ECU yang dipilih di **Starter Control** |
+| **86** (koil) | +12 V dari kunci kontak posisi ON |
+| **30** (kontak) | +12 V dari aki, lewat sekring |
+| **87** (kontak) | Kabel solenoid starter (kabel yang biasanya mendapat +12 V dari kunci kontak posisi START) |
+
+- Pakai output ECU yang **belum dipakai**. Contoh: kalau output **Main relay**
+  tidak dipakai, set **Output** di panel **Main relay output** (**Setup →
+  Outputs**) ke **NONE**, lalu pilih pin yang sama di **Starter Control**. Satu pin hanya
+  boleh dipakai satu fungsi; pin yang dipakai dua fungsi membuat ECU
+  menampilkan error saat menyala.
+- Pakai relay otomotif 12 V biasa. Jangan sambungkan solenoid starter
+  langsung ke output ECU, karena arusnya jauh lebih besar dari kemampuan
+  output.
+- Kabel START dari kunci kontak boleh tetap terpasang, sehingga mesin masih
+  bisa dinyalakan dengan kunci.
+- Untuk transmisi manual atau otomatis, tetap pakai pengaman netral/kopling
+  bawaan mobil, atau isi **Require Foot On Pedal To Crank**.
+
+Setelah wiring selesai, tekan **Test Starter Relay** di panel Starter Control
+dengan mesin dalam posisi netral: relay harus bunyi dan starter berputar
+sebentar.
+
 ### Di Dash
 
-- Jenis **PUSH**, CAN ID `0x100`, byte 0, bit 0 (DashTune: nilai ON 1).
-- **Hold to activate**: 1 s. Mencegah starter jalan karena layar tersentuh
-  tanpa sengaja.
+Switch bawaan **Start Engine** sudah memakai pengaturan ini. Cukup periksa
+isinya.
+
+**Di layar dash**: **Menu → Setting → CAN → Switch Panel → Start Engine**.
+
+| Baris | Isi |
+| :--- | :--- |
+| **Label** | Start Engine |
+| **CAN ID** | `0x100` (format desimal: `256`) |
+| **Mode** | **PUSH** |
+| **Byte** | 0 |
+| **Bit** | 0 |
+| **Value** | 1 |
+| **Hold to activate** | 1 s |
+
+**Di DashTune**: **Switch Panel**, ikon pensil di Start Engine.
+
+| Field | Isi |
+| :--- | :--- |
+| **Jenis** | **Push** |
+| **Tahan untuk aktif** | 1 detik |
+| **CAN ID** | `0x100` (format desimal: `256`) |
+| **Byte ke- (posisi di pesan)** | Byte 0 |
+| **Nilai saat ON (desimal)** | 1 |
+| **Nilai saat OFF (desimal)** | 0 |
+
+**Hold to activate** 1 detik mencegah starter jalan karena layar tersentuh
+tanpa sengaja.
 
 Jangan pakai jenis SWITCH. ECU hanya bereaksi pada perubahan OFF → ON. Kalau
 bit tetap 1, ECU menganggap tombol ditahan terus dan membaca tekanan baru
@@ -196,14 +290,28 @@ setiap **Start cranking maximum time**.
 
 ### Di TunerStudio
 
-**Setup → Outputs**, panel **Starter Control**:
+**1. CAN-bus → CAN Switch inputs**, baris **CAN Switch 1**:
+
+| Kolom | Isi |
+| :--- | :--- |
+| **CAN ID** | `0x100` atau `256` |
+| **Byte** | 0 |
+| **Bit** | 0 |
+| **Timeout (sec)** | 1.0 |
+| **Default value** | 0 |
+
+Burn.
+
+**2. Setup → Outputs**, panel **Starter Control**:
+
+![Starter Control dengan Start/Stop Button input CAN Switch 1](img/tunerstudio/setup-starter-can-switch.jpg)
 
 | Field | Isi |
 | :--- | :--- |
 | **Start/Stop Button input** | CAN Switch 1 |
 | **Start/Stop Button input mode** | DEFAULT |
 | **Start Button** | Normal |
-| **Starter Control** | Output relay starter |
+| **Starter Control** | Output low-side yang menggerakkan relay starter (lihat [Wiring relay starter](#starter-relay-wiring); nama pin berbeda per board) |
 | **Start cranking maximum time** | Batas lama cranking (bawaan 3 detik) |
 | **Require Foot On Pedal To Crank** | Opsional: **Brake**, **Clutch Up** atau **Clutch Down** sebagai pengaman tambahan |
 

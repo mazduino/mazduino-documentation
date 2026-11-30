@@ -36,6 +36,8 @@ start button and others.
 
 Open **CAN-bus → CAN Switch inputs**. One row per slot:
 
+![CAN Switch inputs](../img/tunerstudio/canbus-switch-inputs.jpg)
+
 | Column | Description |
 | :--- | :--- |
 | **CAN ID** | ID of the frame from the sending device, decimal (`256`) or hex with a `0x` prefix (`0x100`) |

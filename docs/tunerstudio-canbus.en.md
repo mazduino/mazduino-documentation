@@ -163,6 +163,8 @@ Description and example: [CAN Sensor Input](firmware/can-sensor-input.md).
 
 Eight slots that read one bit of a CAN frame as switch **CAN Switch 1–8**. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Each slot takes the CAN ID, byte, bit, **Timeout** and **Default value**. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29.
 
+![CAN Switch inputs](img/tunerstudio/canbus-switch-inputs.jpg)
+
 Description and example: [CAN Virtual Input](firmware/can-virtual-input.md).
 
 ## CAN Outputs

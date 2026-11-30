@@ -36,6 +36,8 @@ start, dan lainnya.
 
 Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 
+![CAN Switch inputs](../img/tunerstudio/canbus-switch-inputs.jpg)
+
 | Kolom | Keterangan |
 | :--- | :--- |
 | **CAN ID** | ID frame dari perangkat pengirim, desimal (`256`) atau heksadesimal dengan awalan `0x` (`0x100`) |
