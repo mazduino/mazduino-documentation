@@ -48,7 +48,8 @@ Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 
 !!! warning "Cara menulis CAN ID di TunerStudio"
     Kolom **CAN ID** menerima heksadesimal **dengan awalan `0x`** (`0x100`,
-    huruf besar atau kecil) atau desimal (`256`).
+    huruf besar atau kecil) atau desimal (`256`). Isian disimpan apa adanya:
+    `0x100` tetap tampil `0x100` setelah Burn dan dibaca ulang dari ECU.
 
     - Heksadesimal tanpa `0x` dibaca sebagai desimal dan berhenti di huruf
       pertama: `7E0` terbaca 7, `100` terbaca 100 (`0x64`).

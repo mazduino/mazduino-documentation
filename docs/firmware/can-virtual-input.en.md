@@ -48,7 +48,8 @@ Open **CAN-bus → CAN Switch inputs**. One row per slot:
 
 !!! warning "Writing the CAN ID in TunerStudio"
     The **CAN ID** column takes hex **with a `0x` prefix** (`0x100`, upper or
-    lower case) or decimal (`256`).
+    lower case) or decimal (`256`). The entry is stored as typed: `0x100`
+    still shows `0x100` after Burn and a read back from the ECU.
 
     - Hex without `0x` is read as decimal and stops at the first letter: `7E0`
       reads as 7, `100` reads as 100 (`0x64`).
