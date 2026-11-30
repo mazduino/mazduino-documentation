@@ -207,19 +207,28 @@ feature's field with mode **DEFAULT**.
   [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
 
 Free addresses on `0x100`: Byte 1 Bit 2 to Bit 7 (in DashTune, **Value when
-ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 and Bit 1 are taken by the default
+ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 and Bit 1 are used by the default
 FAN and NOS switches.
+
+!!! tip "Default switches can be replaced"
+    A default switch on the dash that you do not use can be changed for
+    another feature. For example, in a car without nitrous: rename the **NOS**
+    switch to **MAP 2**, change its mode to SWITCH, and use its address
+    (`0x100`, Byte 1, Bit 1) to switch to the second map. What matters is that
+    the CAN ID, Byte and Bit on the dash match the CAN Switch row in
+    TunerStudio.
 
 !!! note "Only 8 CAN Switches"
     The ECU has 8 CAN Switch rows, and the six switches above already use six.
     For extra features, use CAN Switch 7 and 8, or reuse a row whose feature
-    you do not use. One row can serve several features if they must all turn
+    you do not use (for example, a car without Antilag: use CAN Switch row 6
+    and the Antilag switch on the dash for another feature). One row can serve several features if they must all turn
     on together.
 
 !!! note "Fan, fuel pump and other outputs"
     The firmware has no switch option yet to turn the fan, fuel pump or other
     outputs on by hand. The default **FAN** switch on the dash has no match in
-    the ECU yet. For now, use a Lua script, or a CAN IO Extender through
+    the ECU yet, so it can be replaced for another feature. For now, use a Lua script, or a CAN IO Extender through
     Triggered CAN Output.
 
 ## Check the result {#check}

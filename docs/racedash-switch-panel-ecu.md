@@ -205,19 +205,27 @@ Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
   [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
 
 Alamat yang masih kosong di `0x100`: Byte 1 Bit 2 sampai Bit 7 (di DashTune,
-**Nilai saat ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 dan Bit 1 sudah dipakai
+**Nilai saat ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 dan Bit 1 dipakai
 switch bawaan FAN dan NOS.
+
+!!! tip "Switch bawaan boleh diganti"
+    Switch bawaan di dash yang tidak dipakai boleh diubah untuk fitur lain.
+    Misalnya mobil tanpa nitrous: ganti nama switch **NOS** menjadi **MAP 2**,
+    ubah mode-nya ke SWITCH, lalu pakai alamatnya (`0x100`, Byte 1, Bit 1)
+    untuk pindah ke map kedua. Yang penting CAN ID, Byte dan Bit di dash sama
+    dengan baris CAN Switch di TunerStudio.
 
 !!! note "Hanya 8 CAN Switch"
     ECU punya 8 baris CAN Switch, dan enam switch di atas sudah memakai enam.
     Untuk fitur tambahan, pakai CAN Switch 7 dan 8, atau ganti baris yang
-    fiturnya tidak dipakai. Satu baris boleh dipakai beberapa fitur kalau
+    fiturnya tidak dipakai (misalnya mobil tanpa Antilag: baris CAN Switch 6
+    dan switch Antilag di dash dipakai untuk fitur lain). Satu baris boleh dipakai beberapa fitur kalau
     semuanya memang harus menyala bersamaan.
 
 !!! note "Kipas, fuel pump dan output lain"
     Firmware belum punya pilihan switch untuk menyalakan kipas, fuel pump atau
     output lain secara manual. Switch bawaan **FAN** di dash belum punya
-    pasangan di ECU. Untuk sekarang, pakai script Lua atau CAN IO Extender
+    pasangan di ECU, jadi boleh diganti untuk fitur lain. Untuk sekarang, pakai script Lua atau CAN IO Extender
     lewat Triggered CAN Output.
 
 ## Cek hasilnya {#check}
