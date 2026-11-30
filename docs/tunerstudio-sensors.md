@@ -11,6 +11,31 @@ Pin input sudah diisi sesuai board, misalnya **CLT (PA4)** atau **MAP (PA0)** di
 
 Banyak dialog di menu ini punya gauge **Raw ...** di sisi kanan. Gauge itu menunjukkan tegangan mentah dari sensor. Pakai untuk mengecek wiring sebelum mengubah kalibrasi: kalau tegangan raw sudah salah, masalahnya di kabel atau sensor, bukan di setting.
 
+## Isi Menu
+
+- [Chassis Sensors](#chassis-sensors)
+- [Analog Input Settings](#analog-input-settings)
+- [CLT Sensor](#clt-sensor)
+- [IAT Sensor](#iat-sensor)
+- [TPS](#tps)
+- [Accelerator Pedal](#accelerator-pedal)
+- [MAP Sensor](#map-sensor)
+- [MAP Sampling](#map-sampling)
+- [Baro Sensor](#baro-sensor)
+- [MAF Sensor](#maf-sensor)
+- [CAN O2 Sensors](#can-o2-sensors)
+- [Analog O2 Sensor](#analog-o2-sensor)
+- [rusEFI Wideband Tools](#rusefi-wideband-tools)
+- [ETB-style Idle Valve Position Sensor](#etb-style-idle-valve-position-sensor)
+- [SENT Inputs](#sent-inputs)
+- [Oil Sensors](#oil-sensors)
+- [Fuel Sensors](#fuel-sensors)
+- [Turbo Sensors](#turbo-sensors)
+- [Aux Sensors](#aux-sensors)
+- [Angka Sensor Salah? Cek Ini](#angka-sensor-salah-cek-ini)
+
+---
+
 ## Chassis Sensors
 
 **Sensors → Chassis sensors** berisi empat dialog:

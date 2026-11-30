@@ -11,16 +11,16 @@ Menu items:
 
 | Menu | Purpose |
 |---|---|
-| **CAN Bus Settings** | Bitrate, pins, CAN read/write, and the rusEFI broadcast |
-| **CAN Vehicle speed sensor** | Vehicle speed from the car's CAN bus |
-| **CAN O2 sensors** | Wideband over CAN |
-| **CAN EGT sensors** | EGT over CAN |
-| **CAN MS IO-Box Settings** | An IO-Box module on the CAN bus |
-| **CAN Analog inputs** | Values from CAN frames as virtual analog inputs |
-| **CAN Sensor inputs** | Values from CAN frames straight into ECU sensors |
-| **CAN Switch inputs** | Bits from CAN frames as switches |
-| **CAN Outputs → CAN Output 1–8** | Send frames with ECU data periodically |
-| **Triggered CAN Outputs → Triggered CAN Output 1–8** | Send a frame when an input changes |
+| [**CAN Bus Settings**](#can-bus-settings) | Bitrate, pins, CAN read/write, and the rusEFI broadcast |
+| [**CAN Vehicle speed sensor**](#can-vehicle-speed-sensor) | Vehicle speed from the car's CAN bus |
+| [**CAN O2 sensors**](#can-o2-sensors) | Wideband over CAN |
+| [**CAN EGT sensors**](#can-egt-sensors) | EGT over CAN |
+| [**CAN MS IO-Box Settings**](#can-ms-io-box-settings) | An IO-Box module on the CAN bus |
+| [**CAN Analog inputs**](#can-analog-inputs) | Values from CAN frames as virtual analog inputs |
+| [**CAN Sensor inputs**](#can-sensor-inputs) | Values from CAN frames straight into ECU sensors |
+| [**CAN Switch inputs**](#can-switch-inputs) | Bits from CAN frames as switches |
+| [**CAN Outputs → CAN Output 1–8**](#can-outputs) | Send frames with ECU data periodically |
+| [**Triggered CAN Outputs → Triggered CAN Output 1–8**](#triggered-can-outputs) | Send a frame when an input changes |
 
 The last five menus are Mazduino firmware additions. Their dialogs show a link to each feature's wiki page.
 

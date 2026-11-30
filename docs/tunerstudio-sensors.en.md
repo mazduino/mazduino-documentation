@@ -11,6 +11,31 @@ Input pins come preset for each board, for example **CLT (PA4)** or **MAP (PA0)*
 
 Many dialogs in this menu have a **Raw ...** gauge on the right. It shows the raw sensor voltage. Use it to check the wiring before changing the calibration: if the raw voltage is already wrong, the problem is the wire or the sensor, not the setting.
 
+## Menu Contents
+
+- [Chassis Sensors](#chassis-sensors)
+- [Analog Input Settings](#analog-input-settings)
+- [CLT Sensor](#clt-sensor)
+- [IAT Sensor](#iat-sensor)
+- [TPS](#tps)
+- [Accelerator Pedal](#accelerator-pedal)
+- [MAP Sensor](#map-sensor)
+- [MAP Sampling](#map-sampling)
+- [Baro Sensor](#baro-sensor)
+- [MAF Sensor](#maf-sensor)
+- [CAN O2 Sensors](#can-o2-sensors)
+- [Analog O2 Sensor](#analog-o2-sensor)
+- [rusEFI Wideband Tools](#rusefi-wideband-tools)
+- [ETB-style Idle Valve Position Sensor](#etb-style-idle-valve-position-sensor)
+- [SENT Inputs](#sent-inputs)
+- [Oil Sensors](#oil-sensors)
+- [Fuel Sensors](#fuel-sensors)
+- [Turbo Sensors](#turbo-sensors)
+- [Aux Sensors](#aux-sensors)
+- [Wrong Sensor Reading? Check This](#wrong-sensor-reading-check-this)
+
+---
+
 ## Chassis Sensors
 
 **Sensors → Chassis sensors** holds four dialogs:

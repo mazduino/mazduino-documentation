@@ -7,6 +7,26 @@ The menu is the **Controller** button at the top of the TunerStudio window. The 
 !!! note "Values in the screenshots"
     The screenshots on this page come from a sample Mazduino LITE project. The numbers are that project's values, not recommendations.
 
+## Menu Contents
+
+- [ECU Stimulator](#ecu-stimulator)
+- [Bench Test](#bench-test)
+- [Injector Test](#injector-test)
+- [Base Tunes](#base-tunes)
+- [SPI Buses and SPI Devices](#spi-buses-and-spi-devices)
+- [rusEFI Console](#rusefi-console)
+- [SD Card Logger](#sd-card-logger)
+- [Connection](#connection)
+- [Outputs Diagnostic](#outputs-diagnostic)
+- [Full Pinout](#full-pinout)
+- [Traction Control](#traction-control)
+- [K-Line](#k-line)
+- [Tune Lock](#tune-lock)
+- [Other Special Features](#other-special-features)
+- [View Menu](#view-menu)
+
+---
+
 ## ECU Stimulator
 
 **Controller → ECU stimulator**

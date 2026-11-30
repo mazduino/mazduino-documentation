@@ -8,14 +8,14 @@ Hampir semua fitur di sini **mati secara default**. Field di dialog abu-abu samp
 
 | Grup | Item |
 |---|---|
-| Kontrol tenaga | Launch Control, Anti-Lag ALS, Torque Control, Nitrous Control, VVL Control, Cylinder offsets |
-| Boost | Boost Control, Boost blend tables |
-| Output | Generic PWM |
-| Motor DC | DC motor actuator(s) function, Electronic Throttle Body, ETB bias curve, ETB pedal target, Electronic Wastegate |
-| Cam | VVT outputs and PID, VVT intake target, VVT exhaust target |
-| Input | Analog multi-switch 1-4 |
-| Script | Lua, Lua Calibrations |
-| Transmisi | Transmission Settings dan halaman lain bertanda (alpha) |
+| Kontrol tenaga | [Launch Control](#launch-control), [Anti-Lag ALS](#anti-lag-als), [Torque Control](#torque-control), [Nitrous Control](#nitrous-control), [VVL Control](#vvl-control), [Cylinder offsets](#cylinder-offsets) |
+| Boost | [Boost Control](#boost-control), [Boost blend tables](#boost-control) |
+| Output | [Generic PWM](#generic-pwm) |
+| Motor DC | [DC motor actuator(s) function](#dc-motor-dan-throttle-elektronik), [Electronic Throttle Body](#dc-motor-dan-throttle-elektronik), [ETB bias curve](#dc-motor-dan-throttle-elektronik), [ETB pedal target](#dc-motor-dan-throttle-elektronik), [Electronic Wastegate](#dc-motor-dan-throttle-elektronik) |
+| Cam | [VVT outputs and PID](#vvt), [VVT intake target](#vvt), [VVT exhaust target](#vvt) |
+| Input | [Analog multi-switch 1-4](#analog-multi-switch) |
+| Script | [Lua](#lua), [Lua Calibrations](#lua) |
+| Transmisi | [Transmission Settings](#transmission-alpha) dan halaman lain bertanda (alpha) |
 
 ---
 

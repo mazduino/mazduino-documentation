@@ -9,6 +9,21 @@ Location: the **Cranking** button in the top menu bar of TunerStudio.
 
 The **Cranking Air Amount vs CLT**, **After-start enrichment**, **Priming pulse**, **Fuel Engine Temp (Flex Fuel E85)** and **Cranking ignition advance** items only show when **Tuning View** (Setup → Vehicle Information) is set to **Full**.
 
+## Menu Contents
+
+- [How the ECU Works Out Cranking Fuel](#how-the-ecu-works-out-cranking-fuel)
+- [Cranking settings](#cranking-settings)
+- [Cranking Air Amount vs CLT](#cranking-air-amount-vs-clt)
+- [After-start enrichment](#after-start-enrichment)
+- [Priming pulse](#priming-pulse)
+- [Cranking Base Fuel](#cranking-base-fuel)
+- [Cranking Fuel multiplier](#cranking-fuel-multiplier)
+- [Fuel Engine Temp (Flex Fuel E85)](#fuel-engine-temp-flex-fuel-e85)
+- [Cranking Fuel TPS multiplier](#cranking-fuel-tps-multiplier)
+- [Cranking ignition advance](#cranking-ignition-advance)
+
+---
+
 ## How the ECU Works Out Cranking Fuel
 
 While RPM is below **Cranking RPM limit**, fuel per cylinder is:

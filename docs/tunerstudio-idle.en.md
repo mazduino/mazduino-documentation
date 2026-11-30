@@ -8,17 +8,17 @@ Suggested order: **Idle hardware** first, then **Idle settings** in **Open Loop*
 
 | Item | What it does |
 |---|---|
-| **Idle settings** | Idle mode, idle detection limits, A/C and fan adders, PID, extra features |
-| **Idle hardware** | Idle valve: solenoid, stepper or ETB |
-| **Idle Target RPM from CLT** | Idle target RPM against coolant temperature |
-| **Idle Position from CLT vs Idle Target RPM** | Open loop valve position |
-| **Idle After Start (Crank-to-Run) Taper vs CLT** | Valve transition from cranking to idle |
-| **Closed-loop Ignition idle timing** | Timing PID that holds idle RPM |
-| **IAC PID multiplier** | PID multiplier (shown when enabled) |
-| **Coasting Idle position** | Valve position while coasting (shown when enabled) |
-| **Idle VE** | Idle-only VE table (shown when enabled) |
-| **Idle Ignition advance** | Idle-only timing (shown when enabled) |
-| **Rotational Idle** | "Lumpy" idle with rotating cuts |
+| [**Idle settings**](#idle-settings) | Idle mode, idle detection limits, A/C and fan adders, PID, extra features |
+| [**Idle hardware**](#idle-hardware) | Idle valve: solenoid, stepper or ETB |
+| [**Idle Target RPM from CLT**](#idle-target-rpm) | Idle target RPM against coolant temperature |
+| [**Idle Position from CLT vs Idle Target RPM**](#idle-position) | Open loop valve position |
+| [**Idle After Start (Crank-to-Run) Taper vs CLT**](#idle-after-start-taper) | Valve transition from cranking to idle |
+| [**Closed-loop Ignition idle timing**](#closed-loop-ignition-idle-timing) | Timing PID that holds idle RPM |
+| [**IAC PID multiplier**](#iac-pid-multiplier) | PID multiplier (shown when enabled) |
+| [**Coasting Idle position**](#coasting-idle-position) | Valve position while coasting (shown when enabled) |
+| [**Idle VE**](#idle-ve) | Idle-only VE table (shown when enabled) |
+| [**Idle Ignition advance**](#idle-ignition-advance) | Idle-only timing (shown when enabled) |
+| [**Rotational Idle**](#rotational-idle) | "Lumpy" idle with rotating cuts |
 
 ---
 

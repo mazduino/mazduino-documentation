@@ -11,16 +11,16 @@ Isi menu:
 
 | Menu | Kegunaan |
 |---|---|
-| **CAN Bus Settings** | Bitrate, pin, baca/tulis CAN, dan broadcast rusEFI |
-| **CAN Vehicle speed sensor** | Kecepatan kendaraan dari CAN mobil |
-| **CAN O2 sensors** | Wideband lewat CAN |
-| **CAN EGT sensors** | EGT lewat CAN |
-| **CAN MS IO-Box Settings** | Modul IO-Box di bus CAN |
-| **CAN Analog inputs** | Nilai dari frame CAN sebagai input analog virtual |
-| **CAN Sensor inputs** | Nilai dari frame CAN langsung ke sensor ECU |
-| **CAN Switch inputs** | Bit dari frame CAN sebagai switch |
-| **CAN Outputs → CAN Output 1–8** | Kirim frame berisi data ECU secara berkala |
-| **Triggered CAN Outputs → Triggered CAN Output 1–8** | Kirim frame saat input berubah |
+| [**CAN Bus Settings**](#can-bus-settings) | Bitrate, pin, baca/tulis CAN, dan broadcast rusEFI |
+| [**CAN Vehicle speed sensor**](#can-vehicle-speed-sensor) | Kecepatan kendaraan dari CAN mobil |
+| [**CAN O2 sensors**](#can-o2-sensors) | Wideband lewat CAN |
+| [**CAN EGT sensors**](#can-egt-sensors) | EGT lewat CAN |
+| [**CAN MS IO-Box Settings**](#can-ms-io-box-settings) | Modul IO-Box di bus CAN |
+| [**CAN Analog inputs**](#can-analog-inputs) | Nilai dari frame CAN sebagai input analog virtual |
+| [**CAN Sensor inputs**](#can-sensor-inputs) | Nilai dari frame CAN langsung ke sensor ECU |
+| [**CAN Switch inputs**](#can-switch-inputs) | Bit dari frame CAN sebagai switch |
+| [**CAN Outputs → CAN Output 1–8**](#can-outputs) | Kirim frame berisi data ECU secara berkala |
+| [**Triggered CAN Outputs → Triggered CAN Output 1–8**](#triggered-can-outputs) | Kirim frame saat input berubah |
 
 Lima menu terakhir adalah tambahan firmware Mazduino. Dialognya menampilkan link ke halaman wiki fitur masing-masing.
 

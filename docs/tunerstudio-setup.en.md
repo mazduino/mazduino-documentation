@@ -11,19 +11,19 @@ On **Plug and Play** units most of these settings come filled in by the basemap;
 
 | Item | What it does |
 |---|---|
-| **Vehicle Information** | Cylinder count, displacement, firing order, fuel strategy, display units |
-| **Limits and protection** | RPM limiter, boost cut, injector duty limits, oil pressure protection, lambda protection, misfire detection |
-| **Trigger** | Trigger wheel type, crank and cam sensors, Trigger Angle Advance |
-| **Advanced Trigger** | Cam sync and trigger logging (Tuning View **Full** only) |
-| **Trigger Gap Override** | Trigger gap override for debugging (Tuning View **Full** only) |
-| **Battery and alternator** | Battery voltage calibration and alternator control |
-| **Ignition key input Settings** | Only for special power management wiring |
-| **Outputs** | Main relay, fuel pump, tachometer, starter, speedometer |
-| **Cooling Fans** | Radiator fans 1 and 2, on/off or PWM mode |
-| **Fan 1 / Fan 2 PWM Curve** | Fan duty vs temperature curve, shown once PWM mode is on |
-| **Air Conditioning** | AC button input, compressor relay, operating limits, idle compensation |
-| **Check Engine Light** | CEL output, sensor checks, shift light |
-| **Status LEDs** | Comms LED and trigger error LED |
+| [**Vehicle Information**](#vehicle-information) | Cylinder count, displacement, firing order, fuel strategy, display units |
+| [**Limits and protection**](#limits-and-fallbacks) | RPM limiter, boost cut, injector duty limits, oil pressure protection, lambda protection, misfire detection |
+| [**Trigger**](#trigger) | Trigger wheel type, crank and cam sensors, Trigger Angle Advance |
+| [**Advanced Trigger**](#advanced-trigger) | Cam sync and trigger logging (Tuning View **Full** only) |
+| [**Trigger Gap Override**](#trigger-gap-override) | Trigger gap override for debugging (Tuning View **Full** only) |
+| [**Battery and alternator**](#battery-and-alternator) | Battery voltage calibration and alternator control |
+| [**Ignition key input Settings**](#ignition-key-input-settings) | Only for special power management wiring |
+| [**Outputs**](#outputs) | Main relay, fuel pump, tachometer, starter, speedometer |
+| [**Cooling Fans**](#cooling-fans) | Radiator fans 1 and 2, on/off or PWM mode |
+| [**Fan 1 / Fan 2 PWM Curve**](#pwm-mode) | Fan duty vs temperature curve, shown once PWM mode is on |
+| [**Air Conditioning**](#air-conditioning) | AC button input, compressor relay, operating limits, idle compensation |
+| [**Check Engine Light**](#check-engine-light) | CEL output, sensor checks, shift light |
+| [**Status LEDs**](#status-leds) | Comms LED and trigger error LED |
 
 ---
 
@@ -274,6 +274,9 @@ Output pins are preset per board, for example **Main Relay (PE8)**, **Fuel Pump 
 | **Pulse Mode** | **Duty cycle** or **Constant time**. With Duty cycle, **Pulse duration** 0.5 means 50%. |
 | **Pulse duration** | Pulse width (ms, or duty in Duty cycle mode). |
 | **Pulse per Rev** | Pulses per engine revolution. On 4-stroke engines usually the cylinder count divided by 2 (4 cylinders = 2). Adjust until the tachometer matches RPM in TunerStudio. |
+
+!!! note "Older tachometers"
+    Some older tachometers were made to read the inductive pulse from the ignition coil negative, so they sometimes do not move with the ECU's tach signal. The fix is to let the ECU tach output drive a relay coil: relay pin 86 to +12V, pin 85 to the ECU tach output, then connect the tachometer signal wire to the relay coil pin (pin 85). When the relay coil switches off, it produces an inductive pulse the tachometer can read. Then adjust **Pulse per Rev** again.
 
 ### Starter Control and Starter Disable
 

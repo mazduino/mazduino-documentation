@@ -8,17 +8,17 @@ Urutan setting yang disarankan: **Idle hardware** dulu, lalu **Idle settings** d
 
 | Item | Fungsi |
 |---|---|
-| **Idle settings** | Mode idle, batas deteksi idle, adder A/C dan fan, PID, fitur tambahan |
-| **Idle hardware** | Katup idle: solenoid, stepper, atau ETB |
-| **Idle Target RPM from CLT** | Target RPM idle terhadap suhu mesin |
-| **Idle Position from CLT vs Idle Target RPM** | Posisi katup open loop |
-| **Idle After Start (Crank-to-Run) Taper vs CLT** | Transisi posisi katup dari cranking ke idle |
-| **Closed-loop Ignition idle timing** | PID timing untuk menahan RPM idle |
-| **IAC PID multiplier** | Pengali PID (muncul kalau diaktifkan) |
-| **Coasting Idle position** | Posisi katup saat coasting (muncul kalau diaktifkan) |
-| **Idle VE** | Tabel VE khusus idle (muncul kalau diaktifkan) |
-| **Idle Ignition advance** | Timing khusus idle (muncul kalau diaktifkan) |
-| **Rotational Idle** | Idle "lumpy" dengan cut bergiliran |
+| [**Idle settings**](#idle-settings) | Mode idle, batas deteksi idle, adder A/C dan fan, PID, fitur tambahan |
+| [**Idle hardware**](#idle-hardware) | Katup idle: solenoid, stepper, atau ETB |
+| [**Idle Target RPM from CLT**](#idle-target-rpm) | Target RPM idle terhadap suhu mesin |
+| [**Idle Position from CLT vs Idle Target RPM**](#idle-position) | Posisi katup open loop |
+| [**Idle After Start (Crank-to-Run) Taper vs CLT**](#idle-after-start-taper) | Transisi posisi katup dari cranking ke idle |
+| [**Closed-loop Ignition idle timing**](#closed-loop-ignition-idle-timing) | PID timing untuk menahan RPM idle |
+| [**IAC PID multiplier**](#iac-pid-multiplier) | Pengali PID (muncul kalau diaktifkan) |
+| [**Coasting Idle position**](#coasting-idle-position) | Posisi katup saat coasting (muncul kalau diaktifkan) |
+| [**Idle VE**](#idle-ve) | Tabel VE khusus idle (muncul kalau diaktifkan) |
+| [**Idle Ignition advance**](#idle-ignition-advance) | Timing khusus idle (muncul kalau diaktifkan) |
+| [**Rotational Idle**](#rotational-idle) | Idle "lumpy" dengan cut bergiliran |
 
 ---
 

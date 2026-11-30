@@ -9,6 +9,21 @@ Lokasi: tombol **Cranking** di baris menu atas TunerStudio.
 
 Item **Cranking Air Amount vs CLT**, **After-start enrichment**, **Priming pulse**, **Fuel Engine Temp (Flex Fuel E85)** dan **Cranking ignition advance** hanya tampil kalau **Tuning View** (Setup → Vehicle Information) diset **Full**.
 
+## Isi Menu
+
+- [Cara ECU Menghitung Bahan Bakar Saat Cranking](#cara-ecu-menghitung-bahan-bakar-saat-cranking)
+- [Cranking settings](#cranking-settings)
+- [Cranking Air Amount vs CLT](#cranking-air-amount-vs-clt)
+- [After-start enrichment](#after-start-enrichment)
+- [Priming pulse](#priming-pulse)
+- [Cranking Base Fuel](#cranking-base-fuel)
+- [Cranking Fuel multiplier](#cranking-fuel-multiplier)
+- [Fuel Engine Temp (Flex Fuel E85)](#fuel-engine-temp-flex-fuel-e85)
+- [Cranking Fuel TPS multiplier](#cranking-fuel-tps-multiplier)
+- [Cranking ignition advance](#cranking-ignition-advance)
+
+---
+
 ## Cara ECU Menghitung Bahan Bakar Saat Cranking
 
 Selama RPM di bawah **Cranking RPM limit**, bahan bakar per silinder dihitung begini:

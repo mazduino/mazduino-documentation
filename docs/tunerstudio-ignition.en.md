@@ -10,16 +10,16 @@ Trigger settings (CKP/CMP, Trigger Angle Advance) are not here but in the Setup 
 
 | Item | What it does |
 |---|---|
-| **Ignition advance** | Main timing table (RPM x load) |
-| **Second Ignition Table** | Second timing table, picked by a switch or a blend |
-| **CLT timing correction** | Timing correction from coolant temperature |
-| **IAT timing correction** | Timing correction from intake air temperature |
-| **Dwell** | Coil charge time |
-| **Ignition hardware** | Ignition mode, firing order, coil outputs, fixed timing |
-| **Ignition blend tables** | 4 timing adder tables (map switching) |
-| **Cylinder ign trims** | Per-cylinder timing correction |
-| **Multispark** | Several sparks per cycle at low RPM |
-| **Knock Control**, **Max knock retard**, **Knock sensor gain** | Knock detection and retard response (only on boards with a knock input) |
+| [**Ignition advance**](#ignition-advance) | Main timing table (RPM x load) |
+| [**Second Ignition Table**](#second-ignition-table) | Second timing table, picked by a switch or a blend |
+| [**CLT timing correction**](#clt-timing-correction) | Timing correction from coolant temperature |
+| [**IAT timing correction**](#iat-timing-correction) | Timing correction from intake air temperature |
+| [**Dwell**](#dwell) | Coil charge time |
+| [**Ignition hardware**](#ignition-hardware) | Ignition mode, firing order, coil outputs, fixed timing |
+| [**Ignition blend tables**](#ignition-blend-tables) | 4 timing adder tables (map switching) |
+| [**Cylinder ign trims**](#cylinder-ign-trims) | Per-cylinder timing correction |
+| [**Multispark**](#multispark) | Several sparks per cycle at low RPM |
+| [**Knock Control**, **Max knock retard**, **Knock sensor gain**](#knock-control) | Knock detection and retard response (only on boards with a knock input) |
 
 Ignition advance through Dwell, Multispark and the blend tables are greyed out while **Spark** in Ignition hardware is still **disabled**.
 

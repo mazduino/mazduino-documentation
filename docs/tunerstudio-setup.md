@@ -11,19 +11,19 @@ Untuk unit **Plug and Play**, sebagian besar pengaturan ini sudah diisi oleh bas
 
 | Item | Fungsi |
 |---|---|
-| **Vehicle Information** | Jumlah silinder, displacement, firing order, fuel strategy, satuan tampilan |
-| **Limits and protection** | RPM limiter, boost cut, batas duty injektor, proteksi tekanan oli, lambda protection, misfire detection |
-| **Trigger** | Jenis roda trigger, sensor crank dan cam, Trigger Angle Advance |
-| **Advanced Trigger** | Sinkronisasi cam dan logging trigger (hanya Tuning View **Full**) |
-| **Trigger Gap Override** | Override gap trigger untuk debugging (hanya Tuning View **Full**) |
-| **Battery and alternator** | Kalibrasi tegangan aki dan kontrol alternator |
-| **Ignition key input Settings** | Hanya untuk wiring power management khusus |
-| **Outputs** | Main relay, fuel pump, tachometer, starter, speedometer |
-| **Cooling Fans** | Kipas radiator 1 dan 2, mode on/off atau PWM |
-| **Fan 1 / Fan 2 PWM Curve** | Kurva duty kipas terhadap suhu, muncul setelah PWM mode aktif |
-| **Air Conditioning** | Input tombol AC, relay kompresor, batas operasi, tambahan idle |
-| **Check Engine Light** | Output lampu CEL, pemeriksaan sensor, shift light |
-| **Status LEDs** | LED komunikasi dan LED error trigger |
+| [**Vehicle Information**](#vehicle-information) | Jumlah silinder, displacement, firing order, fuel strategy, satuan tampilan |
+| [**Limits and protection**](#limits-and-fallbacks) | RPM limiter, boost cut, batas duty injektor, proteksi tekanan oli, lambda protection, misfire detection |
+| [**Trigger**](#trigger) | Jenis roda trigger, sensor crank dan cam, Trigger Angle Advance |
+| [**Advanced Trigger**](#advanced-trigger) | Sinkronisasi cam dan logging trigger (hanya Tuning View **Full**) |
+| [**Trigger Gap Override**](#trigger-gap-override) | Override gap trigger untuk debugging (hanya Tuning View **Full**) |
+| [**Battery and alternator**](#battery-and-alternator) | Kalibrasi tegangan aki dan kontrol alternator |
+| [**Ignition key input Settings**](#ignition-key-input-settings) | Hanya untuk wiring power management khusus |
+| [**Outputs**](#outputs) | Main relay, fuel pump, tachometer, starter, speedometer |
+| [**Cooling Fans**](#cooling-fans) | Kipas radiator 1 dan 2, mode on/off atau PWM |
+| [**Fan 1 / Fan 2 PWM Curve**](#pwm-mode) | Kurva duty kipas terhadap suhu, muncul setelah PWM mode aktif |
+| [**Air Conditioning**](#air-conditioning) | Input tombol AC, relay kompresor, batas operasi, tambahan idle |
+| [**Check Engine Light**](#check-engine-light) | Output lampu CEL, pemeriksaan sensor, shift light |
+| [**Status LEDs**](#status-leds) | LED komunikasi dan LED error trigger |
 
 ---
 
@@ -274,6 +274,9 @@ Pin output sudah terisi sesuai board, misalnya **Main Relay (PE8)**, **Fuel Pump
 | **Pulse Mode** | **Duty cycle** atau **Constant time**. Dengan Duty cycle, **Pulse duration** 0.5 berarti 50%. |
 | **Pulse duration** | Lebar pulsa (ms, atau duty kalau mode Duty cycle). |
 | **Pulse per Rev** | Jumlah pulsa per putaran mesin. Untuk mesin 4-tak umumnya jumlah silinder dibagi 2 (4 silinder = 2). Ubah sampai tachometer sama dengan RPM di TunerStudio. |
+
+!!! note "Tachometer jenis lama"
+    Sebagian tachometer lama dibuat untuk membaca pulsa induksi dari negatif coil pengapian, sehingga kadang tidak mau bergerak dengan sinyal tacho dari ECU. Solusinya, pakai output tacho ECU untuk menggerakkan coil sebuah relay: pin 86 relay ke +12V, pin 85 ke output tacho ECU, lalu kabel sinyal tachometer disambung ke pin coil relay (pin 85). Saat coil relay dimatikan, relay menghasilkan pulsa induksi yang bisa dibaca tachometer. Setelah itu sesuaikan lagi **Pulse per Rev**.
 
 ### Starter Control dan Starter Disable
 

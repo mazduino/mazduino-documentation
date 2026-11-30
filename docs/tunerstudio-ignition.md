@@ -10,16 +10,16 @@ Pengaturan trigger (CKP/CMP, Trigger Angle Advance) tidak ada di sini, tapi di m
 
 | Item | Fungsi |
 |---|---|
-| **Ignition advance** | Tabel timing utama (RPM x load) |
-| **Second Ignition Table** | Tabel timing kedua, dipilih dengan switch atau blend |
-| **CLT timing correction** | Koreksi timing dari suhu mesin |
-| **IAT timing correction** | Koreksi timing dari suhu udara masuk |
-| **Dwell** | Waktu pengisian coil |
-| **Ignition hardware** | Mode pengapian, firing order, output coil, fixed timing |
-| **Ignition blend tables** | 4 tabel tambahan timing (map switching) |
-| **Cylinder ign trims** | Koreksi timing per silinder |
-| **Multispark** | Beberapa spark per siklus di RPM rendah |
-| **Knock Control**, **Max knock retard**, **Knock sensor gain** | Deteksi knock dan respon retard (hanya board dengan input knock) |
+| [**Ignition advance**](#ignition-advance) | Tabel timing utama (RPM x load) |
+| [**Second Ignition Table**](#second-ignition-table) | Tabel timing kedua, dipilih dengan switch atau blend |
+| [**CLT timing correction**](#clt-timing-correction) | Koreksi timing dari suhu mesin |
+| [**IAT timing correction**](#iat-timing-correction) | Koreksi timing dari suhu udara masuk |
+| [**Dwell**](#dwell) | Waktu pengisian coil |
+| [**Ignition hardware**](#ignition-hardware) | Mode pengapian, firing order, output coil, fixed timing |
+| [**Ignition blend tables**](#ignition-blend-tables) | 4 tabel tambahan timing (map switching) |
+| [**Cylinder ign trims**](#cylinder-ign-trims) | Koreksi timing per silinder |
+| [**Multispark**](#multispark) | Beberapa spark per siklus di RPM rendah |
+| [**Knock Control**, **Max knock retard**, **Knock sensor gain**](#knock-control) | Deteksi knock dan respon retard (hanya board dengan input knock) |
 
 Ignition advance sampai Dwell, Multispark, dan blend tables abu-abu selama **Spark** di Ignition hardware masih **disabled**.
 

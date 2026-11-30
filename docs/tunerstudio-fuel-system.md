@@ -9,6 +9,29 @@ Lokasi: tombol **Fuel** di baris menu atas TunerStudio.
 
 Beberapa item hanya tampil kalau **Tuning View** (Setup → Vehicle Information) diset **Full**, misalnya Injection hardware, Injector small-pulse correction, Barometric pressure correction dan MAP estimate table. Semua item menu Fuel abu-abu kalau **Injection** belum diset **enabled** (lihat [Injection configuration](#injection-configuration)).
 
+## Isi Menu
+
+- [VE](#ve)
+- [VE 3D View](#ve-3d-view)
+- [Second VE Table](#second-ve-table)
+- [Injector Setup](#injector-setup)
+- [Cylinder fuel trims](#cylinder-fuel-trims)
+- [Staged injection](#staged-injection)
+- [VE blend tables](#ve-blend-tables)
+- [Target AFR](#target-afr)
+- [Warmup enrichment](#warmup-enrichment)
+- [IAT multiplier](#iat-multiplier)
+- [Coasting Fuel Cutoff (DFCO)](#coasting-fuel-cutoff-dfco)
+- [Fuel Consumption](#fuel-consumption)
+- [Short term fuel trim/Closed loop](#short-term-fuel-trimclosed-loop)
+- [Long term fuel trims](#long-term-fuel-trims)
+- [Target AFR adder tables](#target-afr-adder-tables)
+- [Fuel Corrections](#fuel-corrections)
+- [TPS Acceleration Enrichment / Wall Wetting AE](#tps-acceleration-enrichment-wall-wetting-ae)
+- [Wall wetting AE](#wall-wetting-ae)
+
+---
+
 ## VE
 
 **Fuel → VE**

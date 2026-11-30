@@ -8,14 +8,14 @@ Almost every feature here is **off by default**. Dialog fields stay greyed out u
 
 | Group | Items |
 |---|---|
-| Power control | Launch Control, Anti-Lag ALS, Torque Control, Nitrous Control, VVL Control, Cylinder offsets |
-| Boost | Boost Control, Boost blend tables |
-| Outputs | Generic PWM |
-| DC motors | DC motor actuator(s) function, Electronic Throttle Body, ETB bias curve, ETB pedal target, Electronic Wastegate |
-| Cams | VVT outputs and PID, VVT intake target, VVT exhaust target |
-| Inputs | Analog multi-switch 1-4 |
-| Scripts | Lua, Lua Calibrations |
-| Transmission | Transmission Settings and the other pages marked (alpha) |
+| Power control | [Launch Control](#launch-control), [Anti-Lag ALS](#anti-lag-als), [Torque Control](#torque-control), [Nitrous Control](#nitrous-control), [VVL Control](#vvl-control), [Cylinder offsets](#cylinder-offsets) |
+| Boost | [Boost Control](#boost-control), [Boost blend tables](#boost-control) |
+| Outputs | [Generic PWM](#generic-pwm) |
+| DC motors | [DC motor actuator(s) function](#dc-motors-and-electronic-throttle), [Electronic Throttle Body](#dc-motors-and-electronic-throttle), [ETB bias curve](#dc-motors-and-electronic-throttle), [ETB pedal target](#dc-motors-and-electronic-throttle), [Electronic Wastegate](#dc-motors-and-electronic-throttle) |
+| Cams | [VVT outputs and PID](#vvt), [VVT intake target](#vvt), [VVT exhaust target](#vvt) |
+| Inputs | [Analog multi-switch 1-4](#analog-multi-switch) |
+| Scripts | [Lua](#lua), [Lua Calibrations](#lua) |
+| Transmission | [Transmission Settings](#transmission-alpha) and the other pages marked (alpha) |
 
 ---
 
