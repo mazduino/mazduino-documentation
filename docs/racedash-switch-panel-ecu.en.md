@@ -24,6 +24,7 @@ nothing.
 - [Step 2: CAN Switch inputs](#step-can-switch)
 - [Step 3: Pick the switch in each feature](#step-features)
 - [Start Engine and the starter relay](#start-engine)
+- [Other features that can use a switch](#more-features)
 - [Check the result](#check)
 - [If it does not work](#troubleshooting)
 - [Need another CAN ID?](#can-id-range)
@@ -172,6 +173,54 @@ and the starter must turn briefly.
 To use it: engine stopped, hold **Start Engine** for 1 second, and the starter
 runs until the engine starts. Engine running, hold it again for 1 second, and
 the engine stops.
+
+## Other features that can use a switch {#more-features}
+
+Besides the six switches above, the features below can also be turned on from
+the Switch Panel. The steps are the same: create a switch on the dash, fill in
+one row in **CAN Switch inputs**, then pick **CAN Switch N** in that
+feature's field with mode **DEFAULT**.
+
+| Feature | Menu in TunerStudio | Field | Mode on the dash |
+| :--- | :--- | :--- | :---: |
+| Switch to the second map | Fuel → Second VE Table and Ignition → Second Ignition Table | **Second VE table input pin** and **Second Ignition table input pin** | SWITCH |
+| Nitrous | Advanced → Nitrous Control | **Arming Method** = Digital Switch Input, **Nitrous Control Button** | SWITCH |
+| A/C | Setup → Air Conditioning | **A/C switch** | SWITCH |
+| Record a log to the SD card | Controller → SD Card Logger | **Toggle button pin** | PUSH |
+| Gear shift (ECU-controlled transmission) | Advanced → Transmission Settings | **Upshift Pin** and **Downshift Pin** | PUSH |
+| Send a CAN command to another module | CAN-bus → Triggered CAN Outputs | Trigger pin | SWITCH |
+| Your own Lua script | Advanced → Lua | **Lua Digital Inputs** (Digital #1–#8) | as the script needs |
+
+- **Switch to the second map**: one switch can serve VE and Ignition
+  together. Full description in
+  [Map Switching and Second Table](tunerstudio-examples.md#second-ve-table-dan-second-ignition-table).
+- **Nitrous**: the dash already has a default **NOS** switch (`0x100`,
+  Byte 1, Bit 1). Change its mode to SWITCH. Nitrous still turns on only when
+  the RPM, TPS, temperature and other conditions in the Nitrous Control dialog
+  are met.
+- **A/C**: the A/C compressor turns on and the idle goes up. If **Enable with
+  AC** in Setup → Cooling Fans is on, the fan runs as well.
+- **Record a log to the SD card**: press once to start recording, press again
+  to stop. The field shows only when SD card logging is on.
+- **Send a CAN command**: a button on the dash makes the ECU send a frame to
+  another module, for example a CAN IO Extender that switches a relay. See
+  [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
+
+Free addresses on `0x100`: Byte 1 Bit 2 to Bit 7 (in DashTune, **Value when
+ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 and Bit 1 are taken by the default
+FAN and NOS switches.
+
+!!! note "Only 8 CAN Switches"
+    The ECU has 8 CAN Switch rows, and the six switches above already use six.
+    For extra features, use CAN Switch 7 and 8, or reuse a row whose feature
+    you do not use. One row can serve several features if they must all turn
+    on together.
+
+!!! note "Fan, fuel pump and other outputs"
+    The firmware has no switch option yet to turn the fan, fuel pump or other
+    outputs on by hand. The default **FAN** switch on the dash has no match in
+    the ECU yet. For now, use a Lua script, or a CAN IO Extender through
+    Triggered CAN Output.
 
 ## Check the result {#check}
 

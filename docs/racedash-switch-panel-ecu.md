@@ -24,6 +24,7 @@ apa-apa.
 - [Langkah 2: CAN Switch inputs](#step-can-switch)
 - [Langkah 3: Pilih switch di tiap fitur](#step-features)
 - [Start Engine dan relay starter](#start-engine)
+- [Fitur lain yang bisa memakai switch](#more-features)
 - [Cek hasilnya](#check)
 - [Kalau tidak bekerja](#troubleshooting)
 - [Butuh CAN ID lain?](#can-id-range)
@@ -171,6 +172,53 @@ starter berputar sebentar.
 
 Cara pakai: mesin mati, tahan **Start Engine** 1 detik, starter jalan sampai
 mesin hidup. Mesin hidup, tahan lagi 1 detik, mesin mati.
+
+## Fitur lain yang bisa memakai switch {#more-features}
+
+Selain enam switch di atas, fitur di bawah ini juga bisa dinyalakan dari
+Switch Panel. Caranya sama: buat switch di dash, isi satu baris di **CAN
+Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
+**DEFAULT**.
+
+| Fitur | Menu di TunerStudio | Field | Mode di dash |
+| :--- | :--- | :--- | :---: |
+| Pindah ke map kedua | Fuel → Second VE Table dan Ignition → Second Ignition Table | **Second VE table input pin** dan **Second Ignition table input pin** | SWITCH |
+| Nitrous | Advanced → Nitrous Control | **Arming Method** = Digital Switch Input, **Nitrous Control Button** | SWITCH |
+| A/C | Setup → Air Conditioning | **A/C switch** | SWITCH |
+| Rekam log ke SD card | Controller → SD Card Logger | **Toggle button pin** | PUSH |
+| Pindah gigi (transmisi dikontrol ECU) | Advanced → Transmission Settings | **Upshift Pin** dan **Downshift Pin** | PUSH |
+| Kirim perintah CAN ke modul lain | CAN-bus → Triggered CAN Outputs | Pin pemicu | SWITCH |
+| Script Lua sendiri | Advanced → Lua | **Lua Digital Inputs** (Digital #1–#8) | sesuai script |
+
+- **Pindah ke map kedua**: satu switch boleh dipakai untuk VE dan Ignition
+  sekaligus. Penjelasan lengkap di
+  [Map Switching dan Second Table](tunerstudio-examples.md#second-ve-table-dan-second-ignition-table).
+- **Nitrous**: dash sudah punya switch bawaan **NOS** (`0x100`, Byte 1,
+  Bit 1). Ubah mode-nya ke SWITCH. Nitrous tetap hanya aktif kalau syarat
+  RPM, TPS, suhu dan lainnya di dialog Nitrous Control terpenuhi.
+- **A/C**: kompresor A/C menyala dan idle naik. Kalau **Enable with AC** di
+  Setup → Cooling Fans aktif, kipas ikut menyala.
+- **Rekam log ke SD card**: tekan sekali mulai merekam, tekan lagi berhenti.
+  Field ini baru muncul kalau SD card logging aktif.
+- **Kirim perintah CAN**: tombol di dash membuat ECU mengirim frame ke modul
+  lain, misalnya CAN IO Extender untuk menyalakan relay. Lihat
+  [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
+
+Alamat yang masih kosong di `0x100`: Byte 1 Bit 2 sampai Bit 7 (di DashTune,
+**Nilai saat ON** 4, 8, 16, 32, 64, 128). Byte 1 Bit 0 dan Bit 1 sudah dipakai
+switch bawaan FAN dan NOS.
+
+!!! note "Hanya 8 CAN Switch"
+    ECU punya 8 baris CAN Switch, dan enam switch di atas sudah memakai enam.
+    Untuk fitur tambahan, pakai CAN Switch 7 dan 8, atau ganti baris yang
+    fiturnya tidak dipakai. Satu baris boleh dipakai beberapa fitur kalau
+    semuanya memang harus menyala bersamaan.
+
+!!! note "Kipas, fuel pump dan output lain"
+    Firmware belum punya pilihan switch untuk menyalakan kipas, fuel pump atau
+    output lain secara manual. Switch bawaan **FAN** di dash belum punya
+    pasangan di ECU. Untuk sekarang, pakai script Lua atau CAN IO Extender
+    lewat Triggered CAN Output.
 
 ## Cek hasilnya {#check}
 
