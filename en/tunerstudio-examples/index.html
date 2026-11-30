@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-examples/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Map Switching and Second Table - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Map Switching and Second Table";
+        var mkdocs_page_input_path = "tunerstudio-examples.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-examples/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Map Switching and Second Table</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#contents">Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ve-table-dan-second-ignition-table">Second table: switch maps with a switch</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setting-it-up">Setting it up</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#using-a-button-on-the-racedash-pro">Using a button on the Racedash Pro</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#checking-which-table-is-active">Checking which table is active</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#things-to-keep-in-mind">Things to keep in mind</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-table-blend">Second table: blend gradually from a sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#blend-table">Blend table: small corrections to the main table</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setting-it-up_1">Setting it up</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contoh">Examples</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#street-map-and-race-map-on-one-button">Street map and race map on one button</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gasoline-and-e85-automatically-from-a-flex-fuel-sensor">Gasoline and E85 automatically from a flex fuel sensor</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#less-timing-in-first-gear">Less timing in first gear</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">If it does not work</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Map Switching and Second Table</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-examples/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:39:01 UTC">November 30, 2026</span></em></p>
+  <h1 id="map-switching-second-table-and-blend-table">Map Switching: Second Table and Blend Table<a class="headerlink" href="#map-switching-second-table-and-blend-table" title="Permanent link">&para;</a></h1>
+<p>With map switching, one ECU can run more than one map. For example a street
+map and a race map, gasoline and E85, or less timing in first gear.</p>
+<p>There are two ways, and both can be used together:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Second table</strong></th>
+<th style="text-align: left;"><strong>Blend table</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">What it does</td>
+<td style="text-align: left;"><strong>Replaces</strong> the main table with a second table</td>
+<td style="text-align: left;"><strong>Adds or removes</strong> a little from the main table</td>
+</tr>
+<tr>
+<td style="text-align: left;">Good for</td>
+<td style="text-align: left;">Two maps that are really different</td>
+<td style="text-align: left;">Small corrections in certain conditions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Picked by</td>
+<td style="text-align: left;">An ON/OFF switch (a wired switch or a CAN Switch), or a sensor value</td>
+<td style="text-align: left;">A sensor value (for example gear, temperature, Ethanol %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Available for</td>
+<td style="text-align: left;">VE and Ignition</td>
+<td style="text-align: left;">VE, Ignition, Target AFR, Boost</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#second-ve-table-dan-second-ignition-table">Second table: switch maps with a switch</a></li>
+<li><a href="#second-table-blend">Second table: blend gradually from a sensor</a></li>
+<li><a href="#blend-table">Blend table: small corrections to the main table</a></li>
+<li><a href="#contoh">Examples</a></li>
+<li><a href="#troubleshooting">If it does not work</a></li>
+</ul>
+<h2 id="second-ve-table-dan-second-ignition-table">Second table: switch maps with a switch<a class="headerlink" href="#second-ve-table-dan-second-ignition-table" title="Permanent link">&para;</a></h2>
+<p>The ECU has two second tables:</p>
+<ul>
+<li><strong>Second VE Table</strong>: fuel, in <strong>Fuel → Second VE Table</strong>.</li>
+<li><strong>Second Ignition Table</strong>: timing, in <strong>Ignition → Second Ignition Table</strong>.</li>
+</ul>
+<p>In Mazduino Tuner: <strong>Tuning → Extra fuel tables → Second fuel table</strong> and
+<strong>Tuning → Extra ignition tables → Second ignition table</strong>.</p>
+<p>With the switch <strong>ON</strong>, the ECU uses the second table fully. With the switch
+<strong>OFF</strong>, the ECU goes back to the main table.</p>
+<h3 id="setting-it-up">Setting it up<a class="headerlink" href="#setting-it-up" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Open <strong>Fuel → Second VE Table</strong> and fill in:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Second VE table input pin</strong></td>
+<td style="text-align: left;">The switch pin, or <strong>CAN Switch N</strong> for a switch on the dash</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Second VE table input mode</strong></td>
+<td style="text-align: left;">See the table below</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Blend parameter</strong></td>
+<td style="text-align: left;"><strong>Zero</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Open <strong>Ignition → Second Ignition Table</strong> and fill in the same: <strong>Second
+   Ignition table input pin</strong>, <strong>Second Ignition table input mode</strong>, and
+   <strong>Blend parameter</strong> = Zero.</p>
+</li>
+<li>Fill in the second tables. They start as a copy of the main tables, so
+   change only the parts that must differ.</li>
+<li><strong>Burn</strong>. No need to power the ECU off.</li>
+</ol>
+<p>Choosing the <strong>input mode</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: left;">Input mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A wired switch that connects the pin to ground when ON</td>
+<td style="text-align: left;"><strong>INVERTED PULLUP</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">A CAN Switch from the Racedash Pro or another CAN device</td>
+<td style="text-align: left;"><strong>DEFAULT</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Fuel and ignition <strong>can share the same switch</strong>, so one button moves both.
+  You can also use only one of them (timing only, for example).</li>
+<li>The second tables have their own RPM and load axes. If you change the axes
+  of the main table, the second table's axes do not follow.</li>
+</ul>
+<h3 id="using-a-button-on-the-racedash-pro">Using a button on the Racedash Pro<a class="headerlink" href="#using-a-button-on-the-racedash-pro" title="Permanent link">&para;</a></h3>
+<p>First set up one switch on the dash and one row in <strong>CAN Switch inputs</strong>, as
+in <a href="../racedash-switch-panel-ecu/">Racedash Pro Switch Panel</a>. For this
+button:</p>
+<ul>
+<li>Mode on the dash <strong>SWITCH</strong>, so one press turns it ON and the next press
+  turns it OFF.</li>
+<li>In CAN Switch inputs: <strong>Timeout</strong> 1.0 and <strong>Default value</strong> 0. If the dash
+  shuts down or the CAN wire comes loose, the ECU goes back to the main table.</li>
+<li>An address not used by the default buttons: CAN ID <code>0x100</code>, Byte 1, Bit 2.</li>
+</ul>
+<h3 id="checking-which-table-is-active">Checking which table is active<a class="headerlink" href="#checking-which-table-is-active" title="Permanent link">&para;</a></h3>
+<p>The Second VE Table and Second Ignition Table dialogs have an indicator that
+shows the table in use: <strong>Primary VE table</strong> or <strong>Second VE table</strong>, and
+<strong>Primary Ignition table</strong> or <strong>Second Ignition table</strong>.</p>
+<h3 id="things-to-keep-in-mind">Things to keep in mind<a class="headerlink" href="#things-to-keep-in-mind" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The change is instant, with no transition.</strong> If the switch is flipped at
+  wide open throttle and the two tables differ a lot, the engine can jerk.
+  Flip the switch at light load, or keep the two tables not too far apart.</li>
+<li><strong>At idle</strong>: if <strong>Separate idle VE table</strong> or <strong>Separate idle ignition
+  table</strong> in the Idle menu is on, the idle table is still used at idle. The
+  difference between the two maps shows once the throttle opens.</li>
+<li><strong>Other corrections still apply</strong>: temperature corrections, blend tables
+  and the rest are still added to the active table.</li>
+<li>If a dialog does not show, check that injection (for VE) or ignition (for
+  Ignition) is enabled.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Older firmware</p>
+<ul>
+<li>Before Nightly 20 November 2026: the second table switch is not read
+  correctly, and the table does not change even with the switch ON.</li>
+<li>Before Nightly 21 November 2026: burning a second table with the engine
+  running stops the engine. Burn only with the engine off.</li>
+</ul>
+<p>Update the firmware to a newer version.</p>
+</div>
+<h2 id="second-table-blend">Second table: blend gradually from a sensor<a class="headerlink" href="#second-table-blend" title="Permanent link">&para;</a></h2>
+<p>Without a switch, the second table can also be blended gradually with the main
+table following a sensor value. The most common example is a flex fuel sensor,
+so the map moves slowly from gasoline to E85 with the ethanol content.</p>
+<ol>
+<li>Leave the <strong>input pin</strong> empty (NONE).</li>
+<li>Pick the sensor in <strong>Blend parameter</strong>, for example <strong>Ethanol (Flex) %</strong>.</li>
+<li>Fill in the <strong>blend bias</strong> curve: how many percent of the second table is
+   used at each sensor value.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Bias</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0%</td>
+<td style="text-align: left;">Main table only</td>
+</tr>
+<tr>
+<td style="text-align: center;">50%</td>
+<td style="text-align: left;">Halfway between the main table and the second table</td>
+</tr>
+<tr>
+<td style="text-align: center;">100%</td>
+<td style="text-align: left;">Second table only</td>
+</tr>
+</tbody>
+</table>
+<p>Example curve for flex fuel: Ethanol 10% → bias 0%, Ethanol 85% → bias 100%.</p>
+<p>If the input pin is set and the switch is ON, the second table is used fully
+and the bias curve is ignored.</p>
+<h2 id="blend-table">Blend table: small corrections to the main table<a class="headerlink" href="#blend-table" title="Permanent link">&para;</a></h2>
+<p>A blend table does not replace the main table. It only holds an <strong>addition or
+reduction</strong> applied to the main table in certain conditions.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Blend table</th>
+<th style="text-align: left;">Menu</th>
+<th style="text-align: left;">Table value means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">VE blend 1–4</td>
+<td style="text-align: left;"><strong>Fuel → VE blend tables</strong></td>
+<td style="text-align: left;">% VE: <code>+5</code> = VE up 5%, <code>-5</code> = down 5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ignition blend 1–4</td>
+<td style="text-align: left;"><strong>Ignition → Ignition blend tables</strong></td>
+<td style="text-align: left;">Timing degrees: <code>+2</code> = 2° more advance, <code>-2</code> = 2° less</td>
+</tr>
+<tr>
+<td style="text-align: left;">Target AFR adder 1–2</td>
+<td style="text-align: left;"><strong>Fuel → Target AFR adder tables</strong></td>
+<td style="text-align: left;">Added to the target AFR</td>
+</tr>
+<tr>
+<td style="text-align: left;">Boost blend</td>
+<td style="text-align: left;"><strong>Advanced → Boost blend tables</strong></td>
+<td style="text-align: left;">Added duty or boost target</td>
+</tr>
+</tbody>
+</table>
+<h3 id="setting-it-up_1">Setting it up<a class="headerlink" href="#setting-it-up_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open the blend settings dialog (for example <strong>VE blend 1 settings</strong> or
+   <strong>Ignition blend 1 bias</strong>) and pick the <strong>Blend parameter</strong>: the source
+   that decides when the correction is used, for example <strong>Gear (detected)</strong>,
+   <strong>CLT</strong>, <strong>Ethanol (Flex) %</strong>, <strong>Vehicle speed</strong> or <strong>Aux Linear 1</strong>. The
+   blend table can be filled in only after a Blend parameter is picked.</li>
+<li>Fill in the <strong>bias</strong> curve: how many percent of the blend table is used at
+   each parameter value. 0% = not used, 100% = fully used.</li>
+<li>Leave <strong>Y axis override</strong> at <strong>Zero</strong>, so the blend table uses the same
+   load axis as the main table.</li>
+<li>Fill in <strong>blend table N</strong> with the correction you want, then <strong>Burn</strong>.</li>
+</ol>
+<p>Example: a blend table value of <code>+10</code> with bias 50% adds <code>+5</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">A blend table cannot be picked directly by a switch</p>
+<p>Blend parameter only lists sensor values, not an ON/OFF switch or a CAN
+Switch. To switch maps with a button, use the
+<a href="#second-ve-table-dan-second-ignition-table">Second table</a>.</p>
+</div>
+<h2 id="contoh">Examples<a class="headerlink" href="#contoh" title="Permanent link">&para;</a></h2>
+<h3 id="street-map-and-race-map-on-one-button">Street map and race map on one button<a class="headerlink" href="#street-map-and-race-map-on-one-button" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Main tables: the street map.</li>
+<li>Second VE Table and Second Ignition Table: the race map.</li>
+<li>Input pin of both tables: the same switch (a wired switch or a CAN Switch
+  from the dash).</li>
+</ul>
+<h3 id="gasoline-and-e85-automatically-from-a-flex-fuel-sensor">Gasoline and E85 automatically from a flex fuel sensor<a class="headerlink" href="#gasoline-and-e85-automatically-from-a-flex-fuel-sensor" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Main tables: the gasoline map. Second tables: the E85 map.</li>
+<li>Blend parameter of both tables: <strong>Ethanol (Flex) %</strong>, with a bias curve as
+  in the example <a href="#second-table-blend">above</a>.</li>
+</ul>
+<h3 id="less-timing-in-first-gear">Less timing in first gear<a class="headerlink" href="#less-timing-in-first-gear" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ignition blend 1</strong>, Blend parameter <strong>Gear (detected)</strong>. Gear detection
+  must already be set up so the gear value is read.</li>
+<li>Bias curve: gear 1 = 100%, gear 2 and up = 0%.</li>
+<li>Fill the blend table with <code>-3</code> in the high-load area and <code>0</code> elsewhere.</li>
+</ul>
+<h2 id="troubleshooting">If it does not work<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>The table does not change with the switch ON</strong>:<ul>
+<li>Check the <strong>input pin</strong> and <strong>input mode</strong> (switch to ground: INVERTED
+  PULLUP; CAN Switch: DEFAULT).</li>
+<li>For a CAN Switch, first check that the switch is read, with another
+  feature or the indicator in the dialog. See
+  <a href="../racedash-switch-panel-ecu/#troubleshooting">If it does not work on the Switch Panel page</a>.</li>
+<li>Firmware older than Nightly 20 November 2026: update it.</li>
+</ul>
+</li>
+<li><strong>The indicator says Second, but the engine feels the same</strong>: the second
+   table is still a copy of the main table, or the engine is idling with a
+   separate idle table on.</li>
+<li><strong>The blend table is grayed out</strong>: Blend parameter is still Zero.</li>
+<li><strong>The blend has no effect</strong>: the bias curve is still 0% at the current
+   parameter value, or the blend table is still 0 in the RPM and load area in
+   use.</li>
+<li><strong>Changes are lost after the ECU powers off</strong>: they were not <strong>Burned</strong>.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-troubleshooting/" class="btn btn-neutral float-left" title="Troubleshooting"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../firmware/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-troubleshooting/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../firmware/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

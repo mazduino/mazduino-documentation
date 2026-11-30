@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-fuel-system/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Fuel Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fuel Menu";
+        var mkdocs_page_input_path = "tunerstudio-fuel-system.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-fuel-system/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Fuel Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve">VE</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve-3d-view">VE 3D View</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ve-table">Second VE Table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#injector-setup">Injector Setup</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-configuration">Injection configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-hardware">Injection hardware</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-deadtime">Injector deadtime</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-timing">Injection Timing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-small-pulse-correction">Injector small-pulse correction</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-fuel-trims">Cylinder fuel trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#staged-injection">Staged injection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve-blend-tables">VE blend tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#target-afr">Target AFR</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#warmup-enrichment">Warmup enrichment</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-multiplier">IAT multiplier</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#enabledisable-settings">Enable/Disable Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#activation-thresholds">Activation Thresholds</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#advanced-settings">Advanced Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#enable-switch-optional">Enable Switch (Optional)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#dfco-not-working-check-this">DFCO Not Working? Check This</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-consumption">Fuel Consumption</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#stft-enable-switch-optional">STFT Enable Switch (Optional)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#long-term-fuel-trims">Long term fuel trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#target-afr-adder-tables">Target AFR adder tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-corrections">Fuel Corrections</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#charge-temperature-estimation">Charge temperature estimation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#barometric-pressure-correction">Barometric pressure correction</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#acceleration-enrichment">Acceleration enrichment</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tpstps-acceleration-extra-fuel">TPS/TPS acceleration extra fuel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tpstps-extra-fuel-rpm-correction">TPS/TPS extra fuel RPM correction</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#map-estimate-and-predictive-map-blend">MAP estimate and Predictive MAP blend</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wall-wetting-ae">Wall wetting AE</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Fuel Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-fuel-system/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:39:01 UTC">November 30, 2026</span></em></p>
+  <h1 id="fuel-menu">Fuel Menu<a class="headerlink" href="#fuel-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Fuel</strong> menu holds everything that decides how much fuel is injected: the VE table, injector data, target AFR, temperature corrections, DFCO, closed loop (STFT/LTFT) and acceleration enrichment. Fuel during engine start is in the <a href="../tunerstudio-cranking/">Cranking Menu</a>.</p>
+<p>Location: the <strong>Fuel</strong> button in the top menu bar of TunerStudio.</p>
+<div class="admonition note">
+<p class="admonition-title">Values in the screenshots</p>
+<p>All screenshots on this page come from a sample Mazduino LITE project. The numbers in them are that project's values, <strong>not recommendations</strong> for your engine.</p>
+</div>
+<p>Some items only show when <strong>Tuning View</strong> (Setup → Vehicle Information) is set to <strong>Full</strong>, for example Injection hardware, Injector small-pulse correction, Barometric pressure correction and MAP estimate table. Every Fuel menu item is greyed out until <strong>Injection</strong> is set to <strong>enabled</strong> (see <a href="#injection-configuration">Injection configuration</a>).</p>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#ve">VE</a></li>
+<li><a href="#ve-3d-view">VE 3D View</a></li>
+<li><a href="#second-ve-table">Second VE Table</a></li>
+<li><a href="#injector-setup">Injector Setup</a></li>
+<li><a href="#cylinder-fuel-trims">Cylinder fuel trims</a></li>
+<li><a href="#staged-injection">Staged injection</a></li>
+<li><a href="#ve-blend-tables">VE blend tables</a></li>
+<li><a href="#target-afr">Target AFR</a></li>
+<li><a href="#warmup-enrichment">Warmup enrichment</a></li>
+<li><a href="#iat-multiplier">IAT multiplier</a></li>
+<li><a href="#coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)</a></li>
+<li><a href="#fuel-consumption">Fuel Consumption</a></li>
+<li><a href="#short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop</a></li>
+<li><a href="#long-term-fuel-trims">Long term fuel trims</a></li>
+<li><a href="#target-afr-adder-tables">Target AFR adder tables</a></li>
+<li><a href="#fuel-corrections">Fuel Corrections</a></li>
+<li><a href="#tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE</a></li>
+<li><a href="#wall-wetting-ae">Wall wetting AE</a></li>
+</ul>
+<hr />
+<h2 id="ve">VE<a class="headerlink" href="#ve" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE</strong></p>
+<p><img alt="VE" src="../../img/tunerstudio/fuel-ve-table.jpg" /></p>
+<p>The main fuel table: volumetric efficiency (%) against RPM (X axis) and load (Y axis, usually MAP in kPa).</p>
+<ul>
+<li><strong>Fuel strategy</strong>: how the ECU works out the air going in.<ul>
+<li><strong>Speed Density</strong>: from MAP and IAT. The usual choice for engines with a MAP sensor, naturally aspirated or turbo.</li>
+<li><strong>Alpha-N</strong>: from throttle opening (TPS). For individual throttle bodies or engines without a steady MAP signal.</li>
+<li>The other options (MAF, Lua) are rarely used on Mazduino.</li>
+</ul>
+</li>
+<li><strong>Override VE table load axis</strong>: replaces the Y axis of the VE table. Leave it at <strong>None</strong> unless you are sure you need it.</li>
+</ul>
+<p>Tips:</p>
+<ul>
+<li>Sensible VE values: roughly 30–50% at idle, 80–100% at full load on a naturally aspirated engine, above 100% under boost.</li>
+<li>If VE is far outside that range, the injector data is usually wrong: <strong>Injector flow</strong>, deadtime or fuel pressure.</li>
+<li>The table is 16x16, or 32x32 on the <a href="../firmware/bigfuel/">BIGFUEL variants</a>.</li>
+<li>VE Analyze (AutoTune) in TunerStudio needs the current INI. An old INI made AutoTune always remove fuel even when the engine was lean. If a VE table was tuned with that old INI, restore it from a restore point.</li>
+</ul>
+<h2 id="ve-3d-view">VE 3D View<a class="headerlink" href="#ve-3d-view" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE 3D view</strong></p>
+<p>The same VE table as a 3D view. Useful for spotting cells that "jump" compared to their neighbours. The contents are the same as in the VE dialog.</p>
+<h2 id="second-ve-table">Second VE Table<a class="headerlink" href="#second-ve-table" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Second VE Table</strong></p>
+<p>A second VE table that <strong>replaces</strong> the main table, either from a switch (ON/OFF) or by a gradual blend (for example from a flex fuel sensor). Suited to two really different maps, such as petrol and E85.</p>
+<p>The full description (switch pin, blend, burning with the engine running, firmware notes) is in <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Second VE Table and Second Ignition Table</a>.</p>
+<h2 id="injector-setup">Injector Setup<a class="headerlink" href="#injector-setup" title="Permanent link">&para;</a></h2>
+<h3 id="injection-configuration">Injection configuration<a class="headerlink" href="#injection-configuration" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection configuration</strong></p>
+<p><img alt="Injection configuration" src="../../img/tunerstudio/fuel-injection-configuration.jpg" /></p>
+<p><strong>Injection</strong></p>
+<ul>
+<li><strong>Injection</strong>: must be <strong>enabled</strong>, or the injectors never fire.</li>
+<li><strong>Mode</strong>:<ul>
+<li><strong>Sequential</strong>: each injector fires in firing order. Needs one output per injector and a cam sensor (phase sync).</li>
+<li><strong>Batch</strong>: injectors fire in pairs, twice per cycle.</li>
+<li><strong>Simultaneous</strong>: all injectors fire together.</li>
+<li><strong>Single Point</strong>: one injector for all cylinders (throttle body injection).</li>
+</ul>
+</li>
+<li><strong>Alpha-N uses IAT density correction</strong>: only active when Fuel strategy is Alpha-N.</li>
+<li><strong>Override VE table load axis</strong> / <strong>Override AFR table load axis</strong>: leave at <strong>None</strong> unless you know why.</li>
+<li><strong>Injection timing control mode</strong>: the reference for the angles in the <a href="#injection-timing">Injection Timing</a> table: <strong>End of injection</strong> (default), <strong>Start of injection</strong> or <strong>Center of injection</strong>.</li>
+</ul>
+<p><strong>Injector Settings</strong></p>
+<ul>
+<li><strong>Injector flow</strong>: injector flow at the fuel pressure used in the vehicle.</li>
+<li><strong>Injector flow units</strong>: <strong>cc/min</strong> or <strong>grams per second</strong>.</li>
+<li><strong>Injector flow compensation mode</strong>:<ul>
+<li><strong>None</strong>: the fuel pressure regulator is referenced to MAP (fuel pressure follows vacuum).</li>
+<li><strong>Fixed rail pressure</strong>: the regulator is referenced to atmosphere (typically returnless). Fill in <strong>Injector reference pressure</strong>, the pressure at which the injector flow was measured.</li>
+<li><strong>Sensed Rail Pressure</strong>: a fuel pressure sensor is fitted. <strong>Fuel rail pressure sensor</strong> only becomes active once that sensor is set up in the Sensors menu.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Fuel characteristics</strong></p>
+<ul>
+<li><strong>Stoichiometric ratio</strong>: 14.7 for petrol (E10 about 14.1, E85 about 9.9).</li>
+<li><strong>E100 stoichiometric ratio</strong>: only active when a flex fuel sensor is fitted.</li>
+</ul>
+<p><strong>Experimental settings, do not touch</strong>: leave <strong>Use absolute fuel pressure for dead time calculation</strong> at <strong>no</strong>.</p>
+<h3 id="injection-hardware">Injection hardware<a class="headerlink" href="#injection-hardware" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection hardware</strong></p>
+<p><img alt="Injection hardware" src="../../img/tunerstudio/fuel-injection-hardware.jpg" /></p>
+<ul>
+<li><strong>Firing order</strong>: the engine's firing order (for example 1-3-4-2).</li>
+<li><strong>Injection Output 1..n</strong>: injector output pins. They come preset per board. Wire output 1 to the cylinder 1 injector, output 2 to cylinder 2 and so on; the firmware handles the firing order. See your board page, for example <a href="../mazduino-lite-v0.3/">Mazduino LITE v0.3</a>.</li>
+<li><strong>injection Output(s) Mode</strong>: leave at <strong>default</strong>.</li>
+<li><strong>Injector Test</strong>: the <strong>Injector #1..#n</strong> buttons fire one injector at a time to check the wiring (listen for the click). <strong>Abort test</strong> stops the test.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The injector test sprays fuel if the pump is running. Unplug the injector connectors or keep the pump off if you only want to hear the click.</p>
+</div>
+<p><strong>Cylinder bank selection</strong> (on some boards only) is for V engines with one O2 sensor per bank. On an inline engine leave every cylinder on bank 1.</p>
+<h3 id="injector-deadtime">Injector deadtime<a class="headerlink" href="#injector-deadtime" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injector deadtime (BatV vs fuel pressure)</strong></p>
+<p><img alt="Injector deadtime" src="../../img/tunerstudio/fuel-injector-deadtime.jpg" /></p>
+<p>The time (ms) an injector needs to start opening, against battery voltage (X axis) and fuel pressure (Y axis). The lower the voltage, the longer the deadtime.</p>
+<ul>
+<li>Fill it in from your injector's data sheet. The values in the screenshot belong to the sample project, not to your injectors.</li>
+<li>A wrong deadtime shows most at idle and light load, where injector pulses are short.</li>
+</ul>
+<h3 id="injection-timing">Injection Timing<a class="headerlink" href="#injection-timing" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection Timing</strong></p>
+<p><img alt="Injection Timing" src="../../img/tunerstudio/fuel-injection-timing.jpg" /></p>
+<p>Injection angle (degrees) against RPM and load. The reference follows <strong>Injection timing control mode</strong> (default <strong>End of injection</strong>): a negative angle is before compression TDC of that cylinder.</p>
+<ul>
+<li><strong>-400</strong> in every cell is the firmware default for port injection: injection ends 400° before compression TDC, shortly before the intake valve opens.</li>
+<li>The table only matters in <strong>Sequential</strong> mode. To start, leave it at the default.</li>
+</ul>
+<h3 id="injector-small-pulse-correction">Injector small-pulse correction<a class="headerlink" href="#injector-small-pulse-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injector small-pulse correction</strong></p>
+<p>Correction for very short pulses, where injector flow is no longer linear. <strong>Small pulse correction mode</strong>: <strong>None</strong> (default), <strong>Polynomial</strong> or <strong>Ford (dual slope)</strong>. Leave it at <strong>None</strong> unless you have injector characterisation data.</p>
+<h2 id="cylinder-fuel-trims">Cylinder fuel trims<a class="headerlink" href="#cylinder-fuel-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Cylinder fuel trims → Fuel trim cyl 1..n</strong></p>
+<p>Per-cylinder fuel correction tables in % (+5 = 5% more), against RPM and load. Items for cylinders above the engine's cylinder count are hidden. Use them when one cylinder is shown to run leaner or richer (from per-cylinder EGT or the spark plugs). Leave them at 0 to start.</p>
+<h2 id="staged-injection">Staged injection<a class="headerlink" href="#staged-injection" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Staged injection</strong></p>
+<p>For a second (secondary) set of injectors that join in at high load. Once <strong>Enable</strong> is on, fill in the secondary injector flow and deadtime; the <strong>Staged injection outputs</strong> and <strong>Staged injection % table</strong> items only show after that. Most engines do not use this.</p>
+<h2 id="ve-blend-tables">VE blend tables<a class="headerlink" href="#ve-blend-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE blend tables → VE blend 1..4 settings / VE blend table 1..4</strong></p>
+<p>Extra tables that add to or remove from VE as a % of the current value, with a bias from a chosen parameter (a sensor value such as gear, CLT or Ethanol %; a switch cannot be picked here). The blend table only shows once <strong>Blend parameter</strong> is set. Examples are in <a href="../tunerstudio-examples/#blend-table">Map Switching and Second Table</a>.</p>
+<h2 id="target-afr">Target AFR<a class="headerlink" href="#target-afr" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Target AFR</strong> (or <strong>Target lambda</strong>)</p>
+<p><img alt="Target AFR" src="../../img/tunerstudio/fuel-target-afr.jpg" /></p>
+<p>The target air-fuel mixture against RPM and load. Used by closed loop (STFT/LTFT) and VE Analyze, and also by the fuel calculation.</p>
+<ul>
+<li>The menu item is called <strong>Target lambda</strong> when <strong>Lambda display</strong> (Setup → Vehicle Information) is set to <strong>Lambda</strong>, and <strong>Target AFR</strong> when it is set to <strong>AFR</strong>.</li>
+<li>The screenshot is a turbo engine example: 14.7 in vacuum, richer under boost (10.7–11.0 at 200–250 kPa). A naturally aspirated engine does not need the rows above 100 kPa.</li>
+<li>General guide: around stoichiometric at idle and cruise, richer at full load to protect the engine.</li>
+</ul>
+<h2 id="warmup-enrichment">Warmup enrichment<a class="headerlink" href="#warmup-enrichment" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Warmup enrichment</strong></p>
+<p><img alt="Warmup enrichment" src="../../img/tunerstudio/fuel-warmup-enrichment.jpg" /></p>
+<p>Fuel multiplier against coolant temperature (CLT). <strong>1.00</strong> = no correction, <strong>1.20</strong> = 20% more, <strong>0.80</strong> = 20% less.</p>
+<ul>
+<li>A cold engine needs more fuel because petrol evaporates less. The value must come down to 1.00 at operating temperature.</li>
+<li>Set it with the engine still cold, after VE at operating temperature is right.</li>
+</ul>
+<h2 id="iat-multiplier">IAT multiplier<a class="headerlink" href="#iat-multiplier" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → IAT multiplier</strong></p>
+<p>Fuel multiplier against intake air temperature (IAT), like warmup enrichment. The Speed Density calculation already works out air density from IAT (see <a href="#charge-temperature-estimation">Charge temperature estimation</a>), so this curve is normally left at 1.00.</p>
+<h2 id="coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)<a class="headerlink" href="#coasting-fuel-cutoff-dfco" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Deceleration fuel cutoff (DFCO)</strong></p>
+<p><img alt="Fuel Cutoff Settings" src="../../img/tunerstudio/fuel-dfco.jpg" /></p>
+<p>DFCO cuts injection during engine braking, that is when you lift off the throttle at high RPM. It saves fuel and makes engine braking stronger.</p>
+<p>Menu location:</p>
+<ul>
+<li>TunerStudio: <strong>Fuel → Deceleration fuel cutoff (DFCO)</strong></li>
+<li>Mazduino Tuner: <strong>Fuel → Overrun cut</strong></li>
+</ul>
+<p>DFCO is only active when <strong>all</strong> of the conditions below are met: CLT, TPS, MAP, RPM, vehicle speed and the switch (if fitted). Every field is greyed out until <strong>Enable Coasting Fuel Cutoff</strong> is set to <strong>enabled</strong>.</p>
+<h3 id="enabledisable-settings">Enable/Disable Settings<a class="headerlink" href="#enabledisable-settings" title="Permanent link">&para;</a></h3>
+<p><strong>Enable Coasting Fuel Cutoff</strong>: turns fuel cut during coasting on.</p>
+<p><strong>No cut below CLT(C)</strong>: DFCO is only active above this coolant temperature. Default 60 °C, so a cold engine is not cut.</p>
+<h3 id="activation-thresholds">Activation Thresholds<a class="headerlink" href="#activation-thresholds" title="Permanent link">&para;</a></h3>
+<p><strong>RPM cut fuel above</strong>: fuel is cut when RPM is above this value. Default 1500 RPM.</p>
+<p><strong>RPM restore fuel below</strong>: fuel comes back when RPM drops below this value. Default 1300 RPM. It must be lower than the cut RPM; the gap stops DFCO from switching on and off constantly.</p>
+<p><strong>Vehicle speed cut above/restore below</strong>: vehicle speed limits for cut and restore. <strong>Without a vehicle speed sensor (VSS), set both to 0.</strong> If "cut above" is above 0 without a VSS, speed reads 0 and DFCO never activates.</p>
+<p><strong>Cut fuel below TPS(%)</strong>: DFCO is only active when TPS (or the pedal, with ETB) is below this value. Default 2%. Check the TPS gauge with the throttle fully released: an uncalibrated TPS often reads 3–5% and DFCO never activates.</p>
+<p><strong>Cut fuel below MAP(kPa)</strong>: DFCO is only active when MAP is below this value. Default 30 kPa. During engine braking MAP is usually 20–30 kPa. If your engine shows a higher MAP during engine braking, raise this value to slightly above it. Without a MAP sensor this condition is ignored.</p>
+<h3 id="advanced-settings">Advanced Settings<a class="headerlink" href="#advanced-settings" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel cut delay</strong>: delay before the cut engages once the conditions are met. 0 = cut immediately.</p>
+<p><strong>Inhibit closed loop fuel after cut</strong>: closed loop (STFT) pauses for this many seconds after fuel returns, so the lean O2 reading left over from the cut is not corrected.</p>
+<p><strong>Ignition retard during cut</strong>: timing is retarded by this much (30° at most) during the cut, so the jolt when fuel returns is smoother.</p>
+<p><strong>After cut timing ramp-in time</strong>: time to bring timing back to normal after fuel returns.</p>
+<p><a id="enable-switch-opsional"></a></p>
+<h3 id="enable-switch-optional">Enable Switch (Optional)<a class="headerlink" href="#enable-switch-optional" title="Permanent link">&para;</a></h3>
+<p>A switch to turn DFCO on or off from the cabin, for example when racing or tuning.</p>
+<ul>
+<li><strong>Switch ON</strong>: DFCO works by all the conditions above</li>
+<li><strong>Switch OFF</strong>: DFCO never activates</li>
+<li><strong>Pin unassigned</strong>: DFCO follows only the conditions above, without a switch</li>
+</ul>
+<p><strong>Enable switch pin</strong>: the input pin for the switch.</p>
+<p><strong>Enable switch pin mode</strong>: for a switch that connects the pin to ground, choose <strong>INVERTED PULLUP</strong>: the internal pull-up is on, and a grounded pin reads ON.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware before Nightly 20 November 2026</p>
+<p>On older firmware the DFCO switch pin was only read and never set up as an input, so the pull-up or pull-down from the pin mode did not apply and the switch did not read correctly. Update to firmware Nightly 20 November 2026 or newer. If you cannot update yet, leave the switch pin empty so DFCO follows the conditions only.</p>
+</div>
+<p><a id="dfco-tidak-aktif-cek-ini"></a></p>
+<h3 id="dfco-not-working-check-this">DFCO Not Working? Check This<a class="headerlink" href="#dfco-not-working-check-this" title="Permanent link">&para;</a></h3>
+<p>Add the <strong><code>dfcoActive</code></strong> indicator to the dashboard, then check these one by one during engine braking:</p>
+<ol>
+<li><strong>Enable Coasting Fuel Cutoff</strong> is on and the tune is burned.</li>
+<li><strong>Switch</strong>: if a switch pin is set, the switch must be ON. If you do not use a switch, leave the pin empty.</li>
+<li><strong>CLT</strong> is above "No cut below CLT".</li>
+<li><strong>TPS</strong> with the throttle released is below "Cut fuel below TPS".</li>
+<li><strong>MAP</strong> during engine braking is below "Cut fuel below MAP".</li>
+<li><strong>RPM</strong> is above "RPM cut fuel above".</li>
+<li><strong>Vehicle speed</strong>: without a VSS, set both speed values to 0.</li>
+<li><strong>Sensors</strong>: if the TPS or CLT sensor has an error, DFCO is disabled. The same goes for MAP if a MAP sensor is fitted but has an error.</li>
+<li><strong>VE tuning in progress</strong>: with <strong>Detect Tuning and Suspend</strong> on (in the closed loop fuel settings), DFCO and STFT pause for 20 seconds after every VE table change, autotune included. The <code>isTuningNow</code> indicator is lit during that time.</li>
+<li>A <strong>Fuel cut delay</strong> that is too long makes the cut happen long after you lift off.</li>
+</ol>
+<h2 id="fuel-consumption">Fuel Consumption<a class="headerlink" href="#fuel-consumption" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Fuel Consumption</strong></p>
+<p><img alt="Fuel Consumption" src="../../img/tunerstudio/fuel-consumption.jpg" /></p>
+<p>Calculates the trip average consumption (L/100km) and the instant flow (L/hr).</p>
+<ul>
+<li><strong>Enable fuel consumption</strong>: turns the feature on.</li>
+<li><strong>Fuel density (g/L)</strong>: petrol about 750, E85 about 787, diesel about 840.</li>
+<li>L/hr needs injection on and <strong>Injector flow</strong> filled in. L/100km also needs a vehicle speed sensor (VSS), and only shows after at least 100 m driven.</li>
+<li><strong>Current vehicle speed (VSS check)</strong> shows whether the VSS is read.</li>
+</ul>
+<p>The full description and its gauges are in <a href="../firmware/fuel-consumption/">Fuel Consumption</a>.</p>
+<h2 id="short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop<a class="headerlink" href="#short-term-fuel-trimclosed-loop" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Short term fuel trim/Closed loop</strong></p>
+<p><img alt="Short term fuel trim" src="../../img/tunerstudio/fuel-stft.jpg" /></p>
+<p>STFT corrects fuel directly from the O2 sensor (wideband) so AFR stays close to target. Every field is greyed out until <strong>Short term fuel trim</strong> is set to <strong>enabled</strong>.</p>
+<p><strong>Settings used for both correction and learning</strong></p>
+<ul>
+<li><strong>Minimum CLT(C)</strong>: STFT only works above this coolant temperature.</li>
+<li><strong>Startup delay(seconds)</strong>: delay after the engine starts before STFT begins, waiting for the O2 sensor to warm up.</li>
+<li><strong>After DFCO delay(sec)</strong>: delay after DFCO ends.</li>
+<li><strong>Detect Tuning and Suspend</strong>: STFT and DFCO pause while the VE table is being changed.</li>
+</ul>
+<p><strong>Settings used for learning only</strong></p>
+<ul>
+<li><strong>Minimum/Maximum AFR for learning(afr)</strong>: outside this range correction stops (for example the O2 sensor is not ready or the reading makes no sense).</li>
+<li><strong>Adjustment deadband(%)</strong>: errors this small are ignored so the correction does not hunt.</li>
+<li><strong>Ignore error magnitude</strong>: leave at <strong>no</strong>.</li>
+</ul>
+<p><strong>Region Configuration</strong></p>
+<ul>
+<li><strong>Idle region RPM</strong>: below this RPM is the Idle region.</li>
+<li><strong>Overrun region load</strong>: below this load is the Overrun region (engine braking).</li>
+<li><strong>Power region load</strong>: above this load is the Power region.</li>
+<li>Everything else is the Main region.</li>
+</ul>
+<p>Each region (Idle, Overrun, Power, Main) has a <strong>Time const(sec)</strong> (smaller reacts faster), <strong>Max add(%)</strong> and <strong>Max remove(%)</strong> (correction limits).</p>
+<p>The left and right panels show the input error and the correction for bank 1 and bank 2, plus lamps for why STFT is not active (Tuning, RPM, Cranking Delay, CLT, AFR out of range, DFCO, TPS Accel, Fuel Cut, Rotational idle). The <strong>Status</strong> panel in the middle shows the region in use.</p>
+<p><a id="enable-switch-stft-opsional"></a></p>
+<h3 id="stft-enable-switch-optional">STFT Enable Switch (Optional)<a class="headerlink" href="#stft-enable-switch-optional" title="Permanent link">&para;</a></h3>
+<p>A switch to turn short term fuel trim (STFT) on or off from the cabin, for example while tuning VE or when running a different fuel.</p>
+<ul>
+<li><strong>Switch ON</strong>: STFT works by all the closed loop settings</li>
+<li><strong>Switch OFF</strong>: STFT stops, and long term fuel trim (LTFT) stops learning too</li>
+<li><strong>Pin unassigned</strong>: STFT works without a switch</li>
+</ul>
+<p><strong>Enable switch pin</strong>: the input pin for the switch.</p>
+<p><strong>Enable switch pin mode</strong>: for a switch that connects the pin to ground, choose <strong>INVERTED PULLUP</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware before Nightly 20 November 2026</p>
+<p>On older firmware the STFT switch pin was only read and never set up as an input, so the pin mode did not apply and the switch did not read correctly. Update to firmware Nightly 20 November 2026 or newer, or leave the switch pin empty.</p>
+</div>
+<p>STFT also pauses by itself while tuning VE (when <strong>Detect Tuning and Suspend</strong> is on) and while <a href="../firmware/rotational-idle/">Rotational Idle</a> is active with <strong>Stop short term fuel trim while active</strong>. The reason STFT is not active shows in the closed loop status panel.</p>
+<h2 id="long-term-fuel-trims">Long term fuel trims<a class="headerlink" href="#long-term-fuel-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Long term fuel trims</strong></p>
+<p><img alt="Long term fuel trims" src="../../img/tunerstudio/fuel-ltft.jpg" /></p>
+<p>LTFT collects STFT corrections into a trim table by RPM and load, so the correction is kept for the same conditions next time. STFT must be enabled and set up first; without it every field is greyed out.</p>
+<ul>
+<li>The dialog says <strong>Requires SD card</strong>.</li>
+<li><strong>Gathering Data</strong>: starts collecting data.</li>
+<li><strong>Time const</strong> per region: larger learns more slowly. The regions are the ones defined under STFT.</li>
+<li><strong>Max add(%)</strong> / <strong>Max remove(%)</strong>: trim limits.</li>
+<li><strong>Learning deadband(%)</strong>: small errors are ignored.</li>
+<li><strong>Apply Correction</strong>: applies the trims on top of the VE table while running. The VE table itself does not change.</li>
+<li><strong>Reset LTFT trims</strong>: clears the trims. <strong>Apply LTFT to VE and reset</strong>: moves the trims into the VE table, then resets them.</li>
+<li>The trim tables are under <strong>Long Term Fuel Trim Bank 1/2</strong>, shown once Gathering Data is on.</li>
+</ul>
+<p>The status in the middle shows whether data is being collected, whether the correction is applied, and the hit/miss/deadband counts.</p>
+<h2 id="target-afr-adder-tables">Target AFR adder tables<a class="headerlink" href="#target-afr-adder-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Target AFR adder tables → Target AFR 1..2 settings / table</strong></p>
+<p>Like VE blend, but adds to or removes from the target AFR. The table only shows once <strong>Blend parameter</strong> is set. Rarely used.</p>
+<h2 id="fuel-corrections">Fuel Corrections<a class="headerlink" href="#fuel-corrections" title="Permanent link">&para;</a></h2>
+<h3 id="charge-temperature-estimation">Charge temperature estimation<a class="headerlink" href="#charge-temperature-estimation" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Fuel Corrections → Charge temperature estimation</strong></p>
+<p><img alt="Charge temperature estimation" src="../../img/tunerstudio/fuel-charge-temperature.jpg" /></p>
+<p>Estimates the air temperature inside the cylinder from IAT and CLT, because the air picks up heat on its way through the intake. Speed Density uses this temperature to work out air density.</p>
+<ul>
+<li><strong>Mode</strong>: <strong>RPM+TPS (Default)</strong>, <strong>Air Mass Interpolation</strong> or <strong>Table</strong>. The fields shown follow the mode.</li>
+<li><strong>Increase/Decrease rate limit(deg/sec)</strong>: limits how fast the estimate can change.</li>
+<li><strong>RPM+TPS mode</strong>: a coefficient per condition. 0 = the air is taken to be as hot as CLT, 1 = the air is at IAT. At high RPM and throttle the air passes quickly, so the coefficient is closer to 1.</li>
+</ul>
+<p>Leave the defaults unless the mixture clearly shifts as engine or air temperature changes.</p>
+<h3 id="barometric-pressure-correction">Barometric pressure correction<a class="headerlink" href="#barometric-pressure-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Fuel Corrections → Barometric pressure correction</strong></p>
+<p>Only shown with Speed Density. MAP already corrects for altitude on the intake side; this table is a small correction for the exhaust side. Leave the defaults.</p>
+<h2 id="tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE<a class="headerlink" href="#tps-acceleration-enrichment-wall-wetting-ae" title="Permanent link">&para;</a></h2>
+<p>Extra fuel when the throttle opens quickly. Without it the engine can stumble (go lean for a moment) on a sudden throttle opening.</p>
+<h3 id="acceleration-enrichment">Acceleration enrichment<a class="headerlink" href="#acceleration-enrichment" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → Acceleration enrichment</strong></p>
+<p><img alt="Acceleration enrichment" src="../../img/tunerstudio/fuel-acceleration-enrichment.jpg" /></p>
+<p><strong>TPS</strong></p>
+<ul>
+<li><strong>Accel Enrichment Mode</strong>:<ul>
+<li><strong>MS Adder</strong>: the <a href="#tpstps-acceleration-extra-fuel">TPS/TPS</a> table value = milliseconds added to every injection.</li>
+<li><strong>Percent Adder</strong>: the table value is used as a multiplier on the injection's fuel, not as ms.</li>
+<li><strong>MAP Prediction</strong>: does not use the TPS/TPS table; MAP is predicted from the <a href="#map-estimate-and-predictive-map-blend">MAP estimate table</a>. Speed Density only.</li>
+</ul>
+</li>
+<li><strong>Detect Tuning and Suspend</strong>: AE pauses while the VE table is being changed.</li>
+<li><strong>Length(sec)</strong>: the time window in which TPS movement is looked at. <strong>0 = AE completely off.</strong></li>
+<li><strong>Inhibit closed loop fuel after accel(sec)</strong>: STFT pauses briefly after AE.</li>
+<li><strong>Accel Activation Threshold(roc)</strong>: AE triggers when TPS rises by more than this <strong>within one 50 ms sample</strong> (the largest step inside the Length window). So 4 means 4% per 50 ms, or 80%/s. The help text in the dialog says "over the 'length'", but the firmware compares it with the step per 50 ms.</li>
+<li><strong>Decel Threshold(roc)</strong>: limit for leaning out when the throttle closes. Leave the default.</li>
+<li><strong>Fraction Period(cycles)</strong>: spreads the extra fuel over several cycles (imitating a carburettor's accelerator pump). 0 or 1 = all at once.</li>
+</ul>
+<p><strong>Wall Wetting</strong>: a model of fuel sticking to the intake walls. It is separate from TPS AE and keeps working even when Length = 0.</p>
+<ul>
+<li><strong>Wall fueling model type</strong>: <strong>Basic (constants)</strong> uses tau and beta below; <strong>Advanced (tables)</strong> uses the curves under <a href="#wall-wetting-ae">Wall wetting AE</a>.</li>
+<li><strong>evaporation time constant / tau</strong>: how long the fuel on the walls takes to evaporate.</li>
+<li><strong>added to wall coef / beta</strong>: the share of fuel that sticks to the walls. 0 = wall wetting off.</li>
+<li><strong>Flex fuel transient compensation</strong>: corrects AE and wall wetting by ethanol content and CLT. The <strong>Flex fuel: ...</strong> menu items only show once this is enabled.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">The screenshot shows the old values</p>
+<p>The sample project was made from the old defaults: <strong>Length 0.00</strong> (AE off), <strong>Accel Activation Threshold 40</strong>, and a TPS/TPS table of 10–37. Do not copy them. If Length is raised without changing the table, MS Adder mode adds 10–37 ms per injection and floods the engine.</p>
+</div>
+<p><strong>Firmware defaults since 26 November 2026</strong> (new tune or configuration reset; an existing tune keeps its values):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>New default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>0.3 seconds</td>
+</tr>
+<tr>
+<td>Accel Activation Threshold</td>
+<td>4 (% per 50 ms)</td>
+</tr>
+<tr>
+<td>TPS/TPS table</td>
+<td>0 to 5 ms (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>For an existing tune, enter these values yourself, then adjust for the engine: still stumbles on a quick throttle opening = raise the table values; AFR goes too rich right after opening = lower them.</p>
+<h3 id="tpstps-acceleration-extra-fuel">TPS/TPS acceleration extra fuel<a class="headerlink" href="#tpstps-acceleration-extra-fuel" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → TPS/TPS acceleration extra fuel</strong></p>
+<p><img alt="TPS/TPS table" src="../../img/tunerstudio/fuel-tps-tps-table.jpg" /></p>
+<p>How much extra fuel AE adds.</p>
+<ul>
+<li><strong>Rows (tpsTo)</strong>: the TPS position moved to. <strong>Columns (tpsFrom)</strong>: the TPS position moved from.</li>
+<li>Fill in the part where the target is above the start (top left in the screenshot). The rest is not used because AE only triggers when TPS rises.</li>
+<li><strong>Mode</strong> above the table is the same as Accel Enrichment Mode. In <strong>MS Adder</strong>, values are ms per injection. A typical injector opens 2–5 ms at idle, so 10–37 ms (the screenshot values) is several times the normal fuel.</li>
+<li>New default: 5 ms for a snap from closed to wide open, less when the target is lower or the start is already open (value = 5 × to/100 × (1 − from/100)). Examples: 0→100% = 5 ms, 0→60% = 3 ms, 40→100% = 3 ms.</li>
+</ul>
+<h3 id="tpstps-extra-fuel-rpm-correction">TPS/TPS extra fuel RPM correction<a class="headerlink" href="#tpstps-extra-fuel-rpm-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → TPS/TPS extra fuel RPM correction</strong></p>
+<p>AE multiplier against RPM (4 points). Default 1.0 everywhere. At high RPM each cycle is short, so AE can be reduced there. A value of 0 turns AE off at that RPM.</p>
+<h3 id="map-estimate-and-predictive-map-blend">MAP estimate and Predictive MAP blend<a class="headerlink" href="#map-estimate-and-predictive-map-blend" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → MAP estimate table</strong> and <strong>Predictive Map Blend Duration</strong></p>
+<p>Only used in <strong>MAP Prediction</strong> mode (MAP estimate is also only shown with Speed Density). <strong>MAP estimate table</strong> holds the expected MAP at a given TPS and RPM; the same table is used if the MAP sensor fails. <strong>Predictive Map Blend Duration</strong> sets how many seconds the prediction takes to blend back into the real MAP. With MS Adder, ignore both.</p>
+<h2 id="wall-wetting-ae">Wall wetting AE<a class="headerlink" href="#wall-wetting-ae" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Wall wetting AE → Evap time / Impact fraction</strong></p>
+<p>Curves for tau (evaporation time) and beta (the share that sticks) against CLT and MAP. Only shown when <strong>Wall fueling model type</strong> is <strong>Advanced (tables)</strong>. To start, Basic mode is enough.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-setup/" class="btn btn-neutral float-left" title="Setup Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-ignition/" class="btn btn-neutral float-right" title="Ignition Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-setup/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-ignition/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

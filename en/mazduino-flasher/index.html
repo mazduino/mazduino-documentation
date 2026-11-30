@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/mazduino-flasher/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Mazduino Flasher - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Mazduino Flasher";
+        var mkdocs_page_input_path = "mazduino-flasher.en.md";
+        var mkdocs_page_url = "/en/mazduino-flasher/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Mazduino Flasher</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#contents">Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#download-and-installation">Download and Installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#before-updating-an-ecu">Before Updating an ECU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#updating-an-ecu">Updating an ECU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#using-your-own-file">Using Your Own File</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#an-ecu-already-in-update-mode">An ECU Already in Update Mode</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#after-the-update">After the Update</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#racedash-and-can-io-extender">Racedash and CAN IO Extender</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#if-the-update-fails">If the Update Fails</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Mazduino Flasher</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../mazduino-flasher/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:16:29 UTC">November 30, 2026</span></em></p>
+  <h1 id="updating-firmware-with-mazduino-flasher">Updating Firmware with Mazduino Flasher<a class="headerlink" href="#updating-firmware-with-mazduino-flasher" title="Permanent link">&para;</a></h1>
+<p><strong>Mazduino Flasher</strong> is a desktop app for updating the firmware on Mazduino ECUs, Racedash dashes and the CAN IO Extender. For an ECU, it puts the ECU into update mode by itself, so there is no BOOT0 jumper to set, no case to open and no other software to install.</p>
+<p>The other way to update ECU firmware is through <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Use either one.</p>
+<div class="admonition warning">
+<p class="admonition-title">Still an alpha</p>
+<p>Mazduino Flasher is still being tested and is currently available for <strong>macOS on Apple Silicon Macs (M1 or later)</strong> only. Intel Macs are not supported yet, and a Windows build will follow.</p>
+</div>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#download-and-installation">Download and Installation</a></li>
+<li><a href="#before-updating-an-ecu">Before Updating an ECU</a></li>
+<li><a href="#updating-an-ecu">Updating an ECU</a></li>
+<li><a href="#using-your-own-file">Using Your Own File</a></li>
+<li><a href="#an-ecu-already-in-update-mode">An ECU Already in Update Mode</a></li>
+<li><a href="#after-the-update">After the Update</a></li>
+<li><a href="#racedash-and-can-io-extender">Racedash and CAN IO Extender</a></li>
+<li><a href="#if-the-update-fails">If the Update Fails</a></li>
+</ul>
+<h2 id="download-and-installation">Download and Installation<a class="headerlink" href="#download-and-installation" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Download <code>MazduinoFlasher-&lt;version&gt;-macos.zip</code> from the <a href="https://github.com/mazduino/mazduino-flasher/releases">Mazduino Flasher Releases page</a>.</li>
+<li>Unzip it and move <strong>Mazduino Flasher</strong> to the <strong>Applications</strong> folder.</li>
+<li>Open the app. Alpha builds are not notarised by Apple yet, so macOS says it cannot check the app. Click <strong>Done</strong>, go to <strong>System Settings › Privacy &amp; Security</strong>, then click <strong>Open Anyway</strong> next to Mazduino Flasher.</li>
+<li>Sign in with your Mazduino account (<strong>Sign in with Google</strong>). Signing in is needed for dash firmware. For an ECU, the release list comes from the <a href="https://github.com/mazduino/mazduino-fw/releases">mazduino-fw</a> releases page.</li>
+</ol>
+<p>There is nothing else to install. Everything needed to write firmware is inside the app.</p>
+<h2 id="before-updating-an-ecu">Before Updating an ECU<a class="headerlink" href="#before-updating-an-ecu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Disconnect the 12V supply and make sure the engine is off.</strong> During the update the ECU runs on USB power alone.</li>
+<li>Do not unplug the USB cable until the update finishes.</li>
+<li>Save the ECU's tune first (an <code>.msq</code> file from TunerStudio or a project from Mazduino Tuner). Mazduino Flasher only writes firmware and does not save the tune.</li>
+<li>Firmware for the wrong board leaves the ECU dead until it is reflashed by hand in update mode. Make sure <strong>Board</strong> matches your ECU.</li>
+</ul>
+<h2 id="updating-an-ecu">Updating an ECU<a class="headerlink" href="#updating-an-ecu" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Select the <strong>ECU</strong> tab at the top.</li>
+<li>Connect the ECU to the Mac with a USB cable. Within a few seconds it shows up under <strong>Serial port</strong>. Only Mazduino ECUs are listed there.</li>
+<li>
+<p>Click <strong>Read</strong> if the board has not been read yet. Below the port you will see the board name and the build date of the firmware currently on it, for example <code>mazduino-core, built 2026-10-22</code>.</p>
+<p><img alt="Mazduino Flasher, ECU tab" src="../../img/flasher/flasher-ecu.png" /></p>
+</li>
+<li>
+<p>Under <strong>Firmware</strong>, choose <strong>Published Release</strong>, then pick a date under <strong>Release</strong>. <strong>Board</strong> is filled in from the Read.</p>
+</li>
+<li>Click <strong>Flash ECU</strong>. The app shows a <strong>Write this firmware to the ECU?</strong> summary. Check the board and release, then confirm.</li>
+</ol>
+<p>The app then works on its own:</p>
+<ol>
+<li>it asks the ECU to enter update mode (<em>Putting the ECU into update mode...</em>)</li>
+<li>it erases and writes the flash, with progress in the <strong>Status</strong> panel on the right</li>
+<li>it waits for the ECU to restart and reads its board again</li>
+</ol>
+<p><img alt="Writing the firmware" src="../../img/flasher/flasher-ecu-writing.png" /></p>
+<p>The update is finished when the status changes to <strong>DONE</strong> and <strong>Activity</strong> shows <em>Done - the ECU is restarting on the new firmware</em>.</p>
+<p><img alt="Update finished" src="../../img/flasher/flasher-ecu-done.png" /></p>
+<h2 id="using-your-own-file">Using Your Own File<a class="headerlink" href="#using-your-own-file" title="Permanent link">&para;</a></h2>
+<p>Choose <strong>Your Own File</strong> under <strong>Firmware</strong>, click <strong>Choose File</strong>, then select a <code>.bin</code> or <code>.hex</code> file. The app cannot confirm the file was built for the connected board, so it shows a red warning and an <strong>I understand the risk, continue</strong> box. Tick the box once you are sure the file is right, then click <strong>Flash ECU</strong>.</p>
+<p>The same warning and box also appear when the board has not been read (<strong>Read</strong>), when the ECU is in update mode, or when the selected board differs from the board the ECU reports.</p>
+<h2 id="an-ecu-already-in-update-mode">An ECU Already in Update Mode<a class="headerlink" href="#an-ecu-already-in-update-mode" title="Permanent link">&para;</a></h2>
+<p>An ECU that is already in update mode (for example after an earlier update failed, or after holding BOOT0) is picked up as it is. The ECU section shows <strong>UPDATE MODE - Ready to flash</strong>, and no serial port is needed.</p>
+<p><img alt="ECU in update mode" src="../../img/flasher/flasher-ecu-update-mode.png" /></p>
+<p>In this mode the ECU cannot report its board, so you choose <strong>Board</strong> yourself. Choose carefully, tick <strong>I understand the risk, continue</strong>, then click <strong>Flash ECU</strong>.</p>
+<h2 id="after-the-update">After the Update<a class="headerlink" href="#after-the-update" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Reconnect the 12V supply once the ECU is back up.</li>
+<li>Replace the <code>.ini</code> file in your TunerStudio project with the one from the same release. See <a href="../downloads/#file-ini-per-versi-firmware">INI files per firmware version</a>. Mazduino Tuner reads its menus from the ECU, so it needs no <code>.ini</code> file.</li>
+<li>Check the tune. New firmware can reset some settings to their defaults. Compare with the tune you saved before the update, and burn if needed.</li>
+</ul>
+<h2 id="racedash-and-can-io-extender">Racedash and CAN IO Extender<a class="headerlink" href="#racedash-and-can-io-extender" title="Permanent link">&para;</a></h2>
+<p>Mazduino Flasher is also used for:</p>
+<ul>
+<li><strong>Racedash</strong> (the <strong>DASH</strong> tab): over USB or the dash's WiFi. The model and hardware revision are read from the dash itself. <strong>Update firmware</strong> keeps the dash's settings, while <strong>Full flash</strong> (USB only) rewrites everything and erases the settings. Dash firmware comes from your Mazduino account, so sign in first. See also <a href="../mazduino-racedash/#update-firmware">Updating Racedash firmware</a>.</li>
+<li><strong>CAN IO Extender</strong> (the <strong>IO EXTENDER</strong> tab): writes the release that matches the board's crystal and CAN node number. See <a href="../can-io-extender/#firmware">CAN IO Extender → Firmware</a>.</li>
+</ul>
+<h2 id="if-the-update-fails">If the Update Fails<a class="headerlink" href="#if-the-update-fails" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Message / problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No ECU found</strong></td>
+<td>Check the USB cable and make sure it carries data, not just charging. The ECU appears a few seconds after it is plugged in.</td>
+</tr>
+<tr>
+<td><strong>The ECU did not enter update mode</strong></td>
+<td>Enter update mode by hand: hold BOOT0, press reset or replug USB, release BOOT0, then click <strong>Flash ECU</strong> again. The ECU is then detected as <strong>UPDATE MODE</strong>.</td>
+</tr>
+<tr>
+<td><strong>Writing did not finish</strong></td>
+<td>Check the cable and try again. If the ECU does not start again, repeat from update mode.</td>
+</tr>
+<tr>
+<td><strong>Could not load the firmware list</strong></td>
+<td>Check the internet connection, then press the refresh button at the top right.</td>
+</tr>
+<tr>
+<td>ECU dead after flashing the wrong board</td>
+<td>Enter update mode by hand, choose the right board, and flash again.</td>
+</tr>
+</tbody>
+</table>
+<p>The log is saved at <code>~/Library/Logs/MazduinoFlasher/flasher.log</code>. The <strong>Log file</strong> button in the Activity panel opens it. To report a problem, use <strong>Report a problem</strong> in the app's menu (the three-dot icon) and attach the log, or open an <a href="https://github.com/mazduino/mazduino-flasher/issues">issue on GitHub</a>. Include the app version (menu › <strong>About Mazduino Flasher</strong>), the board and firmware you were writing, and what happened.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../mazduino-tuner-diagnostik/" class="btn btn-neutral float-left" title="Diagnostics"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-manual/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../mazduino-tuner-diagnostik/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-manual/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

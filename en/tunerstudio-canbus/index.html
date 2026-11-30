@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-canbus/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>CAN-bus Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "CAN-bus Menu";
+        var mkdocs_page_input_path = "tunerstudio-canbus.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-canbus/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">CAN-bus Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#can-bus-settings">CAN Bus Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#can-bus">CAN Bus</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#optional-rusefi-can-broadcast-frames">Optional rusEFI CAN Broadcast Frames</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#frame-base-11-launch-and-boost-target">Frame Base + 11: Launch and Boost Target</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#broadcast-slows-down-during-iso-tp">Broadcast Slows Down During ISO-TP</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-can-and-secondary-can">Primary CAN and Secondary CAN</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#settings-for-racedash">Settings for Racedash</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-vehicle-speed-sensor">CAN Vehicle Speed Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-egt-sensors">CAN EGT Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-ms-io-box-settings">CAN MS IO-Box Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-analog-inputs">CAN Analog Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-sensor-inputs">CAN Sensor Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-switch-inputs">CAN Switch Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-outputs">CAN Outputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#triggered-can-outputs">Triggered CAN Outputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-not-working-check-this">CAN Not Working? Check This</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">CAN-bus Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-canbus/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:03:48 UTC">November 30, 2026</span></em></p>
+  <h1 id="can-bus-menu">CAN-bus Menu<a class="headerlink" href="#can-bus-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>CAN-bus</strong> menu sets up the ECU's CAN communication: bus bitrate and pins, the data broadcast for dashes and loggers, sensors that arrive over CAN (wideband, EGT, speed), and the extra CAN features of the Mazduino firmware for reading and sending your own frames.</p>
+<p>The menu is the <strong>CAN-bus</strong> button at the top of the TunerStudio window.</p>
+<div class="admonition note">
+<p class="admonition-title">Values in the screenshots</p>
+<p>The screenshots on this page come from a sample Mazduino LITE project. The numbers are that project's values, not recommendations.</p>
+</div>
+<p>Menu items:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#can-bus-settings"><strong>CAN Bus Settings</strong></a></td>
+<td>Bitrate, pins, CAN read/write, and the rusEFI broadcast</td>
+</tr>
+<tr>
+<td><a href="#can-vehicle-speed-sensor"><strong>CAN Vehicle speed sensor</strong></a></td>
+<td>Vehicle speed from the car's CAN bus</td>
+</tr>
+<tr>
+<td><a href="#can-o2-sensors"><strong>CAN O2 sensors</strong></a></td>
+<td>Wideband over CAN</td>
+</tr>
+<tr>
+<td><a href="#can-egt-sensors"><strong>CAN EGT sensors</strong></a></td>
+<td>EGT over CAN</td>
+</tr>
+<tr>
+<td><a href="#can-ms-io-box-settings"><strong>CAN MS IO-Box Settings</strong></a></td>
+<td>An IO-Box module on the CAN bus</td>
+</tr>
+<tr>
+<td><a href="#can-analog-inputs"><strong>CAN Analog inputs</strong></a></td>
+<td>Values from CAN frames as virtual analog inputs</td>
+</tr>
+<tr>
+<td><a href="#can-sensor-inputs"><strong>CAN Sensor inputs</strong></a></td>
+<td>Values from CAN frames straight into ECU sensors</td>
+</tr>
+<tr>
+<td><a href="#can-switch-inputs"><strong>CAN Switch inputs</strong></a></td>
+<td>Bits from CAN frames as switches</td>
+</tr>
+<tr>
+<td><a href="#can-outputs"><strong>CAN Outputs → CAN Output 1–8</strong></a></td>
+<td>Send frames with ECU data periodically</td>
+</tr>
+<tr>
+<td><a href="#triggered-can-outputs"><strong>Triggered CAN Outputs → Triggered CAN Output 1–8</strong></a></td>
+<td>Send a frame when an input changes</td>
+</tr>
+</tbody>
+</table>
+<p>The last five menus are Mazduino firmware additions. Their dialogs show a link to each feature's wiki page.</p>
+<h2 id="can-bus-settings">CAN Bus Settings<a class="headerlink" href="#can-bus-settings" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Bus Settings</strong></p>
+<p><img alt="CAN Bus Communication" src="../../img/tunerstudio/canbus-settings.jpg" /></p>
+<h3 id="can-bus">CAN Bus<a class="headerlink" href="#can-bus" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CAN dash type</strong></td>
+<td>Emulates the cluster/dash protocol of certain cars. For Racedash and most installations: <strong>None</strong>.</td>
+</tr>
+<tr>
+<td><strong>Inertia Measurement Unit</strong></td>
+<td>External motion sensor (IMU). Without one: <strong>None</strong>.</td>
+</tr>
+<tr>
+<td><strong>CAN read enabled</strong></td>
+<td>The ECU reads frames from the bus. Required for CAN wideband, CAN VSS, CAN EGT and all CAN inputs.</td>
+</tr>
+<tr>
+<td><strong>CAN write enabled</strong></td>
+<td>The ECU sends frames on the bus. Required for the broadcast, CAN Output and the wideband tools.</td>
+</tr>
+<tr>
+<td><strong>Enable rusEFI CAN broadcast</strong></td>
+<td>Sends engine data in the rusEFI broadcast format. This is what Racedash reads.</td>
+</tr>
+<tr>
+<td><strong>Board state broadcast</strong></td>
+<td>Sends board statistics.</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data bus</strong></td>
+<td>The bus the broadcast goes out on: first or second.</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data base address</strong></td>
+<td>ID of the first broadcast frame. Default <strong>512</strong> (<code>0x200</code>).</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data address type</strong></td>
+<td><strong>11 bit</strong> (standard) or <strong>29 bit</strong> (extended).</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data period</strong></td>
+<td>Time between broadcasts in ms.</td>
+</tr>
+<tr>
+<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong></td>
+<td>Optional broadcast frames, see below.</td>
+</tr>
+</tbody>
+</table>
+<p>The broadcast fields (data bus through Send knock frame) are enabled once <strong>Enable rusEFI CAN broadcast</strong> is on.</p>
+<h3 id="optional-rusefi-can-broadcast-frames">Optional rusEFI CAN Broadcast Frames<a class="headerlink" href="#optional-rusefi-can-broadcast-frames" title="Permanent link">&para;</a></h3>
+<p>Three broadcast frames are rarely used, so they are <strong>off</strong> by default. The options appear once <strong>Enable rusEFI CAN Broadcast</strong> is on. Turn them on only if the receiving device (dash, logger, PDM) actually reads that data:</p>
+<ul>
+<li><strong>Send cams frame</strong> - Frame base + 8 (<code>0x208</code> at base <code>0x200</code>): actual and target VVT position.</li>
+<li><strong>Send EGT frame</strong> - Frame base + 9 (<code>0x209</code>): exhaust gas temperature (EGT).</li>
+<li><strong>Send knock frame</strong> - Frame base + 10 (<code>0x20A</code>): knock level per cylinder.</li>
+</ul>
+<p>The other frames are sent as usual, and their IDs do not shift when the optional frames are off. Turning off frames you do not use lightens the CAN bus load.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware Nightly 21 November 2026 or newer</p>
+<p>These options exist from firmware Nightly 21 November 2026. On this firmware all three frames are off, including on an older tune that is loaded again. If your dash or logger shows VVT, EGT or per-cylinder knock from the rusEFI broadcast, turn the options back on and burn.</p>
+</div>
+<h3 id="frame-base-11-launch-and-boost-target">Frame Base + 11: Launch and Boost Target<a class="headerlink" href="#frame-base-11-launch-and-boost-target" title="Permanent link">&para;</a></h3>
+<p>Frame base + 11 (<code>0x20B</code> at base <code>0x200</code>) is now 8 bytes long and carries the launch control state and the boost target:</p>
+<ul>
+<li><strong>Byte 0</strong>: bit 0 brake pedal (unchanged), bit 1 launch control limiting now, bit 2 launch switch on, bit 3 closed-loop boost control running.</li>
+<li><strong>Bytes 2–3</strong>: closed-loop boost target, little-endian, 0.0333 kPa per bit (absolute, same scale as MAP in base + 3). It reads 0 when bit 3 is off.</li>
+<li>Byte 1 and bytes 4–7 are reserved and read 0.</li>
+</ul>
+<p>The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026.</p>
+<h3 id="broadcast-slows-down-during-iso-tp">Broadcast Slows Down During ISO-TP<a class="headerlink" href="#broadcast-slows-down-during-iso-tp" title="Permanent link">&para;</a></h3>
+<p>While the ECU receives ISO-TP frames on the CAN bus (for example TunerStudio over CAN, or a diagnostic tool), the rusEFI broadcast goes out 5 times less often than <strong>rusEFI CAN data period</strong>. From firmware Nightly 26 November 2026, the broadcast returns to full rate 2 seconds after the last ISO-TP frame. On older firmware, it stayed slow until the ECU restarted. If the dash feels slow after using a CAN diagnostic tool, update the firmware or restart the ECU.</p>
+<h3 id="primary-can-and-secondary-can">Primary CAN and Secondary CAN<a class="headerlink" href="#primary-can-and-secondary-can" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verbose Can</strong> / <strong>Verbose Can2</strong></td>
+<td><strong>Print all</strong> shows every incoming and outgoing frame in the rusEFI console. For diagnosis only; leave it at <strong>Do not print</strong>.</td>
+</tr>
+<tr>
+<td><strong>Bitrate</strong></td>
+<td>Bus speed. Every device on one bus must match. Racedash and the WBO CAN Controller use <strong>500kbps</strong>.</td>
+</tr>
+<tr>
+<td><strong>RX pin</strong> / <strong>TX pin</strong></td>
+<td>The board's CAN pins, preset for each board. Do not change them. A secondary CAN the board does not have: <strong>NONE</strong>.</td>
+</tr>
+<tr>
+<td><strong>Allow OpenBLT</strong></td>
+<td>Allows firmware updates through the OpenBLT bootloader on this bus. Leave it at <strong>no</strong> unless you use OpenBLT.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="settings-for-racedash">Settings for Racedash<a class="headerlink" href="#settings-for-racedash" title="Permanent link">&para;</a></h3>
+<p>Racedash reads the rusEFI broadcast. What must be right:</p>
+<ol>
+<li><strong>CAN read enabled</strong> and <strong>CAN write enabled</strong>: enable.</li>
+<li><strong>Enable rusEFI CAN broadcast</strong>: yes.</li>
+<li><strong>rusEFI CAN data base address</strong>: 512 (<code>0x200</code>), <strong>address type</strong> 11 bit.</li>
+<li><strong>Bitrate</strong> of the bus the dash is on: 500kbps.</li>
+<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>: yes only if the dash shows that data.</li>
+</ol>
+<p>Details per dash, including checking the CAN termination, are in <a href="../setting-ecu-racedash/">ECU Configuration for Racedash</a>.</p>
+<h2 id="can-vehicle-speed-sensor">CAN Vehicle Speed Sensor<a class="headerlink" href="#can-vehicle-speed-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Vehicle speed sensor</strong></p>
+<p>Reads vehicle speed from the car's CAN bus (for example from the ABS module) without a VSS wire.</p>
+<ul>
+<li><strong>Enable CAN VSS</strong>: enabled only when <strong>CAN read enabled</strong> is on.</li>
+<li><strong>CAN VSS type</strong>: the protocol of the car sending the data. Pick the one for your car.</li>
+<li><strong>CAN VSS scaling</strong>: a multiplier. Example: 1.1 with CAN sending 50 km/h makes the ECU read 55 km/h.</li>
+</ul>
+<p>With CAN VSS on, the physical VSS input in <a href="../tunerstudio-sensors/#vehicle-speed-sensor">Sensors → Vehicle speed sensor</a> is hidden. Gear detection is still set there.</p>
+<h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN O2 sensors</strong></p>
+<p>The same dialog as <strong>Sensors → CAN O2 sensors</strong>: turn on the CAN wideband, pick the bus, the controller type and the ID. The full description is in the <a href="../tunerstudio-sensors/#can-o2-sensors">Sensors Menu</a>, and module wiring is in <a href="../wbo-can-controller/">WBO CAN Controller</a>.</p>
+<h2 id="can-egt-sensors">CAN EGT Sensors<a class="headerlink" href="#can-egt-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN EGT sensors</strong></p>
+<p><strong>CAN EGT (AEM X series of RusEFI)</strong> reads EGT1 to EGT6 from an AEM X-series EGT kit or the EGT sensor of a rusEFI wideband controller. Enabled only when <strong>CAN read enabled</strong> is on.</p>
+<p>To send EGT to a dash through the broadcast, turn on <strong>Send EGT frame</strong> in <a href="#can-bus-settings">CAN Bus Settings</a>.</p>
+<h2 id="can-ms-io-box-settings">CAN MS IO-Box Settings<a class="headerlink" href="#can-ms-io-box-settings" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN MS IO-Box Settings</strong></p>
+<p>For an I/O expansion module using the MS IO-Box protocol (base ID <code>0x200</code>, <code>0x220</code> or <code>0x240</code>).</p>
+<ul>
+<li><strong>Base CAN identifier</strong>: <strong>Off</strong> or ID1–ID3.</li>
+<li><strong>VSS settings</strong>: which speed inputs of the module are used (VR, Hall, or all).</li>
+</ul>
+<p>ID1 (<code>0x200</code>) is the same as the default rusEFI broadcast base address. If the broadcast and the IO-Box are on the same bus, pick ID2 or ID3.</p>
+<p>To read frames from other CAN devices, including the Mazduino <a href="../can-io-extender/">CAN IO Extender</a>, use CAN Analog inputs, CAN Sensor inputs or CAN Switch inputs below.</p>
+<h2 id="can-analog-inputs">CAN Analog Inputs<a class="headerlink" href="#can-analog-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Analog inputs</strong></p>
+<p>Eight slots that turn a value from a CAN frame into a virtual analog input, <strong>CAN Analog 1–8</strong>. These inputs appear in the sensor input dropdowns (for example the oil pressure sensor input) and are calibrated like a normal sensor.</p>
+<p>A raw value of 0 reads as 0 V and 255 as 5 V (for 16-bit, 65535 = 5 V). Use the multiplier, divider and offset as needed.</p>
+<p>Description and example: <a href="../firmware/can-analog-input/">CAN Analog Input</a>.</p>
+<h2 id="can-sensor-inputs">CAN Sensor Inputs<a class="headerlink" href="#can-sensor-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Sensor inputs</strong></p>
+<p><img alt="CAN Sensor inputs" src="../../img/tunerstudio/canbus-sensor-inputs.jpg" /></p>
+<p>Eight slots that write a value from a CAN frame straight into an ECU sensor (MAP, TPS, CLT, IAT, RPM and others). Each slot takes the target <strong>Sensor</strong>, <strong>CAN ID</strong> (decimal or hex with <code>0x</code>), <strong>Byte</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>, 8-bit or 16-bit size, byte order, and <strong>Timeout</strong>.</p>
+<p><strong>Timeout</strong>: if no frame arrives within this time, the value reverts to its default.</p>
+<p>Description and example: <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>.</p>
+<h2 id="can-switch-inputs">CAN Switch Inputs<a class="headerlink" href="#can-switch-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Switch inputs</strong></p>
+<p>Eight slots that read one bit of a CAN frame as switch <strong>CAN Switch 1–8</strong>. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (<code>256</code>) or in hex with a <code>0x</code> prefix (<code>0x100</code>); without <code>0x</code> the number is read as decimal. Each slot takes the CAN ID, byte, bit, <strong>Timeout</strong> and <strong>Default value</strong>. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29.</p>
+<p><img alt="CAN Switch inputs" src="../../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
+<p>Description and example: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
+<h2 id="can-outputs">CAN Outputs<a class="headerlink" href="#can-outputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Outputs → CAN Output 1–8</strong></p>
+<p><img alt="CAN Output 1" src="../../img/tunerstudio/canbus-output.jpg" /></p>
+<p>Eight frames the ECU sends continuously, with the content of each byte set by you. Suited to a dash, logger or module that does not read the rusEFI broadcast.</p>
+<ul>
+<li><strong>Enable mode</strong>: <strong>Enabled</strong> to send. <strong>Enabled via Logic output</strong> does not work yet; the frame is not sent.</li>
+<li><strong>CAN ID</strong>, <strong>CAN Bus</strong>, <strong>Byte order</strong>, <strong>DLC</strong> (1–8 bytes), <strong>Data rate</strong> (1–200 Hz).</li>
+<li>Per byte: <strong>Type</strong> (Fixed or Variable, 8-bit or 16-bit), <strong>Variable</strong> (ECU channel), <strong>Fixed value</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>.</li>
+</ul>
+<p>Unused bytes are greyed out according to the DLC.</p>
+<div class="admonition warning">
+<p class="admonition-title">Firmware before Nightly 20 November 2026</p>
+<p>Older firmware could send a different channel from the one picked in <strong>Variable</strong>. Update to Nightly 20 November 2026 or newer. The picks in the tune do not need to change.</p>
+</div>
+<p>Full description, example and checklist: <a href="../firmware/can-output/">CAN Output</a>.</p>
+<h2 id="triggered-can-outputs">Triggered CAN Outputs<a class="headerlink" href="#triggered-can-outputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → Triggered CAN Outputs → Triggered CAN Output 1–8</strong></p>
+<p>Eight frames sent once each time a trigger input changes, for example a cabin button that switches an output on another CAN module. Settings: CAN ID, CAN Bus, byte order, DLC, byte contents, then the trigger input, pin mode and edge (rising, falling or both). The <strong>Send frame</strong> button sends the frame once for testing.</p>
+<p>Full description: <a href="../firmware/can-output/#triggered-can-output">Triggered CAN Output</a>.</p>
+<h2 id="can-not-working-check-this">CAN Not Working? Check This<a class="headerlink" href="#can-not-working-check-this" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Bitrate</strong> matches on every device on that bus.</li>
+<li><strong>CAN read enabled</strong> and <strong>CAN write enabled</strong> are on as needed, then burned.</li>
+<li><strong>The right bus</strong>: the wideband, broadcast and each CAN Output have their own bus choice. Make sure it matches the bus the device is on.</li>
+<li><strong>Termination</strong>: the bus needs a 120 Ω resistor at each end. Between CAN-H and CAN-L, with every device off, you should measure about 60 Ω, see <a href="../setting-ecu-racedash/#checking-can-termination-with-a-multimeter">Checking CAN termination with a multimeter</a>.</li>
+<li><strong>Wiring</strong>: CAN-H to CAN-H, CAN-L to CAN-L, twisted wires, and a shared ground.</li>
+<li><strong>ID clash</strong>: two devices must not send the same ID. The rusEFI broadcast uses several consecutive IDs starting at the base address (<code>0x200</code> by default). Avoid those IDs when setting up CAN Output or the IO-Box on the same bus.</li>
+<li><strong>Watch the traffic</strong>: set <strong>Verbose Can</strong> to <strong>Print all</strong> and open the rusEFI console to see incoming and outgoing frames. Set it back to <strong>Do not print</strong> when done.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-sensors/" class="btn btn-neutral float-left" title="Sensors Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-controller/" class="btn btn-neutral float-right" title="Controller Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-sensors/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-controller/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

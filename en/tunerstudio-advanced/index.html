@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-advanced/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Advanced Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Advanced Menu";
+        var mkdocs_page_input_path = "tunerstudio-advanced.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-advanced/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Advanced Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#launch-control">Launch Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#activation">Activation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rpm-limit-and-corrections">RPM Limit and Corrections</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#hard-cut-mode">Hard Cut Mode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#launch-not-active-check-this">Launch Not Active? Check This</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#anti-lag-als">Anti-Lag ALS</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#torque-control">Torque Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#shift-torque-reduction-flat-shift">Shift Torque Reduction (Flat Shift)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#torque-reduction-tables">Torque Reduction Tables</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nitrous-control">Nitrous Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vvl-control">VVL Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-offsets">Cylinder Offsets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#boost-control">Boost Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#boost-blend-tables">Boost Blend Tables</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#generic-pwm">Generic PWM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dc-motors-and-electronic-throttle">DC Motors and Electronic Throttle</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tps-and-pedal-sensors-for-etb">TPS and Pedal Sensors for ETB</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#dc-motor-actuators-function">DC Motor Actuator(s) Function</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#electronic-throttle-body">Electronic Throttle Body</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#electronic-wastegate">Electronic Wastegate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vvt">VVT</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-multi-switch">Analog Multi-Switch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lua">Lua</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#transmission-alpha">Transmission (alpha)</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Advanced Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-advanced/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:39:01 UTC">November 30, 2026</span></em></p>
+  <h1 id="advanced-menu">Advanced Menu<a class="headerlink" href="#advanced-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Advanced</strong> menu holds the extra features beyond basic fuel, ignition and idle: launch control, anti-lag, flat shift, nitrous, boost control, general purpose PWM outputs, electronic throttle, VVT, analog multi-switch, Lua and transmission. It is the <strong>Advanced</strong> button in the TunerStudio top menu bar.</p>
+<p>Almost every feature here is <strong>off by default</strong>. Dialog fields stay greyed out until the feature is turned on with its first field (for example <strong>Launch Control</strong> = enabled). Set up and test one feature at a time.</p>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power control</td>
+<td><a href="#launch-control">Launch Control</a>, <a href="#anti-lag-als">Anti-Lag ALS</a>, <a href="#torque-control">Torque Control</a>, <a href="#nitrous-control">Nitrous Control</a>, <a href="#vvl-control">VVL Control</a>, <a href="#cylinder-offsets">Cylinder offsets</a></td>
+</tr>
+<tr>
+<td>Boost</td>
+<td><a href="#boost-control">Boost Control</a>, <a href="#boost-control">Boost blend tables</a></td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td><a href="#generic-pwm">Generic PWM</a></td>
+</tr>
+<tr>
+<td>DC motors</td>
+<td><a href="#dc-motors-and-electronic-throttle">DC motor actuator(s) function</a>, <a href="#dc-motors-and-electronic-throttle">Electronic Throttle Body</a>, <a href="#dc-motors-and-electronic-throttle">ETB bias curve</a>, <a href="#dc-motors-and-electronic-throttle">ETB pedal target</a>, <a href="#dc-motors-and-electronic-throttle">Electronic Wastegate</a></td>
+</tr>
+<tr>
+<td>Cams</td>
+<td><a href="#vvt">VVT outputs and PID</a>, <a href="#vvt">VVT intake target</a>, <a href="#vvt">VVT exhaust target</a></td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td><a href="#analog-multi-switch">Analog multi-switch 1-4</a></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td><a href="#lua">Lua</a>, <a href="#lua">Lua Calibrations</a></td>
+</tr>
+<tr>
+<td>Transmission</td>
+<td><a href="#transmission-alpha">Transmission Settings</a> and the other pages marked (alpha)</td>
+</tr>
+</tbody>
+</table>
+<p>The Advanced menu differs between boards. The example below is from a Mazduino Mini 6CH, which has an H-bridge and so shows the DC motor and Electronic Throttle Body items. LITE and Compact do not have them.</p>
+<p><img alt="Advanced menu on a Mini 6CH" src="../../img/tunerstudio/advanced-menu-mini6ch.jpg" /></p>
+<hr />
+<h2 id="launch-control">Launch Control<a class="headerlink" href="#launch-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Launch Control</strong></p>
+<p><img alt="Launch Control" src="../../img/tunerstudio/advanced-launch-control.jpg" /></p>
+<p>Holds RPM while the car waits at the line, for consistent starts. The dialog also calls it <strong>Rolling antilag</strong>. In the screenshot the feature is still disabled, so every field is greyed out.</p>
+<h3 id="activation">Activation<a class="headerlink" href="#activation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Launch Control</strong>: enabled turns it on.</li>
+<li><strong>Activation Mode</strong>: <strong>Launch Button</strong> (a separate button), <strong>Clutch Down Switch</strong> (clutch pedal switch), <strong>Speed Based</strong>, <strong>Brake Pedal</strong> or <strong>Lua</strong>.</li>
+<li><strong>Launch Button</strong> / <strong>Clutch Down</strong> and their pin modes: the input pin for the chosen Activation Mode. The clutch pin comes preset on some boards. For a switch to ground pick <strong>INVERTED PULLUP</strong>, like the Clutch Down preset in the screenshot.</li>
+<li><strong>Speed Threshold</strong>: launch is off above this speed (when above 0).</li>
+</ul>
+<h3 id="rpm-limit-and-corrections">RPM Limit and Corrections<a class="headerlink" href="#rpm-limit-and-corrections" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Launch RPM</strong></td>
+<td>The RPM held during launch.</td>
+</tr>
+<tr>
+<td><strong>Launch Control Window</strong></td>
+<td>Distance below Launch RPM where corrections start. Example from the help: Launch RPM 4000 and a 500 window, corrections start at 3500 RPM.</td>
+</tr>
+<tr>
+<td><strong>TPS Threshold</strong></td>
+<td>Minimum throttle opening for launch to be active.</td>
+</tr>
+<tr>
+<td><strong>Use Absolute Timing at Launch</strong> / <strong>Absolute Timing at Launch</strong></td>
+<td>Timing is locked to an absolute value instead of being reduced. -10 means 10° ATDC.</td>
+</tr>
+<tr>
+<td><strong>Smooth Retard Mode</strong></td>
+<td>Timing moves gradually from the table to Absolute Timing across the window.</td>
+</tr>
+<tr>
+<td><strong>Launch Corrections End RPM</strong></td>
+<td>Distance below Launch RPM where corrections reach their final value. Example from the help: 4000 and 50, final value at 3950 RPM.</td>
+</tr>
+<tr>
+<td><strong>Fuel Added %</strong></td>
+<td>Extra fuel during launch.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hard-cut-mode">Hard Cut Mode<a class="headerlink" href="#hard-cut-mode" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ignition Cut</strong>: cuts spark to hold RPM. <strong>Initial Ignition Cut %</strong> at the start of the window, rising linearly to <strong>Final Ignition Cut % Before launch</strong> at the Corrections End RPM.</li>
+<li><strong>Fuel Cut</strong>: cuts injection.</li>
+</ul>
+<p>How the cuts work is described in <a href="../firmware/fuel-spark-cut/">Fuel &amp; Spark Cut</a>.</p>
+<h3 id="launch-not-active-check-this">Launch Not Active? Check This<a class="headerlink" href="#launch-not-active-check-this" title="Permanent link">&para;</a></h3>
+<p>The <strong>launch_control_state</strong> panel on the right of the dialog shows which condition is not met:</p>
+<ol>
+<li><strong>activateSwitchCondition</strong>: the activation input reads ON. <strong>isSwitchActivated</strong> / <strong>isClutchActivated</strong> / <strong>isBrakePedalActivated</strong> only show which Activation Mode is selected. For Launch Button, its pin state is in <strong>launchActivatePinState</strong>. If it is not ON, check the pin and pin mode.</li>
+<li><strong>isValidInputPin</strong>: the pin for the chosen Activation Mode is set.</li>
+<li><strong>speedCondition</strong>: speed is below Speed Threshold. Without a speed sensor, set it to 0.</li>
+<li><strong>tpsCondition</strong>: throttle is open above TPS Threshold.</li>
+<li><strong>rpmLaunchCondition</strong>: RPM is inside the window.</li>
+<li><strong>isLaunchCondition</strong>: every condition is met, launch is active.</li>
+</ol>
+<hr />
+<h2 id="anti-lag-als">Anti-Lag ALS<a class="headerlink" href="#anti-lag-als" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Anti-Lag ALS</strong></p>
+<p>Anti-lag for turbo engines: keeps the turbo spinning off throttle by adding air and fuel and retarding timing. The dialog says "Also known as Rotational Idle", but this is not the <a href="../tunerstudio-idle/#rotational-idle">Rotational Idle</a> in the Idle menu.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>ALS puts a lot of heat into the turbo, manifold and exhaust. Use it for racing only, with a short time limit.</p>
+</div>
+<ul>
+<li><strong>AntiLag</strong>: enabled turns it on.</li>
+<li><strong>Activation Mode</strong>: <strong>Switch Input</strong>, <strong>Always Active</strong> or <strong>Lua</strong>. Switch Input uses <strong>Switch Input</strong> and <strong>ALS Button mode</strong>.</li>
+<li><strong>ALS timeout</strong>: how long ALS may stay active (seconds, 10 max). The current firmware does not use this value yet, so ALS stays active while the activation input is ON and its conditions are met.</li>
+<li><strong>Max TPS</strong>, <strong>Min RPM</strong> / <strong>Max RPM</strong>, <strong>Min CLT</strong> / <strong>Max CLT</strong>: conditions for ALS to be allowed.</li>
+<li><strong>Idle Air Add</strong> / <strong>ETB Air Add</strong>: extra air through the idle valve or the electronic throttle.</li>
+<li><strong>Fuel adjustment</strong> and <strong>Ignition adjustment</strong>: RPM x TPS tables for fuel and timing during ALS.</li>
+</ul>
+<hr />
+<h2 id="torque-control">Torque Control<a class="headerlink" href="#torque-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Torque Control</strong></p>
+<h3 id="shift-torque-reduction-flat-shift">Shift Torque Reduction (Flat Shift)<a class="headerlink" href="#shift-torque-reduction-flat-shift" title="Permanent link">&para;</a></h3>
+<p>Cuts power briefly for a gear change without lifting.</p>
+<ul>
+<li><strong>Enable Shift Torque Reduction</strong>: turns it on.</li>
+<li><strong>Activation Mode</strong>: <strong>Torque Reduction Button</strong>, <strong>Launch Button</strong>, <strong>Clutch Down Switch</strong> or <strong>Clutch Up Switch</strong>, then set its pin.</li>
+<li><strong>Minimal Engine Temperature</strong>: the feature is off below this temperature.</li>
+<li><strong>Torque Reduction Arming RPM</strong>: the button is often shared with launch control. Below this RPM the button means launch, above it means flat shift.</li>
+<li><strong>Torque Reduction Arming APP</strong>: minimum pedal position for the reduction to run.</li>
+</ul>
+<h3 id="torque-reduction-tables">Torque Reduction Tables<a class="headerlink" href="#torque-reduction-tables" title="Permanent link">&para;</a></h3>
+<p><strong>Shift Torque Reduction Time table</strong>, <strong>Torque Reduction Ignition Retard Table</strong> and <strong>Torque Reduction Ignition Cut Table</strong>: how long power is reduced, the timing retard and the cut percentage. Y axis = current gear. Pick the <strong>X axis</strong> in the dialog first; the table appears only once it is set.</p>
+<hr />
+<h2 id="nitrous-control">Nitrous Control<a class="headerlink" href="#nitrous-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Nitrous Control</strong></p>
+<ul>
+<li><strong>Nitrous Control</strong>: turns it on.</li>
+<li><strong>Arming Method</strong>: <strong>Digital Switch Input</strong> (an arming button) or <strong>Lua Gauge</strong> (a value from a Lua script).</li>
+<li><strong>Nitrous Relay</strong> and its mode: the nitrous solenoid relay output.</li>
+<li>Conditions: <strong>Minimum Vehicle Speed</strong>, <strong>Minimum TPS</strong>, <strong>Minimum CLT</strong>, <strong>Maximum MAP</strong>, <strong>Maximum AFR</strong>, <strong>Activation RPM</strong>, <strong>Dectivation RPM</strong> and <strong>Dectivation RPM Window</strong> (spelled as in the dialog).</li>
+<li><strong>Fuel Adder</strong> (%) and <strong>Ignition Retard</strong>: extra fuel and timing retard while nitrous is active. The retard is taken off final timing after all corrections.</li>
+</ul>
+<h2 id="vvl-control">VVL Control<a class="headerlink" href="#vvl-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → VVL Control</strong></p>
+<p>For cams that switch profile through a relay or an on/off solenoid (VVL / switched cam). The fields are like Nitrous: <strong>VVL Relay</strong>, TPS, CLT, MAP and AFR conditions, <strong>Activation RPM</strong>, <strong>Deactivation RPM</strong> and window, plus <strong>Fuel Adder</strong> and <strong>Ignition Retard</strong> while the second profile is active.</p>
+<h2 id="cylinder-offsets">Cylinder Offsets<a class="headerlink" href="#cylinder-offsets" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Cylinder offsets</strong></p>
+<p>Angle offset per cylinder for <strong>odd fire</strong> engines (for example a V-twin or some V6/V10s). Positive = retard, negative = advance. Applies to both ignition and injection timing. A normal 4-cylinder: leave them all at 0.</p>
+<hr />
+<h2 id="boost-control">Boost Control<a class="headerlink" href="#boost-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Boost Control → Boost control options</strong></p>
+<p><img alt="Boost Control" src="../../img/tunerstudio/advanced-boost-control.jpg" /></p>
+<p>Drives a wastegate solenoid (or another actuator) with PWM. The screenshot values are only an example, and the feature is still disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Boost Control</strong></td>
+<td>enabled turns it on. The other Boost Control items appear after this.</td>
+</tr>
+<tr>
+<td><strong>Control Mode</strong></td>
+<td><strong>Open Loop</strong> (duty from a table) or <strong>Open + Closed Loop</strong> (duty table plus a PID towards a boost target).</td>
+</tr>
+<tr>
+<td><strong>Output</strong> / <strong>Output Mode</strong></td>
+<td>Boost solenoid pin and output mode.</td>
+</tr>
+<tr>
+<td><strong>Bench Test Boost Solenoid</strong></td>
+<td>Tests the solenoid without the engine running. Active once Output is set.</td>
+</tr>
+<tr>
+<td><strong>Frequency</strong></td>
+<td>PWM frequency to suit the solenoid.</td>
+</tr>
+<tr>
+<td><strong>Safe duty cycle</strong></td>
+<td>Duty used on a sensor error, or while the RPM/TPS/MAP conditions below are not met. Set the duty that gives the least boost.</td>
+</tr>
+<tr>
+<td><strong>No boost control below RPM / TPS / MAP</strong></td>
+<td>Below these limits Safe duty cycle is used, for example so the solenoid does not chatter at idle.</td>
+</tr>
+</tbody>
+</table>
+<p>Other items in the <strong>Boost Control</strong> group:</p>
+<ul>
+<li><strong>Boost control Open loop base duty cycle</strong>: duty table (RPM x a selectable Y axis). Start here, in closed loop mode too.</li>
+<li><strong>Boost control open loop gear adder</strong>: extra duty per gear.</li>
+<li><strong>Boost control target</strong> (closed loop only): boost target in kPa (RPM x TPS).</li>
+<li><strong>Boost control PID</strong> (closed loop only): <strong>Enable closed loop above</strong> (minimum MAP before the PID runs), P/I/D gains, adjustment limits.</li>
+<li><strong>CLT / IAT boost duty multiplier</strong> and <strong>CLT / IAT boost target adder</strong>: temperature corrections.</li>
+</ul>
+<h3 id="boost-blend-tables">Boost Blend Tables<a class="headerlink" href="#boost-blend-tables" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Boost blend tables</strong></p>
+<p>Two blend tables for the open loop duty (<strong>Open loop 1/2 bias</strong> and <strong>adder</strong>) and two for the closed loop target (<strong>Closed loop 1/2</strong>). They work like the other blend tables: pick the <strong>Blend parameter</strong>, fill the bias curve, then the adder table. Example from the dialog: +10 in the table with a 50% bias adds 5% duty. Map switching examples are in <a href="../tunerstudio-examples/#blend-table">Map Switching and Second Table</a>.</p>
+<hr />
+<h2 id="generic-pwm">Generic PWM<a class="headerlink" href="#generic-pwm" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Generic PWM → General Purpose PWM 1-4</strong></p>
+<p>Four general purpose PWM outputs whose duty comes from a 2D table with selectable X and Y axes (RPM, TPS, CLT, MAP and other channels).</p>
+<ul>
+<li><strong>Output</strong>: output pin. The table appears once the pin is set.</li>
+<li><strong>Frequency</strong>: PWM frequency. <strong>0 Hz = on/off mode</strong>: the output turns ON when the table value is above <strong>On above duty</strong> and OFF below <strong>Off below duty</strong> (hysteresis).</li>
+<li><strong>Duty if error</strong>: duty on a sensor error. Set a value that is safe for the connected device.</li>
+<li><strong>X Axis</strong>, <strong>Y Axis</strong>, <strong>Note</strong>: table axes and a name note.</li>
+</ul>
+<p>For outputs that only switch ON/OFF from logic conditions, see also <a href="../firmware/logic-outputs/">Logic Outputs</a>.</p>
+<hr />
+<h2 id="dc-motors-and-electronic-throttle">DC Motors and Electronic Throttle<a class="headerlink" href="#dc-motors-and-electronic-throttle" title="Permanent link">&para;</a></h2>
+<p>The DC motor and ETB items can only be used on boards with an H-bridge: <strong>Mazduino Core</strong> and <strong>Mazduino Mini 6CH</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Menus</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mazduino Core, Mini 6CH</td>
+<td><strong>DC motor actuator(s) function</strong>, ETB, EWG</td>
+<td>Has an H-bridge. ETB is <strong>off by default</strong>. The DC hardware menu is hidden because the pins are preset.</td>
+</tr>
+<tr>
+<td>Mazduino LITE, Compact</td>
+<td>Only the ETB curves, no ETB dialog</td>
+<td>No H-bridge. The throttle function is always cleared, also for a tune made on another board.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100</td>
+<td>ETB menus still shown</td>
+<td>The board has no H-bridge, so ETB is not supported.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100-512</td>
+<td>No ETB</td>
+<td>ETB is not built into this firmware.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tps-and-pedal-sensors-for-etb">TPS and Pedal Sensors for ETB<a class="headerlink" href="#tps-and-pedal-sensors-for-etb" title="Permanent link">&para;</a></h3>
+<p>An ETB needs four sensor inputs, all set in the Sensors menu:</p>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Dialog</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPS1</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>Primary sensor input</strong></td>
+</tr>
+<tr>
+<td><strong>TPS2</strong> (second sensor on the same throttle body)</td>
+<td>Sensors → TPS</td>
+<td><strong>Secondary sensor input</strong></td>
+</tr>
+<tr>
+<td><strong>PPS1</strong></td>
+<td>Sensors → Accelerator pedal</td>
+<td><strong>Accelerator position primary sensor</strong></td>
+</tr>
+<tr>
+<td><strong>PPS2</strong></td>
+<td>Sensors → Accelerator pedal</td>
+<td><strong>Accelerator position secondary sensor</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An electronic throttle body and an electronic pedal each have <strong>two sensors</strong>. The firmware compares the pair. If one is not set, or they differ by more than <strong>TPS/PPS Error Detection Threshold</strong>, the ETB will not move (error status <em>Redundancy</em>).</li>
+<li>Wire the two sensors to separate inputs. If their calibrations are almost identical, the firmware assumes one sensor is wired to both inputs and shows an error.</li>
+<li>Calibrate the pedal with the Grab buttons in <a href="../tunerstudio-sensors/#accelerator-pedal">Accelerator Pedal</a>. Calibrate the TPS with <strong>Auto Calibrate ETB 1</strong> in the ETB dialog, not the Grab buttons in the TPS dialog. See <a href="../tunerstudio-sensors/#tps">TPS</a>.</li>
+<li>Throttle bodies whose second sensor has a special scale use <strong>Ford/Toyota redundant TPS mode</strong> in the TPS dialog.</li>
+<li>A second throttle body (ETB 2) uses <strong>Throttle Body #2 Sensor(s)</strong> in the same dialog.</li>
+</ul>
+<h3 id="dc-motor-actuators-function">DC Motor Actuator(s) Function<a class="headerlink" href="#dc-motor-actuators-function" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → DC motor actuator(s) function</strong></p>
+<p><img alt="DC motor actuator(s) function" src="../../img/tunerstudio/advanced-dc-motor-function.jpg" /></p>
+<p><strong>H-Bridge #1 function</strong> and <strong>H-Bridge #2 function</strong>: <strong>None</strong>, <strong>Throttle 1</strong>, <strong>Throttle 2</strong>, <strong>Idle Valve</strong> or <strong>Wastegate</strong>.</p>
+<p>Since the 24 November 2026 firmware, Core and Mini 6CH ship with both functions = <strong>None</strong>, so cars with a cable throttle can use the TPS calibration buttons. To use an ETB, set <strong>H-Bridge #1 function</strong> = <strong>Throttle 1</strong> and burn. While a throttle function is set, the TPS grab buttons in TPS calibration are disabled.</p>
+<h3 id="electronic-throttle-body">Electronic Throttle Body<a class="headerlink" href="#electronic-throttle-body" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Electronic Throttle Body actuator</strong></p>
+<p><img alt="Electronic Throttle Body" src="../../img/tunerstudio/advanced-etb.jpg" /></p>
+<p>Setup order:</p>
+<ol>
+<li>Calibrate the TPS sensor (Sensors menu) and burn.</li>
+<li><strong>Bench Test ETB 1 (open 300ms)</strong>: watch that the throttle <strong>opens first, then closes</strong>. If it is the other way round, swap the ETB+ and ETB- wires.</li>
+<li><strong>Auto Calibrate ETB 1</strong>: needs ignition voltage.</li>
+<li><strong>Start ETB PID Autotune</strong>, let it run 10-15 seconds, then <strong>Stop ETB PID Autotune</strong>. The result is used for every ETB.</li>
+</ol>
+<p>Other settings:</p>
+<ul>
+<li><strong>Disable ETB if engine is stopped</strong>: turns the motor off with the engine stopped, reducing current draw and PWM noise.</li>
+<li><strong>PWM Frequency</strong>, <strong>Minimum ETB position</strong> (so the throttle does not slam into its mechanical stop), <strong>Maximum ETB position</strong>.</li>
+<li><strong>ETB idle maximum angle</strong>: the same as Electronic throttle idle range in <a href="../tunerstudio-idle/#idle-hardware">Idle hardware</a>.</li>
+<li><strong>Jam detection</strong>: the ETB is shut off when the position error lasts too long. The <strong>Temporarily disable jam detection</strong> button turns it off until the ECU is powered off, for testing only.</li>
+</ul>
+<p><strong>ETB bias curve (feed forward)</strong>: base duty against TPS. <strong>ETB pedal target</strong>: target throttle opening (RPM x pedal position). <strong>ETB #2 Trim</strong>: second throttle only.</p>
+<h3 id="electronic-wastegate">Electronic Wastegate<a class="headerlink" href="#electronic-wastegate" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Electronic Wastegate actuator</strong> and <strong>EWG bias curve</strong>: shown when one H-bridge = <strong>Wastegate</strong> and Boost Control is enabled. Calibrate the wastegate position sensor first (<strong>Auto Calibrate EWG</strong>), then set the PID. The dialog marks this PID as advanced users only.</p>
+<hr />
+<h2 id="vvt">VVT<a class="headerlink" href="#vvt" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → VVT outputs and PID</strong></p>
+<p><img alt="VVT" src="../../img/tunerstudio/advanced-vvt.jpg" /></p>
+<p>The dialog stays greyed out until a VVT cam decoder is set in <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>, as in the screenshot. The screenshot values are the sample project's defaults.</p>
+<p><strong>Configuration</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activation Delay</strong></td>
+<td>Delays VVT control after start (ms) so oil pressure builds first.</td>
+</tr>
+<tr>
+<td><strong>Do not control below RPM</strong> / <strong>CLT</strong></td>
+<td>VVT is not controlled below these limits.</td>
+</tr>
+<tr>
+<td><strong>VVT solenoid bank 1/2 intake/exhaust</strong></td>
+<td>VVT solenoid pins.</td>
+</tr>
+<tr>
+<td><strong>VVT solenoid intake / exhaust cams control direction</strong></td>
+<td><strong>advance</strong> if more duty raises the VVT angle, <strong>retard</strong> if it lowers it. Intake is usually advance, exhaust usually retard.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intake PID</strong>: <strong>offset</strong> (feed forward, base duty), <strong>P/I/D factor</strong>, <strong>Min</strong> / <strong>Max</strong> duty. The <strong>Bench bank 1</strong> / <strong>Bench bank 2</strong> buttons test the solenoid with the engine stopped.</p>
+<p><strong>VVT intake target</strong> / <strong>VVT exhaust target</strong>: cam angle target table (RPM x load), 16x16 on Compact, Core, LITE and Mini 6CH (8x8 on Mega100). <strong>VVT offset bank 1 intake</strong> in the target dialog = angle between the cam sensor and the VVT zero position. The exhaust target appears once the exhaust decoder and pin are set.</p>
+<div class="admonition warning">
+<p class="admonition-title">Older tunes</p>
+<p>The VVT target tables grew from 8x8 to 16x16. Older tunes are not compatible: after updating the firmware, fill the VVT tables in again.</p>
+</div>
+<hr />
+<h2 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Analog multi-switch → Analog multi-switch 1-4</strong></p>
+<p><img alt="Analog multi-switch" src="../../img/tunerstudio/advanced-analog-multi-switch.jpg" /></p>
+<p>Reads up to 16 rotary switch positions from one analog input. Pick the <strong>Analog input</strong>, then fill the Voltage → Position curve. In the screenshot the curve still has the default 0-15 spread evenly over 0-5 V.</p>
+<p>Setup, the default curve and how to use the switch position are explained in <a href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>.</p>
+<hr />
+<h2 id="lua">Lua<a class="headerlink" href="#lua" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Lua</strong> and <strong>Advanced → Lua Calibrations</strong></p>
+<p>Lua is available on every Mazduino board except Mega100-512. Scripts are edited in the rusEFI console (<code>rusefi_console.jar</code> in the firmware bundle), not in these dialogs. The dialogs only set up inputs, outputs and calibration values for the script:</p>
+<ul>
+<li><strong>Lua Analog Inputs</strong>, <strong>Lua Digital Inputs</strong>: inputs the script reads.</li>
+<li><strong>Lua Script PWM Outputs</strong>: outputs #0-#7 for the script. The script calls <code>startPwm</code>, then <code>setPwmDuty</code> / <code>setPwmFreq</code>.</li>
+<li><strong>Lua Buttons</strong>: command buttons sent to the script.</li>
+<li><strong>Lua Script Settings</strong>: named values the script reads.</li>
+<li><strong>Script Table #1-4</strong>, <strong>Script Curve #1-6</strong>: tables and curves filled in from TunerStudio and read by the script.</li>
+</ul>
+<p>An example script that adds fuel following the idle valve is on the <a href="../tunerstudio-setup/#mesin-alpha-n-tanpa-sensor-map">AC page</a>.</p>
+<hr />
+<h2 id="transmission-alpha">Transmission (alpha)<a class="headerlink" href="#transmission-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Transmission Settings (alpha)</strong> and the other pages marked (alpha)</p>
+<p><img alt="Transmission Settings" src="../../img/tunerstudio/advanced-transmission.jpg" /></p>
+<p>Automatic transmission or electric shift control. In Mazduino firmware this control really runs on every board that shows its pages (all but Mega100-512), but it stays idle until enabled. Its status is <strong>alpha</strong>: not widely tested, so test on the bench first.</p>
+<ul>
+<li><strong>TCU Enabled</strong>: turns it on.</li>
+<li><strong>Gear Controller</strong>: <strong>None</strong>, <strong>Button Shift</strong>, <strong>Automatic</strong> or <strong>Generic</strong>.</li>
+<li><strong>Transmission Controller</strong>: <strong>None</strong>, <strong>Simple Transmission</strong>, <strong>Generic 4-Speed</strong> or <strong>GM 4L6X</strong>.</li>
+<li><strong>Shift Solenoids</strong>: solenoid outputs 1-6 and the 3-2 solenoid.</li>
+<li><strong>Other Solenoids</strong>: TCC on/off, TCC PWM and pressure control solenoid.</li>
+<li><strong>Assumed Shift Time</strong>: expected gear change duration.</li>
+</ul>
+<p>Other pages:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gear Selection Settings</strong></td>
+<td>Upshift/downshift button pins and range selector inputs</td>
+</tr>
+<tr>
+<td><strong>Input Speed Sensor</strong></td>
+<td>Pin and tooth count of the input speed sensor</td>
+</tr>
+<tr>
+<td><strong>Automatic Shift Points</strong></td>
+<td>Shift speeds against TPS</td>
+</tr>
+<tr>
+<td><strong>Shift Solenoids</strong></td>
+<td>Which solenoids are on in each gear</td>
+</tr>
+<tr>
+<td><strong>TCC Lock/Unlock Speed</strong></td>
+<td>Torque converter lock and unlock speeds</td>
+</tr>
+<tr>
+<td><strong>Line Pressure Per Gear</strong> / <strong>Per Shift</strong></td>
+<td>Line pressure</td>
+</tr>
+<tr>
+<td><strong>3-2 Shift Solenoid Percent by Speed</strong></td>
+<td>3-2 solenoid duty</td>
+</tr>
+<tr>
+<td><strong>Range Selector Input Matrix</strong></td>
+<td>Pin combinations for P/R/N/D/M. 0 = pin must be low, 1 = high, 2 = ignored</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-idle/" class="btn btn-neutral float-left" title="Idle Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-sensors/" class="btn btn-neutral float-right" title="Sensors Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-idle/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-sensors/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

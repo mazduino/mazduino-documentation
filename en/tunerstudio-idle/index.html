@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-idle/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Idle Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Idle Menu";
+        var mkdocs_page_input_path = "tunerstudio-idle.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-idle/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Idle Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-settings">Idle Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#idle-detection-thresholds">Idle Detection Thresholds</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#open-loop-idle">Open Loop Idle</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#closed-loop-idle">Closed Loop Idle</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#extra-idle-features">Extra Idle Features</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-hardware">Idle Hardware</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#solenoid">Solenoid</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#stepper-core-and-mini-6ch">Stepper (Core and Mini 6CH)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-target-rpm">Idle Target RPM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-position">Idle Position</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-after-start-taper">Idle After Start Taper</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#closed-loop-ignition-idle-timing">Closed-loop Ignition Idle Timing</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iac-pid-multiplier">IAC PID Multiplier</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coasting-idle-position">Coasting Idle Position</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-ve">Idle VE</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idle-ignition-advance">Idle Ignition Advance</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rotational-idle">Rotational Idle</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#unstable-idle-check-this">Unstable Idle? Check This</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Idle Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-idle/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:28:00 UTC">November 30, 2026</span></em></p>
+  <h1 id="idle-menu">Idle Menu<a class="headerlink" href="#idle-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Idle</strong> menu controls engine speed with the throttle released: the idle valve hardware, target RPM, open loop valve position, closed loop control, idle timing and the idle-only tables. It is the <strong>Idle</strong> button in the TunerStudio top menu bar.</p>
+<p>Suggested order: <strong>Idle hardware</strong> first, then <strong>Idle settings</strong> in <strong>Open Loop</strong> mode, fill <strong>Idle Target RPM</strong> and <strong>Idle Position</strong> until idle RPM gets close to the target without PID help, and only then turn closed loop on.</p>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#idle-settings"><strong>Idle settings</strong></a></td>
+<td>Idle mode, idle detection limits, A/C and fan adders, PID, extra features</td>
+</tr>
+<tr>
+<td><a href="#idle-hardware"><strong>Idle hardware</strong></a></td>
+<td>Idle valve: solenoid, stepper or ETB</td>
+</tr>
+<tr>
+<td><a href="#idle-target-rpm"><strong>Idle Target RPM from CLT</strong></a></td>
+<td>Idle target RPM against coolant temperature</td>
+</tr>
+<tr>
+<td><a href="#idle-position"><strong>Idle Position from CLT vs Idle Target RPM</strong></a></td>
+<td>Open loop valve position</td>
+</tr>
+<tr>
+<td><a href="#idle-after-start-taper"><strong>Idle After Start (Crank-to-Run) Taper vs CLT</strong></a></td>
+<td>Valve transition from cranking to idle</td>
+</tr>
+<tr>
+<td><a href="#closed-loop-ignition-idle-timing"><strong>Closed-loop Ignition idle timing</strong></a></td>
+<td>Timing PID that holds idle RPM</td>
+</tr>
+<tr>
+<td><a href="#iac-pid-multiplier"><strong>IAC PID multiplier</strong></a></td>
+<td>PID multiplier (shown when enabled)</td>
+</tr>
+<tr>
+<td><a href="#coasting-idle-position"><strong>Coasting Idle position</strong></a></td>
+<td>Valve position while coasting (shown when enabled)</td>
+</tr>
+<tr>
+<td><a href="#idle-ve"><strong>Idle VE</strong></a></td>
+<td>Idle-only VE table (shown when enabled)</td>
+</tr>
+<tr>
+<td><a href="#idle-ignition-advance"><strong>Idle Ignition advance</strong></a></td>
+<td>Idle-only timing (shown when enabled)</td>
+</tr>
+<tr>
+<td><a href="#rotational-idle"><strong>Rotational Idle</strong></a></td>
+<td>"Lumpy" idle with rotating cuts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="idle-settings">Idle Settings<a class="headerlink" href="#idle-settings" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle settings</strong></p>
+<p><img alt="Idle settings" src="../../img/tunerstudio/idle-settings.jpg" /></p>
+<p>The values in the screenshot come from a sample project and are not a recommendation.</p>
+<p><strong>Idle control mode</strong>:</p>
+<ul>
+<li><strong>Open Loop</strong>: the valve position comes only from the tables (CLT position plus adders). The Closed Loop Idle section is greyed out, as in the screenshot.</li>
+<li><strong>Open Loop + Closed Loop</strong>: the open loop table as a base, plus a PID correction towards the target RPM.</li>
+</ul>
+<p>Red box in the dialog: <strong>Solenoid idle control is disabled at zero RPM</strong>. The idle solenoid does not work with the engine stopped, so test it with bench test, not just with the ignition key on.</p>
+<h3 id="idle-detection-thresholds">Idle Detection Thresholds<a class="headerlink" href="#idle-detection-thresholds" title="Permanent link">&para;</a></h3>
+<p>Decide when the ECU treats the engine as idling. These limits apply to both open loop and closed loop.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPS threshold</strong></td>
+<td>Below this throttle opening the engine counts as idling. With an electronic throttle the pedal position is read instead; set 1-2%.</td>
+</tr>
+<tr>
+<td><strong>RPM upper limit</strong></td>
+<td>Margin above the idle target. Example from the help: target 800 and a value of 200, so anything below 1000 RPM counts as idle. Above it counts as coasting.</td>
+</tr>
+<tr>
+<td><strong>RPM deadzone</strong></td>
+<td>When RPM is this close to target, the closed loop correction stops to avoid oscillation.</td>
+</tr>
+<tr>
+<td><strong>Max vehicle speed</strong></td>
+<td>Closed loop idle is off above this speed. 0 = allowed at any speed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="open-loop-idle">Open Loop Idle<a class="headerlink" href="#open-loop-idle" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A/C adder</strong></td>
+<td>Extra valve position (%) while the A/C is on.</td>
+</tr>
+<tr>
+<td><strong>A/C RPM target</strong></td>
+<td>Idle target while the A/C is on. It is an absolute target, not an adder. Set it above the normal hot idle target.</td>
+</tr>
+<tr>
+<td><strong>Fan #1 adder</strong> / <strong>Fan #2 adder</strong></td>
+<td>Extra valve position (%) while a radiator fan runs. Fill them in if RPM drops when the fan kicks in.</td>
+</tr>
+</tbody>
+</table>
+<p>For an Alpha-N engine whose RPM drops when the A/C comes on, see <a href="../tunerstudio-setup/#mesin-alpha-n-tanpa-sensor-map">Alpha-N engines on the AC page</a>.</p>
+<h3 id="closed-loop-idle">Closed Loop Idle<a class="headerlink" href="#closed-loop-idle" title="Permanent link">&para;</a></h3>
+<p>Only active in <strong>Open Loop + Closed Loop</strong> mode.</p>
+<ul>
+<li><strong>P-factor</strong>, <strong>I-factor</strong>, <strong>D-factor</strong>: PID gains. Raise them a little at a time. RPM that keeps rising and falling (hunting) = gain too high.</li>
+<li><strong>Min</strong> / <strong>Max</strong>: PID correction limits in %.</li>
+<li><strong>iTerm Min</strong> / <strong>iTerm Max</strong>: limits for the integral part, so it does not wind up too far.</li>
+<li><strong>PID Extra for low RPM</strong>: makes the PID react harder when RPM is below target, which helps prevent stalling.</li>
+<li><strong>Use IAC PID Multiplier Table</strong>: <strong>yes</strong> to use the IAC PID multiplier table.</li>
+</ul>
+<h3 id="extra-idle-features">Extra Idle Features<a class="headerlink" href="#extra-idle-features" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Separate idle ignition table</strong></td>
+<td>Uses <a href="#idle-ignition-advance">Idle Ignition advance</a> at idle.</td>
+</tr>
+<tr>
+<td><strong>Use idle ignition table while coasting</strong></td>
+<td>The idle timing table is used while coasting too. Shown once the option above is enabled.</td>
+</tr>
+<tr>
+<td><strong>Separate idle VE table</strong></td>
+<td>Uses <a href="#idle-ve">Idle VE</a> at idle.</td>
+</tr>
+<tr>
+<td><strong>Override Idle VE table load axis</strong></td>
+<td>Load axis of the Idle VE table: None, MAP or TPS.</td>
+</tr>
+<tr>
+<td><strong>Ramp target on return to idle</strong> / <strong>Ramp target duration</strong></td>
+<td>The idle target ramps down when returning from coasting, so RPM does not dip below target. Closed loop mode only.</td>
+</tr>
+<tr>
+<td><strong>Separate idle tables for cranking taper</strong></td>
+<td>The idle timing and VE tables are also used during the after-start taper.</td>
+</tr>
+<tr>
+<td><strong>Separate coasting idle table</strong></td>
+<td>Uses <a href="#coasting-idle-position">Coasting Idle position</a> while coasting.</td>
+</tr>
+<tr>
+<td><strong>Dashpot coasting-to-idle Initial idle Adder</strong></td>
+<td>Extra valve position when coasting into idle, so RPM does not drop.</td>
+</tr>
+<tr>
+<td><strong>Dashpot coasting-to-idle Hold time</strong> / <strong>Decay time</strong></td>
+<td>How long the adder is held, then how long it takes to remove it.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="idle-hardware">Idle Hardware<a class="headerlink" href="#idle-hardware" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle hardware</strong></p>
+<p><img alt="Idle hardware" src="../../img/tunerstudio/idle-hardware.jpg" /></p>
+<p>Red box: <strong>ECU reboot needed to apply these settings</strong>. After burning, power the ECU off and on.</p>
+<ul>
+<li><strong>Use Stepper</strong>: only on Mazduino Core and Mini 6CH. <strong>yes</strong> for a stepper idle valve, <strong>no</strong> for a solenoid. LITE and Compact only support a solenoid, so the field is not shown (as in this LITE screenshot).</li>
+<li><strong>Electronic throttle idle range</strong>: only applies when idle runs on the electronic throttle (ETB). The largest throttle opening (%) used for idle at 100% idle position.</li>
+</ul>
+<h3 id="solenoid">Solenoid<a class="headerlink" href="#solenoid" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Idle Solenoid Primary output</strong></td>
+<td>Solenoid output. Preset per board.</td>
+</tr>
+<tr>
+<td><strong>Double Solenoid Mode</strong></td>
+<td>For two-coil valves (Subaru/BMW style): the first solenoid opens the valve further, the second closes it beyond its rest position. A normal two-wire idle valve: <strong>no</strong>.</td>
+</tr>
+<tr>
+<td><strong>Idle Solenoid Secondary output</strong></td>
+<td>Second solenoid output, only used in Double Solenoid Mode.</td>
+</tr>
+<tr>
+<td><strong>Idle Solenoid output(s) Mode</strong></td>
+<td>Leave at <strong>default</strong>.</td>
+</tr>
+<tr>
+<td><strong>Idle Solenoid Frequency</strong></td>
+<td>Valve PWM frequency (Hz). Follow the valve's specification. A valve that buzzes loudly or does not move smoothly can be tried at another frequency.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stepper-core-and-mini-6ch">Stepper (Core and Mini 6CH)<a class="headerlink" href="#stepper-core-and-mini-6ch" title="Permanent link">&para;</a></h3>
+<p>Shown once <strong>Use Stepper</strong> = yes.</p>
+<ul>
+<li><strong>Drive stepper with dual H bridges</strong> / <strong>Drive stepper with PushPull outputs</strong>: pick how the board drives the stepper. See your board's page.</li>
+<li><strong>Stepper reaction time</strong>, <strong>Stepper total steps</strong>: from the stepper's specification.</li>
+<li><strong>Stepper parking extra steps</strong> and <strong>Force parking every restart</strong>: the stepper is driven to zero at power-up so its position is known.</li>
+<li><strong>Micro-Stepping</strong>: H-bridge mode only.</li>
+</ul>
+<hr />
+<h2 id="idle-target-rpm">Idle Target RPM<a class="headerlink" href="#idle-target-rpm" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle Target RPM from CLT</strong></p>
+<p><img alt="Idle Target RPM" src="../../img/tunerstudio/idle-target-rpm.jpg" /></p>
+<p>Idle target RPM against coolant temperature, 16 points. Used by closed loop idle and as an axis of the Idle Position table.</p>
+<ul>
+<li>A cold engine needs a higher target so it does not stall and warms up quickly.</li>
+<li>Bring it down to normal idle once the engine reaches operating temperature.</li>
+<li>Many tunes raise the target a little when very hot to help coolant circulation, as in the screenshot (110-120 °C). The screenshot values are only an example.</li>
+</ul>
+<h2 id="idle-position">Idle Position<a class="headerlink" href="#idle-position" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle Position from CLT vs Idle Target RPM</strong></p>
+<p>Open loop valve position table (%) against CLT, with two target RPM rows. It is the base valve position in both Open Loop and Open Loop + Closed Loop mode.</p>
+<p>How to fill it: in <strong>Open Loop</strong> mode, change the value at the current temperature until idle RPM gets close to the target with A/C and fans off. Repeat at several temperatures while the engine warms up. The better this table, the less work the PID has to do.</p>
+<h2 id="idle-after-start-taper">Idle After Start Taper<a class="headerlink" href="#idle-after-start-taper" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle After Start (Crank-to-Run) Taper vs CLT</strong></p>
+<p>How long (in engine cycles) the idle valve takes to move from its cranking position to its normal idle position, against CLT. A larger value holds idle higher for a few seconds after starting, which helps cold starts. The dialog help suggests about 100 once the tune is good.</p>
+<hr />
+<h2 id="closed-loop-ignition-idle-timing">Closed-loop Ignition Idle Timing<a class="headerlink" href="#closed-loop-ignition-idle-timing" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Closed-loop Ignition idle timing</strong></p>
+<p>Timing reacts much faster than the idle valve, so a timing PID is good at holding RPM against a sudden load (A/C engaging, steering, a fan starting).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable closed loop idle ignition timing</strong></td>
+<td>Turns it on. The other fields are greyed out while it is no.</td>
+</tr>
+<tr>
+<td><strong>Proportional gain</strong></td>
+<td>Degrees per RPM away from target. Starting point from the dialog: 0.1 = 10° per 100 RPM.</td>
+</tr>
+<tr>
+<td><strong>Integral gain</strong>, <strong>Derivative gain</strong></td>
+<td>Start at 0 or small.</td>
+</tr>
+<tr>
+<td><strong>Min adjustment (retard)</strong> / <strong>Max adjustment (advance)</strong></td>
+<td>Correction limits, for example -10 / +10.</td>
+</tr>
+<tr>
+<td><strong>Soft entry time</strong></td>
+<td>Eases into closed loop when idle begins, useful with aggressive gains.</td>
+</tr>
+</tbody>
+</table>
+<p>Also enable <strong>Separate idle ignition table</strong> and set <a href="#idle-ignition-advance">Idle Ignition advance</a> a little retarded, for example 10-14°, so the PID has room to advance timing.</p>
+<h2 id="iac-pid-multiplier">IAC PID Multiplier<a class="headerlink" href="#iac-pid-multiplier" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → IAC PID multiplier</strong></p>
+<p>An 8x8 table (RPM x load) that multiplies the idle valve PID, to compensate for a valve whose response is not linear. Shown only in <strong>Open Loop + Closed Loop</strong> mode with <strong>Use IAC PID Multiplier Table</strong> = yes.</p>
+<h2 id="coasting-idle-position">Coasting Idle Position<a class="headerlink" href="#coasting-idle-position" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Coasting Idle position</strong></p>
+<p>Valve position curve (%) against RPM while coasting (throttle released, RPM above the idle limit). Shown when <strong>Separate coasting idle table</strong> is enabled. Used to reduce engine braking, or to help an engine that struggles to return to idle without dipping.</p>
+<hr />
+<h2 id="idle-ve">Idle VE<a class="headerlink" href="#idle-ve" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle VE</strong></p>
+<p>A 4x4 VE table for idle only (RPM x load). Shown when <strong>Separate idle VE table</strong> is enabled. Makes it easier to tune the idle mixture without touching the main VE table around idle.</p>
+<h2 id="idle-ignition-advance">Idle Ignition Advance<a class="headerlink" href="#idle-ignition-advance" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Idle Ignition advance</strong></p>
+<p>Idle timing curve against RPM, 8 points. Shown when <strong>Separate idle ignition table</strong> is enabled. While it is in use, the indicator in <a href="../tunerstudio-ignition/#ignition-advance">Ignition advance</a> shows <strong>Using idle ignition table</strong>.</p>
+<p>A common pattern: more advance a little below the target RPM (more power, no stall) and less advance above the target (less power, RPM comes back down). That way timing helps stabilise idle.</p>
+<p>This idle table is still used in the idle area while the Second Ignition Table is active.</p>
+<hr />
+<h2 id="rotational-idle">Rotational Idle<a class="headerlink" href="#rotational-idle" title="Permanent link">&para;</a></h2>
+<p><strong>Idle → Rotational Idle</strong></p>
+<p><img alt="Rotational Idle" src="../../img/tunerstudio/idle-rotational.jpg" /></p>
+<p>Cuts spark, fuel or both on rotating cylinders for a "lumpy" idle sound. Experimental. This menu moved from Advanced to Idle in Mazduino firmware.</p>
+<p>Every setting (cut mode, triggers, CLT/TPS/RPM limits, accumulators, presets, live data) is explained on the <a href="../firmware/rotational-idle/">Rotational Idle</a> page. The screenshot values are only an example.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <strong>Advanced → Anti-Lag ALS</strong> dialog also says "Also known as Rotational Idle". That is a different feature, turbo anti-lag. Rotational idle for the idle sound is in this menu.</p>
+</div>
+<hr />
+<h2 id="unstable-idle-check-this">Unstable Idle? Check This<a class="headerlink" href="#unstable-idle-check-this" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Open Loop first</strong>: if RPM cannot get close to target with Idle Position alone, the problem is not the PID. Check for vacuum leaks, the idle valve and the mixture.</li>
+<li><strong>The valve moves</strong>: test the idle valve output with bench test. The solenoid does not work at zero RPM.</li>
+<li><strong>Idle is detected</strong>: TPS with the throttle released is below <strong>TPS threshold</strong>, and RPM is below target + <strong>RPM upper limit</strong>. Otherwise the ECU treats it as coasting.</li>
+<li><strong>Hunting (RPM rising and falling)</strong>: lower the PID gains, raise <strong>RPM deadzone</strong> a little, or use the timing PID with smaller gains.</li>
+<li><strong>RPM drops with A/C or fans</strong>: fill <strong>A/C adder</strong> and <strong>Fan #1/#2 adder</strong>, and turn on closed-loop ignition idle timing.</li>
+<li><strong>RPM drops when returning from coasting</strong>: set the <strong>Dashpot</strong> adder and hold time, or enable <strong>Ramp target on return to idle</strong>.</li>
+<li><strong>After changing Idle hardware</strong>: the ECU has been rebooted.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-cranking/" class="btn btn-neutral float-left" title="Cranking Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-advanced/" class="btn btn-neutral float-right" title="Advanced Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-cranking/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-advanced/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

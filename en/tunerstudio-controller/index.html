@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-controller/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Controller Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Controller Menu";
+        var mkdocs_page_input_path = "tunerstudio-controller.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-controller/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Controller Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ecu-stimulator">ECU Stimulator</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bench-test">Bench Test</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#injector-test">Injector Test</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#base-tunes">Base Tunes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#spi-buses-and-spi-devices">SPI Buses and SPI Devices</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rusefi-console">rusEFI Console</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sd-card-logger">SD Card Logger</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sd-conditional-logging">SD Conditional Logging</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#connection">Connection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#outputs-diagnostic">Outputs Diagnostic</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#full-pinout">Full Pinout</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#traction-control">Traction Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#k-line">K-Line</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tune-lock">Tune Lock</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#other-special-features">Other Special Features</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#view-menu">View Menu</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Controller Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-controller/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:08:15 UTC">November 30, 2026</span></em></p>
+  <h1 id="controller-menu">Controller Menu<a class="headerlink" href="#controller-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Controller</strong> menu holds tools for testing and maintaining the ECU rather than tuning the engine: output bench tests, trigger simulation, the SD card logger, serial and Bluetooth connection, a list of every pin, and a few special features (traction control, tune lock, rotary and others).</p>
+<p>The menu is the <strong>Controller</strong> button at the top of the TunerStudio window. The <strong>View</strong> menu is covered at the end of this page.</p>
+<div class="admonition note">
+<p class="admonition-title">Values in the screenshots</p>
+<p>The screenshots on this page come from a sample Mazduino LITE project. The numbers are that project's values, not recommendations.</p>
+</div>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#ecu-stimulator">ECU Stimulator</a></li>
+<li><a href="#bench-test">Bench Test</a></li>
+<li><a href="#injector-test">Injector Test</a></li>
+<li><a href="#base-tunes">Base Tunes</a></li>
+<li><a href="#spi-buses-and-spi-devices">SPI Buses and SPI Devices</a></li>
+<li><a href="#rusefi-console">rusEFI Console</a></li>
+<li><a href="#sd-card-logger">SD Card Logger</a></li>
+<li><a href="#connection">Connection</a></li>
+<li><a href="#outputs-diagnostic">Outputs Diagnostic</a></li>
+<li><a href="#full-pinout">Full Pinout</a></li>
+<li><a href="#traction-control">Traction Control</a></li>
+<li><a href="#k-line">K-Line</a></li>
+<li><a href="#tune-lock">Tune Lock</a></li>
+<li><a href="#other-special-features">Other Special Features</a></li>
+<li><a href="#view-menu">View Menu</a></li>
+</ul>
+<hr />
+<h2 id="ecu-stimulator">ECU Stimulator<a class="headerlink" href="#ecu-stimulator" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → ECU stimulator</strong></p>
+<p>Generates a fake trigger signal, for testing the ECU on the bench without an engine.</p>
+<ul>
+<li><strong>Trigger Simulator</strong>: the simulated RPM.</li>
+<li><strong>Enable internal trigger simulation</strong>: the ECU processes a trigger generated inside the firmware, as if the engine were turning at the RPM above.</li>
+<li><strong>Enable external trigger simulation</strong>: the trigger signal is output on the <strong>trigger stimulator output #1/#2</strong> and <strong>camSimulatorPin</strong> pins, for example to test another ECU or to wire back into the trigger inputs.</li>
+<li><strong>Disable trigger simulation</strong>: stops the simulation.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Outputs run too</p>
+<p>During simulation the ECU believes the engine is running: injectors, coils and the fuel pump can switch on. Unplug the injectors and coils, or make sure the fuel pump is not connected, before using simulation in a car.</p>
+</div>
+<p>For more realistic crank and cam signals on the bench, use a separate trigger simulator.</p>
+<h2 id="bench-test">Bench Test<a class="headerlink" href="#bench-test" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Bench test</strong></p>
+<p><img alt="Bench Test &amp; Commands" src="../../img/tunerstudio/controller-bench-test.jpg" /></p>
+<p>Tests outputs one at a time with the engine off: coils, injectors, transmission solenoids, Lua outputs, the A/C relay and the idle valve.</p>
+<ul>
+<li><strong>Count</strong>: number of pulses.</li>
+<li><strong>On Time</strong>: how long the output is on per pulse (ms).</li>
+<li><strong>Off Time</strong>: gap between pulses (ms).</li>
+</ul>
+<p>Buttons per group:</p>
+<ul>
+<li><strong>Spark #1–#n</strong>: pulses to a coil. Listen or look for the spark with the plug outside the engine and grounded.</li>
+<li><strong>Injector #1–#n</strong>: pulses to an injector. Listen for the injector click.</li>
+<li><strong>TCU Solenoid Test</strong>: automatic transmission solenoids.</li>
+<li><strong>Lua Out Test</strong>: outputs driven by a Lua script.</li>
+<li><strong>Misc</strong>: <strong>A/C Relay</strong>, <strong>Idle Air Valve</strong>, <strong>Idle Second Air Valve</strong>, <strong>Stop Engine</strong>, <strong>Write Config</strong>, <strong>Reboot ECU</strong>, <strong>Reset to DFU</strong>, <strong>Reset to OpenBLT</strong>, <strong>No flash Burn mode</strong>.</li>
+<li><strong>Abort test</strong>: stops the running test.</li>
+</ul>
+<p>The number of Spark and Injector buttons follows the cylinder count in the tune.</p>
+<p>Use the bench test to check wiring before the first start: press <strong>Injector #1</strong> and make sure the injector that clicks is really cylinder 1's, and do the same for the coils. If the order is mixed up, fix the wiring or the output settings in the Setup menu.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reset firmware settings</p>
+<p>The <strong>Reset firmware settings</strong> button returns the whole tune to the firmware defaults. Save the tune (File → Save) before pressing it.</p>
+</div>
+<p><strong>Reset to DFU</strong> puts the ECU into DFU mode for a firmware update over USB, see <a href="../downloads/#dfu-via-usb-update-firmware">DFU via USB</a>.</p>
+<h2 id="injector-test">Injector Test<a class="headerlink" href="#injector-test" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Injector test</strong></p>
+<p>A compact dialog with <strong>Iterations</strong>, <strong>On Time</strong> and <strong>Off Time</strong>, which are the same values as <strong>Count</strong>, <strong>On Time</strong> and <strong>Off Time</strong> in the Bench test, plus a battery voltage gauge and a pulse counter. The pulses are started from the <strong>Injector #n</strong> buttons in the Bench test.</p>
+<p>To compare injector flow, use the same pulse count for each injector and measure the fuel that comes out. Battery voltage affects flow, so keep the voltage steady during the test.</p>
+<h2 id="base-tunes">Base Tunes<a class="headerlink" href="#base-tunes" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Base Tunes</strong></p>
+<p>Buttons that fill the tune with a preset. After pressing a button, reconnect TunerStudio to the ECU so the new values are read.</p>
+<p>On the Mazduino Mega100 and Mega100-512, this dialog holds the <strong>Speeduino pins</strong> buttons that set the pins for the Speeduino board in use, see <a href="../mazduino-mega100/#speeduino-board-pin-presets">Speeduino board pin presets</a>. Other boards have no preset buttons here.</p>
+<h2 id="spi-buses-and-spi-devices">SPI Buses and SPI Devices<a class="headerlink" href="#spi-buses-and-spi-devices" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → SPI Buses</strong> and <strong>SPI Devices</strong></p>
+<p>SPI bus pins and SPI devices (such as an accelerometer). The SPI pins come preset for the board, including the SD card SPI. Do not change them. Changes apply only after an ECU restart.</p>
+<h2 id="rusefi-console">rusEFI Console<a class="headerlink" href="#rusefi-console" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → rusEFI console</strong></p>
+<p>Holds only <strong>Engine Sniffer Threshold</strong>: the engine sniffer (the trigger and output signal view in the rusEFI console) turns off above this RPM. The <a href="../firmware/bigfuel/">BIGFUEL</a> variants have no engine sniffer.</p>
+<h2 id="sd-card-logger">SD Card Logger<a class="headerlink" href="#sd-card-logger" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → SD Card Logger</strong></p>
+<p><img alt="SD Card" src="../../img/tunerstudio/controller-sd-card.jpg" /></p>
+<p>The ECU can write a datalog to a microSD card without a laptop. Not every board has an SD slot, and the Mega100-512 has no SD card logging.</p>
+<p><strong>SD Card Interface:</strong></p>
+<ul>
+<li><strong>SD Card Logging</strong>: enable.</li>
+<li><strong>CS Pin</strong> and <strong>SPI</strong>: preset for the board. Do not change them.</li>
+</ul>
+<p>Indicators below: <strong>SD card present</strong>, <strong>SD WR</strong>/<strong>SD RD</strong> activity.</p>
+<p><strong>SD Card Logging:</strong></p>
+<ul>
+<li>The ECU starts logging when it powers up <strong>without</strong> USB, and USB stays disconnected for 15 seconds.</li>
+<li>When the ECU is powered from USB, the SD card shows up on the computer as a drive, and the ECU does not log.</li>
+<li><strong>Always start in Logging mode</strong>: log even when USB is connected.</li>
+<li><strong>SD logger mode</strong>: <strong>Full MLG</strong> (sensor and engine function log, like a TunerStudio datalog) or <strong>Trigger</strong> (high speed trigger log, uses a lot of space).</li>
+<li><strong>MLG logger rate</strong>: log lines per second (Hz).</li>
+<li><strong>Trigger logger foramt</strong>: file format for Trigger mode.</li>
+</ul>
+<h3 id="sd-conditional-logging">SD Conditional Logging<a class="headerlink" href="#sd-conditional-logging" title="Permanent link">&para;</a></h3>
+<p>Without conditions, the ECU logs the whole time the engine runs, including hours of idling and cruising. <strong>Conditional logging</strong> makes the ECU log only while conditions are met, for example during a dyno pull or a launch.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conditional logging</strong></td>
+<td><strong>enabled</strong> to use the conditions. <strong>disabled</strong> = log all the time as before.</td>
+</tr>
+<tr>
+<td><strong>Start RPM</strong></td>
+<td>Logging starts at or above this RPM.</td>
+</tr>
+<tr>
+<td><strong>Stop RPM</strong></td>
+<td>Lower limit, must be below Start RPM.</td>
+</tr>
+<tr>
+<td><strong>Stop delay</strong></td>
+<td>Logging stops once RPM has stayed below Stop RPM for this long (seconds).</td>
+</tr>
+<tr>
+<td><strong>Also require TPS above</strong></td>
+<td>Extra start condition. 0 = ignored.</td>
+</tr>
+<tr>
+<td><strong>Also require MAP above</strong></td>
+<td>Extra start condition. 0 = ignored.</td>
+</tr>
+<tr>
+<td><strong>Also require speed above</strong></td>
+<td>Extra start condition. 0 = ignored.</td>
+</tr>
+<tr>
+<td><strong>Toggle button pin</strong></td>
+<td>Press-on, press-off button. When set, the button decides, not RPM.</td>
+</tr>
+<tr>
+<td><strong>Toggle button mode</strong></td>
+<td>Pin mode of the button.</td>
+</tr>
+</tbody>
+</table>
+<p>The TPS, MAP and speed conditions are checked only to start, not to stop. Each logging session goes into its own file.</p>
+<p><strong>Logging state</strong> shows why logging is or is not running: 3 = unconditional logging, 4 = logging, 5 = stop delay, 6 = waiting for RPM, 7 = waiting for the extra conditions, 8 = button OFF.</p>
+<p>The values in the screenshot (800, 700, 30) are the firmware's starting values when the feature has never been set.</p>
+<p><strong>SD commands:</strong></p>
+<ul>
+<li><strong>Mount to PC</strong> / <strong>Mount to ECU</strong> / <strong>Unmount</strong>: moves SD card access between the computer and the ECU.</li>
+<li><strong>Format</strong>: erases everything on the SD card.</li>
+<li><strong>Remove all fail reports</strong>: deletes the error reports the ECU stored on the SD card. Runs only while the SD card is mounted to the ECU.</li>
+</ul>
+<p>The <strong>SD error</strong> and <strong>FRESULT</strong> indicators show card errors. On an error, try formatting the card or use another card.</p>
+<h2 id="connection">Connection<a class="headerlink" href="#connection" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Connection</strong></p>
+<p><img alt="Connection" src="../../img/tunerstudio/controller-connection.jpg" /></p>
+<ul>
+<li><strong>uartConsoleSerialSpeed</strong>: baud rate of the primary serial (TTL) port. On the Mazduino Core, this port is used for Bluetooth.</li>
+<li><strong>enableKline</strong>: see <a href="#k-line">K-Line</a>.</li>
+<li><strong>Calibration Secondary Serial</strong>: the second serial port for TunerStudio, used for the Bluetooth module on boards other than the Core.</li>
+<li><strong>tunerStudioSerialSpeed</strong>: baud rate, must match the Bluetooth module.</li>
+<li><strong>TX pin</strong> / <strong>RX pin</strong>: keep the board defaults. Only specific USART pins work.</li>
+</ul>
+<p>The serial port is opened only once when the ECU starts. After changing the baud rate, burn and then <strong>restart the ECU</strong>.</p>
+<p>Pins, wiring and pairing are in <a href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>.</p>
+<h2 id="outputs-diagnostic">Outputs Diagnostic<a class="headerlink" href="#outputs-diagnostic" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Outputs diagnostic</strong></p>
+<p>Diagnostic status indicators for each ignition and injector output (for example open load or short). They carry information only when the board's output drivers report diagnostics.</p>
+<h2 id="full-pinout">Full Pinout<a class="headerlink" href="#full-pinout" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Full pinout - Output</strong>, <strong>Full pinout - Input</strong>, <strong>Full pinout - Internal</strong></p>
+<p><img alt="All IO - Outputs" src="../../img/tunerstudio/controller-pinout-outputs.jpg" /></p>
+<p>Every pin in use, gathered in one place: outputs (coils, injectors, relays, solenoids, GP PWM), inputs, and internal pins. Use these dialogs to see which pins are taken and to find a pin used by two functions at once. The feature settings themselves stay in their own menus.</p>
+<p>One pin cannot serve two functions. On a clash, the ECU reports a pin error at start-up.</p>
+<h2 id="traction-control">Traction Control<a class="headerlink" href="#traction-control" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Traction Control ETB Drop</strong>, <strong>Traction Control Timing Adjustment</strong>, <strong>Traction Control Skip Ignition</strong></p>
+<p>Reduces power when the driven wheels slip. It needs the wheel slip ratio, worked out from two wheel speed sensors: set this up in <a href="../tunerstudio-sensors/#aux-sensors">Aux Sensors</a> (<strong>Use Aux Speed Sensors for slip ratio</strong> or <strong>Use VSS As Second Wheel Speed</strong>).</p>
+<p>All three tables share the same axes:</p>
+<ul>
+<li><strong>X axis</strong>: vehicle speed (km/h).</li>
+<li><strong>Y axis</strong>: wheel slip ratio. 1.0 = no slip, 1.1 = 10% slip.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ETB Drop</strong></td>
+<td>Electronic throttle opening reduction in %, negative values. Only on boards with ETB (Mazduino Core, Mini 6CH, Mega100).</td>
+</tr>
+<tr>
+<td><strong>Timing Adjustment</strong></td>
+<td>Timing correction in degrees. Negative values remove timing.</td>
+</tr>
+<tr>
+<td><strong>Skip Ignition</strong></td>
+<td>Percentage of ignition events skipped, for example 50% = half the sparks are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>The Skip Ignition dialog has <strong>useHardSkipInTraction</strong>, which picks the skip limiter traction control uses: the hard skip limiter (<strong>yes</strong>) or the soft one (<strong>no</strong>).</p>
+<p>Start with small values, test somewhere safe, then check the result in a datalog.</p>
+<h2 id="k-line">K-Line<a class="headerlink" href="#k-line" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → K-Line</strong></p>
+<p>K-Line communication for some Honda engines. Not used in a normal Mazduino installation. Leave <strong>enableKline</strong> in the Connection dialog at <strong>disabled</strong>.</p>
+<h2 id="tune-lock">Tune Lock<a class="headerlink" href="#tune-lock" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Tune Lock</strong></p>
+<p>Locks the tune with a pincode so it cannot be read or changed.</p>
+<ul>
+<li><strong>I understand ECU Locking</strong>: must be <strong>yes</strong> before the pincode can be entered.</li>
+<li><strong>Tune read/write pincode</strong>: the pincode.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Lost pincode</p>
+<p>Unlocking works only through the rusEFI console. If the pincode is forgotten, the only way out is returning the firmware to its defaults, and the tune is lost with it. Save the tune and write down the pincode before turning this on.</p>
+</div>
+<h2 id="other-special-features">Other Special Features<a class="headerlink" href="#other-special-features" title="Permanent link">&para;</a></h2>
+<p>The following items are only for particular engines or uses. A normal installation does not need to change them.</p>
+<ul>
+<li><strong>Harley</strong>: Automatic Compression Release for Harley-Davidson engines. ACR pins, when it switches off, and test buttons.</li>
+<li><strong>Idle flow estimate</strong> and <strong>Idle airmass/timing equivalence</strong>: curves for the modeled idle airflow. Enabled only when that idle model is used.</li>
+<li><strong>Rotary</strong>: <strong>Enable Trailing Sparks</strong> and the trailing coil pins, for rotary engines or engines with two plugs per cylinder.</li>
+<li><strong>Torque</strong>: <strong>Throttle effective area</strong>, the <strong>Torque</strong> table, <strong>Torque Table Generator</strong> and <strong>TMF</strong>. Engine torque estimation.</li>
+<li><strong>Help → Mazduino Help</strong>: opens <a href="https://wiki.mazduino.com/">wiki.mazduino.com</a>.</li>
+</ul>
+<p>On the Mazduino Mega100, this menu also shows GDI and HPFP (high pressure fuel pump) items. They are for direct injection engines and are not used on port injection engines.</p>
+<h2 id="view-menu">View Menu<a class="headerlink" href="#view-menu" title="Permanent link">&para;</a></h2>
+<p>The <strong>View</strong> menu holds read-only live data dialogs: internal firmware values per module, shown while the ECU is connected. The dialog names follow the firmware module names, for example:</p>
+<ul>
+<li><strong>fuel_computer</strong>, <strong>injector_model</strong>, <strong>wall_fuel_state</strong>: fuel calculation.</li>
+<li><strong>ignition_state</strong>: timing calculation.</li>
+<li><strong>trigger_central</strong>, <strong>trigger_state_primary</strong>: trigger state, useful when the crank or cam signal has problems.</li>
+<li><strong>idle_state</strong>, <strong>closed_loop_idle</strong>: idle state.</li>
+<li><strong>short_term_fuel_trim_state</strong>, <strong>long_term_fuel_trim_state</strong>: fuel trim state.</li>
+<li><strong>launch_control_state</strong>, <strong>boost_control</strong>, <strong>ac_control</strong>, <strong>fan_control0/1</strong>, <strong>fuel_pump_control</strong>, <strong>main_relay</strong>: the state of each feature.</li>
+<li><strong>live_data_rotational_idle</strong>: <a href="../firmware/rotational-idle/">Rotational Idle</a> state.</li>
+</ul>
+<p>These dialogs help find out why a feature is not active. Nothing can be changed here.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-canbus/" class="btn btn-neutral float-left" title="CAN-bus Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-troubleshooting/" class="btn btn-neutral float-right" title="Troubleshooting">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-canbus/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-troubleshooting/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

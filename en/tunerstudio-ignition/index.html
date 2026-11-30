@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-ignition/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Ignition Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Ignition Menu";
+        var mkdocs_page_input_path = "tunerstudio-ignition.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-ignition/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Ignition Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-advance">Ignition Advance</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#filling-it-in">Filling It In</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ignition-table">Second Ignition Table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#clt-timing-correction">CLT Timing Correction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-timing-correction">IAT Timing Correction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dwell">Dwell</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-hardware">Ignition Hardware</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#basic-settings">Basic Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#checking-timing-with-a-timing-light">Checking Timing with a Timing Light</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ignition-outputs">Ignition Outputs</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-blend-tables">Ignition Blend Tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-ign-trims">Cylinder Ign Trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#multispark">Multispark</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#knock-control">Knock Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#knock-control-software-knock">Knock Control (Software Knock)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#max-knock-retard">Max Knock Retard</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#knock-sensor-gain">Knock Sensor Gain</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-problems-check-this">Ignition Problems? Check This</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#recommendations-by-use">Recommendations by Use</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Ignition Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-ignition/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:39:01 UTC">November 30, 2026</span></em></p>
+  <h1 id="ignition-menu">Ignition Menu<a class="headerlink" href="#ignition-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Ignition</strong> menu holds every spark setting: the timing table, temperature timing corrections, coil dwell, coil outputs and knock control. It is the <strong>Ignition</strong> button in the TunerStudio top menu bar.</p>
+<p>Trigger settings (CKP/CMP, Trigger Angle Advance) are not here but in the Setup menu. See <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. A correct timing table means nothing until the trigger offset has been checked with a timing light.</p>
+<p><a id="ignition-menu-overview"></a></p>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#ignition-advance"><strong>Ignition advance</strong></a></td>
+<td>Main timing table (RPM x load)</td>
+</tr>
+<tr>
+<td><a href="#second-ignition-table"><strong>Second Ignition Table</strong></a></td>
+<td>Second timing table, picked by a switch or a blend</td>
+</tr>
+<tr>
+<td><a href="#clt-timing-correction"><strong>CLT timing correction</strong></a></td>
+<td>Timing correction from coolant temperature</td>
+</tr>
+<tr>
+<td><a href="#iat-timing-correction"><strong>IAT timing correction</strong></a></td>
+<td>Timing correction from intake air temperature</td>
+</tr>
+<tr>
+<td><a href="#dwell"><strong>Dwell</strong></a></td>
+<td>Coil charge time</td>
+</tr>
+<tr>
+<td><a href="#ignition-hardware"><strong>Ignition hardware</strong></a></td>
+<td>Ignition mode, firing order, coil outputs, fixed timing</td>
+</tr>
+<tr>
+<td><a href="#ignition-blend-tables"><strong>Ignition blend tables</strong></a></td>
+<td>4 timing adder tables (map switching)</td>
+</tr>
+<tr>
+<td><a href="#cylinder-ign-trims"><strong>Cylinder ign trims</strong></a></td>
+<td>Per-cylinder timing correction</td>
+</tr>
+<tr>
+<td><a href="#multispark"><strong>Multispark</strong></a></td>
+<td>Several sparks per cycle at low RPM</td>
+</tr>
+<tr>
+<td><a href="#knock-control"><strong>Knock Control</strong>, <strong>Max knock retard</strong>, <strong>Knock sensor gain</strong></a></td>
+<td>Knock detection and retard response (only on boards with a knock input)</td>
+</tr>
+</tbody>
+</table>
+<p>Ignition advance through Dwell, Multispark and the blend tables are greyed out while <strong>Spark</strong> in Ignition hardware is still <strong>disabled</strong>.</p>
+<hr />
+<p><a id="ignition-timing-table"></a></p>
+<h2 id="ignition-advance">Ignition Advance<a class="headerlink" href="#ignition-advance" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition advance</strong></p>
+<p><img alt="Ignition advance" src="../../img/tunerstudio/ignition-advance.jpg" /></p>
+<p>The main timing table in degrees BTDC. X axis = RPM, Y axis = load (MAP in kPa by default). 16x16, or 32x32 on BIGFUEL boards.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The values in the screenshot come from a sample project and are not a recommendation. Timing depends heavily on engine design, compression and fuel.</p>
+</div>
+<ul>
+<li><strong>Indicator above the table</strong>: <strong>Using normal ignition table</strong>, or <strong>Using idle ignition table</strong> while the engine idles and <strong>Separate idle ignition table</strong> (Idle menu) is enabled. While that indicator is green, changes to this table do not affect idle. See <a href="../tunerstudio-idle/#idle-ignition-advance">Idle Ignition Advance</a>.</li>
+<li><strong>Override ignition table load axis</strong>: replaces the Y axis: <strong>None</strong> (default load), <strong>MAP</strong>, <strong>TPS</strong>, <strong>Acc Pedal</strong> or <strong>Cyl Filling %</strong>. For an Alpha-N engine without MAP, pick <strong>TPS</strong>. If unsure, leave it at <strong>None</strong>. The same field is in Ignition hardware.</li>
+</ul>
+<h3 id="filling-it-in">Filling It In<a class="headerlink" href="#filling-it-in" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Boost area</strong> (MAP above 100 kPa): conservative timing to avoid knock. Raise it in small steps while watching for knock.</li>
+<li><strong>Light load / cruise</strong>: the most advance, for example 30-40°, because a lean mixture burns slower.</li>
+<li><strong>Deceleration area</strong>: low or negative timing only for a burble effect, and preferably only where DFCO cuts fuel, so no fuel is wasted.</li>
+<li><strong>High RPM</strong>: timing usually rises from mid-range and then levels off.</li>
+<li>Start from a safe table and add timing gradually. Timing that adds no power only brings the engine closer to knock.</li>
+</ul>
+<hr />
+<h2 id="second-ignition-table">Second Ignition Table<a class="headerlink" href="#second-ignition-table" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Second Ignition Table</strong></p>
+<p>A second timing table that <strong>replaces</strong> the main one, for two really different maps (for example petrol and E85, or a street and a race map). It is picked with a digital switch (<strong>Second Ignition table input pin</strong>) or mixed in gradually with a <strong>Blend parameter</strong> and a bias curve.</p>
+<p>The full description, including notes on older firmware, is in <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Second VE Table and Second Ignition Table</a>.</p>
+<hr />
+<h2 id="clt-timing-correction">CLT Timing Correction<a class="headerlink" href="#clt-timing-correction" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → CLT timing correction</strong></p>
+<p><img alt="CLT timing correction" src="../../img/tunerstudio/ignition-clt-correction.jpg" /></p>
+<p>The dialog is titled <strong>Warmup timing correction</strong>. A 5x5 table in degrees that is <strong>added</strong> to timing: X axis = CLT, Y axis = ignition load.</p>
+<ul>
+<li>Positive = more advance, negative = retard. 0 = no correction (as in the screenshot).</li>
+<li>A cold engine can usually take a little more advance for better idle and response during warm-up.</li>
+<li>An overheating engine (for example above 100 °C) can get a little retard as knock protection.</li>
+</ul>
+<h2 id="iat-timing-correction">IAT Timing Correction<a class="headerlink" href="#iat-timing-correction" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → IAT timing correction</strong></p>
+<p>An 8x8 table with the same idea as the CLT one, but the X axis is intake air temperature (IAT). Mostly used on turbo engines or intakes that draw hot air: take timing out at high IAT, especially at high load.</p>
+<hr />
+<p><a id="dwell-configuration"></a></p>
+<h2 id="dwell">Dwell<a class="headerlink" href="#dwell" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Dwell</strong></p>
+<p><img alt="Dwell" src="../../img/tunerstudio/ignition-dwell.jpg" /></p>
+<p>Dwell is how long the coil charges before it fires. Too short gives a weak spark and misfires at high RPM or high load. Too long heats up the coil and its driver until they fail.</p>
+<p><strong>Dwell time base</strong> (top curve): dwell in ms against RPM, 8 points.</p>
+<p><strong>Dwell voltage correction</strong> (bottom curve): dwell multiplier against battery voltage. 1.00 = no correction. At low voltage (for example while cranking) the coil needs longer to charge, so the multiplier goes above 1.00. At high voltage it goes below 1.00 so the coil does not overheat.</p>
+<p>The screenshot shows a flat 4.00 ms dwell and a flat 1.00 multiplier. Those are sample project values, not your coil's specification.</p>
+<p>Tips:</p>
+<ul>
+<li>Use the dwell from the coil's specification. Modern COP coils are usually 2-4 ms at normal voltage.</li>
+<li>If dwell has to drop at high RPM, lower it step by step and check the log for misfires.</li>
+<li>A coil that is very hot after a few minutes of idle = dwell too long.</li>
+</ul>
+<hr />
+<p><a id="ignition-settings"></a></p>
+<h2 id="ignition-hardware">Ignition Hardware<a class="headerlink" href="#ignition-hardware" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition hardware</strong></p>
+<p><img alt="Ignition hardware" src="../../img/tunerstudio/ignition-hardware.jpg" /></p>
+<h3 id="basic-settings">Basic Settings<a class="headerlink" href="#basic-settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark</strong></td>
+<td><strong>enabled</strong> turns ignition on. The timing menus are greyed out while it is disabled.</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td><strong>Single Coil</strong> (distributor), <strong>Individual Coils</strong> (one coil per cylinder, needs sequential mode with a cam sensor), <strong>Wasted Spark</strong> (paired cylinders fire together, no cam sensor needed), <strong>Two Distributors</strong>.</td>
+</tr>
+<tr>
+<td><strong>Spark hardware latency correction</strong></td>
+<td>Delay compensation in µs. Raising it <strong>advances</strong> timing. Leave at 0 unless the timing light shows an error that grows with RPM.</td>
+</tr>
+<tr>
+<td><strong>Individually wired Wasted Spark</strong></td>
+<td>Shown in Wasted Spark mode. <strong>yes</strong> when each cylinder has its own coil (COP) wired to its own output, but still runs wasted spark.</td>
+</tr>
+<tr>
+<td><strong>Override ignition table load axis</strong></td>
+<td>Same as the field in Ignition advance.</td>
+</tr>
+<tr>
+<td><strong>Timing Mode</strong></td>
+<td><strong>dynamic</strong> = timing from the table. <strong>fixed</strong> = timing locked to <strong>Fixed Timing</strong>.</td>
+</tr>
+<tr>
+<td><strong>Fixed Timing</strong></td>
+<td>Active when Timing Mode = fixed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checking-timing-with-a-timing-light">Checking Timing with a Timing Light<a class="headerlink" href="#checking-timing-with-a-timing-light" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Set <strong>Timing Mode</strong> = <strong>fixed</strong> and <strong>Fixed Timing</strong> to, for example, 10°. Burn.</li>
+<li>Start the engine and aim the timing light at the timing mark on the pulley.</li>
+<li>If the mark is not at 10°, change <strong>Trigger Angle Advance</strong> in <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a> until it matches.</li>
+<li>Set <strong>Timing Mode</strong> back to <strong>dynamic</strong> and burn.</li>
+</ol>
+<p>While Timing Mode = fixed, no timing correction is applied, including Timing while active from Rotational Idle.</p>
+<h3 id="ignition-outputs">Ignition Outputs<a class="headerlink" href="#ignition-outputs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Firing order</strong>: pick the engine's order. The firmware handles the firing sequence.</li>
+<li><strong>Ignition Output Mode</strong>: leave at <strong>default</strong>. An inverted mode can keep a coil switched on until it burns. Only change it if the coil module really needs an inverted signal.</li>
+<li><strong>Ignition Cylinder 1..N</strong>: coil output per cylinder. Wire each output to the cylinder with the same number, not in firing order. Pins come preset per board. See your board's page for the connector labels.</li>
+</ul>
+<p>In <strong>Wasted Spark</strong> without Individually wired, only the first output of each pair is shown. Example 4 cylinders 1-3-4-2: <strong>Ignition Cylinder 1</strong> (cylinders 1 and 4) and <strong>Ignition Cylinder 3</strong> (cylinders 3 and 2). Cylinders 2 and 4 are greyed out, as in the screenshot.</p>
+<hr />
+<h2 id="ignition-blend-tables">Ignition Blend Tables<a class="headerlink" href="#ignition-blend-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition blend tables → Ignition blend 1-4 bias / Ignition blend table 1-4</strong></p>
+<p>Four tables that are <strong>added</strong> to the main timing, for map switching (for example +3° when running high-octane fuel).</p>
+<ul>
+<li><strong>Ignition blend N bias</strong>: pick the <strong>Blend parameter</strong> (the source, for example an analog input or a switch position), then fill the 0-100% bias curve. Example from the dialog: +10 in the table with a 50% bias adds 5° of timing.</li>
+<li><strong>Y axis override</strong>: replaces the blend table's Y axis. Set Zero to use the normal load.</li>
+<li><strong>Ignition blend table N</strong>: greyed out until a Blend parameter is set.</li>
+</ul>
+<p>How the bias works, with examples, is in <a href="../tunerstudio-examples/#blend-table">Map Switching and Second Table</a>. For a switch with several positions on one analog input, see <a href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>.</p>
+<hr />
+<p><a id="cylinder-individual-trims"></a></p>
+<h2 id="cylinder-ign-trims">Cylinder Ign Trims<a class="headerlink" href="#cylinder-ign-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Cylinder ign trims → Ignition trim cyl 1..N</strong></p>
+<p>A 4x4 table (RPM x load) per cylinder in degrees, -25 to +25. Used to even out a cylinder that knocks earlier, for example the hottest one. Items only appear up to the engine's cylinder count.</p>
+<p>Leave them at 0 unless per-cylinder data (per-cylinder knock or EGT) shows a difference.</p>
+<hr />
+<p><a id="advanced-ignition-features"></a>
+<a id="multispark-configuration"></a></p>
+<h2 id="multispark">Multispark<a class="headerlink" href="#multispark" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Multispark</strong></p>
+<p>Fires extra sparks per cycle at low RPM, for a steadier idle on engines that are hard to light.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The dialog warns that multispark can overheat ignition parts. <strong>It is not recommended for distributor or wasted spark ignition.</strong></p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable multiple sparks</strong></td>
+<td>Turns the feature on. The other fields are greyed out while it is <strong>no</strong>.</td>
+</tr>
+<tr>
+<td><strong>Maximum engine speed</strong></td>
+<td>Multispark is off above this RPM (3000 max).</td>
+</tr>
+<tr>
+<td><strong>Fire sparks for this angle duration</strong></td>
+<td>Angle limit after the main spark. Example from the help: 30° BTDC timing and a value of 45 = no extra spark after 15° ATDC.</td>
+</tr>
+<tr>
+<td><strong>Maximum extra spark count</strong></td>
+<td>Number of extra sparks, 1-5, not counting the main spark.</td>
+</tr>
+<tr>
+<td><strong>Spark duration</strong></td>
+<td>Wait for the spark to finish before the coil charges again.</td>
+</tr>
+<tr>
+<td><strong>Subsequent spark dwell</strong></td>
+<td>Dwell for the extra sparks. The main spark's dwell still comes from the Dwell table.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a id="knock-control-system"></a></p>
+<h2 id="knock-control">Knock Control<a class="headerlink" href="#knock-control" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Knock Control</strong>, <strong>Max knock retard</strong>, <strong>Knock sensor gain</strong></p>
+<p>The knock menus only appear on boards whose firmware has software knock:</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Knock menu</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mazduino LITE</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>Mazduino Compact</td>
+<td>Yes</td>
+<td>Knock input available</td>
+</tr>
+<tr>
+<td>Mazduino Mini 6CH</td>
+<td>Yes</td>
+<td>Knock input available</td>
+</tr>
+<tr>
+<td>Mazduino Core</td>
+<td>Yes</td>
+<td><strong>Off by default.</strong> The 48-pin connector does not bring the knock input out, so leave it off. An older tune that already has it on keeps it on.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100</td>
+<td>Yes</td>
+<td>The knock pin is used for MAP on the Speeduino v0.4 pinout, so leave it off</td>
+</tr>
+<tr>
+<td>Mazduino Mega100-512</td>
+<td>No</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="knock-control-software-knock">Knock Control (Software Knock)<a class="headerlink" href="#knock-control-software-knock" title="Permanent link">&para;</a></h3>
+<p><strong>Sense</strong>:</p>
+<ul>
+<li><strong>Knock sensing</strong>: enabled turns it on. The other fields are greyed out while it is disabled.</li>
+<li><strong>Cylinder Bore</strong>: cylinder diameter in mm, used to estimate the knock frequency.</li>
+<li><strong>Estimated Knock Frequency</strong>: when above 0, this value is used and Cylinder Bore is ignored.</li>
+<li><strong>Detection mode</strong>: <strong>first harmonic</strong> or <strong>second harmonic</strong>. The second harmonic usually has less background noise.</li>
+<li><strong>Detection Window Start</strong> and <strong>Sampling Duration</strong>: the angle window in which the knock signal is read.</li>
+<li><strong>Select the nearest sensor for each cylinder</strong>: the nearest sensor for each cylinder.</li>
+</ul>
+<p><strong>Response</strong>:</p>
+<ul>
+<li><strong>Retard Aggression</strong>: percentage of timing removed on each knock event. Advice from the help: 5% (mild), 10% (turbo / high compression), 15%, up to 20%.</li>
+<li><strong>Retard Reapply Rate</strong>: how fast timing comes back after knock (deg/s).</li>
+<li><strong>Fuel Trim Aggression</strong>, <strong>Fuel Trim Reapply Rate</strong>, <strong>Fuel Trim</strong>: extra fuel on knock, how fast it is removed again, and its maximum.</li>
+<li><strong>Suppress Min Tps</strong>: below this TPS, all knock response is off.</li>
+</ul>
+<p><strong>Engine Knock Threshold RPM Based</strong>: knock threshold curve against RPM. Log the knock level across the RPM range without knock, then set the threshold a little above the background noise.</p>
+<p>The knock spectrogram is not in Mazduino firmware (removed to give Lua more memory). Knock detection, the knock level channels and knock retard still work.</p>
+<h3 id="max-knock-retard">Max Knock Retard<a class="headerlink" href="#max-knock-retard" title="Permanent link">&para;</a></h3>
+<p>A 6x6 table (RPM x load): the most retard in degrees knock control may apply, 0-30°.</p>
+<h3 id="knock-sensor-gain">Knock Sensor Gain<a class="headerlink" href="#knock-sensor-gain" title="Permanent link">&para;</a></h3>
+<p>Per-cylinder gain tables in dB (RPM x load). Shown once Knock sensing is enabled. Used to even out cylinders that sit far from the sensor.</p>
+<hr />
+<p><a id="troubleshooting-ignition-issues"></a></p>
+<h2 id="ignition-problems-check-this">Ignition Problems? Check This<a class="headerlink" href="#ignition-problems-check-this" title="Permanent link">&para;</a></h2>
+<p><strong>No spark at all</strong></p>
+<ol>
+<li><strong>Spark</strong> in Ignition hardware = enabled, and the tune is burned.</li>
+<li>RPM reads while cranking. If RPM stays 0, the problem is the trigger, see <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>.</li>
+<li><strong>Ignition Cylinder</strong> has a pin, not NONE.</li>
+<li><strong>Mode</strong> Individual Coils without a synced cam sensor will not fire. Try Wasted Spark first.</li>
+</ol>
+<p><strong>Misfire, rough idle, weak acceleration</strong></p>
+<ul>
+<li>Compare actual timing from the timing light (fixed timing) with the commanded timing.</li>
+<li>Dwell too short for the coil in use.</li>
+<li>Firing order or output wiring swapped between cylinders.</li>
+<li>Unreasonable timing values in the area being used.</li>
+</ul>
+<p><strong>Hot or failed coils</strong></p>
+<ul>
+<li>Dwell too long, especially at high RPM or high voltage. Check the voltage correction curve.</li>
+<li><strong>Ignition Output Mode</strong> is not default.</li>
+<li>Multispark on wasted spark or a distributor.</li>
+</ul>
+<p><strong>False knock, or no knock reading</strong></p>
+<ul>
+<li>Knock threshold too low or too high compared with the background noise in the log.</li>
+<li>Loose knock sensor, unshielded wiring, or a board that does not bring a knock input out (see the board table above).</li>
+<li>Too much timing in the boost area.</li>
+</ul>
+<hr />
+<h2 id="recommendations-by-use">Recommendations by Use<a class="headerlink" href="#recommendations-by-use" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Daily driving</strong>: conservative timing, a smooth idle and no knock first. Turn knock control on if the board has a knock input.</li>
+<li><strong>Performance / racing</strong>: add timing step by step with constant logging, and use suitable ignition parts.</li>
+<li><strong>Turbo / supercharger</strong>: conservative timing in boost, IAT correction on, and a larger safety margin.</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-fuel-system/" class="btn btn-neutral float-left" title="Fuel Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-cranking/" class="btn btn-neutral float-right" title="Cranking Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-fuel-system/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-cranking/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

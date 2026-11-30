@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/mazduino-racedash-pro/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Pro / M4, M5, M7 (4.3", 5" & 7") - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Pro / M4, M5, M7 (4.3\", 5\" \u0026 7\")";
+        var mkdocs_page_input_path = "mazduino-racedash-pro.md";
+        var mkdocs_page_url = "/mazduino-racedash-pro/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Mazduino Dash</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fitur-utama">Fitur Utama</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#konektor-dtm4-4-pin">Konektor DTM4 / 4 Pin</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#racedash-pro-m4-m5-m7">Racedash Pro M4 / M5 / M7</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#ecu-yang-didukung">ECU yang didukung</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#mengganti-tampilan-template">Mengganti tampilan (template)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#menu-di-layar-m4-m5-m7">Menu di layar (M4 / M5 / M7)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pengaturan-lain-yang-hanya-ada-di-dashtune">Pengaturan lain yang hanya ada di DashTune</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#lampu-indikator">Lampu indikator</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#panduan-aplikasi-dashtune">Panduan Aplikasi DashTune</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#kalau-play-store-menampilkan-cant-download-dashtune">Kalau Play Store menampilkan "Can't download DashTune"</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#menyambungkan-pertama-kali">Menyambungkan pertama kali</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#isi-menu-dashtune">Isi menu DashTune</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#membuat-splash-screen-sendiri">Membuat splash screen sendiri</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#update-firmware">Update firmware</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#fitur-relay-google-maps-dan-musik">Fitur relay: Google Maps dan musik</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#referensi">Referensi</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Dash Display</li>
+          <li class="breadcrumb-item">Mazduino Dash</li>
+      <li class="breadcrumb-item active">Pro / M4, M5, M7 (4.3", 5" & 7")</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/mazduino-racedash-pro/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:46:55 UTC">30 November 2026</span></em></p>
+  <h1 id="mazduino-racedash-pro">Mazduino Racedash Pro<a class="headerlink" href="#mazduino-racedash-pro" title="Permanent link">&para;</a></h1>
+<h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
+<p><img alt="Mazduino Racedash Pro M4" src="../img/dash/racedash-pro-m4.jpeg" /></p>
+<p><em>Racedash Pro M4 (4.3") — delapan LED shift light di atas layar, dengan
+Template 1 dan sebuah switch "Start Engine" dari Switch Panel</em></p>
+<p>Mazduino Racedash Pro adalah varian dash display digital dengan layar berukuran lebih besar, tersedia dalam pilihan <strong>4.3", 5", dan 7"</strong>. Berbeda dengan varian <a href="../mazduino-racedash/">Mazduino Racedash</a> (3.5" dan 4") yang dikonfigurasi melalui WiFi dan browser, Racedash Pro dapat diatur <strong>langsung dari layar (touchscreen)</strong> tanpa perlu terhubung ke HP/laptop. Tersedia juga aplikasi Android <strong>DashTune</strong> lewat Bluetooth untuk pengaturan yang tidak ada di menu layar.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Varian</th>
+<th style="text-align: left;">Ukuran Layar</th>
+<th style="text-align: left;">Konektor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Racedash Pro 4.3" (M4)</td>
+<td style="text-align: left;">4.3 inch</td>
+<td style="text-align: left;">DTM4 (Deutsch DTM 4 Pin)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Racedash Pro 5" (M5)</td>
+<td style="text-align: left;">5 inch</td>
+<td style="text-align: left;">DTM4 (Deutsch DTM 4 Pin)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Racedash Pro 7" (M7)</td>
+<td style="text-align: left;">7 inch</td>
+<td style="text-align: left;">DTM4 (Deutsch DTM 4 Pin)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fitur-utama">Fitur Utama<a class="headerlink" href="#fitur-utama" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Layar sentuh (touchscreen) sehingga pengaturan dashboard bisa dilakukan langsung di layar, tanpa aplikasi atau koneksi WiFi tambahan</li>
+<li>Menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time</li>
+<li>Mendukung komunikasi ke ECU melalui <strong>CAN Bus</strong> atau <strong>Serial</strong>, tergantung ECU yang digunakan. ECU berbasis <strong>Speeduino</strong> menggunakan mode Serial, sedangkan <strong>rusEFI</strong>, <strong>Haltech</strong>, dan <strong>MaxxECU</strong> menggunakan mode CAN Bus</li>
+<li>Kendaraan tanpa CAN bus bisa memakai protokol <strong>M-Link</strong> bersama <a href="../can-io-extender/#kendaraan-tanpa-can-bus-protokol-m-link">CAN IO Extender</a>, yang membaca sensor, saklar, dan RPM lalu mengirimnya ke dash</li>
+</ul>
+<h2 id="konektor-dtm4-4-pin">Konektor DTM4 / 4 Pin<a class="headerlink" href="#konektor-dtm4-4-pin" title="Permanent link">&para;</a></h2>
+<p>Racedash Pro menggunakan konektor <strong>DTM4 (Deutsch DTM 4 Pin)</strong> yang sama dengan varian <a href="../mazduino-racedash/#racedash-4-cabus-konektor-dtm4">Racedash 4"</a>, baik dari sisi bentuk fisik konektor maupun fungsi pin.</p>
+<p><img alt="Sisi konektor Racedash" src="../img/dash/racedash-dtm4-connector-side.png" /></p>
+<p><em>Dash connector side</em></p>
+<p><img alt="Sisi konektor kabel" src="../img/dash/racedash-dtm4-cable-connector.png" /></p>
+<p><em>Cable connector side</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">No. Pin</th>
+<th style="text-align: left;">Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">12V Power Supply</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">CAN High / TX</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">CAN Low / RX</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catatan:</strong></p>
+<ul>
+<li>Pin 3 dan 4 berfungsi sebagai <strong>CAN High/CAN Low</strong> untuk ECU <strong>rusEFI</strong>, <strong>Haltech</strong>, dan <strong>MaxxECU</strong> (mode CAN Bus).</li>
+<li>Khusus untuk ECU <strong>Speeduino</strong>, pin 3 dan 4 berfungsi sebagai <strong>TX/RX Serial</strong>, karena Speeduino tidak memiliki CAN Bus native.</li>
+</ul>
+<h2 id="racedash-pro-m4-m5-m7">Racedash Pro M4 / M5 / M7<a class="headerlink" href="#racedash-pro-m4-m5-m7" title="Permanent link">&para;</a></h2>
+<p>Bagian ini membahas M4 (4.3"), M5 (5"), dan M7 (7"). Konektor dan
+pemasangan kabelnya sama persis dengan yang dijelaskan di
+<a href="#konektor-dtm4-4-pin">Konektor DTM4 / 4 Pin</a> di atas.</p>
+<p><img alt="Mazduino Racedash Pro M7" src="../img/dash/racedash-pro-m7.jpeg" /></p>
+<p><em>Racedash Pro M7 (7") — tampak depan saat menyala, tampak depan, sisi belakang
+beserta dudukannya, dan tampak samping</em></p>
+<p><img alt="Sisi belakang Racedash Pro M7" src="../img/dash/racedash-pro-m7-belakang.jpeg" /></p>
+<p><em>Sisi belakang dengan konektor terpasang</em></p>
+<h3 id="ecu-yang-didukung">ECU yang didukung<a class="headerlink" href="#ecu-yang-didukung" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ECU</th>
+<th style="text-align: left;">Cara sambung</th>
+<th style="text-align: left;">Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">rusEFI</td>
+<td style="text-align: left;">CAN Bus 500 kbps</td>
+<td style="text-align: left;">Paling lengkap datanya</td>
+</tr>
+<tr>
+<td style="text-align: left;">Haltech</td>
+<td style="text-align: left;">CAN Bus 1 Mbps</td>
+<td style="text-align: left;">Satu-satunya yang mengirim data lampu sein, rem tangan, dan tekanan ban</td>
+</tr>
+<tr>
+<td style="text-align: left;">MaxxECU</td>
+<td style="text-align: left;">CAN Bus 500 kbps</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Speeduino</td>
+<td style="text-align: left;">Serial</td>
+<td style="text-align: left;">Speeduino tidak punya CAN, jadi pin 3 dan 4 dipakai sebagai TX/RX</td>
+</tr>
+<tr>
+<td style="text-align: left;">OBD-II</td>
+<td style="text-align: left;">CAN Bus (ISO 15765-4)</td>
+<td style="text-align: left;">Untuk ECU standar bawaan mobil — <a href="#batasan-obd-ii">baca batasannya</a></td>
+</tr>
+</tbody>
+</table>
+<p>Tipe ECU dipilih dari aplikasi DashTune atau dari menu di layar, dan <strong>tidak
+perlu ganti firmware</strong>. Kecepatan CAN mengikuti ECU yang dipilih secara
+otomatis.</p>
+<p>Selain rusEFI, Haltech, MaxxECU, Speeduino, dan OBD-II di tabel ini, Racedash
+Pro juga mendukung <strong>ECUMASTER EMU Black</strong> dan <strong>Link Generic Dash</strong>. Apa yang
+harus diaktifkan di masing-masing ECU dibahas di
+<a href="../setting-ecu-racedash/">Konfigurasi ECU untuk Racedash</a>.</p>
+<p>Data yang tampil di semua ECU: RPM, MAP, TPS, timing pengapian, duty injektor,
+AFR/lambda, tekanan dan suhu (air, oli, bahan bakar, udara masuk), EGT 1–4,
+gigi, kadar etanol, dan tegangan aki.</p>
+<blockquote>
+<p><strong>Catatan</strong>: Lampu <strong>sein</strong>, <strong>rem tangan</strong>, dan <strong>tekanan ban</strong> hanya
+menyala kalau memakai <strong>Haltech</strong>, karena hanya Haltech yang mengirimkan
+datanya. Pada rusEFI dan MaxxECU ketiga lampu itu memang tidak akan menyala —
+bukan kerusakan.</p>
+</blockquote>
+<h4 id="batasan-obd-ii">Batasan OBD-II<a class="headerlink" href="#batasan-obd-ii" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>Tidak semua mobil OBD-II dapat dibaca dash ini, dan kami tidak menjamin
+mobil Anda termasuk yang bisa.</strong> Pastikan hal berikut sebelum membeli untuk
+keperluan OBD-II.</p>
+</blockquote>
+<p>Yang didukung hanya <strong>OBD-II di atas CAN Bus</strong>, yaitu <strong>ISO 15765-4</strong> dengan
+<strong>identifier 11-bit</strong>, pada kecepatan <strong>500 kbps</strong>.</p>
+<p>Yang <strong>tidak</strong> didukung:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Protokol</th>
+<th style="text-align: left;">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ISO 9141-2</td>
+<td style="text-align: left;">K-line, umum pada mobil lama</td>
+</tr>
+<tr>
+<td style="text-align: left;">ISO 14230-4 (KWP2000)</td>
+<td style="text-align: left;">K-line</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAE J1850 PWM / VPW</td>
+<td style="text-align: left;">Umum pada mobil Amerika lama</td>
+</tr>
+<tr>
+<td style="text-align: left;">ISO 15765-4 identifier 29-bit</td>
+<td style="text-align: left;">Varian CAN yang dipakai sebagian kendaraan</td>
+</tr>
+</tbody>
+</table>
+<p>Secara umum, mobil produksi <strong>2008 ke atas</strong> di banyak pasar sudah memakai
+OBD-II di atas CAN, tetapi ini bukan jaminan — tahun peralihan berbeda-beda
+antar merek dan negara.</p>
+<p>Meski protokolnya cocok, data yang muncul <strong>bergantung pada apa yang direspons
+mobil Anda</strong>. Dash menanyakan dulu PID mana yang didukung, lalu hanya membaca
+yang dijawab. PID yang dibaca: RPM, kecepatan, TPS, MAP, suhu coolant, suhu udara
+masuk, tegangan, dan suhu oli. Banyak
+mobil tidak menjawab sebagian di antaranya — suhu oli termasuk yang paling
+sering tidak tersedia.</p>
+<p>OBD-II juga lebih lambat dibanding protokol CAN khusus ECU standalone, karena
+dash harus bertanya lalu menunggu jawaban untuk tiap nilai, bukan menerima
+broadcast berkala.</p>
+<h3 id="mengganti-tampilan-template">Mengganti tampilan (template)<a class="headerlink" href="#mengganti-tampilan-template" title="Permanent link">&para;</a></h3>
+<p>Dash menyediakan beberapa tampilan dashboard. Untuk berpindah, <strong>geser kiri
+atau kanan di bagian atas layar</strong> (di area bar RPM). Bagian bawah layar sengaja
+tidak menerima geseran supaya switch di sana tidak ikut tersentuh.</p>
+<p>Tampilan terakhir yang dipakai akan diingat, jadi saat dinyalakan lagi dash
+langsung membuka tampilan yang sama.</p>
+<p>Beberapa contoh tampilan pada Racedash Pro M7:</p>
+<!-- A flex row rather than a table: a two-column table gives each cell a fixed
+     share of the width and the images do not shrink to fit it, so the second
+     column was being cut off. These wrap and scale instead. -->
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0">
+  <img src="../img/dash/racedash-pro-m7-template-1.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
+  <img src="../img/dash/racedash-pro-m7-template-2.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
+  <img src="../img/dash/racedash-pro-m7-template-3.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
+  <img src="../img/dash/racedash-pro-m7-template-4.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
+</div>
+
+<p>Warna gauge dan isi tiap panel dapat diubah, jadi tampilan di dash Anda bisa
+berbeda dari contoh di atas.</p>
+<h3 id="menu-di-layar-m4-m5-m7">Menu di layar (M4 / M5 / M7)<a class="headerlink" href="#menu-di-layar-m4-m5-m7" title="Permanent link">&para;</a></h3>
+<h4 id="gerakan-di-layar">Gerakan di layar<a class="headerlink" href="#gerakan-di-layar" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gerakan</th>
+<th style="text-align: left;">Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Geser kiri / kanan <strong>di bar RPM (bagian atas layar)</strong></td>
+<td style="text-align: left;">Ganti tampilan dashboard</td>
+</tr>
+<tr>
+<td style="text-align: left;">Geser ke atas</td>
+<td style="text-align: left;">Buka <strong>Switch Panel</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cubit dua jari</strong> (pinch)</td>
+<td style="text-align: left;">Buka menu utama</td>
+</tr>
+</tbody>
+</table>
+<p>Geseran hanya ditangkap di bagian atas layar. Bagian bawah sengaja dibiarkan
+bebas supaya switch yang diletakkan di sana tidak ikut tersentuh saat
+berpindah tampilan.</p>
+<p><img alt="Menu utama Racedash Pro M7" src="../img/dash/racedash-pro-m7-menu.jpeg" /></p>
+<p><em>Menu utama, dibuka dengan cubit dua jari</em></p>
+<p><img alt="Switch Panel" src="../img/dash/racedash-pro-m7-can-buttons.jpeg" /></p>
+<p><em>Switch Panel, dibuka dengan geser ke atas</em></p>
+<h4 id="susunan-menu">Susunan menu<a class="headerlink" href="#susunan-menu" title="Permanent link">&para;</a></h4>
+<pre><code>Menu
+├── Dash          → kembali ke dashboard terakhir
+├── Switch Panel  → halaman Switch Panel
+└── Setting
+    ├── Display Setting   → pilih template, lalu atur isi tiap panelnya
+    ├── General Setting   → satuan, RPM maksimum, rentang tiap data
+    └── CAN
+        ├── Protokol      → pilih tipe ECU
+        └── Switch Panel  → buat dan ubah switch
+</code></pre>
+<h4 id="display-setting-mengatur-isi-tiap-template">Display Setting — mengatur isi tiap template<a class="headerlink" href="#display-setting-mengatur-isi-tiap-template" title="Permanent link">&para;</a></h4>
+<p><strong>Menu → Setting → Display Setting</strong>, lalu pilih template yang ingin diubah
+(Template 1 sampai Template 5). Setiap kotak data pada template bisa diganti
+isinya — misalnya dari tekanan oli menjadi suhu gearbox — dengan
+tombol panah kiri/kanan.</p>
+<p>Tekan <strong>Save</strong> untuk menyimpan, atau <strong>Discard</strong> untuk membatalkan. Pengaturan
+tersimpan di dash dan tidak hilang saat mesin dimatikan.</p>
+<blockquote>
+<p><strong>Catatan untuk M7</strong>: <strong>Template 3</strong> pada M7 sudah tetap isinya, jadi
+memilihnya di Display Setting akan langsung membuka tampilannya, bukan
+halaman pengaturan.</p>
+</blockquote>
+<h4 id="general-setting-satuan-dan-rentang-data">General Setting — satuan dan rentang data<a class="headerlink" href="#general-setting-satuan-dan-rentang-data" title="Permanent link">&para;</a></h4>
+<p><strong>Menu → Setting → General Setting</strong>:</p>
+<ul>
+<li><strong>Satuan tekanan</strong> — kPa atau PSI</li>
+<li><strong>Satuan suhu</strong> — °C atau °F</li>
+<li><strong>RPM maksimum</strong> — skala penuh semua gauge RPM, diatur naik-turun 250 RPM;
+  garis merah otomatis di sekitar 5/6 dari angka ini</li>
+<li><strong>Data Source</strong> — daftar semua data source. Pilih salah satu untuk mengatur
+  <strong>nilai minimum dan maksimum</strong>-nya, yang menentukan rentang gauge dan angka
+  min/max yang tercetak di layar</li>
+</ul>
+<p>Perubahan satuan dan RPM maksimum langsung terlihat di semua template.</p>
+<h4 id="can-tipe-ecu-dan-switch-panel">CAN — tipe ECU dan Switch Panel<a class="headerlink" href="#can-tipe-ecu-dan-switch-panel" title="Permanent link">&para;</a></h4>
+<p><strong>Menu → Setting → CAN</strong> berisi dua hal:</p>
+<ul>
+<li><strong>Protokol</strong> — memilih tipe ECU (rusEFI, Haltech, MaxxECU, Speeduino, OBD-II).
+  Kecepatan CAN ikut menyesuaikan sendiri. <strong>Tidak perlu ganti firmware dan
+  tidak perlu restart</strong> — begitu disimpan, dash langsung membaca dengan
+  protokol yang baru.</li>
+<li><strong>Switch Panel</strong> — membuat dan mengubah switch: nama, CAN ID, dan data yang
+  dikirim. Switch yang sudah dibuat muncul di halaman Switch Panel.</li>
+</ul>
+<p><img alt="Pengaturan protokol ECU di layar dash" src="../img/dash/racedash-pro-m7-ecu-protocol.jpeg" /></p>
+<p><em>Menu → Setting → CAN → Protokol</em></p>
+<h4 id="switch-panel">Switch Panel<a class="headerlink" href="#switch-panel" title="Permanent link">&para;</a></h4>
+<p>Geser ke atas dari dashboard untuk membuka <strong>Switch Panel</strong>. Halaman ini dipakai
+untuk mengirim perintah ke ECU atau perangkat lain di jaringan CAN — misalnya
+menyalakan fan atau nitrous, atau memicu launch control — cukup dengan menekan
+switch di layar. Tekan <strong>DASHBOARD</strong> untuk kembali ke dashboard. Switch Panel
+juga bisa dijadikan tile di menu utama lewat <strong>Setting → Menu</strong>.</p>
+<p>Switch bisa diatur dari layar (Setting → CAN → Switch Panel) maupun dari
+aplikasi DashTune. Ada dua jenis switch:</p>
+<ul>
+<li><strong>SWITCH</strong> — tekan sekali untuk ON, tekan lagi untuk OFF. Selama ON, dash
+  terus mengirim perintah ON. Dulu bernama Toggle.</li>
+<li><strong>PUSH</strong> — mengirim perintah sekali setiap ditekan. Dulu bernama Momentary.</li>
+</ul>
+<p>Pada Racedash Pro dengan firmware terbaru, setiap switch punya tiga pengaturan
+tambahan. Ikon diatur di DashTune (<strong>Switch Panel</strong>, lalu edit switch-nya). <strong>Tahan untuk aktif</strong> dan <strong>Tetap ON setelah dash mati</strong> bisa diatur di DashTune maupun di layar (Setting → CAN → Switch Panel).</p>
+<ul>
+<li><strong>Ikon</strong> — pilih dari daftar ikon otomotif, misalnya engine, fan, nitrous,
+  launch, anti-lag, turbo, lampu, horn, A/C, dan wiper. Ikonnya tampil di kartu
+  switch di dash dan di aplikasi.</li>
+<li><strong>Tahan untuk aktif</strong> (<em>Hold to activate</em>) — mati, 0,5, 1, 2, atau 3 detik.
+  Switch baru bekerja setelah ditekan selama waktu itu; selama ditahan, sebuah
+  bar terisi di bagian bawah kartu. Pengaturan ini mencegah switch tertekan
+  tanpa sengaja di jalan bergelombang. Mematikan switch yang sedang ON tidak
+  perlu ditahan.</li>
+<li><strong>Tetap ON setelah dash mati</strong> (<em>Stay ON after power-off</em>, khusus jenis
+  SWITCH) — bawaannya mati, artinya setiap switch mulai dalam keadaan OFF tiap
+  kali dash dinyalakan. Ini lebih aman untuk nitrous, anti-lag, dan launch.
+  Nyalakan pengaturan ini per switch kalau switch itu memang harus kembali ON.</li>
+</ul>
+<blockquote>
+<p><strong>Perubahan untuk pemilik lama</strong>: sebelum update ini, switch yang dibiarkan ON
+akan kembali ON setelah dash dimatikan dan dinyalakan lagi. Sekarang setiap
+switch mulai OFF, kecuali switch yang pengaturan <strong>Tetap ON setelah dash
+mati</strong>-nya dinyalakan.</p>
+</blockquote>
+<p>Cara memakai Switch Panel untuk start engine, rotational idle, DFCO, STFT,
+launch control dan anti-lag: <a href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>.</p>
+<h3 id="pengaturan-lain-yang-hanya-ada-di-dashtune">Pengaturan lain yang hanya ada di DashTune<a class="headerlink" href="#pengaturan-lain-yang-hanya-ada-di-dashtune" title="Permanent link">&para;</a></h3>
+<p>Beberapa pengaturan tidak tersedia di menu layar dan hanya bisa diubah dari
+aplikasi:</p>
+<ul>
+<li><strong>Mode MAP</strong> — <em>Absolute</em> (angka apa adanya, sekitar 101 kPa saat idle) atau
+  <em>Boost</em> (dihitung dari tekanan udara luar, jadi saat vakum angkanya minus dan
+  0 berarti belum ada boost)</li>
+<li><strong>Lama splash screen</strong> saat dinyalakan</li>
+<li><strong>Modul GPS</strong> — hanya untuk unit yang memang dipasangi modul GPS</li>
+</ul>
+<blockquote>
+<p><strong>Modul GPS bersifat opsional dan tidak termasuk dalam unit yang dijual.</strong>
+Racedash Pro dikirim tanpa modul GPS, sehingga pengaturan ini tidak perlu
+dinyalakan pada unit standar. Modul GPS hanya dipasang atas permintaan khusus
+saat pemesanan. Tanpa modul tersebut, data kecepatan tetap dibaca dari ECU
+seperti biasa.</p>
+</blockquote>
+<p>Pengaturan splash dan GPS baru berlaku setelah dash dimatikan dan dinyalakan
+kembali.</p>
+<h3 id="lampu-indikator">Lampu indikator<a class="headerlink" href="#lampu-indikator" title="Permanent link">&para;</a></h3>
+<p>Lampu-lampu peringatan menyala otomatis:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Lampu</th>
+<th style="text-align: left;">Menyala saat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Check engine</td>
+<td style="text-align: left;">ECU melaporkan ada kode kesalahan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aki</td>
+<td style="text-align: left;">Tegangan di luar 11,5–15,5 V</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suhu air</td>
+<td style="text-align: left;">Di atas 105 °C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suhu oli</td>
+<td style="text-align: left;">Di atas 130 °C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tekanan oli</td>
+<td style="text-align: left;">Mesin hidup (di atas 800 RPM) tapi tekanan di bawah 100 kPa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sein kiri/kanan, rem tangan, tekanan ban</td>
+<td style="text-align: left;">Hanya pada Haltech</td>
+</tr>
+</tbody>
+</table>
+<p>Semua lampu ikut padam kalau sambungan ke ECU terputus, jadi tidak ada lampu
+yang menyala terus setelah kunci kontak dimatikan.</p>
+<p>Untuk ECU selain Haltech, lampu sein, rem tangan, lampu jauh, dan lampu kota
+tetap bisa dinyalakan dari saklar kendaraan dengan menambahkan
+<a href="../can-io-extender/">CAN IO Extender</a>.</p>
+<hr />
+<h2 id="panduan-aplikasi-dashtune">Panduan Aplikasi DashTune<a class="headerlink" href="#panduan-aplikasi-dashtune" title="Permanent link">&para;</a></h2>
+<p>DashTune adalah aplikasi Android untuk mengatur dash dari HP. Untuk Racedash
+Pro M4/M5/M7, sambungannya lewat <strong>Bluetooth</strong> — tidak perlu WiFi dan tidak
+perlu mencabut apa pun.</p>
+<blockquote>
+<p><strong>Mendapatkan aplikasinya:</strong> DashTune masih dalam tahap uji. Buka
+<strong><a href="https://www.mazduino.com/dashtune/tester">www.mazduino.com/dashtune/tester</a></strong>
+dari HP Android dan ikuti tiga langkahnya dengan akun Google yang sama dengan
+yang aktif di Play Store: bergabung ke grup tester, tekan <strong>Become a tester</strong>,
+lalu pasang DashTune dari Play Store.</p>
+</blockquote>
+<h4 id="kalau-play-store-menampilkan-cant-download-dashtune">Kalau Play Store menampilkan "Can't download DashTune"<a class="headerlink" href="#kalau-play-store-menampilkan-cant-download-dashtune" title="Permanent link">&para;</a></h4>
+<p>Pesan ini biasanya muncul tepat setelah menekan <strong>Install</strong> atau <strong>Update</strong>,
+sebelum unduhan sempat berjalan. Penyebabnya ada di Play Store di HP, bukan di
+aplikasinya.</p>
+<ol>
+<li>Buka <strong>Settings → Apps → Google Play Store → Storage</strong>, lalu tekan
+   <strong>Clear cache</strong> (bukan Clear storage).</li>
+<li>Buka lagi Play Store, cari DashTune, dan tekan <strong>Install</strong> sekali lagi.</li>
+<li>Kalau masih gagal, pastikan akun Google yang aktif di Play Store (foto profil
+   di kanan atas) adalah akun yang emailnya didaftarkan untuk uji DashTune.
+   Kalau HP punya beberapa akun, ganti ke akun itu.</li>
+<li>Versi yang baru dirilis kadang belum siap diunduh selama beberapa menit.
+   Kalau langkah di atas belum berhasil, tunggu sebentar lalu coba lagi.</li>
+</ol>
+<p>Kalau tetap gagal, hubungi <strong>support@mazduino.com</strong> dengan menyebutkan model HP
+dan email akun Play Store yang dipakai.</p>
+<h3 id="menyambungkan-pertama-kali">Menyambungkan pertama kali<a class="headerlink" href="#menyambungkan-pertama-kali" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Nyalakan kunci kontak sampai dash menyala.</li>
+<li>Buka DashTune, masuk ke tab <strong>Perangkat</strong>, tekan <strong>Tambah Dash</strong>.</li>
+<li>Tekan <strong>Pindai</strong>. Dash akan muncul dengan sendirinya.</li>
+<li>Pilih dash tersebut. Setelah tersambung, aplikasi langsung membuka halaman
+   menu.</li>
+</ol>
+<p>Kalau tidak ketemu: pastikan Bluetooth HP menyala, dash dalam keadaan hidup,
+dan dash tidak sedang tersambung ke HP lain. Bisa juga memilih modelnya secara
+manual di bagian <strong>Model Dash</strong> di layar yang sama.</p>
+<p>Dash yang sudah pernah disambungkan akan diingat, dan aplikasi menyambung
+sendiri saat dibuka berikutnya.</p>
+<h3 id="isi-menu-dashtune">Isi menu DashTune<a class="headerlink" href="#isi-menu-dashtune" title="Permanent link">&para;</a></h3>
+<p><img alt="Beranda DashTune dan layar Racedash Pro M7" src="../img/dash/dashtune-pro-home.png" /></p>
+<p><em>Kiri: beranda DashTune saat tersambung ke Racedash Pro M7. Kanan: layar dash
+dengan tema bawaan.</em></p>
+<p>Urutan menu di beranda DashTune:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Menu</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tema</strong></td>
+<td style="text-align: left;">Memilih tema yang tampil di dash dan memasang tema baru dari Theme Store. Pada firmware lama menu ini bernama <strong>Dashboard</strong> dan mengatur data yang tampil pada tiap template</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Switch Panel</strong></td>
+<td style="text-align: left;">Membuat dan mengatur switch yang tampil di Switch Panel dash. Pada firmware lama menu ini bernama <strong>CAN Buttons</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General Setting</strong></td>
+<td style="text-align: left;">Satuan, mode MAP, RPM maksimum, rentang tiap data — sama dengan menu di layar dash</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Data log</strong></td>
+<td style="text-align: left;">Merekam data perjalanan ke memori dash. Saat memori penuh, log terlama dihapus. Untuk mengambil log, HP tersambung sebentar ke WiFi dash</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lampu LED</strong></td>
+<td style="text-align: left;">Shift light dan indikator, hanya pada dash yang memiliki strip LED</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Splash</strong></td>
+<td style="text-align: left;">Membuat gambar pembuka sendiri (lihat di bawah)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Update Firmware</strong></td>
+<td style="text-align: left;">Memperbarui firmware dash. Di bagian bawahnya ada <strong>Mode WiFi OTA</strong> untuk menyalakan WiFi dash agar bisa dijangkau dari komputer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Info</strong></td>
+<td style="text-align: left;">Versi firmware dan kondisi perangkat</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tema-dan-theme-store">Tema dan Theme Store<a class="headerlink" href="#tema-dan-theme-store" title="Permanent link">&para;</a></h4>
+<p><img alt="Menu Tema dan Theme Store di DashTune" src="../img/dash/dashtune-pro-themes.png" /></p>
+<p>Buka <strong>Tema</strong> untuk melihat tema yang ada di dash dan memilih yang ditampilkan.
+Satu tema bawaan selalu terpasang. Tekan <strong>Theme Store</strong> untuk melihat
+tema lain beserta preview-nya, lalu pilih tema dan tekan <strong>Pasang</strong>. Selama
+pemasangan HP masuk sebentar ke WiFi dash <strong>Mazduino-Dash</strong>; dashboard tetap
+berjalan seperti biasa.</p>
+<h4 id="general-setting-dan-switch-panel">General Setting dan Switch Panel<a class="headerlink" href="#general-setting-dan-switch-panel" title="Permanent link">&para;</a></h4>
+<p><img alt="General Setting dan Switch Panel di DashTune" src="../img/dash/dashtune-pro-general.png" /></p>
+<p>Di <strong>General Setting</strong>, protokol ECU diganti langsung tanpa flash ulang
+firmware. Di sini juga ada satuan tekanan dan suhu, mode MAP, kecerahan layar,
+Max RPM, rentang tiap data, Custom Channels, sumber fuel level, dan sumber tiap
+indikator. <strong>Switch Panel</strong> berisi switch yang tampil di layar dash; tekan ikon
+pensil untuk mengubah switch, atau <strong>+</strong> untuk menambah switch baru. Ikon,
+<strong>Tahan untuk aktif</strong>, dan <strong>Tetap ON setelah dash mati</strong> diatur di sini (lihat
+<a href="#switch-panel">Switch Panel</a>).</p>
+<p><strong>Riwayat Pengaturan</strong> ada di tab <strong>Lainnya → Akun</strong>. Di sana tersimpan
+pengaturan dash dari waktu ke waktu. Periksa dulu isinya, lalu pilih yang
+ingin dikembalikan ke dash.</p>
+<h3 id="membuat-splash-screen-sendiri">Membuat splash screen sendiri<a class="headerlink" href="#membuat-splash-screen-sendiri" title="Permanent link">&para;</a></h3>
+<p><img alt="Editor Splash di DashTune" src="../img/dash/dashtune-pro-splash.png" /></p>
+<p>Masuk ke menu <strong>Splash</strong>. Di sana bisa menambahkan gambar dari galeri,
+menambah tulisan, menggeser dan memperbesar-kecilkan, lalu memilih warna latar.
+Setelah selesai tekan kirim.</p>
+<p>Karena gambar dikirim lewat WiFi, dash akan otomatis menyalakan WiFi-nya
+sendiri sebentar, HP berpindah ke sana, gambar dikirim, lalu HP kembali ke
+jaringan semula. Prosesnya berjalan sendiri — cukup <strong>biarkan layar HP menyala
+dan jangan tutup aplikasi</strong> sampai selesai.</p>
+<p>Tersedia juga pengaturan <strong>lama tampil</strong> splash, dan tombol untuk menghapusnya
+kembali ke gambar bawaan.</p>
+<h4 id="kalau-kirim-splash-gagal-atau-splash-hilang">Kalau kirim splash gagal atau splash hilang<a class="headerlink" href="#kalau-kirim-splash-gagal-atau-splash-hilang" title="Permanent link">&para;</a></h4>
+<p>Di Racedash Pro M4, M4.1, M5, M5.1, M5.2, dan M7 dengan firmware sebelum
+6 November 2026, penyimpanan dash bisa macet setelah beberapa kali mengganti
+splash, template, atau animasi. M7 Pro tidak terkena masalah ini. Gejalanya:</p>
+<ul>
+<li>Kirim splash gagal, misalnya muncul <strong>"connection reset by peer"</strong> atau
+  <strong>"Dash tidak bisa menyimpan file"</strong>.</li>
+<li>Splash lama ikut hilang, sehingga dash menyala tanpa gambar pembuka.</li>
+</ul>
+<p>Cara mengatasinya:</p>
+<ol>
+<li>Update aplikasi DashTune ke versi <strong>1.2.11</strong> atau lebih baru.</li>
+<li>Update firmware dash lewat menu <strong>Update Firmware</strong> ke versi
+   <strong>2026-11-06</strong> atau lebih baru. Update firmware tetap bisa dilakukan
+   walaupun kirim splash gagal.</li>
+<li>Kirim splash lagi. Kiriman pertama setelah update bisa makan waktu sekitar
+   satu menit lebih lama, karena dash merapikan penyimpanannya dulu. Biarkan
+   layar HP menyala dan aplikasi terbuka sampai selesai.</li>
+</ol>
+<p>Mulai firmware tersebut, splash lama tidak lagi terhapus kalau pengiriman
+gagal. Kalau file memang terlalu besar, DashTune menampilkan <strong>"Ruang di dash
+tidak cukup"</strong>; hapus tema atau animasi yang tidak dipakai, atau perpendek
+splash, lalu coba lagi.</p>
+<p>Kalau HP sudah masuk WiFi <strong>Mazduino-Dash</strong> tetapi muncul <strong>"connection timed
+out"</strong> atau pesan bahwa dash tidak terjangkau, matikan dulu VPN atau aplikasi
+pemblokir iklan di HP. Aplikasi seperti itu membelokkan koneksi sehingga tidak
+sampai ke dash.</p>
+<p>Kalau masih gagal, hubungi support@mazduino.com dengan menyebut model dash,
+versi firmware (Setting &gt; About), dan pesan error yang muncul.</p>
+<h3 id="update-firmware">Update firmware<a class="headerlink" href="#update-firmware" title="Permanent link">&para;</a></h3>
+<p><img alt="Menu Update Firmware di DashTune" src="../img/dash/dashtune-pro-update.png" /></p>
+<p>Masuk ke menu <strong>Update Firmware</strong>, aplikasi akan memeriksa versi terbaru dan
+menampilkan versi yang terpasang sekarang. Kalau ada versi baru, tekan tombol
+update.</p>
+<blockquote>
+<p><strong>Peringatan</strong>: Jangan lakukan update sambil berkendara. Selama update layar
+dash akan mati beberapa saat lalu menyala kembali sendiri. Pastikan kendaraan
+dalam keadaan aman, listrik tidak terputus, dan aplikasi tidak ditutup sampai
+selesai. Update yang terputus di tengah jalan bisa membuat dash gagal menyala.</p>
+</blockquote>
+<h3 id="fitur-relay-google-maps-dan-musik">Fitur relay: Google Maps dan musik<a class="headerlink" href="#fitur-relay-google-maps-dan-musik" title="Permanent link">&para;</a></h3>
+<p>DashTune bisa meneruskan <strong>petunjuk arah Google Maps</strong> dan <strong>lagu yang sedang
+diputar di HP</strong> ke layar dash. Pengaturannya ada di tab <strong>Lainnya → Relay</strong>.</p>
+<p>Dash tidak memutar musik. Musik tetap diputar dari HP,
+atau dari head unit yang tersambung ke HP. Halaman <strong>Phone music</strong> di dash hanya
+menampilkan judul lagu, artis, dan cover, serta tombol play, jeda, dan lompat
+lagu untuk mengontrol HP. Tile <strong>PHONE MUSIC</strong> bisa dimunculkan lewat
+<strong>Setting → Menu</strong>.</p>
+<p>Fitur ini perlu izin akses notifikasi di HP, dan aplikasi akan mengarahkan ke
+halaman pengaturannya saat pertama kali diaktifkan.</p>
+<h2 id="referensi">Referensi<a class="headerlink" href="#referensi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Website Mazduino - <a href="https://www.mazduino.com/">https://www.mazduino.com/</a></li>
+<li>Wiki Mazduino - <a href="https://wiki.mazduino.com/">https://wiki.mazduino.com/</a></li>
+<li>Github Mazduino - <a href="https://github.com/mazduino/mazduino">https://github.com/mazduino/mazduino</a></li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../mazduino-racedash/" class="btn btn-neutral float-left" title="3.5" & 4""><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../mazduino-dash-r4/" class="btn btn-neutral float-right" title="Dash R4 (4" bulat)">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../mazduino-racedash/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../mazduino-dash-r4/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

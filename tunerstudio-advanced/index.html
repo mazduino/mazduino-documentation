@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-advanced/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Advanced - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Advanced";
+        var mkdocs_page_input_path = "tunerstudio-advanced.md";
+        var mkdocs_page_url = "/tunerstudio-advanced/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Advanced</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#launch-control">Launch Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#aktivasi">Aktivasi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#batas-rpm-dan-koreksi">Batas RPM dan Koreksi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#hard-cut-mode">Hard Cut Mode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#launch-tidak-aktif-cek-ini">Launch Tidak Aktif? Cek Ini</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#anti-lag-als">Anti-Lag ALS</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#torque-control">Torque Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#shift-torque-reduction-flat-shift">Shift Torque Reduction (Flat Shift)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tabel-torque-reduction">Tabel Torque Reduction</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nitrous-control">Nitrous Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vvl-control">VVL Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-offsets">Cylinder Offsets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#boost-control">Boost Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#boost-blend-tables">Boost Blend Tables</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#generic-pwm">Generic PWM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dc-motor-dan-throttle-elektronik">DC Motor dan Throttle Elektronik</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sensor-tps-dan-pedal-untuk-etb">Sensor TPS dan Pedal untuk ETB</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#dc-motor-actuators-function">DC Motor Actuator(s) Function</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#electronic-throttle-body">Electronic Throttle Body</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#electronic-wastegate">Electronic Wastegate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vvt">VVT</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-multi-switch">Analog Multi-Switch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lua">Lua</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#transmission-alpha">Transmission (alpha)</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Advanced</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-advanced/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-advanced">Menu Advanced<a class="headerlink" href="#menu-advanced" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Advanced</strong> berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, Lua, dan transmisi. Menu ini ada di tombol <strong>Advanced</strong> pada baris menu atas TunerStudio.</p>
+<p>Hampir semua fitur di sini <strong>mati secara default</strong>. Field di dialog abu-abu sampai fitur dinyalakan dengan field pertamanya (misalnya <strong>Launch Control</strong> = enabled). Isi dan tes satu fitur sekaligus.</p>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kontrol tenaga</td>
+<td><a href="#launch-control">Launch Control</a>, <a href="#anti-lag-als">Anti-Lag ALS</a>, <a href="#torque-control">Torque Control</a>, <a href="#nitrous-control">Nitrous Control</a>, <a href="#vvl-control">VVL Control</a>, <a href="#cylinder-offsets">Cylinder offsets</a></td>
+</tr>
+<tr>
+<td>Boost</td>
+<td><a href="#boost-control">Boost Control</a>, <a href="#boost-control">Boost blend tables</a></td>
+</tr>
+<tr>
+<td>Output</td>
+<td><a href="#generic-pwm">Generic PWM</a></td>
+</tr>
+<tr>
+<td>Motor DC</td>
+<td><a href="#dc-motor-dan-throttle-elektronik">DC motor actuator(s) function</a>, <a href="#dc-motor-dan-throttle-elektronik">Electronic Throttle Body</a>, <a href="#dc-motor-dan-throttle-elektronik">ETB bias curve</a>, <a href="#dc-motor-dan-throttle-elektronik">ETB pedal target</a>, <a href="#dc-motor-dan-throttle-elektronik">Electronic Wastegate</a></td>
+</tr>
+<tr>
+<td>Cam</td>
+<td><a href="#vvt">VVT outputs and PID</a>, <a href="#vvt">VVT intake target</a>, <a href="#vvt">VVT exhaust target</a></td>
+</tr>
+<tr>
+<td>Input</td>
+<td><a href="#analog-multi-switch">Analog multi-switch 1-4</a></td>
+</tr>
+<tr>
+<td>Script</td>
+<td><a href="#lua">Lua</a>, <a href="#lua">Lua Calibrations</a></td>
+</tr>
+<tr>
+<td>Transmisi</td>
+<td><a href="#transmission-alpha">Transmission Settings</a> dan halaman lain bertanda (alpha)</td>
+</tr>
+</tbody>
+</table>
+<p>Isi menu Advanced berbeda antar board. Contoh di bawah dari Mazduino Mini 6CH, yang punya H-bridge sehingga menampilkan item DC motor dan Electronic Throttle Body. Di LITE dan Compact item itu tidak ada.</p>
+<p><img alt="Menu Advanced pada Mini 6CH" src="../img/tunerstudio/advanced-menu-mini6ch.jpg" /></p>
+<hr />
+<h2 id="launch-control">Launch Control<a class="headerlink" href="#launch-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Launch Control</strong></p>
+<p><img alt="Launch Control" src="../img/tunerstudio/advanced-launch-control.jpg" /></p>
+<p>Membatasi RPM saat mobil diam menunggu start, supaya start konsisten. Dialog menyebutnya juga <strong>Rolling antilag</strong>. Di screenshot fitur masih disabled, jadi semua field abu-abu.</p>
+<h3 id="aktivasi">Aktivasi<a class="headerlink" href="#aktivasi" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Launch Control</strong>: enabled untuk menyalakan.</li>
+<li><strong>Activation Mode</strong>: <strong>Launch Button</strong> (tombol terpisah), <strong>Clutch Down Switch</strong> (switch pedal kopling), <strong>Speed Based</strong>, <strong>Brake Pedal</strong>, atau <strong>Lua</strong>.</li>
+<li><strong>Launch Button</strong> / <strong>Clutch Down</strong> dan mode pin-nya: pin input sesuai Activation Mode. Pin kopling sudah ter-preset pada beberapa board. Untuk switch ke ground pilih mode <strong>INVERTED PULLUP</strong>, seperti preset Clutch Down di screenshot.</li>
+<li><strong>Speed Threshold</strong>: launch mati di atas kecepatan ini (kalau lebih dari 0).</li>
+</ul>
+<h3 id="batas-rpm-dan-koreksi">Batas RPM dan Koreksi<a class="headerlink" href="#batas-rpm-dan-koreksi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Launch RPM</strong></td>
+<td>RPM yang ditahan saat launch.</td>
+</tr>
+<tr>
+<td><strong>Launch Control Window</strong></td>
+<td>Jarak di bawah Launch RPM tempat koreksi mulai. Contoh help: Launch RPM 4000 dan window 500, koreksi mulai di 3500 RPM.</td>
+</tr>
+<tr>
+<td><strong>TPS Threshold</strong></td>
+<td>Bukaan gas minimal supaya launch aktif.</td>
+</tr>
+<tr>
+<td><strong>Use Absolute Timing at Launch</strong> / <strong>Absolute Timing at Launch</strong></td>
+<td>Timing dikunci ke nilai mutlak, bukan dikurangi. -10 berarti 10° ATDC.</td>
+</tr>
+<tr>
+<td><strong>Smooth Retard Mode</strong></td>
+<td>Timing turun bertahap dari tabel ke Absolute Timing sepanjang window.</td>
+</tr>
+<tr>
+<td><strong>Launch Corrections End RPM</strong></td>
+<td>Jarak di bawah Launch RPM tempat koreksi mencapai nilai akhir. Contoh help: 4000 dan 50, nilai akhir di 3950 RPM.</td>
+</tr>
+<tr>
+<td><strong>Fuel Added %</strong></td>
+<td>Tambahan bahan bakar saat launch.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hard-cut-mode">Hard Cut Mode<a class="headerlink" href="#hard-cut-mode" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ignition Cut</strong>: cut spark untuk menahan RPM. <strong>Initial Ignition Cut %</strong> di awal window, naik linier ke <strong>Final Ignition Cut % Before launch</strong> di Corrections End RPM.</li>
+<li><strong>Fuel Cut</strong>: cut injeksi.</li>
+</ul>
+<p>Penjelasan cara kerja cut ada di <a href="../firmware/fuel-spark-cut/">Fuel &amp; Spark Cut</a>.</p>
+<h3 id="launch-tidak-aktif-cek-ini">Launch Tidak Aktif? Cek Ini<a class="headerlink" href="#launch-tidak-aktif-cek-ini" title="Permanent link">&para;</a></h3>
+<p>Panel <strong>launch_control_state</strong> di kanan dialog menunjukkan syarat mana yang belum terpenuhi:</p>
+<ol>
+<li><strong>activateSwitchCondition</strong>: input aktivasi terbaca ON. <strong>isSwitchActivated</strong> / <strong>isClutchActivated</strong> / <strong>isBrakePedalActivated</strong> hanya menunjukkan Activation Mode yang dipilih. Untuk Launch Button, status pin-nya ada di <strong>launchActivatePinState</strong>. Kalau tidak ON, cek pin dan pin mode.</li>
+<li><strong>isValidInputPin</strong>: pin untuk Activation Mode yang dipilih sudah diisi.</li>
+<li><strong>speedCondition</strong>: kecepatan di bawah Speed Threshold. Tanpa sensor kecepatan, isi 0.</li>
+<li><strong>tpsCondition</strong>: gas dibuka di atas TPS Threshold.</li>
+<li><strong>rpmLaunchCondition</strong>: RPM sudah masuk window.</li>
+<li><strong>isLaunchCondition</strong>: semua syarat terpenuhi, launch aktif.</li>
+</ol>
+<hr />
+<h2 id="anti-lag-als">Anti-Lag ALS<a class="headerlink" href="#anti-lag-als" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Anti-Lag ALS</strong></p>
+<p>Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan menambah udara, bahan bakar, dan timing mundur. Dialog bertuliskan "Also known as Rotational Idle", tapi ini bukan <a href="../tunerstudio-idle/#rotational-idle">Rotational Idle</a> di menu Idle.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>ALS memberi beban panas besar ke turbo, manifold, dan knalpot. Pakai hanya untuk balap, dengan batas waktu pendek.</p>
+</div>
+<ul>
+<li><strong>AntiLag</strong>: enabled untuk menyalakan.</li>
+<li><strong>Activation Mode</strong>: <strong>Switch Input</strong>, <strong>Always Active</strong>, atau <strong>Lua</strong>. Switch Input memakai <strong>Switch Input</strong> dan <strong>ALS Button mode</strong>.</li>
+<li><strong>ALS timeout</strong>: batas lama ALS aktif (detik, maksimal 10). Firmware saat ini belum memakai nilai ini, jadi ALS tetap aktif selama input aktivasi ON dan syaratnya terpenuhi.</li>
+<li><strong>Max TPS</strong>, <strong>Min RPM</strong> / <strong>Max RPM</strong>, <strong>Min CLT</strong> / <strong>Max CLT</strong>: syarat ALS boleh aktif.</li>
+<li><strong>Idle Air Add</strong> / <strong>ETB Air Add</strong>: tambahan udara lewat katup idle atau throttle elektronik.</li>
+<li><strong>Fuel adjustment</strong> dan <strong>Ignition adjustment</strong>: tabel RPM x TPS untuk bahan bakar dan timing selama ALS.</li>
+</ul>
+<hr />
+<h2 id="torque-control">Torque Control<a class="headerlink" href="#torque-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Torque Control</strong></p>
+<h3 id="shift-torque-reduction-flat-shift">Shift Torque Reduction (Flat Shift)<a class="headerlink" href="#shift-torque-reduction-flat-shift" title="Permanent link">&para;</a></h3>
+<p>Mengurangi tenaga sesaat saat pindah gigi tanpa melepas gas.</p>
+<ul>
+<li><strong>Enable Shift Torque Reduction</strong>: nyalakan.</li>
+<li><strong>Activation Mode</strong>: <strong>Torque Reduction Button</strong>, <strong>Launch Button</strong>, <strong>Clutch Down Switch</strong>, atau <strong>Clutch Up Switch</strong>, lalu isi pin-nya.</li>
+<li><strong>Minimal Engine Temperature</strong>: di bawah suhu ini fitur mati.</li>
+<li><strong>Torque Reduction Arming RPM</strong>: tombol sering dipakai bersama launch control. Di bawah RPM ini tombol berarti launch, di atasnya berarti flat shift.</li>
+<li><strong>Torque Reduction Arming APP</strong>: bukaan pedal minimal supaya pengurangan tenaga dijalankan.</li>
+</ul>
+<h3 id="tabel-torque-reduction">Tabel Torque Reduction<a class="headerlink" href="#tabel-torque-reduction" title="Permanent link">&para;</a></h3>
+<p><strong>Shift Torque Reduction Time table</strong>, <strong>Torque Reduction Ignition Retard Table</strong>, dan <strong>Torque Reduction Ignition Cut Table</strong>: lama pengurangan tenaga, retard timing, dan persentase cut. Sumbu Y = gigi saat ini. Pilih dulu <strong>X axis</strong> di dialog, tabel baru muncul setelah X axis diisi.</p>
+<hr />
+<h2 id="nitrous-control">Nitrous Control<a class="headerlink" href="#nitrous-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Nitrous Control</strong></p>
+<ul>
+<li><strong>Nitrous Control</strong>: nyalakan.</li>
+<li><strong>Arming Method</strong>: <strong>Digital Switch Input</strong> (tombol arming) atau <strong>Lua Gauge</strong> (nilai dari script Lua).</li>
+<li><strong>Nitrous Relay</strong> dan mode-nya: output relay solenoid nitrous.</li>
+<li>Syarat aktif: <strong>Minimum Vehicle Speed</strong>, <strong>Minimum TPS</strong>, <strong>Minimum CLT</strong>, <strong>Maximum MAP</strong>, <strong>Maximum AFR</strong>, <strong>Activation RPM</strong>, <strong>Dectivation RPM</strong> dan <strong>Dectivation RPM Window</strong> (ejaan sesuai dialog).</li>
+<li><strong>Fuel Adder</strong> (%) dan <strong>Ignition Retard</strong>: tambahan bahan bakar dan retard timing selama nitrous aktif. Retard dikurangi dari timing akhir setelah semua koreksi.</li>
+</ul>
+<h2 id="vvl-control">VVL Control<a class="headerlink" href="#vvl-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → VVL Control</strong></p>
+<p>Untuk cam yang berpindah profil lewat relay atau solenoid on/off (VVL / switched cam). Field-nya mirip Nitrous: <strong>VVL Relay</strong>, syarat TPS, CLT, MAP, AFR, <strong>Activation RPM</strong>, <strong>Deactivation RPM</strong> dan window, serta <strong>Fuel Adder</strong> dan <strong>Ignition Retard</strong> saat profil kedua aktif.</p>
+<h2 id="cylinder-offsets">Cylinder Offsets<a class="headerlink" href="#cylinder-offsets" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Cylinder offsets</strong></p>
+<p>Offset sudut per silinder untuk mesin <strong>odd fire</strong> (misalnya V-twin atau sebagian V6/V10). Angka positif = retard, negatif = advance. Berlaku untuk timing pengapian dan injeksi. Mesin 4 silinder biasa: biarkan semua 0.</p>
+<hr />
+<h2 id="boost-control">Boost Control<a class="headerlink" href="#boost-control" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Boost Control → Boost control options</strong></p>
+<p><img alt="Boost Control" src="../img/tunerstudio/advanced-boost-control.jpg" /></p>
+<p>Mengatur solenoid wastegate (atau aktuator lain) dengan PWM. Nilai di screenshot hanya contoh, dan fitur masih disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Boost Control</strong></td>
+<td>enabled untuk menyalakan. Item lain di grup Boost Control muncul setelah ini.</td>
+</tr>
+<tr>
+<td><strong>Control Mode</strong></td>
+<td><strong>Open Loop</strong> (duty dari tabel) atau <strong>Open + Closed Loop</strong> (tabel duty ditambah PID ke target boost).</td>
+</tr>
+<tr>
+<td><strong>Output</strong> / <strong>Output Mode</strong></td>
+<td>Pin solenoid boost dan mode output.</td>
+</tr>
+<tr>
+<td><strong>Bench Test Boost Solenoid</strong></td>
+<td>Tes solenoid tanpa mesin hidup. Aktif setelah Output diisi.</td>
+</tr>
+<tr>
+<td><strong>Frequency</strong></td>
+<td>Frekuensi PWM sesuai solenoid.</td>
+</tr>
+<tr>
+<td><strong>Safe duty cycle</strong></td>
+<td>Duty saat sensor error, atau saat syarat RPM/TPS/MAP di bawah belum terpenuhi. Isi duty yang menghasilkan boost paling rendah.</td>
+</tr>
+<tr>
+<td><strong>No boost control below RPM / TPS / MAP</strong></td>
+<td>Di bawah batas ini dipakai Safe duty cycle, misalnya supaya solenoid tidak berbunyi saat idle.</td>
+</tr>
+</tbody>
+</table>
+<p>Item lain di grup <strong>Boost Control</strong>:</p>
+<ul>
+<li><strong>Boost control Open loop base duty cycle</strong>: tabel duty (RPM x sumbu Y yang bisa dipilih). Mulai dari sini, juga pada mode closed loop.</li>
+<li><strong>Boost control open loop gear adder</strong>: tambahan duty per gigi.</li>
+<li><strong>Boost control target</strong> (closed loop saja): target boost dalam kPa (RPM x TPS).</li>
+<li><strong>Boost control PID</strong> (closed loop saja): <strong>Enable closed loop above</strong> (MAP minimal sebelum PID jalan), gain P/I/D, batas adjustment.</li>
+<li><strong>CLT / IAT boost duty multiplier</strong> dan <strong>CLT / IAT boost target adder</strong>: koreksi dari suhu.</li>
+</ul>
+<h3 id="boost-blend-tables">Boost Blend Tables<a class="headerlink" href="#boost-blend-tables" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Boost blend tables</strong></p>
+<p>Dua tabel blend untuk open loop duty (<strong>Open loop 1/2 bias</strong> dan <strong>adder</strong>) dan dua untuk target closed loop (<strong>Closed loop 1/2</strong>). Cara kerjanya sama dengan blend table lain: pilih <strong>Blend parameter</strong>, isi kurva bias, lalu isi tabel adder. Contoh dari dialog: nilai +10 di tabel dengan bias 50% menambah 5% duty. Contoh map switching ada di <a href="../tunerstudio-examples/#blend-table">Map Switching dan Second Table</a>.</p>
+<hr />
+<h2 id="generic-pwm">Generic PWM<a class="headerlink" href="#generic-pwm" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Generic PWM → General Purpose PWM 1-4</strong></p>
+<p>Empat output PWM umum yang duty-nya diambil dari tabel 2D dengan sumbu X dan Y yang bisa dipilih (RPM, TPS, CLT, MAP, dan channel lain).</p>
+<ul>
+<li><strong>Output</strong>: pin output. Tabel muncul setelah pin diisi.</li>
+<li><strong>Frequency</strong>: frekuensi PWM. <strong>0 Hz = mode on/off</strong>: output ON saat nilai tabel di atas <strong>On above duty</strong>, OFF saat di bawah <strong>Off below duty</strong> (hysteresis).</li>
+<li><strong>Duty if error</strong>: duty saat sensor error. Isi nilai yang aman untuk perangkat yang terpasang.</li>
+<li><strong>X Axis</strong>, <strong>Y Axis</strong>, <strong>Note</strong>: sumbu tabel dan catatan nama.</li>
+</ul>
+<p>Untuk output yang hanya ON/OFF berdasarkan kondisi logika, lihat juga <a href="../firmware/logic-outputs/">Logic Outputs</a>.</p>
+<hr />
+<h2 id="dc-motor-dan-throttle-elektronik">DC Motor dan Throttle Elektronik<a class="headerlink" href="#dc-motor-dan-throttle-elektronik" title="Permanent link">&para;</a></h2>
+<p>Item motor DC dan ETB hanya bisa dipakai pada board yang punya H-bridge, yaitu <strong>Mazduino Core</strong> dan <strong>Mazduino Mini 6CH</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Menu</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mazduino Core, Mini 6CH</td>
+<td><strong>DC motor actuator(s) function</strong>, ETB, EWG</td>
+<td>Ada H-bridge. ETB <strong>off secara default</strong>. Menu hardware DC disembunyikan karena pin sudah ter-preset.</td>
+</tr>
+<tr>
+<td>Mazduino LITE, Compact</td>
+<td>Hanya kurva ETB tanpa dialog ETB</td>
+<td>Tidak ada H-bridge. Fungsi throttle selalu dikosongkan, termasuk pada tune yang dibuat di board lain.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100</td>
+<td>Menu ETB ikut tampil</td>
+<td>Board tidak punya H-bridge, jadi ETB tidak didukung.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100-512</td>
+<td>Tidak ada ETB</td>
+<td>ETB tidak dibangun di firmware ini.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensor-tps-dan-pedal-untuk-etb">Sensor TPS dan Pedal untuk ETB<a class="headerlink" href="#sensor-tps-dan-pedal-untuk-etb" title="Permanent link">&para;</a></h3>
+<p>ETB butuh empat input sensor, semuanya diatur di menu Sensors:</p>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Dialog</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPS1</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>Primary sensor input</strong></td>
+</tr>
+<tr>
+<td><strong>TPS2</strong> (sensor kedua di throttle body yang sama)</td>
+<td>Sensors → TPS</td>
+<td><strong>Secondary sensor input</strong></td>
+</tr>
+<tr>
+<td><strong>PPS1</strong></td>
+<td>Sensors → Accelerator pedal</td>
+<td><strong>Accelerator position primary sensor</strong></td>
+</tr>
+<tr>
+<td><strong>PPS2</strong></td>
+<td>Sensors → Accelerator pedal</td>
+<td><strong>Accelerator position secondary sensor</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Throttle body elektronik dan pedal elektronik masing-masing punya <strong>dua sensor</strong>. Firmware membandingkan keduanya. Kalau salah satu tidak diisi, atau selisihnya melebihi <strong>TPS/PPS Error Detection Threshold</strong>, ETB tidak mau bergerak (status error <em>Redundancy</em>).</li>
+<li>Kedua sensor harus dikabel ke input terpisah. Kalau kalibrasi keduanya hampir sama persis, firmware menganggap satu sensor tersambung ke dua input dan menampilkan error.</li>
+<li>Kalibrasi pedal dengan tombol Grab di <a href="../tunerstudio-sensors/#accelerator-pedal">Accelerator Pedal</a>. Kalibrasi TPS memakai <strong>Auto Calibrate ETB 1</strong> di dialog ETB, bukan tombol Grab di dialog TPS. Lihat <a href="../tunerstudio-sensors/#tps">TPS</a>.</li>
+<li>Throttle body dengan sensor kedua berskala khusus memakai <strong>Ford/Toyota redundant TPS mode</strong> di dialog TPS.</li>
+<li>Throttle body kedua (ETB 2) memakai <strong>Throttle Body #2 Sensor(s)</strong> di dialog yang sama.</li>
+</ul>
+<h3 id="dc-motor-actuators-function">DC Motor Actuator(s) Function<a class="headerlink" href="#dc-motor-actuators-function" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → DC motor actuator(s) function</strong></p>
+<p><img alt="DC motor actuator(s) function" src="../img/tunerstudio/advanced-dc-motor-function.jpg" /></p>
+<p><strong>H-Bridge #1 function</strong> dan <strong>H-Bridge #2 function</strong>: <strong>None</strong>, <strong>Throttle 1</strong>, <strong>Throttle 2</strong>, <strong>Idle Valve</strong>, atau <strong>Wastegate</strong>.</p>
+<p>Sejak firmware 24 November 2026, Core dan Mini 6CH keluar dengan kedua fungsi = <strong>None</strong>, supaya mobil dengan throttle kabel bisa memakai tombol kalibrasi TPS. Untuk memakai ETB, set <strong>H-Bridge #1 function</strong> = <strong>Throttle 1</strong> lalu burn. Selama fungsi throttle terisi, tombol grab TPS di kalibrasi TPS tidak aktif.</p>
+<h3 id="electronic-throttle-body">Electronic Throttle Body<a class="headerlink" href="#electronic-throttle-body" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Electronic Throttle Body actuator</strong></p>
+<p><img alt="Electronic Throttle Body" src="../img/tunerstudio/advanced-etb.jpg" /></p>
+<p>Urutan setup:</p>
+<ol>
+<li>Kalibrasi sensor TPS (menu Sensors) dan burn.</li>
+<li><strong>Bench Test ETB 1 (open 300ms)</strong>: lihat throttle <strong>membuka dulu, lalu menutup</strong>. Kalau terbalik, tukar kabel ETB+ dan ETB-.</li>
+<li><strong>Auto Calibrate ETB 1</strong>: butuh tegangan ignition.</li>
+<li><strong>Start ETB PID Autotune</strong>, biarkan 10-15 detik, lalu <strong>Stop ETB PID Autotune</strong>. Hasil dipakai untuk semua ETB.</li>
+</ol>
+<p>Pengaturan lain:</p>
+<ul>
+<li><strong>Disable ETB if engine is stopped</strong>: motor dimatikan saat mesin mati, mengurangi arus dan bunyi PWM.</li>
+<li><strong>PWM Frequency</strong>, <strong>Minimum ETB position</strong> (supaya throttle tidak menghantam stop mekanis), <strong>Maximum ETB position</strong>.</li>
+<li><strong>ETB idle maximum angle</strong>: sama dengan Electronic throttle idle range di <a href="../tunerstudio-idle/#idle-hardware">Idle hardware</a>.</li>
+<li><strong>Jam detection</strong>: ETB dimatikan kalau error posisi terlalu lama. Tombol <strong>Temporarily disable jam detection</strong> mematikannya sampai ECU dimatikan, hanya untuk tes.</li>
+</ul>
+<p><strong>ETB bias curve (feed forward)</strong>: duty dasar terhadap posisi TPS. <strong>ETB pedal target</strong>: target bukaan throttle (RPM x posisi pedal). <strong>ETB #2 Trim</strong>: hanya untuk throttle kedua.</p>
+<h3 id="electronic-wastegate">Electronic Wastegate<a class="headerlink" href="#electronic-wastegate" title="Permanent link">&para;</a></h3>
+<p><strong>Advanced → Electronic Wastegate actuator</strong> dan <strong>EWG bias curve</strong>: muncul kalau salah satu H-bridge = <strong>Wastegate</strong> dan Boost Control enabled. Kalibrasi sensor posisi wastegate dulu (<strong>Auto Calibrate EWG</strong>), lalu atur PID. Dialog menandai PID ini untuk pengguna mahir.</p>
+<hr />
+<h2 id="vvt">VVT<a class="headerlink" href="#vvt" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → VVT outputs and PID</strong></p>
+<p><img alt="VVT" src="../img/tunerstudio/advanced-vvt.jpg" /></p>
+<p>Dialog abu-abu sampai decoder cam VVT diisi di <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>, seperti di screenshot. Nilai di screenshot adalah nilai bawaan project contoh.</p>
+<p><strong>Configuration</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activation Delay</strong></td>
+<td>Tunda kontrol VVT setelah start (ms) supaya tekanan oli terbentuk dulu.</td>
+</tr>
+<tr>
+<td><strong>Do not control below RPM</strong> / <strong>CLT</strong></td>
+<td>Di bawah batas ini VVT tidak dikontrol.</td>
+</tr>
+<tr>
+<td><strong>VVT solenoid bank 1/2 intake/exhaust</strong></td>
+<td>Pin solenoid VVT.</td>
+</tr>
+<tr>
+<td><strong>VVT solenoid intake / exhaust cams control direction</strong></td>
+<td><strong>advance</strong> kalau duty lebih besar menaikkan sudut VVT, <strong>retard</strong> kalau menurunkan. Umumnya intake = advance, exhaust = retard.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intake PID</strong>: <strong>offset</strong> (feed forward, duty dasar), <strong>P/I/D factor</strong>, <strong>Min</strong> / <strong>Max</strong> duty. Tombol <strong>Bench bank 1</strong> / <strong>Bench bank 2</strong> untuk tes solenoid saat mesin mati.</p>
+<p><strong>VVT intake target</strong> / <strong>VVT exhaust target</strong>: tabel target sudut cam (RPM x load), 16x16 pada Compact, Core, LITE, dan Mini 6CH (8x8 pada Mega100). <strong>VVT offset bank 1 intake</strong> di dialog target = sudut antara sensor cam dan posisi nol VVT. Target exhaust muncul kalau decoder dan pin exhaust diisi.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tune lama</p>
+<p>Tabel target VVT diperbesar dari 8x8 ke 16x16. Tune lama tidak kompatibel: setelah update firmware, isi ulang tabel VVT.</p>
+</div>
+<hr />
+<h2 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Analog multi-switch → Analog multi-switch 1-4</strong></p>
+<p><img alt="Analog multi-switch" src="../img/tunerstudio/advanced-analog-multi-switch.jpg" /></p>
+<p>Membaca sampai 16 posisi rotary switch dari satu input analog. Pilih <strong>Analog input</strong>, lalu isi kurva Voltage → Position. Di screenshot, kurva masih nilai awal 0-15 rata di 0-5 V.</p>
+<p>Setup, nilai awal kurva, dan cara memakai posisi switch dijelaskan di <a href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>.</p>
+<hr />
+<h2 id="lua">Lua<a class="headerlink" href="#lua" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Lua</strong> dan <strong>Advanced → Lua Calibrations</strong></p>
+<p>Lua tersedia di semua board Mazduino kecuali Mega100-512. Script Lua diedit lewat rusEFI console (<code>rusefi_console.jar</code> di bundle firmware), bukan dari dialog ini. Dialog hanya menyiapkan input, output, dan nilai kalibrasi untuk script:</p>
+<ul>
+<li><strong>Lua Analog Inputs</strong>, <strong>Lua Digital Inputs</strong>: input yang dibaca script.</li>
+<li><strong>Lua Script PWM Outputs</strong>: output #0-#7 untuk script. Script memanggil <code>startPwm</code>, lalu <code>setPwmDuty</code> / <code>setPwmFreq</code>.</li>
+<li><strong>Lua Buttons</strong>: tombol perintah ke script.</li>
+<li><strong>Lua Script Settings</strong>: nilai bernama yang dibaca script.</li>
+<li><strong>Script Table #1-4</strong>, <strong>Script Curve #1-6</strong>: tabel dan kurva yang bisa diisi dari TunerStudio dan dibaca script.</li>
+</ul>
+<p>Contoh script untuk menambah bahan bakar mengikuti katup idle ada di <a href="../tunerstudio-setup/#mesin-alpha-n-tanpa-sensor-map">halaman AC</a>.</p>
+<hr />
+<h2 id="transmission-alpha">Transmission (alpha)<a class="headerlink" href="#transmission-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Transmission Settings (alpha)</strong> dan halaman lain bertanda (alpha)</p>
+<p><img alt="Transmission Settings" src="../img/tunerstudio/advanced-transmission.jpg" /></p>
+<p>Kontrol transmisi otomatis atau shift elektrik. Di firmware Mazduino, kontrol ini benar-benar berjalan pada semua board yang menampilkan halamannya (semua kecuali Mega100-512), tapi tetap diam sampai diaktifkan. Statusnya <strong>alpha</strong>: belum teruji luas, tes di bench dulu.</p>
+<ul>
+<li><strong>TCU Enabled</strong>: nyalakan.</li>
+<li><strong>Gear Controller</strong>: <strong>None</strong>, <strong>Button Shift</strong>, <strong>Automatic</strong>, atau <strong>Generic</strong>.</li>
+<li><strong>Transmission Controller</strong>: <strong>None</strong>, <strong>Simple Transmission</strong>, <strong>Generic 4-Speed</strong>, atau <strong>GM 4L6X</strong>.</li>
+<li><strong>Shift Solenoids</strong>: output solenoid 1-6 dan solenoid 3-2.</li>
+<li><strong>Other Solenoids</strong>: TCC on/off, TCC PWM, dan pressure control solenoid.</li>
+<li><strong>Assumed Shift Time</strong>: perkiraan lama perpindahan gigi.</li>
+</ul>
+<p>Halaman lain:</p>
+<table>
+<thead>
+<tr>
+<th>Halaman</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gear Selection Settings</strong></td>
+<td>Pin tombol upshift/downshift dan input range selector</td>
+</tr>
+<tr>
+<td><strong>Input Speed Sensor</strong></td>
+<td>Pin dan jumlah gigi sensor putaran input</td>
+</tr>
+<tr>
+<td><strong>Automatic Shift Points</strong></td>
+<td>Kecepatan pindah gigi terhadap TPS</td>
+</tr>
+<tr>
+<td><strong>Shift Solenoids</strong></td>
+<td>Solenoid mana yang aktif di tiap gigi</td>
+</tr>
+<tr>
+<td><strong>TCC Lock/Unlock Speed</strong></td>
+<td>Kecepatan lock dan unlock torque converter</td>
+</tr>
+<tr>
+<td><strong>Line Pressure Per Gear</strong> / <strong>Per Shift</strong></td>
+<td>Tekanan line</td>
+</tr>
+<tr>
+<td><strong>3-2 Shift Solenoid Percent by Speed</strong></td>
+<td>Duty solenoid 3-2</td>
+</tr>
+<tr>
+<td><strong>Range Selector Input Matrix</strong></td>
+<td>Kombinasi pin untuk P/R/N/D/M. 0 = pin harus low, 1 = high, 2 = diabaikan</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-idle/" class="btn btn-neutral float-left" title="Menu Idle"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-sensors/" class="btn btn-neutral float-right" title="Menu Sensors">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-idle/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-sensors/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

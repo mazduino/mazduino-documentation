@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-setup/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Setup Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Setup Menu";
+        var mkdocs_page_input_path = "tunerstudio-setup.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-setup/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Setup Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vehicle-information">Vehicle Information</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fuel-strategy">Fuel Strategy</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#limits-and-fallbacks">Limits and Fallbacks</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#limits">Limits</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-duty-cycle-limiter">Injector Duty Cycle Limiter</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#soft-rpm-limit-and-electronic-throttle-limiting">Soft RPM Limit and Electronic Throttle Limiting</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#oil-pressure-protection">Oil Pressure Protection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lambda-protection">Lambda Protection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#misfire-detection">Misfire Detection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trigger">Trigger</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-trigger">Primary Trigger</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cam-inputs">Cam Inputs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#engine-will-not-start-rpm-0-check-the-trigger">Engine Will Not Start / RPM 0? Check the Trigger</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#advanced-trigger">Advanced Trigger</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trigger-gap-override">Trigger Gap Override</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#battery-and-alternator">Battery and Alternator</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-key-input-settings">Ignition Key Input Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#outputs">Outputs</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#main-relay-and-fuel-pump">Main Relay and Fuel Pump</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tachometer-output">Tachometer Output</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#starter-control-and-starter-disable">Starter Control and Starter Disable</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#speedometer-output">Speedometer Output</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cooling-fans">Cooling Fans</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pwm-mode">PWM Mode</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#air-conditioning">Air Conditioning</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#input-and-output">Input and Output</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#operating-limits-and-idle-compensation">Operating Limits and Idle Compensation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ac-does-not-engage-check-this">AC Does Not Engage? Check This</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#alpha-n-engines-no-map-sensor">Alpha-N Engines (No MAP Sensor)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#why-rpm-drops-when-the-ac-turns-on">Why RPM Drops When the AC Turns On</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#steps-to-fix-it">Steps to Fix It</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#data-to-record-in-the-log">Data to Record in the Log</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-engine-light">Check Engine Light</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#check-engine-settings">Check Engine Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#sensor-checks">Sensor Checks</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shift-light">Shift Light</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#status-leds">Status LEDs</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Setup Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-setup/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:28:00 UTC">November 30, 2026</span></em></p>
+  <h1 id="setup-menu">Setup Menu<a class="headerlink" href="#setup-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Setup</strong> menu holds the basic settings to fill in before the first engine start: engine data, trigger, limiters and protection, relay outputs, radiator fans, AC and the check engine light. It is the <strong>Setup</strong> button in the TunerStudio top menu bar.</p>
+<p>On <strong>Plug and Play</strong> units most of these settings come filled in by the basemap; usually you only adjust what differs on your engine. On <strong>wire-in</strong> or kit units, go through every dialog on this page before the first start.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The values in all screenshots come from a sample project (Mazduino LITE), not recommendations.</p>
+</div>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#vehicle-information"><strong>Vehicle Information</strong></a></td>
+<td>Cylinder count, displacement, firing order, fuel strategy, display units</td>
+</tr>
+<tr>
+<td><a href="#limits-and-fallbacks"><strong>Limits and protection</strong></a></td>
+<td>RPM limiter, boost cut, injector duty limits, oil pressure protection, lambda protection, misfire detection</td>
+</tr>
+<tr>
+<td><a href="#trigger"><strong>Trigger</strong></a></td>
+<td>Trigger wheel type, crank and cam sensors, Trigger Angle Advance</td>
+</tr>
+<tr>
+<td><a href="#advanced-trigger"><strong>Advanced Trigger</strong></a></td>
+<td>Cam sync and trigger logging (Tuning View <strong>Full</strong> only)</td>
+</tr>
+<tr>
+<td><a href="#trigger-gap-override"><strong>Trigger Gap Override</strong></a></td>
+<td>Trigger gap override for debugging (Tuning View <strong>Full</strong> only)</td>
+</tr>
+<tr>
+<td><a href="#battery-and-alternator"><strong>Battery and alternator</strong></a></td>
+<td>Battery voltage calibration and alternator control</td>
+</tr>
+<tr>
+<td><a href="#ignition-key-input-settings"><strong>Ignition key input Settings</strong></a></td>
+<td>Only for special power management wiring</td>
+</tr>
+<tr>
+<td><a href="#outputs"><strong>Outputs</strong></a></td>
+<td>Main relay, fuel pump, tachometer, starter, speedometer</td>
+</tr>
+<tr>
+<td><a href="#cooling-fans"><strong>Cooling Fans</strong></a></td>
+<td>Radiator fans 1 and 2, on/off or PWM mode</td>
+</tr>
+<tr>
+<td><a href="#pwm-mode"><strong>Fan 1 / Fan 2 PWM Curve</strong></a></td>
+<td>Fan duty vs temperature curve, shown once PWM mode is on</td>
+</tr>
+<tr>
+<td><a href="#air-conditioning"><strong>Air Conditioning</strong></a></td>
+<td>AC button input, compressor relay, operating limits, idle compensation</td>
+</tr>
+<tr>
+<td><a href="#check-engine-light"><strong>Check Engine Light</strong></a></td>
+<td>CEL output, sensor checks, shift light</td>
+</tr>
+<tr>
+<td><a href="#status-leds"><strong>Status LEDs</strong></a></td>
+<td>Comms LED and trigger error LED</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="vehicle-information">Vehicle Information<a class="headerlink" href="#vehicle-information" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Vehicle Information</strong></p>
+<p><img alt="Vehicle Information" src="../../img/tunerstudio/setup-vehicle-information.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Number of cylinders</strong></td>
+<td>Cylinder count. Affects timing and fuel calculations.</td>
+</tr>
+<tr>
+<td><strong>Displacement(L)</strong></td>
+<td>Engine size in liters. Used to calculate air and fuel mass.</td>
+</tr>
+<tr>
+<td><strong>Firing order</strong></td>
+<td>Firing order. Injector and coil outputs are assumed to be wired in order: cylinder 1 to output 1, and so on.</td>
+</tr>
+<tr>
+<td><strong>Tuning View</strong></td>
+<td><strong>Full</strong> shows every menu. <strong>Tuning</strong> hides rarely used menus, such as Advanced Trigger, Trigger Gap Override and Engine Metadata.</td>
+</tr>
+<tr>
+<td><strong>Lambda display</strong></td>
+<td>Show targets and sensors as <strong>AFR</strong> or <strong>Lambda</strong>.</td>
+</tr>
+<tr>
+<td><strong>Temperature/Pressure display</strong></td>
+<td><strong>Metric</strong> (°C, kPa) or <strong>Imperial</strong> (°F, psi).</td>
+</tr>
+<tr>
+<td><strong>Engine Metadata</strong></td>
+<td>Engine Make, Manufacturer Engine Code, Vehicle Name, VIN. Notes only, they do not change how the ECU runs.</td>
+</tr>
+<tr>
+<td><strong>Fuel strategy</strong></td>
+<td>How the ECU calculates fuel, see below.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>After changing <strong>Lambda display</strong> or <strong>Temperature/Pressure display</strong>, create a new TunerStudio project. TunerStudio does not always switch the units of an existing project correctly (red message in the dialog).</p>
+</div>
+<h3 id="fuel-strategy">Fuel Strategy<a class="headerlink" href="#fuel-strategy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Speed Density</strong>: fuel is calculated from manifold pressure (MAP) and intake air temperature (IAT). The usual choice for NA and turbo engines that have a MAP sensor.</li>
+<li><strong>Alpha-N</strong>: throttle position (TPS) is the load. For engines with individual throttle bodies (ITB) or without a steady MAP signal. Also read <a href="#mesin-alpha-n-tanpa-sensor-map">Alpha-N Engines (No MAP Sensor)</a>.</li>
+<li><strong>MAF Air Charge</strong>: air is measured directly by a MAF sensor.</li>
+<li><strong>Lua</strong>: your own calculation in a Lua script, for special cases.</li>
+</ul>
+<p>Common mistakes: wrong firing order (rough idle, misfire), wrong displacement (fuel off target), and a fuel strategy that does not match the sensors fitted.</p>
+<hr />
+<h2 id="limits-and-fallbacks">Limits and Fallbacks<a class="headerlink" href="#limits-and-fallbacks" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Limits and fallbacks</strong></p>
+<p><img alt="Limits and fallbacks" src="../../img/tunerstudio/setup-limits-fallbacks.jpg" /></p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cut fuel on RPM limit</strong></td>
+<td>The limiter cuts fuel. Smoother and the safest for the engine.</td>
+</tr>
+<tr>
+<td><strong>Cut spark on RPM limit</strong></td>
+<td>The limiter cuts spark. Can cause bangs in the exhaust. Some engines can break their valvetrain on spark cut; fuel cut is much safer.</td>
+</tr>
+<tr>
+<td><strong>Use Engine Temperature RPM limit curve</strong></td>
+<td><strong>yes</strong> = the RPM limit comes from the engine temperature curve on the right (4 points CLT → RPM). <strong>RPM hard limit</strong> and Soft RPM Limit turn grey. Useful to limit RPM while the engine is still cold.</td>
+</tr>
+<tr>
+<td><strong>RPM hard limit</strong></td>
+<td>Maximum RPM. Set it below the engine redline, for example 500-1000 RPM below it on a stock engine.</td>
+</tr>
+<tr>
+<td><strong>RPM limit hysteresis</strong></td>
+<td>The cut ends once RPM drops by this much. Example: limit 7200, hysteresis 200, the cut stays on until RPM drops to 7000.</td>
+</tr>
+<tr>
+<td><strong>Boost cut pressure</strong></td>
+<td>Absolute MAP that triggers a fuel cut (overboost). <strong>0 = boost cut off.</strong></td>
+</tr>
+<tr>
+<td><strong>Boost cut pressure hysteresis</strong></td>
+<td>Fuel returns once MAP drops by this much.</td>
+</tr>
+</tbody>
+</table>
+<p>The limiter fields are grey while both cut options are <strong>no</strong>.</p>
+<h3 id="injector-duty-cycle-limiter">Injector Duty Cycle Limiter<a class="headerlink" href="#injector-duty-cycle-limiter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Instantaneous injector duty cycle limit</strong>: injectors are cut as soon as duty reaches this value.</li>
+<li><strong>Sustained injector duty cycle limit</strong> and <strong>delay</strong>: duty may stay above this limit for the delay time; if it is still above after that, the injectors are cut. Protects the engine once the injectors can no longer deliver enough fuel.</li>
+</ul>
+<h3 id="soft-rpm-limit-and-electronic-throttle-limiting">Soft RPM Limit and Electronic Throttle Limiting<a class="headerlink" href="#soft-rpm-limit-and-electronic-throttle-limiting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Timing retard</strong>: degrees of timing removed near the limiter. Only active when spark cut is used.</li>
+<li><strong>Fuel added</strong>: percent of fuel added near the limiter. Only active when fuel cut is used.</li>
+<li><strong>Soft limiter start</strong> / <strong>Soft limiter range</strong>: the electronic throttle (ETB) is closed gradually from this RPM. Only matters on engines with an ETB.</li>
+</ul>
+<p>To watch how much cut is happening, use the <code>totalFuelCut</code> and <code>totalSparkCut</code> channels, see <a href="../firmware/fuel-spark-cut/">Spark Cut &amp; Fuel Cut</a>.</p>
+<hr />
+<h2 id="oil-pressure-protection">Oil Pressure Protection<a class="headerlink" href="#oil-pressure-protection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Low oil pressure protection</strong> and <strong>High oil pressure protection</strong></p>
+<p><img alt="Low oil pressure protection" src="../../img/tunerstudio/setup-low-oil-pressure.jpg" /></p>
+<p>All of these protections cut fuel and need an oil pressure sensor calibrated in <a href="../tunerstudio-sensors/#oil-sensors">Sensors → Oil sensors</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>After start Minimum oil pressure</strong></td>
+<td>Pressure that must be reached within 5 seconds of engine start. If it is not, fuel is cut. <strong>0 = off.</strong></td>
+</tr>
+<tr>
+<td><strong>Running engine Low oil pressure</strong></td>
+<td><strong>yes</strong> = while the engine runs, pressure is compared with the <strong>Minimum oil pressure</strong> curve (8 points RPM → kPa).</td>
+</tr>
+<tr>
+<td><strong>Running engine protection timeout</strong></td>
+<td>Pressure must stay below the curve for this long before the cut, so short dips and sensor noise are ignored.</td>
+</tr>
+<tr>
+<td><strong>High oil pressure protection</strong></td>
+<td>Maximum pressure curve (4 points RPM → kPa) and <strong>High oil pressure protection timeout</strong>. Curve values of 0 = off.</td>
+</tr>
+</tbody>
+</table>
+<p>Tips:</p>
+<ul>
+<li>Fill the minimum curve from the engine specification, with a margin. Oil pressure at hot idle is much lower than when cold.</li>
+<li>If false cuts happen: check the sensor calibration, sensor wiring and ground, then raise the timeout a little.</li>
+</ul>
+<hr />
+<h2 id="lambda-protection">Lambda Protection<a class="headerlink" href="#lambda-protection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Lambda protection</strong></p>
+<p><img alt="Lambda Protection" src="../../img/tunerstudio/setup-lambda-protection.jpg" /></p>
+<p>Cuts fuel when the mixture is too lean compared with the target, for example because the fuel pump runs out at high load. Needs a wideband sensor. This menu only shows when injection is enabled.</p>
+<ol>
+<li><strong>Lambda protection</strong>: <strong>enabled</strong>. The other fields are grey while it is disabled.</li>
+<li>Check conditions, all must be met: <strong>Check above load</strong>, <strong>and above TPS</strong>, <strong>and above RPM</strong>. Lambda must be out of range for <strong>and after delay</strong> before the cut.</li>
+<li><strong>Then cut fuel until</strong>: fuel returns once <strong>Load</strong>, <strong>TPS</strong> and <strong>RPM</strong> drop below these values.</li>
+<li><strong>Lambda Difference Table</strong> (Maximum Lambda Deviation, RPM x load axes): how far lambda may go above the target. Values are in lambda, not AFR.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Fill in the deviation table before enabling the protection. With a table of zeros as in the screenshot, a mixture only slightly leaner than target already counts as dangerous. An example starting point is 0.10 (about 1.5 AFR on petrol).</p>
+</div>
+<p>Checking pauses for about 2 seconds after any other fuel cut and after DFCO, and does not run while the wideband signal is invalid. If the protection is too sensitive, raise the load/RPM thresholds, increase the deviation, or add delay.</p>
+<hr />
+<h2 id="misfire-detection">Misfire Detection<a class="headerlink" href="#misfire-detection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Misfire Detection</strong></p>
+<p><img alt="Misfire Detection" src="../../img/tunerstudio/setup-misfire-detection.jpg" /></p>
+<p>Misfire detection from crankshaft speed, at idle only and for the engine as a whole (not per cylinder). The ECU times each combustion stroke and compares it with a running average (baseline) plus K times the normal variation (wobble). A stroke that is too slow is flagged as a misfire. Once the misfire count reaches the threshold, the ECU stores code <strong>P0300</strong> and the CEL stays on until the ECU is switched off.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not active on Mazduino boards yet</p>
+<p>The dialog shows in TunerStudio, but in the current Mazduino firmware the detection code is not built for the STM32F4 processors that every Mazduino board uses. That is why <strong>misfireDetectionActive</strong> stays <strong>No</strong> and the graph on the right shows random numbers, as in the screenshot. Leave it <strong>disabled</strong>.</p>
+</div>
+<p>Fields shown once <strong>Enable misfire detection</strong> = enabled:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Count threshold (latches MIL)</strong></td>
+<td>Misfire count before the CEL lights. 0 = monitor only.</td>
+</tr>
+<tr>
+<td><strong>Min flagged firings in window</strong> / <strong>Window size (recent firings)</strong></td>
+<td>A misfire is only counted when at least N strokes are flagged within the last M strokes.</td>
+</tr>
+<tr>
+<td><strong>K multiplier (sensitivity)</strong></td>
+<td>Threshold = baseline + K x wobble. Higher = less sensitive.</td>
+</tr>
+<tr>
+<td><strong>Window start / Window end (deg after TDC)</strong></td>
+<td>Measuring window after each cylinder's TDC. Must be wider than the spacing between trigger teeth.</td>
+</tr>
+<tr>
+<td><strong>EMA alpha</strong> and <strong>Wobble alpha</strong></td>
+<td>How fast the baseline and wobble follow changes. Leave the defaults.</td>
+</tr>
+<tr>
+<td><strong>Settle cycles before detection</strong></td>
+<td>Strokes after entering idle before detection starts.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="trigger">Trigger<a class="headerlink" href="#trigger" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Trigger</strong></p>
+<p><img alt="Trigger" src="../../img/tunerstudio/setup-trigger.jpg" /></p>
+<p>The trigger tells the ECU where the crankshaft is. Without correct trigger sync the engine will not start, or timing will not match the table.</p>
+<h3 id="primary-trigger">Primary Trigger<a class="headerlink" href="#primary-trigger" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strokes</strong></td>
+<td><strong>Four Stroke</strong> for car and 4-stroke motorcycle engines.</td>
+</tr>
+<tr>
+<td><strong>Trigger type</strong></td>
+<td>Trigger wheel type, for example <strong>60-2</strong> or <strong>36-1</strong>, or an engine-specific pattern. <strong>custom toothed wheel</strong> for a missing-tooth wheel that is not in the list: fill in <strong>Total tooth count</strong> and <strong>Missing/skipped tooth count</strong>.</td>
+</tr>
+<tr>
+<td><strong>Skipped wheel location</strong></td>
+<td><strong>On crankshaft</strong> or <strong>On camshaft</strong>, where the toothed wheel sits.</td>
+</tr>
+<tr>
+<td><strong>Trigger Angle Advance</strong></td>
+<td>Angle between the trigger sync point and cylinder 1 TDC, in degrees. Positive when the sync point is before TDC.</td>
+</tr>
+<tr>
+<td><strong>Crank Sensor (Primary channel)</strong></td>
+<td>Crank sensor input. Preset per board. The label changes to <strong>Cam Sensor (Primary channel)</strong> when the trigger wheel is on the cam.</td>
+</tr>
+<tr>
+<td><strong>Primary Edge</strong></td>
+<td><strong>Rising</strong> or <strong>Falling</strong>, the signal edge that is read.</td>
+</tr>
+<tr>
+<td><strong>Secondary channel</strong> / <strong>Secondary Edge</strong></td>
+<td>Only for trigger types with two wheels. Grey for other triggers.</td>
+</tr>
+</tbody>
+</table>
+<p>One 4-stroke cycle = 720°. For engine-specific trigger types the offset is built into the pattern, so start at <strong>0</strong>. For generic wheels such as 60-2 and 36-1, enter the angle from the missing tooth to TDC, then <strong>always</strong> check with a timing light: see <a href="../tunerstudio-ignition/#checking-timing-with-a-timing-light">Checking Timing with a Timing Light</a>.</p>
+<p>The default input pins match the latest revision of each board. For older revisions, see <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">pins to change</a>.</p>
+<h3 id="cam-inputs">Cam Inputs<a class="headerlink" href="#cam-inputs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cam mode (intake)</strong> / <strong>Cam mode (exhaust)</strong></td>
+<td>Cam sensor tooth pattern. <strong>Inactive</strong> when there is no cam sensor.</td>
+</tr>
+<tr>
+<td><strong>Cam sensor bank 1 intake</strong> (and the others)</td>
+<td>Cam sensor pin. Enabled once a Cam mode is picked.</td>
+</tr>
+<tr>
+<td><strong>intake / exhaust Cam Edge Select</strong></td>
+<td>Cam signal edge that is read.</td>
+</tr>
+<tr>
+<td><strong>VVT offset</strong></td>
+<td>Adjust until VVT position reads 0° with the cam at its default position (VVT inactive).</td>
+</tr>
+<tr>
+<td><strong>Cam for engine sync resolution</strong></td>
+<td>Which cam is used for phase sync. Other cams are only used to measure VVT.</td>
+</tr>
+</tbody>
+</table>
+<p>Without a cam sensor the ECU does not know the 720° phase, so ignition must be <strong>Wasted Spark</strong> and injection cannot be fully sequential. For <strong>Individual Coils</strong> and sequential injection, fit and enable a cam sensor. See <a href="../tunerstudio-ignition/#ignition-hardware">Ignition Hardware</a>.</p>
+<h3 id="engine-will-not-start-rpm-0-check-the-trigger">Engine Will Not Start / RPM 0? Check the Trigger<a class="headerlink" href="#engine-will-not-start-rpm-0-check-the-trigger" title="Permanent link">&para;</a></h3>
+<p>Open the RPM gauge and the trigger error indicator, then crank:</p>
+<ol>
+<li><strong>RPM 0 while cranking</strong>: check the <strong>Crank Sensor</strong> pin, the sensor wiring, and that the sensor type (VR or Hall) matches the board input.</li>
+<li><strong>RPM reads but never syncs</strong>, or trigger errors keep climbing: wrong <strong>Trigger type</strong> or tooth count, or <strong>Primary Edge</strong> reversed. Try the other edge.</li>
+<li><strong>Syncs but the engine will not start or backfires</strong>: wrong <strong>Trigger Angle Advance</strong> or wrong firing order. Check with a timing light.</li>
+<li><strong>Sequential does not work</strong>: check <strong>Cam mode</strong> and the cam sensor pin, then the cam sync indicator.</li>
+</ol>
+<hr />
+<h2 id="advanced-trigger">Advanced Trigger<a class="headerlink" href="#advanced-trigger" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Advanced Trigger</strong> (Tuning View <strong>Full</strong> only)</p>
+<p><img alt="Advanced Trigger" src="../../img/tunerstudio/setup-advanced-trigger.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Require cam/VVT sync for ignition</strong></td>
+<td><strong>yes</strong> = ignition only starts after cam sync. Some engines run fine on semi-random sequential, others do not.</td>
+</tr>
+<tr>
+<td><strong>Cam sync crank revolution</strong></td>
+<td>First or second crank revolution of the 4-stroke cycle when the cam syncs.</td>
+</tr>
+<tr>
+<td><strong>Maximum cam/VVT sync RPM</strong></td>
+<td>Below this RPM the cam sensor is used for phase sync. Set it if the cam sensor misbehaves at high RPM. <strong>0 = always use the cam.</strong></td>
+</tr>
+<tr>
+<td><strong>MAP readout angle</strong> / <strong>MAP delta threshold</strong></td>
+<td>Only for Cam mode <strong>Sync by MAP</strong>.</td>
+</tr>
+<tr>
+<td><strong>Enable noise filtering</strong></td>
+<td>Noise filter for <strong>60-2</strong> and <strong>36-1</strong> triggers. Try it when sync is lost because of a dirty signal, after checking wiring and ground.</td>
+</tr>
+<tr>
+<td><strong>Console Logging</strong></td>
+<td>Trigger and VVT debug messages to the console. Leave the defaults unless you are chasing a sync problem.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="trigger-gap-override">Trigger Gap Override<a class="headerlink" href="#trigger-gap-override" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Trigger Gap Override</strong> (Tuning View <strong>Full</strong> only)</p>
+<p>An advanced feature for debugging sync: it replaces the built-in gap ratios of a trigger type (and of VVT) with your own values. <strong>Override well known trigger gaps</strong> = no for normal use. Do not change it unless you know your trigger wheel's gap ratios from a measurement.</p>
+<hr />
+<h2 id="battery-and-alternator">Battery and Alternator<a class="headerlink" href="#battery-and-alternator" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Battery and alternator</strong></p>
+<p><img alt="Battery and Alternator Settings" src="../../img/tunerstudio/setup-battery-alternator.jpg" /></p>
+<p><strong>Battery Input Divider Coefficient</strong>: calibrates the battery voltage reading. Measure the voltage at the battery with a multimeter, then change this value until the battery voltage gauge matches the multimeter. A correct voltage reading matters for injector deadtime and coil dwell.</p>
+<p><strong>Alternator Settings</strong>: alternator control by the ECU (smart alternator) through PWM and PID, with the target voltage from the <strong>Alternator Voltage Target Table</strong> (RPM x load). Only for alternators whose regulator is controlled externally. A normal alternator with an internal regulator: leave <strong>Enabled</strong> = <strong>disable</strong>. <strong>A/C duty adder</strong> adds duty when the AC compressor engages.</p>
+<hr />
+<h2 id="ignition-key-input-settings">Ignition Key Input Settings<a class="headerlink" href="#ignition-key-input-settings" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Ignition key input Settings</strong>: only for special power management wiring (the ECU reads the ignition key through its own input). Not used in a normal Mazduino install.</p>
+<hr />
+<h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Outputs</strong></p>
+<p><img alt="Outputs" src="../../img/tunerstudio/setup-outputs.jpg" /></p>
+<p>Output pins are preset per board. The pins and their names differ between boards: on some boards the dropdown shows a function name (such as Main Relay or Fuel Pump), on others only the MCU pin name. Match them against the pin table on your board's page. Leave <strong>Output mode</strong> at <strong>default</strong> unless the relay really needs an inverted signal. Each section has a <strong>Test</strong> button to check the wiring.</p>
+<h3 id="main-relay-and-fuel-pump">Main Relay and Fuel Pump<a class="headerlink" href="#main-relay-and-fuel-pump" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Main relay output</strong></td>
+<td>Main relay that powers the injectors, coils and other systems.</td>
+</tr>
+<tr>
+<td><strong>Main Relay Disable Time</strong></td>
+<td>How long the main relay stays ON after the ignition key is turned OFF.</td>
+</tr>
+<tr>
+<td><strong>Fuel Pump → Output</strong></td>
+<td>Fuel pump relay.</td>
+</tr>
+<tr>
+<td><strong>Prime duration</strong></td>
+<td>How long the pump runs at key ON to build fuel pressure, usually 2-5 seconds. Adjust to the volume of the fuel system.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tachometer-output">Tachometer Output<a class="headerlink" href="#tachometer-output" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Output</strong></td>
+<td>Signal pin to the dashboard tachometer.</td>
+</tr>
+<tr>
+<td><strong>Pulse Mode</strong></td>
+<td><strong>Duty cycle</strong> or <strong>Constant time</strong>. With Duty cycle, <strong>Pulse duration</strong> 0.5 means 50%.</td>
+</tr>
+<tr>
+<td><strong>Pulse duration</strong></td>
+<td>Pulse width (ms, or duty in Duty cycle mode).</td>
+</tr>
+<tr>
+<td><strong>Pulse per Rev</strong></td>
+<td>Pulses per engine revolution. On 4-stroke engines usually the cylinder count divided by 2 (4 cylinders = 2). Adjust until the tachometer matches RPM in TunerStudio.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Older tachometers</p>
+<p>Some older tachometers were made to read the inductive pulse from the ignition coil negative, so they sometimes do not move with the ECU's tach signal. The fix is to let the ECU tach output drive a relay coil: relay pin 86 to +12V, pin 85 to the ECU tach output, then connect the tachometer signal wire to the relay coil pin (pin 85). When the relay coil switches off, it produces an inductive pulse the tachometer can read. Then adjust <strong>Pulse per Rev</strong> again.</p>
+</div>
+<h3 id="starter-control-and-starter-disable">Starter Control and Starter Disable<a class="headerlink" href="#starter-control-and-starter-disable" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Require Foot On Pedal To Crank</strong></td>
+<td><strong>None</strong>, <strong>Brake</strong>, <strong>Clutch Up</strong> or <strong>Clutch Down</strong>: the starter only runs when that pedal is in the selected state.</td>
+</tr>
+<tr>
+<td><strong>Start/Stop Button input</strong> / <strong>input mode</strong></td>
+<td>Start button input for push-button start.</td>
+</tr>
+<tr>
+<td><strong>Start Button</strong></td>
+<td><strong>Normal</strong> or <strong>Inverted</strong>.</td>
+</tr>
+<tr>
+<td><strong>Starter Control</strong></td>
+<td>Starter relay output driven by the ECU. <strong>NONE</strong> = the ECU does not control the starter.</td>
+</tr>
+<tr>
+<td><strong>Start cranking maximum time</strong></td>
+<td>Maximum cranking time when the button is pressed, protects the starter and battery. Active when a start button is set.</td>
+</tr>
+<tr>
+<td><strong>Suppress On Start Up (Ms)</strong></td>
+<td>Ignore the start button for a moment after the ECU powers up, prevents false starts.</td>
+</tr>
+<tr>
+<td><strong>Starter Disable</strong></td>
+<td>Output that cuts the starter, for example once the engine runs.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speedometer-output">Speedometer Output<a class="headerlink" href="#speedometer-output" title="Permanent link">&para;</a></h3>
+<p><strong>Output</strong> and <strong>Pulse per km</strong>: speed signal for an electronic speedometer. Calibrate Pulse per km until the speedometer matches the real speed. Grey while Output = NONE.</p>
+<hr />
+<h2 id="cooling-fans">Cooling Fans<a class="headerlink" href="#cooling-fans" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Cooling Fans</strong></p>
+<p><img alt="Cooling Fans" src="../../img/tunerstudio/setup-cooling-fans.jpg" /></p>
+<p>The ECU can drive two radiator fans separately. Fan 2 is usually used for high speed or a second fan.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Output</strong> / <strong>Output mode</strong></td>
+<td>Fan relay pin, preset per board. Fan 2 = NONE when not used.</td>
+</tr>
+<tr>
+<td><strong>Enable with AC</strong></td>
+<td>The fan runs whenever AC is active. Recommended <strong>yes</strong> when the car has AC.</td>
+</tr>
+<tr>
+<td><strong>Disable when engine stopped</strong></td>
+<td>The fan does not run while the engine is off, so the battery does not drain.</td>
+</tr>
+<tr>
+<td><strong>Disable above vehicle speed</strong></td>
+<td>The fan is switched off above this speed (km/h), since airflow is enough. 0 = not used. Needs a vehicle speed sensor (VSS).</td>
+</tr>
+<tr>
+<td><strong>Idle adder</strong></td>
+<td>Extra idle valve opening (%) while the fan runs, so RPM does not drop.</td>
+</tr>
+<tr>
+<td><strong>On temperature</strong> / <strong>Off temperature</strong></td>
+<td>The fan turns on above On and off below Off. Make Off 3-5 °C below On so the fan does not cycle often. Fan 2 is usually a few degrees above Fan 1.</td>
+</tr>
+</tbody>
+</table>
+<p>The fan never runs while cranking, and runs when the CLT sensor fails. The <strong>Status</strong> column in the middle shows why: <strong>cranking</strong>, <strong>notRunning</strong>, <strong>brokenClt</strong>, <strong>enabledForAc</strong>, <strong>hot</strong>, <strong>cold</strong>, <strong>disabledBySpeed</strong>, <strong>pwmActive</strong>. The <strong>Test Fan 1</strong> / <strong>Test Fan 2</strong> buttons check the wiring.</p>
+<h3 id="pwm-mode">PWM Mode<a class="headerlink" href="#pwm-mode" title="Permanent link">&para;</a></h3>
+<p>With <strong>Enable PWM mode</strong> = yes, fan speed follows temperature gradually instead of only on/off. It needs a fan or driver module that takes a PWM signal; a normal relay cannot be driven with PWM.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PWM frequency</strong></td>
+<td>PWM frequency the fan or driver needs.</td>
+</tr>
+<tr>
+<td><strong>Minimum PWM</strong> / <strong>Maximum PWM</strong></td>
+<td>Lower and upper duty limits.</td>
+</tr>
+<tr>
+<td><strong>AC compressor adder</strong></td>
+<td>Extra duty while AC is active.</td>
+</tr>
+<tr>
+<td><strong>Soft-start time</strong></td>
+<td>Time to ramp from 0 to 100%, so the fan's inrush current does not jolt. Only applies while duty is rising.</td>
+</tr>
+</tbody>
+</table>
+<p>Once PWM is on, <strong>Fan 1 PWM Curve</strong> / <strong>Fan 2 PWM Curve</strong> appears in the Setup menu: an 8-point curve of CLT → duty (%).</p>
+<p>Differences from on/off mode:</p>
+<ul>
+<li>Duty = curve value + AC compressor adder (while AC is active), then limited to Minimum and Maximum PWM.</li>
+<li><strong>Minimum PWM</strong> above 0 means the fan <strong>never stops</strong>, even with a cold engine. Set 0 if the fan must be able to stop.</li>
+<li><strong>On/Off temperature</strong>, <strong>Enable with AC</strong>, <strong>Disable when engine stopped</strong>, <strong>Disable above vehicle speed</strong> and the cranking lockout are not used in PWM mode.</li>
+<li>If the CLT sensor fails, the fan runs at <strong>Maximum PWM</strong>.</li>
+<li>After enabling PWM mode or changing PWM frequency, burn, then switch the ECU off and on.</li>
+</ul>
+<hr />
+<h2 id="air-conditioning">Air Conditioning<a class="headerlink" href="#air-conditioning" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Air Conditioning</strong></p>
+<p><img alt="Air Conditioning" src="../../img/tunerstudio/setup-air-conditioning.jpg" /></p>
+<h3 id="input-and-output">Input and Output<a class="headerlink" href="#input-and-output" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A/C switch</strong>: AC button input from the cabin, preset per board. <strong>NONE</strong> = the ECU does not read the AC button, unless something else such as Lua controls it.</li>
+<li><strong>A/C switch mode</strong>: input mode to match the button wiring.</li>
+<li><strong>A/C Relay</strong> / <strong>A/C Relay Mode</strong>: compressor relay output. Leave the mode at default.</li>
+</ul>
+<h3 id="operating-limits-and-idle-compensation">Operating Limits and Idle Compensation<a class="headerlink" href="#operating-limits-and-idle-compensation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A/C compressor delay</strong></td>
+<td>Delay from the AC button to compressor engagement, so idle air rises first. 0.3-0.5 seconds is enough; a longer delay lets RPM rise before the compressor engages. 0 = immediately.</td>
+</tr>
+<tr>
+<td><strong>Max RPM</strong></td>
+<td>AC turns off above this RPM. 0 = not checked.</td>
+</tr>
+<tr>
+<td><strong>Max CLT</strong></td>
+<td>AC turns off above this engine temperature, prevents overheating. 0 = not checked.</td>
+</tr>
+<tr>
+<td><strong>Max TPS</strong></td>
+<td>AC turns off above this throttle opening, for full power when accelerating. 0 = not checked.</td>
+</tr>
+<tr>
+<td><strong>A/C Idle adder</strong></td>
+<td>Extra idle valve opening (%) while AC is active.</td>
+</tr>
+<tr>
+<td><strong>A/C Idle RPM</strong></td>
+<td>Absolute idle target while AC is active (not an addition).</td>
+</tr>
+<tr>
+<td><strong>A/C Idle fuel adder</strong></td>
+<td>Extra fuel at idle while the AC button is on. Only active when Fuel strategy = <strong>Alpha-N</strong> (grey in the screenshot because the project uses Speed Density). See <a href="#mesin-alpha-n-tanpa-sensor-map">Alpha-N Engines</a>.</td>
+</tr>
+<tr>
+<td><strong>RPM low threshold</strong></td>
+<td>AC turns off below this RPM, prevents stalling.</td>
+</tr>
+<tr>
+<td><strong>Pressure Low disable</strong> / <strong>Pressure High disable</strong></td>
+<td>AC turns off when refrigerant pressure is outside these limits. Needs an AC pressure sensor; fill in from the vehicle AC system specification.</td>
+</tr>
+<tr>
+<td><strong>A/C Pressure Enable Hysteresis</strong></td>
+<td>AC turns back on once pressure is this far back inside the limits. Example: High disable 240 kPa and hysteresis 20, AC turns off at 240 and back on at 220 kPa.</td>
+</tr>
+</tbody>
+</table>
+<p>An ECU-controlled alternator also has an <strong>A/C duty adder</strong>, see <a href="#battery-and-alternator">Battery and Alternator</a>.</p>
+<h3 id="ac-does-not-engage-check-this">AC Does Not Engage? Check This<a class="headerlink" href="#ac-does-not-engage-check-this" title="Permanent link">&para;</a></h3>
+<p>The indicators on the right of the dialog show why the compressor does not engage. Press the AC button and see what lights up:</p>
+<ul>
+<li><strong>m_acEnabled</strong> = No: the ECU does not see the AC button. Check <strong>A/C switch</strong> and <strong>switch mode</strong>.</li>
+<li><strong>engineTooSlow</strong> / <strong>engineTooFast</strong>: RPM outside <strong>RPM low threshold</strong> / <strong>Max RPM</strong>.</li>
+<li><strong>engineTooHot</strong> / <strong>noClt</strong>: CLT above <strong>Max CLT</strong>, or the CLT sensor fails.</li>
+<li><strong>tpsTooHigh</strong>: TPS above <strong>Max TPS</strong>.</li>
+<li><strong>acPressureTooLow</strong> / <strong>acPressureTooHigh</strong>: refrigerant pressure outside the limits.</li>
+<li><strong>isDisabledByLua</strong>: AC is switched off by a Lua script.</li>
+<li><strong>acCompressorState</strong>: compressor relay state. If it is Yes but the compressor does not run, check <strong>A/C Relay</strong> and the relay wiring.</li>
+</ul>
+<hr />
+<p><a id="mesin-alpha-n-tanpa-sensor-map"></a></p>
+<h2 id="alpha-n-engines-no-map-sensor">Alpha-N Engines (No MAP Sensor)<a class="headerlink" href="#alpha-n-engines-no-map-sensor" title="Permanent link">&para;</a></h2>
+<h3 id="why-rpm-drops-when-the-ac-turns-on">Why RPM Drops When the AC Turns On<a class="headerlink" href="#why-rpm-drops-when-the-ac-turns-on" title="Permanent link">&para;</a></h3>
+<p>In Alpha-N mode the ECU calculates incoming air from TPS and RPM only. When the AC turns on, the idle valve (stepper or solenoid) opens further to add air. That air goes through the bypass, not through the throttle, so TPS does not change and the ECU adds no fuel.</p>
+<p>As a result the mixture goes lean right when the compressor engages, RPM drops sharply, and the idle valve opens even further, making the mixture leaner still. The same symptom can appear when the radiator fan turns on or the steering is turned.</p>
+<p>Since firmware Nightly 9 November 2026 there is an <strong>A/C Idle fuel adder</strong> for this problem (step 3). The other AC settings are extra air, target RPM and compressor delay. On engines with a MAP sensor this problem does not happen, because manifold pressure rises with the load.</p>
+<p>Exception: if idle runs on the electronic throttle (ETB), the main throttle opens, so TPS rises and fuel increases by itself.</p>
+<h3 id="steps-to-fix-it">Steps to Fix It<a class="headerlink" href="#steps-to-fix-it" title="Permanent link">&para;</a></h3>
+<p>Work through them in order, and record a log after each step.</p>
+<p><strong>1. Add air before the load arrives</strong></p>
+<ul>
+<li><strong>A/C Idle adder</strong>: raise it 3-5% per attempt until RPM barely drops when the compressor engages.</li>
+<li><strong>A/C compressor delay</strong>: 0.3-0.5 seconds is enough for the air to rise first. A delay that is too long lets RPM rise before the compressor engages.</li>
+<li><strong>A/C Idle RPM</strong>: this is an absolute target, not an addition. Make sure it is above the temperature-based idle target, for example 50-100 RPM above hot idle.</li>
+<li>Fan <strong>Idle adder</strong> in <a href="#cooling-fans">Cooling Fans</a>: fill it in too if the fan makes RPM drop.</li>
+</ul>
+<p><strong>2. Enable idle timing PID</strong></p>
+<p>Ignition timing reacts much faster than the idle valve, so it is the most effective way to hold RPM when the compressor engages. Open <a href="../tunerstudio-idle/#closed-loop-ignition-idle-timing">Idle → Closed-loop Ignition idle timing</a>:</p>
+<ul>
+<li><strong>Enable closed loop idle ignition timing</strong>: enable.</li>
+<li><strong>Proportional gain</strong>: start at 0.1 (about 10° per 100 RPM from target).</li>
+<li><strong>Min / Max adjustment</strong>: -10° / +10°.</li>
+</ul>
+<p>Then enable <strong>Separate idle ignition table</strong> and set <strong>Idle Ignition advance</strong> slightly retarded, for example 10-14°, so the PID has room to advance timing.</p>
+<p><strong>3. Add fuel while the AC is on</strong></p>
+<p>Open <strong>Setup → Air Conditioning → A/C Idle fuel adder</strong> (firmware Nightly 9 November 2026 or newer, all boards):</p>
+<ul>
+<li>Fuel is increased by this value (%) exactly while the ECU adds air from the A/C Idle adder: at idle, during the after-start taper, and while coasting when the coasting table is used.</li>
+<li>It starts together with the AC button, so the fuel is already there before the compressor engages.</li>
+<li>With the throttle open the ECU adds no AC air, so no fuel is added either. The extra load while driving is already covered by the VE table, because the driver opens the throttle further.</li>
+<li>Start at 5-10%. Record a log with the AC on once STFT has settled, then move the remaining idle STFT correction into this value. The goal is idle STFT about the same with the AC on and off.</li>
+<li>Leave it at 0 when idle runs on the electronic throttle (ETB), because TPS already sees that air.</li>
+</ul>
+<p>This fuel adder is for the AC only. For other loads such as the radiator fan or power steering, or on older firmware, use the method below: fuel follows the idle valve opening through Lua.</p>
+<p>This method needs Lua, which is available on every Mazduino board except Mega100-512.</p>
+<p>The Lua script is entered through <code>rusefi_console.jar</code> (included in every firmware bundle) on the Lua tab, then burned. TunerStudio has no Lua script editor.</p>
+<pre><code class="language-lua">setTickRate(50)
+function onTick()
+  setLuaGauge(1, getOutput(&quot;currentIdlePosition&quot;))
+end
+</code></pre>
+<p>Then open <strong>Fuel → VE blend tables → VE blend 1 settings</strong>:</p>
+<ul>
+<li><strong>Blend parameter</strong>: Lua Gauge 1.</li>
+<li><strong>Blend bins</strong>: idle valve position (%). Set bias 0% at the valve position for normal idle without load, and 100% at the valve position with the AC on. Example: valve at 25% at normal idle and 40% with the AC on, so enter 25 → 0% and 40 → 100%.</li>
+<li><strong>VE blend table 1</strong>: +5% to +10% in the idle area (600-1200 RPM, TPS 0-3%), and 0 elsewhere.</li>
+</ul>
+<p>To tune it, record a log with the AC on once the STFT correction has settled. If idle STFT still adds about 4%, raise the table values by about that much. The goal is idle STFT about the same with the AC on and off.</p>
+<p><strong>4. Speed up STFT in the idle region</strong></p>
+<p>In <strong>Fuel → Short term fuel trim/Closed loop</strong>:</p>
+<ul>
+<li><strong>Idle region RPM</strong>: slightly above the idle target with the AC on, for example 1100-1200 RPM.</li>
+<li><strong>Time const</strong> (Idle Region): 3-5 seconds.</li>
+<li><strong>Max add</strong> (Idle Region): 8-10%.</li>
+</ul>
+<p>This step helps when the AC runs for a long time, not at the moment the compressor engages.</p>
+<p><strong>5. If possible, fit a MAP sensor</strong></p>
+<p>Keep Fuel strategy at Alpha-N, then use a VE blend with Blend parameter <strong>MAP</strong>. Any load raises MAP at the same throttle opening, so fuel increases automatically.</p>
+<h3 id="data-to-record-in-the-log">Data to Record in the Log<a class="headerlink" href="#data-to-record-in-the-log" title="Permanent link">&para;</a></h3>
+<p>Record at hot idle, switching the AC on and off a few times about 10 seconds apart:</p>
+<ul>
+<li>RPM and idle target</li>
+<li>Idle valve position (IAC)</li>
+<li>AFR or lambda</li>
+<li>Idle timing correction</li>
+<li>AC button and compressor relay state</li>
+<li>STFT correction</li>
+</ul>
+<p>If AFR rises (lean) together with the RPM drop, the cause is too little fuel (step 3). If AFR stays steady but RPM still drops, the cause is air or timing (steps 1 and 2).</p>
+<hr />
+<h2 id="check-engine-light">Check Engine Light<a class="headerlink" href="#check-engine-light" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Check Engine Light</strong></p>
+<p><img alt="Check Engine Light" src="../../img/tunerstudio/setup-check-engine-light.jpg" /></p>
+<h3 id="check-engine-settings">Check Engine Settings<a class="headerlink" href="#check-engine-settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Output</strong>: output pin for the check engine lamp (NONE in the screenshot).</li>
+<li><strong>Output mode</strong>: leave at default unless the lamp lights the wrong way round.</li>
+<li><strong>Warning Period</strong>: how long a warning counts as active after it happened, in seconds. Values below 3 are treated as 3 seconds.</li>
+<li><strong>Test Check Engine</strong>: lights the lamp briefly to check the wiring.</li>
+</ul>
+<p>Without sensor checks and shift light, the lamp blinks once when the ECU powers up, then blinks when the firmware records a warning.</p>
+<h3 id="sensor-checks">Sensor Checks<a class="headerlink" href="#sensor-checks" title="Permanent link">&para;</a></h3>
+<p>A Mazduino firmware addition: the lamp lights when any selected sensor is out of range.</p>
+<ul>
+<li><strong>Enable sensor checking</strong>: turns on sensor checks. All other fields are grey while it is <strong>no</strong>.</li>
+<li><strong>Active while engine not running</strong>: when on, the lamp lights while the ECU is on and the engine is not running, like a factory check engine lamp at key ON (bulb check). When off, the lamp stays off until the engine runs.</li>
+<li><strong>Delay after start</strong>: delay after the engine starts before sensors are checked, so readings can settle. The lamp is off during this delay.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Battery</strong></td>
+<td>Min / max battery voltage (V)</td>
+</tr>
+<tr>
+<td><strong>MAP</strong>, <strong>TPS</strong>, <strong>AFR / EGO</strong>, <strong>Fuel Pressure</strong>, <strong>MAF</strong></td>
+<td>Min / max sensor signal voltage (V)</td>
+</tr>
+<tr>
+<td><strong>IAT</strong>, <strong>CLT</strong></td>
+<td>Min / max sensor voltage, plus <strong>Max temperature</strong> (0 = not checked)</td>
+</tr>
+<tr>
+<td><strong>Oil Temperature</strong></td>
+<td><strong>Max temperature</strong> only</td>
+</tr>
+<tr>
+<td><strong>Oil Pressure</strong></td>
+<td>Min / max sensor voltage, plus <strong>Min pressure</strong> (kPa, 0 = not checked)</td>
+</tr>
+<tr>
+<td><strong>Sync Loss</strong></td>
+<td>Trigger errors allowed since the ECU powered up</td>
+</tr>
+<tr>
+<td><strong>Any Cut (fuel / spark)</strong></td>
+<td>The lamp lights during any fuel or spark cut, and stays on for <strong>Time after cut</strong></td>
+</tr>
+<tr>
+<td><strong>Error Codes</strong></td>
+<td>The lamp lights when there are warnings or error codes</td>
+</tr>
+</tbody>
+</table>
+<p>A check with min 0 and max 0 is treated as disabled. For voltage limits, use values slightly outside the sensor's normal range, so a broken wire (near 0 V) or a short to 5 V is caught.</p>
+<h3 id="shift-light">Shift Light<a class="headerlink" href="#shift-light" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Use CEL as shift light</strong>: uses the check engine lamp as a shift light. While it is on, the sensor checks are not used.</li>
+<li><strong>RPM threshold</strong> and <strong>RPM hysteresis</strong>: the lamp lights above RPM threshold and goes off once RPM drops by the hysteresis.</li>
+<li><strong>Only above TPS</strong>: the lamp only lights above this throttle opening.</li>
+<li><strong>Flash</strong> and <strong>Flash frequency</strong>: the lamp flashes at this frequency instead of staying on.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While sensor checking or the shift light is on, only this feature drives the lamp, including when there are warnings. On firmware before Nightly 2026-11-04 the lamp could pulse on its own or stay on after the engine stopped.</p>
+</div>
+<hr />
+<h2 id="status-leds">Status LEDs<a class="headerlink" href="#status-leds" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Status LEDs</strong>: pins of the status LEDs on the board, preset per board. <strong>Community Comms LED</strong> blinks with communication, <strong>Trigger error LED</strong> is for trigger debugging. Leave the defaults. On Mega100 and Mega100-512 the comms LED is unassigned by default because its pin is used by the error LED.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-konfigurasi/" class="btn btn-neutral float-left" title="Project Configuration"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-fuel-system/" class="btn btn-neutral float-right" title="Fuel Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-konfigurasi/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-fuel-system/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

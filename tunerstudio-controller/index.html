@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-controller/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Controller - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Controller";
+        var mkdocs_page_input_path = "tunerstudio-controller.md";
+        var mkdocs_page_url = "/tunerstudio-controller/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Controller</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ecu-stimulator">ECU Stimulator</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bench-test">Bench Test</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#injector-test">Injector Test</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#base-tunes">Base Tunes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#spi-buses-dan-spi-devices">SPI Buses dan SPI Devices</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rusefi-console">rusEFI Console</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sd-card-logger">SD Card Logger</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sd-conditional-logging">SD Conditional Logging</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#connection">Connection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#outputs-diagnostic">Outputs Diagnostic</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#full-pinout">Full Pinout</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#traction-control">Traction Control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#k-line">K-Line</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tune-lock">Tune Lock</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fitur-khusus-lainnya">Fitur Khusus Lainnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#menu-view">Menu View</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Controller</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-controller/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:08:15 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-controller">Menu Controller<a class="headerlink" href="#menu-controller" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Controller</strong> berisi alat untuk mengetes dan merawat ECU, bukan untuk tuning mesin: bench test output, simulasi trigger, SD card logger, koneksi serial dan Bluetooth, daftar semua pin, serta beberapa fitur khusus (traction control, tune lock, rotary, dan lain-lain).</p>
+<p>Menu ini ada di tombol <strong>Controller</strong> di bagian atas jendela TunerStudio. Di bagian akhir halaman ini juga dibahas menu <strong>View</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Nilai di screenshot</p>
+<p>Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi.</p>
+</div>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#ecu-stimulator">ECU Stimulator</a></li>
+<li><a href="#bench-test">Bench Test</a></li>
+<li><a href="#injector-test">Injector Test</a></li>
+<li><a href="#base-tunes">Base Tunes</a></li>
+<li><a href="#spi-buses-dan-spi-devices">SPI Buses dan SPI Devices</a></li>
+<li><a href="#rusefi-console">rusEFI Console</a></li>
+<li><a href="#sd-card-logger">SD Card Logger</a></li>
+<li><a href="#connection">Connection</a></li>
+<li><a href="#outputs-diagnostic">Outputs Diagnostic</a></li>
+<li><a href="#full-pinout">Full Pinout</a></li>
+<li><a href="#traction-control">Traction Control</a></li>
+<li><a href="#k-line">K-Line</a></li>
+<li><a href="#tune-lock">Tune Lock</a></li>
+<li><a href="#fitur-khusus-lainnya">Fitur Khusus Lainnya</a></li>
+<li><a href="#menu-view">Menu View</a></li>
+</ul>
+<hr />
+<h2 id="ecu-stimulator">ECU Stimulator<a class="headerlink" href="#ecu-stimulator" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → ECU stimulator</strong></p>
+<p>Membuat sinyal trigger palsu, untuk mengetes ECU di meja tanpa mesin.</p>
+<ul>
+<li><strong>Trigger Simulator</strong>: RPM yang disimulasikan.</li>
+<li><strong>Enable internal trigger simulation</strong>: ECU memproses trigger buatan di dalam firmware, seolah mesin berputar pada RPM di atas.</li>
+<li><strong>Enable external trigger simulation</strong>: sinyal trigger dikeluarkan di pin <strong>trigger stimulator output #1/#2</strong> dan <strong>camSimulatorPin</strong>, misalnya untuk mengetes ECU lain atau disambung balik ke input trigger.</li>
+<li><strong>Disable trigger simulation</strong>: menghentikan simulasi.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Output ikut bekerja</p>
+<p>Selama simulasi, ECU menganggap mesin hidup: injektor, coil, dan pompa bensin bisa ikut aktif. Lepas konektor injektor dan coil, atau pastikan pompa bensin tidak tersambung, sebelum memakai simulasi di mobil.</p>
+</div>
+<p>Untuk sinyal crank dan cam yang lebih realistis di bench, pakai alat simulator trigger terpisah.</p>
+<h2 id="bench-test">Bench Test<a class="headerlink" href="#bench-test" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Bench test</strong></p>
+<p><img alt="Bench Test &amp; Commands" src="../img/tunerstudio/controller-bench-test.jpg" /></p>
+<p>Mengetes output satu per satu dengan mesin mati: coil, injektor, solenoid transmisi, output Lua, relay A/C, dan katup idle.</p>
+<ul>
+<li><strong>Count</strong>: jumlah pulsa.</li>
+<li><strong>On Time</strong>: lama output menyala per pulsa (ms).</li>
+<li><strong>Off Time</strong>: jeda antar pulsa (ms).</li>
+</ul>
+<p>Tombol per kelompok:</p>
+<ul>
+<li><strong>Spark #1–#n</strong>: pulsa ke coil. Dengar atau lihat percikan dengan busi di luar mesin dan terhubung ke ground.</li>
+<li><strong>Injector #1–#n</strong>: pulsa ke injektor. Dengar bunyi klik injektor.</li>
+<li><strong>TCU Solenoid Test</strong>: solenoid transmisi otomatis.</li>
+<li><strong>Lua Out Test</strong>: output yang diatur dari script Lua.</li>
+<li><strong>Misc</strong>: <strong>A/C Relay</strong>, <strong>Idle Air Valve</strong>, <strong>Idle Second Air Valve</strong>, <strong>Stop Engine</strong>, <strong>Write Config</strong>, <strong>Reboot ECU</strong>, <strong>Reset to DFU</strong>, <strong>Reset to OpenBLT</strong>, <strong>No flash Burn mode</strong>.</li>
+<li><strong>Abort test</strong>: menghentikan tes yang sedang berjalan.</li>
+</ul>
+<p>Jumlah tombol Spark dan Injector mengikuti jumlah silinder di tune.</p>
+<p>Bench test dipakai untuk mengecek wiring sebelum start pertama: tekan <strong>Injector #1</strong> dan pastikan yang berbunyi memang injektor silinder 1, begitu juga coil. Kalau urutan tertukar, perbaiki kabel atau setting output di menu Setup.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reset firmware settings</p>
+<p>Tombol <strong>Reset firmware settings</strong> mengembalikan seluruh tune ke default firmware. Simpan tune (File → Save) sebelum menekannya.</p>
+</div>
+<p><strong>Reset to DFU</strong> membuat ECU masuk mode DFU untuk update firmware lewat USB, lihat <a href="../downloads/#dfu-via-usb-update-firmware">DFU via USB</a>.</p>
+<h2 id="injector-test">Injector Test<a class="headerlink" href="#injector-test" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Injector test</strong></p>
+<p>Dialog ringkas berisi <strong>Iterations</strong>, <strong>On Time</strong>, dan <strong>Off Time</strong>, yaitu nilai yang sama dengan <strong>Count</strong>, <strong>On Time</strong>, dan <strong>Off Time</strong> di Bench test, ditambah gauge tegangan aki dan hitungan pulsa. Pulsanya dijalankan dari tombol <strong>Injector #n</strong> di Bench test.</p>
+<p>Untuk membandingkan aliran injektor, pakai jumlah pulsa yang sama untuk setiap injektor lalu ukur bensin yang keluar. Tegangan aki memengaruhi aliran, jadi jaga tegangan tetap stabil selama tes.</p>
+<h2 id="base-tunes">Base Tunes<a class="headerlink" href="#base-tunes" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Base Tunes</strong></p>
+<p>Tombol yang mengisi tune dengan preset. Setelah menekan tombol, sambung ulang TunerStudio ke ECU supaya nilai baru terbaca.</p>
+<p>Di Mazduino Mega100 dan Mega100-512, dialog ini berisi tombol <strong>Speeduino pins</strong> untuk memilih pin sesuai board Speeduino yang dipakai, lihat <a href="../mazduino-mega100/#preset-pin-board-speeduino">Preset Pin Board Speeduino</a>. Board lain tidak punya tombol preset di sini.</p>
+<h2 id="spi-buses-dan-spi-devices">SPI Buses dan SPI Devices<a class="headerlink" href="#spi-buses-dan-spi-devices" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → SPI Buses</strong> dan <strong>SPI Devices</strong></p>
+<p>Pin bus SPI dan perangkat SPI (misalnya akselerometer). Pin SPI sudah diisi sesuai board, termasuk SPI untuk SD card. Jangan diubah. Perubahan baru berlaku setelah ECU di-restart.</p>
+<h2 id="rusefi-console">rusEFI Console<a class="headerlink" href="#rusefi-console" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → rusEFI console</strong></p>
+<p>Hanya berisi <strong>Engine Sniffer Threshold</strong>: engine sniffer (tampilan sinyal trigger dan output di rusEFI console) mati di atas RPM ini. Varian <a href="../firmware/bigfuel/">BIGFUEL</a> tidak punya engine sniffer.</p>
+<h2 id="sd-card-logger">SD Card Logger<a class="headerlink" href="#sd-card-logger" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → SD Card Logger</strong></p>
+<p><img alt="SD Card" src="../img/tunerstudio/controller-sd-card.jpg" /></p>
+<p>ECU bisa menulis datalog ke microSD tanpa laptop. Tidak semua board punya slot SD, dan Mega100-512 tidak punya SD card logging.</p>
+<p><strong>SD Card Interface:</strong></p>
+<ul>
+<li><strong>SD Card Logging</strong>: enable.</li>
+<li><strong>CS Pin</strong> dan <strong>SPI</strong>: sudah diisi sesuai board. Jangan diubah.</li>
+</ul>
+<p>Indikator di bawahnya: <strong>SD card present</strong>, aktivitas <strong>SD WR</strong>/<strong>SD RD</strong>.</p>
+<p><strong>SD Card Logging:</strong></p>
+<ul>
+<li>ECU mulai menulis log saat menyala <strong>tanpa</strong> USB, dan USB tidak tersambung selama 15 detik.</li>
+<li>Saat ECU mendapat daya dari USB, SD card muncul di komputer sebagai drive, dan ECU tidak menulis log.</li>
+<li><strong>Always start in Logging mode</strong>: tetap menulis log walaupun USB tersambung.</li>
+<li><strong>SD logger mode</strong>: <strong>Full MLG</strong> (log sensor dan fungsi mesin, seperti datalog TunerStudio) atau <strong>Trigger</strong> (log trigger kecepatan tinggi, sangat boros tempat).</li>
+<li><strong>MLG logger rate</strong>: baris log per detik (Hz).</li>
+<li><strong>Trigger logger foramt</strong>: format log mode Trigger.</li>
+</ul>
+<h3 id="sd-conditional-logging">SD Conditional Logging<a class="headerlink" href="#sd-conditional-logging" title="Permanent link">&para;</a></h3>
+<p>Tanpa syarat, ECU menulis log terus selama mesin hidup, termasuk berjam-jam idle dan jalan santai. <strong>Conditional logging</strong> membuat ECU hanya menulis log saat syarat terpenuhi, misalnya saat dyno atau launch.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conditional logging</strong></td>
+<td><strong>enabled</strong> untuk memakai syarat. <strong>disabled</strong> = log terus seperti biasa.</td>
+</tr>
+<tr>
+<td><strong>Start RPM</strong></td>
+<td>Log mulai di RPM ini atau lebih.</td>
+</tr>
+<tr>
+<td><strong>Stop RPM</strong></td>
+<td>Batas bawah, harus lebih kecil dari Start RPM.</td>
+</tr>
+<tr>
+<td><strong>Stop delay</strong></td>
+<td>Log berhenti setelah RPM berada di bawah Stop RPM selama waktu ini (detik).</td>
+</tr>
+<tr>
+<td><strong>Also require TPS above</strong></td>
+<td>Syarat tambahan untuk mulai. 0 = diabaikan.</td>
+</tr>
+<tr>
+<td><strong>Also require MAP above</strong></td>
+<td>Syarat tambahan untuk mulai. 0 = diabaikan.</td>
+</tr>
+<tr>
+<td><strong>Also require speed above</strong></td>
+<td>Syarat tambahan untuk mulai. 0 = diabaikan.</td>
+</tr>
+<tr>
+<td><strong>Toggle button pin</strong></td>
+<td>Tombol tekan-nyala tekan-mati. Kalau diisi, tombol yang menentukan, bukan RPM.</td>
+</tr>
+<tr>
+<td><strong>Toggle button mode</strong></td>
+<td>Mode pin tombol.</td>
+</tr>
+</tbody>
+</table>
+<p>Syarat TPS, MAP, dan kecepatan hanya dicek saat mulai, bukan untuk berhenti. Setiap sesi logging menjadi file sendiri.</p>
+<p><strong>Logging state</strong> menampilkan alasan log berjalan atau tidak: 3 = log tanpa syarat, 4 = sedang log, 5 = stop delay, 6 = menunggu RPM, 7 = menunggu syarat tambahan, 8 = tombol OFF.</p>
+<p>Nilai di screenshot (800, 700, 30) adalah nilai awal firmware saat fitur ini belum pernah diisi.</p>
+<p><strong>SD commands:</strong></p>
+<ul>
+<li><strong>Mount to PC</strong> / <strong>Mount to ECU</strong> / <strong>Unmount</strong>: memindahkan akses SD card antara komputer dan ECU.</li>
+<li><strong>Format</strong>: menghapus semua isi SD card.</li>
+<li><strong>Remove all fail reports</strong>: menghapus laporan error yang disimpan ECU di SD card. Hanya berjalan saat SD card ter-mount ke ECU.</li>
+</ul>
+<p>Indikator <strong>SD error</strong> dan <strong>FRESULT</strong> menunjukkan error kartu. Kalau error, coba format kartu atau ganti kartu.</p>
+<h2 id="connection">Connection<a class="headerlink" href="#connection" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Connection</strong></p>
+<p><img alt="Connection" src="../img/tunerstudio/controller-connection.jpg" /></p>
+<ul>
+<li><strong>uartConsoleSerialSpeed</strong>: baud rate port serial utama (TTL). Di Mazduino Core, port ini dipakai untuk Bluetooth.</li>
+<li><strong>enableKline</strong>: lihat <a href="#k-line">K-Line</a>.</li>
+<li><strong>Calibration Secondary Serial</strong>: port serial kedua untuk TunerStudio, dipakai untuk modul Bluetooth di board selain Core.</li>
+<li><strong>tunerStudioSerialSpeed</strong>: baud rate, harus sama dengan modul Bluetooth.</li>
+<li><strong>TX pin</strong> / <strong>RX pin</strong>: biarkan sesuai default board. Hanya pin USART tertentu yang bekerja.</li>
+</ul>
+<p>Port serial hanya dibuka sekali saat ECU menyala. Setelah mengubah baud rate, burn lalu <strong>restart ECU</strong>.</p>
+<p>Pin, wiring, dan cara pairing ada di <a href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>.</p>
+<h2 id="outputs-diagnostic">Outputs Diagnostic<a class="headerlink" href="#outputs-diagnostic" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Outputs diagnostic</strong></p>
+<p>Indikator status diagnosa setiap output ignition dan injektor (misalnya open load atau short). Indikator ini hanya berisi informasi kalau driver output di board melaporkan diagnosa.</p>
+<h2 id="full-pinout">Full Pinout<a class="headerlink" href="#full-pinout" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Full pinout - Output</strong>, <strong>Full pinout - Input</strong>, <strong>Full pinout - Internal</strong></p>
+<p><img alt="All IO - Outputs" src="../img/tunerstudio/controller-pinout-outputs.jpg" /></p>
+<p>Daftar semua pin yang dipakai, dikumpulkan di satu tempat: output (coil, injektor, relay, solenoid, GP PWM), input, dan pin internal. Dialog ini untuk melihat pin mana yang sudah terpakai dan mencari pin yang dipakai dua fungsi sekaligus. Pengaturan fiturnya tetap di menu masing-masing.</p>
+<p>Pin yang sama tidak boleh dipakai dua fungsi. Kalau bentrok, ECU melaporkan error pin saat menyala.</p>
+<h2 id="traction-control">Traction Control<a class="headerlink" href="#traction-control" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Traction Control ETB Drop</strong>, <strong>Traction Control Timing Adjustment</strong>, <strong>Traction Control Skip Ignition</strong></p>
+<p>Mengurangi tenaga saat roda penggerak slip. Butuh rasio slip roda, yang dihitung dari dua sensor kecepatan roda: atur di <a href="../tunerstudio-sensors/#aux-sensors">Aux Sensors</a> (<strong>Use Aux Speed Sensors for slip ratio</strong> atau <strong>Use VSS As Second Wheel Speed</strong>).</p>
+<p>Ketiga tabel memakai sumbu yang sama:</p>
+<ul>
+<li><strong>Sumbu X</strong>: kecepatan kendaraan (km/h).</li>
+<li><strong>Sumbu Y</strong>: rasio slip roda. 1.0 = tidak slip, 1.1 = slip 10%.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tabel</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ETB Drop</strong></td>
+<td>Pengurangan bukaan throttle elektronik dalam %, nilai negatif. Hanya ada di board dengan ETB (Mazduino Core, Mini 6CH, Mega100).</td>
+</tr>
+<tr>
+<td><strong>Timing Adjustment</strong></td>
+<td>Koreksi timing dalam derajat. Nilai negatif mengurangi timing.</td>
+</tr>
+<tr>
+<td><strong>Skip Ignition</strong></td>
+<td>Persentase event ignition yang dilewati, misalnya 50% = setengah percikan dilewati.</td>
+</tr>
+</tbody>
+</table>
+<p>Di dialog Skip Ignition ada <strong>useHardSkipInTraction</strong>, yang memilih limiter skip mana yang dipakai traction control: hard skip limiter (<strong>yes</strong>) atau soft (<strong>no</strong>).</p>
+<p>Mulai dengan nilai kecil, tes di tempat yang aman, lalu cek hasilnya di datalog.</p>
+<h2 id="k-line">K-Line<a class="headerlink" href="#k-line" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → K-Line</strong></p>
+<p>Komunikasi K-Line untuk beberapa mesin Honda. Tidak dipakai di instalasi Mazduino biasa. Biarkan <strong>enableKline</strong> di dialog Connection pada <strong>disabled</strong>.</p>
+<h2 id="tune-lock">Tune Lock<a class="headerlink" href="#tune-lock" title="Permanent link">&para;</a></h2>
+<p><strong>Controller → Tune Lock</strong></p>
+<p>Mengunci tune dengan pincode supaya tidak bisa dibaca atau diubah.</p>
+<ul>
+<li><strong>I understand ECU Locking</strong>: harus <strong>yes</strong> dulu sebelum pincode bisa diisi.</li>
+<li><strong>Tune read/write pincode</strong>: pincode.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Pincode hilang</p>
+<p>Membuka kunci hanya bisa lewat rusEFI console. Kalau pincode lupa, satu-satunya jalan adalah mengembalikan firmware ke default, dan tune ikut hilang. Simpan tune dan catat pincode sebelum mengaktifkan fitur ini.</p>
+</div>
+<h2 id="fitur-khusus-lainnya">Fitur Khusus Lainnya<a class="headerlink" href="#fitur-khusus-lainnya" title="Permanent link">&para;</a></h2>
+<p>Item berikut hanya untuk mesin atau keperluan tertentu. Instalasi biasa tidak perlu mengubahnya.</p>
+<ul>
+<li><strong>Harley</strong>: Automatic Compression Release untuk mesin Harley-Davidson. Pin ACR, kapan dimatikan, dan tombol tes.</li>
+<li><strong>Idle flow estimate</strong> dan <strong>Idle airmass/timing equivalence</strong>: kurva untuk model aliran udara idle. Aktif hanya kalau model idle tersebut dipakai.</li>
+<li><strong>Rotary</strong>: <strong>Enable Trailing Sparks</strong> dan pin coil trailing, untuk mesin rotary atau mesin dua busi per silinder.</li>
+<li><strong>Torque</strong>: <strong>Throttle effective area</strong>, tabel <strong>Torque</strong>, <strong>Torque Table Generator</strong>, dan <strong>TMF</strong>. Estimasi torsi mesin.</li>
+<li><strong>Help → Mazduino Help</strong>: membuka <a href="https://wiki.mazduino.com/">wiki.mazduino.com</a>.</li>
+</ul>
+<p>Di Mazduino Mega100, menu ini juga menampilkan item GDI dan HPFP (pompa bensin tekanan tinggi). Item itu untuk mesin injeksi langsung dan tidak dipakai pada mesin injeksi port.</p>
+<h2 id="menu-view">Menu View<a class="headerlink" href="#menu-view" title="Permanent link">&para;</a></h2>
+<p>Menu <strong>View</strong> berisi dialog live data yang hanya bisa dibaca: nilai internal firmware per modul, ditampilkan saat ECU terhubung. Nama dialognya mengikuti nama modul di firmware, misalnya:</p>
+<ul>
+<li><strong>fuel_computer</strong>, <strong>injector_model</strong>, <strong>wall_fuel_state</strong>: perhitungan bahan bakar.</li>
+<li><strong>ignition_state</strong>: perhitungan timing.</li>
+<li><strong>trigger_central</strong>, <strong>trigger_state_primary</strong>: status trigger, berguna saat sinyal crank atau cam bermasalah.</li>
+<li><strong>idle_state</strong>, <strong>closed_loop_idle</strong>: status idle.</li>
+<li><strong>short_term_fuel_trim_state</strong>, <strong>long_term_fuel_trim_state</strong>: status fuel trim.</li>
+<li><strong>launch_control_state</strong>, <strong>boost_control</strong>, <strong>ac_control</strong>, <strong>fan_control0/1</strong>, <strong>fuel_pump_control</strong>, <strong>main_relay</strong>: status masing-masing fitur.</li>
+<li><strong>live_data_rotational_idle</strong>: status <a href="../firmware/rotational-idle/">Rotational Idle</a>.</li>
+</ul>
+<p>Dialog ini membantu mencari tahu kenapa sebuah fitur tidak aktif. Tidak ada setting yang bisa diubah di sini.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-canbus/" class="btn btn-neutral float-left" title="Menu CAN-bus"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-troubleshooting/" class="btn btn-neutral float-right" title="Troubleshooting">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-canbus/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-troubleshooting/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

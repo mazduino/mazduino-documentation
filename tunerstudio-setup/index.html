@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-setup/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Setup - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Setup";
+        var mkdocs_page_input_path = "tunerstudio-setup.md";
+        var mkdocs_page_url = "/tunerstudio-setup/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Setup</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vehicle-information">Vehicle Information</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fuel-strategy">Fuel Strategy</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#limits-and-fallbacks">Limits and Fallbacks</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#limits">Limits</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-duty-cycle-limiter">Injector Duty Cycle Limiter</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#soft-rpm-limit-dan-electronic-throttle-limiting">Soft RPM Limit dan Electronic Throttle Limiting</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#oil-pressure-protection">Oil Pressure Protection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lambda-protection">Lambda Protection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#misfire-detection">Misfire Detection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trigger">Trigger</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-trigger">Primary Trigger</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cam-inputs">Cam Inputs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#mesin-tidak-hidup-rpm-0-cek-trigger">Mesin Tidak Hidup / RPM 0? Cek Trigger</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#advanced-trigger">Advanced Trigger</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trigger-gap-override">Trigger Gap Override</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#battery-and-alternator">Battery and Alternator</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-key-input-settings">Ignition Key Input Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#outputs">Outputs</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#main-relay-dan-fuel-pump">Main Relay dan Fuel Pump</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tachometer-output">Tachometer Output</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#starter-control-dan-starter-disable">Starter Control dan Starter Disable</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#speedometer-output">Speedometer Output</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cooling-fans">Cooling Fans</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pwm-mode">PWM Mode</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#air-conditioning">Air Conditioning</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#input-dan-output">Input dan Output</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#batas-operasi-dan-kompensasi-idle">Batas Operasi dan Kompensasi Idle</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ac-tidak-menyala-cek-ini">AC Tidak Menyala? Cek Ini</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N (Tanpa Sensor MAP)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#kenapa-rpm-turun-saat-ac-menyala">Kenapa RPM Turun Saat AC Menyala</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#langkah-mengatasi">Langkah Mengatasi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#data-yang-perlu-direkam-di-log">Data yang Perlu Direkam di Log</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-engine-light">Check Engine Light</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#check-engine-settings">Check Engine Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pemeriksaan-sensor">Pemeriksaan Sensor</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shift-light">Shift Light</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#status-leds">Status LEDs</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Setup</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-setup/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:28:00 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-setup">Menu Setup<a class="headerlink" href="#menu-setup" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Setup</strong> berisi pengaturan dasar yang diisi sebelum mesin pertama kali dihidupkan: data mesin, trigger, limiter dan proteksi, output relay, kipas radiator, AC, dan lampu check engine. Menu ini ada di tombol <strong>Setup</strong> pada baris menu atas TunerStudio.</p>
+<p>Untuk unit <strong>Plug and Play</strong>, sebagian besar pengaturan ini sudah diisi oleh basemap; biasanya cukup menyesuaikan nilai yang berbeda di mesin Anda. Untuk unit <strong>wire-in</strong> atau kit, periksa setiap dialog di halaman ini sebelum start pertama.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Angka di semua screenshot berasal dari project contoh (Mazduino LITE), bukan rekomendasi.</p>
+</div>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#vehicle-information"><strong>Vehicle Information</strong></a></td>
+<td>Jumlah silinder, displacement, firing order, fuel strategy, satuan tampilan</td>
+</tr>
+<tr>
+<td><a href="#limits-and-fallbacks"><strong>Limits and protection</strong></a></td>
+<td>RPM limiter, boost cut, batas duty injektor, proteksi tekanan oli, lambda protection, misfire detection</td>
+</tr>
+<tr>
+<td><a href="#trigger"><strong>Trigger</strong></a></td>
+<td>Jenis roda trigger, sensor crank dan cam, Trigger Angle Advance</td>
+</tr>
+<tr>
+<td><a href="#advanced-trigger"><strong>Advanced Trigger</strong></a></td>
+<td>Sinkronisasi cam dan logging trigger (hanya Tuning View <strong>Full</strong>)</td>
+</tr>
+<tr>
+<td><a href="#trigger-gap-override"><strong>Trigger Gap Override</strong></a></td>
+<td>Override gap trigger untuk debugging (hanya Tuning View <strong>Full</strong>)</td>
+</tr>
+<tr>
+<td><a href="#battery-and-alternator"><strong>Battery and alternator</strong></a></td>
+<td>Kalibrasi tegangan aki dan kontrol alternator</td>
+</tr>
+<tr>
+<td><a href="#ignition-key-input-settings"><strong>Ignition key input Settings</strong></a></td>
+<td>Hanya untuk wiring power management khusus</td>
+</tr>
+<tr>
+<td><a href="#outputs"><strong>Outputs</strong></a></td>
+<td>Main relay, fuel pump, tachometer, starter, speedometer</td>
+</tr>
+<tr>
+<td><a href="#cooling-fans"><strong>Cooling Fans</strong></a></td>
+<td>Kipas radiator 1 dan 2, mode on/off atau PWM</td>
+</tr>
+<tr>
+<td><a href="#pwm-mode"><strong>Fan 1 / Fan 2 PWM Curve</strong></a></td>
+<td>Kurva duty kipas terhadap suhu, muncul setelah PWM mode aktif</td>
+</tr>
+<tr>
+<td><a href="#air-conditioning"><strong>Air Conditioning</strong></a></td>
+<td>Input tombol AC, relay kompresor, batas operasi, tambahan idle</td>
+</tr>
+<tr>
+<td><a href="#check-engine-light"><strong>Check Engine Light</strong></a></td>
+<td>Output lampu CEL, pemeriksaan sensor, shift light</td>
+</tr>
+<tr>
+<td><a href="#status-leds"><strong>Status LEDs</strong></a></td>
+<td>LED komunikasi dan LED error trigger</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="vehicle-information">Vehicle Information<a class="headerlink" href="#vehicle-information" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Vehicle Information</strong></p>
+<p><img alt="Vehicle Information" src="../img/tunerstudio/setup-vehicle-information.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Number of cylinders</strong></td>
+<td>Jumlah silinder. Mempengaruhi perhitungan timing dan bahan bakar.</td>
+</tr>
+<tr>
+<td><strong>Displacement(L)</strong></td>
+<td>Kapasitas mesin dalam liter. Dipakai untuk menghitung massa udara dan bahan bakar.</td>
+</tr>
+<tr>
+<td><strong>Firing order</strong></td>
+<td>Urutan pengapian. Output injektor dan coil diasumsikan dikabel urut: silinder 1 ke output 1, dan seterusnya.</td>
+</tr>
+<tr>
+<td><strong>Tuning View</strong></td>
+<td><strong>Full</strong> menampilkan semua menu. <strong>Tuning</strong> menyembunyikan menu yang jarang dipakai, misalnya Advanced Trigger, Trigger Gap Override, dan Engine Metadata.</td>
+</tr>
+<tr>
+<td><strong>Lambda display</strong></td>
+<td>Tampilan target dan sensor dalam <strong>AFR</strong> atau <strong>Lambda</strong>.</td>
+</tr>
+<tr>
+<td><strong>Temperature/Pressure display</strong></td>
+<td><strong>Metric</strong> (°C, kPa) atau <strong>Imperial</strong> (°F, psi).</td>
+</tr>
+<tr>
+<td><strong>Engine Metadata</strong></td>
+<td>Engine Make, Manufacturer Engine Code, Vehicle Name, VIN. Hanya catatan, tidak mempengaruhi kerja ECU.</td>
+</tr>
+<tr>
+<td><strong>Fuel strategy</strong></td>
+<td>Cara ECU menghitung bahan bakar, lihat di bawah.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Setelah mengubah <strong>Lambda display</strong> atau <strong>Temperature/Pressure display</strong>, buat project TunerStudio baru. TunerStudio tidak selalu mengganti satuan di project lama dengan benar (pesan merah di dialog).</p>
+</div>
+<h3 id="fuel-strategy">Fuel Strategy<a class="headerlink" href="#fuel-strategy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Speed Density</strong>: bahan bakar dihitung dari tekanan manifold (MAP) dan suhu udara (IAT). Pilihan umum untuk mesin NA maupun turbo yang punya sensor MAP.</li>
+<li><strong>Alpha-N</strong>: bukaan throttle (TPS) dipakai sebagai load. Untuk mesin dengan throttle individual (ITB) atau tanpa sinyal MAP yang stabil. Baca juga <a href="#mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N (Tanpa Sensor MAP)</a>.</li>
+<li><strong>MAF Air Charge</strong>: udara diukur langsung oleh sensor MAF.</li>
+<li><strong>Lua</strong>: perhitungan sendiri lewat script Lua, untuk kasus khusus.</li>
+</ul>
+<p>Kesalahan umum: firing order salah (idle kasar, misfire), displacement tidak sesuai (bahan bakar meleset), dan fuel strategy yang tidak cocok dengan sensor yang terpasang.</p>
+<hr />
+<h2 id="limits-and-fallbacks">Limits and Fallbacks<a class="headerlink" href="#limits-and-fallbacks" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Limits and fallbacks</strong></p>
+<p><img alt="Limits and fallbacks" src="../img/tunerstudio/setup-limits-fallbacks.jpg" /></p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cut fuel on RPM limit</strong></td>
+<td>Limiter memotong bahan bakar. Lebih halus dan paling aman untuk mesin.</td>
+</tr>
+<tr>
+<td><strong>Cut spark on RPM limit</strong></td>
+<td>Limiter memotong pengapian. Bisa menimbulkan letupan di knalpot. Beberapa mesin bisa rusak di valvetrain dengan spark cut; fuel cut jauh lebih aman.</td>
+</tr>
+<tr>
+<td><strong>Use Engine Temperature RPM limit curve</strong></td>
+<td><strong>yes</strong> = batas RPM diambil dari kurva suhu mesin di kanan (4 titik CLT → RPM). <strong>RPM hard limit</strong> dan Soft RPM Limit jadi abu-abu. Berguna untuk membatasi RPM saat mesin masih dingin.</td>
+</tr>
+<tr>
+<td><strong>RPM hard limit</strong></td>
+<td>RPM maksimum. Isi di bawah redline mesin, misalnya 500-1000 RPM di bawahnya untuk mesin standar.</td>
+</tr>
+<tr>
+<td><strong>RPM limit hysteresis</strong></td>
+<td>Cut berhenti setelah RPM turun sebesar nilai ini. Contoh: limit 7200, hysteresis 200, cut aktif sampai RPM turun ke 7000.</td>
+</tr>
+<tr>
+<td><strong>Boost cut pressure</strong></td>
+<td>Tekanan MAP absolut yang memicu fuel cut (overboost). <strong>0 = boost cut mati.</strong></td>
+</tr>
+<tr>
+<td><strong>Boost cut pressure hysteresis</strong></td>
+<td>Bahan bakar kembali setelah MAP turun sebesar nilai ini.</td>
+</tr>
+</tbody>
+</table>
+<p>Field limiter abu-abu selama kedua pilihan cut <strong>no</strong>.</p>
+<h3 id="injector-duty-cycle-limiter">Injector Duty Cycle Limiter<a class="headerlink" href="#injector-duty-cycle-limiter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Instantaneous injector duty cycle limit</strong>: injektor langsung di-cut begitu duty mencapai nilai ini.</li>
+<li><strong>Sustained injector duty cycle limit</strong> dan <strong>delay</strong>: duty boleh di atas batas ini selama waktu delay; kalau masih di atas setelah itu, injektor di-cut. Melindungi mesin saat injektor sudah tidak sanggup memberi bahan bakar cukup.</li>
+</ul>
+<h3 id="soft-rpm-limit-dan-electronic-throttle-limiting">Soft RPM Limit dan Electronic Throttle Limiting<a class="headerlink" href="#soft-rpm-limit-dan-electronic-throttle-limiting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Timing retard</strong>: derajat timing yang dikurangi mendekati limiter. Hanya aktif kalau spark cut dipakai.</li>
+<li><strong>Fuel added</strong>: persen bahan bakar yang ditambah mendekati limiter. Hanya aktif kalau fuel cut dipakai.</li>
+<li><strong>Soft limiter start</strong> / <strong>Soft limiter range</strong>: throttle elektronik (ETB) ditutup perlahan mulai RPM ini. Hanya berpengaruh pada mesin dengan ETB.</li>
+</ul>
+<p>Untuk memantau berapa banyak cut yang sedang terjadi, pakai channel <code>totalFuelCut</code> dan <code>totalSparkCut</code>, lihat <a href="../firmware/fuel-spark-cut/">Spark Cut &amp; Fuel Cut</a>.</p>
+<hr />
+<h2 id="oil-pressure-protection">Oil Pressure Protection<a class="headerlink" href="#oil-pressure-protection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Low oil pressure protection</strong> dan <strong>High oil pressure protection</strong></p>
+<p><img alt="Low oil pressure protection" src="../img/tunerstudio/setup-low-oil-pressure.jpg" /></p>
+<p>Semua proteksi ini memotong bahan bakar dan butuh sensor tekanan oli yang sudah dikalibrasi di <a href="../tunerstudio-sensors/#oil-sensors">Sensors → Oil sensors</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>After start Minimum oil pressure</strong></td>
+<td>Tekanan yang harus tercapai dalam 5 detik setelah mesin hidup. Kalau tidak tercapai, bahan bakar di-cut. <strong>0 = mati.</strong></td>
+</tr>
+<tr>
+<td><strong>Running engine Low oil pressure</strong></td>
+<td><strong>yes</strong> = selama mesin hidup, tekanan dibandingkan dengan kurva <strong>Minimum oil pressure</strong> (8 titik RPM → kPa).</td>
+</tr>
+<tr>
+<td><strong>Running engine protection timeout</strong></td>
+<td>Tekanan harus di bawah kurva selama waktu ini sebelum cut, supaya lonjakan sesaat dan derau sensor diabaikan.</td>
+</tr>
+<tr>
+<td><strong>High oil pressure protection</strong></td>
+<td>Kurva tekanan maksimum (4 titik RPM → kPa) dan <strong>High oil pressure protection timeout</strong>. Nilai kurva 0 = mati.</td>
+</tr>
+</tbody>
+</table>
+<p>Tips:</p>
+<ul>
+<li>Isi kurva minimum dari spesifikasi mesin, dengan margin. Tekanan oli saat idle panas jauh lebih rendah daripada saat dingin.</li>
+<li>Kalau sering terjadi cut palsu: cek kalibrasi sensor, kabel dan ground sensor, lalu tambah timeout sedikit.</li>
+</ul>
+<hr />
+<h2 id="lambda-protection">Lambda Protection<a class="headerlink" href="#lambda-protection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Lambda protection</strong></p>
+<p><img alt="Lambda Protection" src="../img/tunerstudio/setup-lambda-protection.jpg" /></p>
+<p>Memotong bahan bakar kalau campuran terlalu kurus dibanding target, misalnya karena pompa bensin lemah saat beban tinggi. Butuh sensor wideband. Menu ini hanya muncul kalau injeksi aktif.</p>
+<ol>
+<li><strong>Lambda protection</strong>: <strong>enabled</strong>. Field lain abu-abu selama disabled.</li>
+<li>Kondisi pengecekan, semua harus terpenuhi: <strong>Check above load</strong>, <strong>and above TPS</strong>, <strong>and above RPM</strong>. Lambda harus di luar batas selama <strong>and after delay</strong> sebelum cut.</li>
+<li><strong>Then cut fuel until</strong>: bahan bakar kembali setelah <strong>Load</strong>, <strong>TPS</strong>, dan <strong>RPM</strong> turun di bawah nilai ini.</li>
+<li><strong>Lambda Difference Table</strong> (Maximum Lambda Deviation, sumbu RPM x load): selisih lambda yang diizinkan di atas target. Nilai dalam lambda, bukan AFR.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Isi tabel deviasi sebelum mengaktifkan proteksi. Dengan tabel 0 seperti di screenshot, campuran sedikit saja lebih kurus dari target sudah dianggap bahaya. Contoh titik awal 0.10 (sekitar 1.5 AFR untuk bensin).</p>
+</div>
+<p>Pengecekan berhenti sementara selama sekitar 2 detik setelah ada fuel cut lain dan setelah DFCO, dan tidak dilakukan kalau sinyal wideband tidak valid. Kalau proteksi terlalu sensitif, naikkan ambang load/RPM, perbesar deviasi, atau tambah delay.</p>
+<hr />
+<h2 id="misfire-detection">Misfire Detection<a class="headerlink" href="#misfire-detection" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Limits and protection → Misfire Detection</strong></p>
+<p><img alt="Misfire Detection" src="../img/tunerstudio/setup-misfire-detection.jpg" /></p>
+<p>Deteksi misfire dari putaran poros engkol, hanya saat idle dan untuk mesin secara keseluruhan (tidak per silinder). ECU mengukur waktu setiap langkah pembakaran dan membandingkannya dengan rata-rata (baseline) ditambah K kali variasi normal (wobble). Langkah yang terlalu lambat ditandai sebagai misfire. Setelah jumlah misfire mencapai ambang, ECU mencatat kode <strong>P0300</strong> dan lampu CEL menyala sampai ECU dimatikan.</p>
+<div class="admonition warning">
+<p class="admonition-title">Belum aktif di board Mazduino</p>
+<p>Dialog ini tampil di TunerStudio, tetapi pada firmware Mazduino saat ini kode deteksinya tidak ikut di-build untuk prosesor STM32F4 yang dipakai semua board Mazduino. Karena itu indikator <strong>misfireDetectionActive</strong> tetap <strong>No</strong> dan grafik di kanan menampilkan angka acak seperti di screenshot. Biarkan <strong>disabled</strong>.</p>
+</div>
+<p>Field yang muncul setelah <strong>Enable misfire detection</strong> = enabled:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Count threshold (latches MIL)</strong></td>
+<td>Jumlah misfire sampai lampu CEL menyala. 0 = hanya memantau.</td>
+</tr>
+<tr>
+<td><strong>Min flagged firings in window</strong> / <strong>Window size (recent firings)</strong></td>
+<td>Misfire baru dihitung kalau minimal N langkah ditandai dalam M langkah terakhir.</td>
+</tr>
+<tr>
+<td><strong>K multiplier (sensitivity)</strong></td>
+<td>Ambang = baseline + K x wobble. Lebih besar = kurang sensitif.</td>
+</tr>
+<tr>
+<td><strong>Window start / Window end (deg after TDC)</strong></td>
+<td>Jendela pengukuran setelah TDC tiap silinder. Harus lebih lebar dari jarak antar gigi trigger.</td>
+</tr>
+<tr>
+<td><strong>EMA alpha</strong> dan <strong>Wobble alpha</strong></td>
+<td>Kecepatan baseline dan wobble mengikuti perubahan. Biarkan nilai bawaan.</td>
+</tr>
+<tr>
+<td><strong>Settle cycles before detection</strong></td>
+<td>Jumlah langkah setelah masuk idle sebelum deteksi dimulai.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="trigger">Trigger<a class="headerlink" href="#trigger" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Trigger</strong></p>
+<p><img alt="Trigger" src="../img/tunerstudio/setup-trigger.jpg" /></p>
+<p>Trigger memberi tahu ECU posisi poros engkol. Tanpa sinkronisasi trigger yang benar, mesin tidak akan hidup, atau timing tidak sesuai tabel.</p>
+<h3 id="primary-trigger">Primary Trigger<a class="headerlink" href="#primary-trigger" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strokes</strong></td>
+<td><strong>Four Stroke</strong> untuk mesin mobil dan motor 4-tak.</td>
+</tr>
+<tr>
+<td><strong>Trigger type</strong></td>
+<td>Jenis roda trigger, misalnya <strong>60-2</strong> atau <strong>36-1</strong>, atau pola khusus mesin tertentu. <strong>custom toothed wheel</strong> untuk roda dengan gigi hilang yang tidak ada di daftar: isi <strong>Total tooth count</strong> dan <strong>Missing/skipped tooth count</strong>.</td>
+</tr>
+<tr>
+<td><strong>Skipped wheel location</strong></td>
+<td><strong>On crankshaft</strong> atau <strong>On camshaft</strong>, tempat roda bergigi itu dipasang.</td>
+</tr>
+<tr>
+<td><strong>Trigger Angle Advance</strong></td>
+<td>Sudut antara titik sinkron trigger dan TDC silinder 1, dalam derajat. Positif kalau titik sinkron sebelum TDC.</td>
+</tr>
+<tr>
+<td><strong>Crank Sensor (Primary channel)</strong></td>
+<td>Input sensor crank. Sudah terisi sesuai board. Labelnya menjadi <strong>Cam Sensor (Primary channel)</strong> kalau roda trigger ada di cam.</td>
+</tr>
+<tr>
+<td><strong>Primary Edge</strong></td>
+<td><strong>Rising</strong> atau <strong>Falling</strong>, sisi sinyal yang dibaca.</td>
+</tr>
+<tr>
+<td><strong>Secondary channel</strong> / <strong>Secondary Edge</strong></td>
+<td>Hanya untuk jenis trigger dengan dua roda. Abu-abu untuk trigger lain.</td>
+</tr>
+</tbody>
+</table>
+<p>Satu siklus 4-tak = 720°. Untuk jenis trigger khusus mesin tertentu, offset sudah ada di dalam pola, jadi mulai dari <strong>0</strong>. Untuk roda umum seperti 60-2 dan 36-1, isi sudut dari gigi hilang ke TDC, lalu <strong>selalu</strong> cek dengan timing light: lihat <a href="../tunerstudio-ignition/#cek-timing-dengan-timing-light">Cek Timing dengan Timing Light</a>.</p>
+<p>Pin input bawaan sudah sesuai revisi terbaru tiap board. Untuk revisi lama, lihat <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">pin yang perlu diubah</a>.</p>
+<h3 id="cam-inputs">Cam Inputs<a class="headerlink" href="#cam-inputs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cam mode (intake)</strong> / <strong>Cam mode (exhaust)</strong></td>
+<td>Pola gigi sensor cam. <strong>Inactive</strong> kalau tidak ada sensor cam.</td>
+</tr>
+<tr>
+<td><strong>Cam sensor bank 1 intake</strong> (dan lainnya)</td>
+<td>Pin sensor cam. Aktif setelah Cam mode dipilih.</td>
+</tr>
+<tr>
+<td><strong>intake / exhaust Cam Edge Select</strong></td>
+<td>Sisi sinyal cam yang dibaca.</td>
+</tr>
+<tr>
+<td><strong>VVT offset</strong></td>
+<td>Atur sampai posisi VVT terbaca 0° saat cam di posisi bawaan (VVT tidak aktif).</td>
+</tr>
+<tr>
+<td><strong>Cam for engine sync resolution</strong></td>
+<td>Cam mana yang dipakai untuk sinkronisasi fase. Cam lain hanya dipakai untuk mengukur VVT.</td>
+</tr>
+</tbody>
+</table>
+<p>Tanpa sensor cam, ECU tidak tahu fase 720°, jadi pengapian harus <strong>Wasted Spark</strong> dan injeksi tidak bisa sequential penuh. Untuk <strong>Individual Coils</strong> dan injeksi sequential, pasang dan aktifkan sensor cam. Lihat <a href="../tunerstudio-ignition/#ignition-hardware">Ignition Hardware</a>.</p>
+<h3 id="mesin-tidak-hidup-rpm-0-cek-trigger">Mesin Tidak Hidup / RPM 0? Cek Trigger<a class="headerlink" href="#mesin-tidak-hidup-rpm-0-cek-trigger" title="Permanent link">&para;</a></h3>
+<p>Buka gauge RPM dan indikator trigger error, lalu cranking:</p>
+<ol>
+<li><strong>RPM 0 saat cranking</strong>: cek pin <strong>Crank Sensor</strong>, kabel sensor, dan jenis sensor (VR atau Hall) sesuai input board.</li>
+<li><strong>RPM terbaca tapi tidak pernah sinkron</strong>, atau trigger error terus bertambah: <strong>Trigger type</strong> atau jumlah gigi salah, atau <strong>Primary Edge</strong> terbalik. Coba edge yang lain.</li>
+<li><strong>Sinkron tapi mesin tidak mau hidup atau meletup</strong>: <strong>Trigger Angle Advance</strong> salah atau firing order salah. Cek dengan timing light.</li>
+<li><strong>Sequential tidak jalan</strong>: cek <strong>Cam mode</strong> dan pin sensor cam, lalu indikator sinkron cam.</li>
+</ol>
+<hr />
+<h2 id="advanced-trigger">Advanced Trigger<a class="headerlink" href="#advanced-trigger" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Advanced Trigger</strong> (hanya Tuning View <strong>Full</strong>)</p>
+<p><img alt="Advanced Trigger" src="../img/tunerstudio/setup-advanced-trigger.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Require cam/VVT sync for ignition</strong></td>
+<td><strong>yes</strong> = pengapian baru mulai setelah sinkron cam. Ada mesin yang bisa hidup dengan sequential semi-acak, ada yang tidak.</td>
+</tr>
+<tr>
+<td><strong>Cam sync crank revolution</strong></td>
+<td>Putaran crank pertama atau kedua dari siklus 4-tak saat cam sinkron.</td>
+</tr>
+<tr>
+<td><strong>Maximum cam/VVT sync RPM</strong></td>
+<td>Di bawah RPM ini sensor cam dipakai untuk sinkronisasi fase. Isi kalau sensor cam bermasalah di RPM tinggi. <strong>0 = cam selalu dipakai.</strong></td>
+</tr>
+<tr>
+<td><strong>MAP readout angle</strong> / <strong>MAP delta threshold</strong></td>
+<td>Hanya untuk Cam mode <strong>Sync by MAP</strong>.</td>
+</tr>
+<tr>
+<td><strong>Enable noise filtering</strong></td>
+<td>Filter derau untuk trigger <strong>60-2</strong> dan <strong>36-1</strong>. Coba kalau sinkron hilang karena sinyal kotor, setelah kabel dan ground diperiksa.</td>
+</tr>
+<tr>
+<td><strong>Console Logging</strong></td>
+<td>Pesan debug trigger dan VVT ke console. Biarkan default kecuali sedang mencari masalah sinkronisasi.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="trigger-gap-override">Trigger Gap Override<a class="headerlink" href="#trigger-gap-override" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Trigger Gap Override</strong> (hanya Tuning View <strong>Full</strong>)</p>
+<p>Fitur lanjutan untuk debugging sinkronisasi: mengganti rasio gap bawaan sebuah jenis trigger (dan VVT) dengan nilai sendiri. <strong>Override well known trigger gaps</strong> = no untuk pemakaian normal. Jangan diubah kecuali Anda tahu rasio gap roda trigger Anda dari hasil pengukuran.</p>
+<hr />
+<h2 id="battery-and-alternator">Battery and Alternator<a class="headerlink" href="#battery-and-alternator" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Battery and alternator</strong></p>
+<p><img alt="Battery and Alternator Settings" src="../img/tunerstudio/setup-battery-alternator.jpg" /></p>
+<p><strong>Battery Input Divider Coefficient</strong>: kalibrasi pembacaan tegangan aki. Ukur tegangan di aki dengan multimeter, lalu ubah nilai ini sampai gauge tegangan aki sama dengan multimeter. Pembacaan tegangan yang benar penting untuk deadtime injektor dan dwell coil.</p>
+<p><strong>Alternator Settings</strong>: kontrol alternator oleh ECU (smart alternator) lewat PWM dan PID, dengan target tegangan dari <strong>Alternator Voltage Target Table</strong> (RPM x load). Hanya untuk alternator yang regulatornya dikendalikan dari luar. Alternator biasa dengan regulator internal: biarkan <strong>Enabled</strong> = <strong>disable</strong>. <strong>A/C duty adder</strong> menambah duty saat kompresor AC masuk.</p>
+<hr />
+<h2 id="ignition-key-input-settings">Ignition Key Input Settings<a class="headerlink" href="#ignition-key-input-settings" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Ignition key input Settings</strong>: hanya untuk wiring power management khusus (ECU membaca kunci kontak lewat input tersendiri). Tidak dipakai pada instalasi Mazduino biasa.</p>
+<hr />
+<h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Outputs</strong></p>
+<p><img alt="Outputs" src="../img/tunerstudio/setup-outputs.jpg" /></p>
+<p>Pin output sudah terisi sesuai board. Pin dan namanya berbeda antar board: di sebagian board dropdown menampilkan nama fungsi (misalnya Main Relay atau Fuel Pump), di board lain hanya nama pin MCU. Cocokkan dengan tabel pin di halaman board Anda. <strong>Output mode</strong> biarkan <strong>default</strong> kecuali relay memang butuh sinyal terbalik. Setiap bagian punya tombol <strong>Test</strong> untuk mengecek wiring.</p>
+<h3 id="main-relay-dan-fuel-pump">Main Relay dan Fuel Pump<a class="headerlink" href="#main-relay-dan-fuel-pump" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Main relay output</strong></td>
+<td>Relay utama yang memberi daya ke injektor, coil, dan sistem lain.</td>
+</tr>
+<tr>
+<td><strong>Main Relay Disable Time</strong></td>
+<td>Berapa lama main relay tetap ON setelah kunci kontak OFF.</td>
+</tr>
+<tr>
+<td><strong>Fuel Pump → Output</strong></td>
+<td>Relay pompa bensin.</td>
+</tr>
+<tr>
+<td><strong>Prime duration</strong></td>
+<td>Lama pompa menyala saat kunci ON untuk membangun tekanan bensin, umumnya 2-5 detik. Sesuaikan dengan volume sistem bahan bakar.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tachometer-output">Tachometer Output<a class="headerlink" href="#tachometer-output" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Output</strong></td>
+<td>Pin sinyal ke tachometer dashboard.</td>
+</tr>
+<tr>
+<td><strong>Pulse Mode</strong></td>
+<td><strong>Duty cycle</strong> atau <strong>Constant time</strong>. Dengan Duty cycle, <strong>Pulse duration</strong> 0.5 berarti 50%.</td>
+</tr>
+<tr>
+<td><strong>Pulse duration</strong></td>
+<td>Lebar pulsa (ms, atau duty kalau mode Duty cycle).</td>
+</tr>
+<tr>
+<td><strong>Pulse per Rev</strong></td>
+<td>Jumlah pulsa per putaran mesin. Untuk mesin 4-tak umumnya jumlah silinder dibagi 2 (4 silinder = 2). Ubah sampai tachometer sama dengan RPM di TunerStudio.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Tachometer jenis lama</p>
+<p>Sebagian tachometer lama dibuat untuk membaca pulsa induksi dari negatif coil pengapian, sehingga kadang tidak mau bergerak dengan sinyal tacho dari ECU. Solusinya, pakai output tacho ECU untuk menggerakkan coil sebuah relay: pin 86 relay ke +12V, pin 85 ke output tacho ECU, lalu kabel sinyal tachometer disambung ke pin coil relay (pin 85). Saat coil relay dimatikan, relay menghasilkan pulsa induksi yang bisa dibaca tachometer. Setelah itu sesuaikan lagi <strong>Pulse per Rev</strong>.</p>
+</div>
+<h3 id="starter-control-dan-starter-disable">Starter Control dan Starter Disable<a class="headerlink" href="#starter-control-dan-starter-disable" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Require Foot On Pedal To Crank</strong></td>
+<td><strong>None</strong>, <strong>Brake</strong>, <strong>Clutch Up</strong>, atau <strong>Clutch Down</strong>: starter hanya bisa jalan kalau pedal itu dalam kondisi yang dipilih.</td>
+</tr>
+<tr>
+<td><strong>Start/Stop Button input</strong> / <strong>input mode</strong></td>
+<td>Input tombol start untuk sistem push-button start.</td>
+</tr>
+<tr>
+<td><strong>Start Button</strong></td>
+<td><strong>Normal</strong> atau <strong>Inverted</strong>.</td>
+</tr>
+<tr>
+<td><strong>Starter Control</strong></td>
+<td>Output relay starter yang dikendalikan ECU. <strong>NONE</strong> = ECU tidak mengatur starter.</td>
+</tr>
+<tr>
+<td><strong>Start cranking maximum time</strong></td>
+<td>Batas lama cranking saat tombol ditekan, melindungi starter dan aki. Aktif kalau tombol start diisi.</td>
+</tr>
+<tr>
+<td><strong>Suppress On Start Up (Ms)</strong></td>
+<td>Abaikan tombol start sesaat setelah ECU menyala, mencegah start palsu.</td>
+</tr>
+<tr>
+<td><strong>Starter Disable</strong></td>
+<td>Output yang memutus starter, misalnya saat mesin sudah hidup.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speedometer-output">Speedometer Output<a class="headerlink" href="#speedometer-output" title="Permanent link">&para;</a></h3>
+<p><strong>Output</strong> dan <strong>Pulse per km</strong>: sinyal kecepatan untuk speedometer elektronik. Kalibrasi Pulse per km sampai speedometer sama dengan kecepatan sebenarnya. Abu-abu selama Output = NONE.</p>
+<hr />
+<h2 id="cooling-fans">Cooling Fans<a class="headerlink" href="#cooling-fans" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Cooling Fans</strong></p>
+<p><img alt="Cooling Fans" src="../img/tunerstudio/setup-cooling-fans.jpg" /></p>
+<p>ECU bisa mengendalikan dua kipas radiator secara terpisah. Fan 2 biasanya dipakai untuk kecepatan tinggi atau kipas kedua.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Output</strong> / <strong>Output mode</strong></td>
+<td>Pin relay kipas, sudah terisi sesuai board. Fan 2 = NONE kalau tidak dipakai.</td>
+</tr>
+<tr>
+<td><strong>Enable with AC</strong></td>
+<td>Kipas menyala setiap AC aktif. Disarankan <strong>yes</strong> kalau ada AC.</td>
+</tr>
+<tr>
+<td><strong>Disable when engine stopped</strong></td>
+<td>Kipas tidak menyala saat mesin mati, supaya aki tidak terkuras.</td>
+</tr>
+<tr>
+<td><strong>Disable above vehicle speed</strong></td>
+<td>Kipas dimatikan di atas kecepatan ini (km/jam), karena aliran udara sudah cukup. 0 = tidak dipakai. Butuh sensor kecepatan (VSS).</td>
+</tr>
+<tr>
+<td><strong>Idle adder</strong></td>
+<td>Tambahan bukaan katup idle (%) saat kipas menyala, supaya RPM tidak turun.</td>
+</tr>
+<tr>
+<td><strong>On temperature</strong> / <strong>Off temperature</strong></td>
+<td>Kipas menyala di atas On dan mati di bawah Off. Buat Off 3-5 °C di bawah On supaya kipas tidak sering on-off. Fan 2 biasanya beberapa derajat di atas Fan 1.</td>
+</tr>
+</tbody>
+</table>
+<p>Kipas tidak pernah menyala saat cranking, dan menyala kalau sensor CLT error. Kolom <strong>Status</strong> di tengah menunjukkan alasannya: <strong>cranking</strong>, <strong>notRunning</strong>, <strong>brokenClt</strong>, <strong>enabledForAc</strong>, <strong>hot</strong>, <strong>cold</strong>, <strong>disabledBySpeed</strong>, <strong>pwmActive</strong>. Tombol <strong>Test Fan 1</strong> / <strong>Test Fan 2</strong> untuk cek wiring.</p>
+<h3 id="pwm-mode">PWM Mode<a class="headerlink" href="#pwm-mode" title="Permanent link">&para;</a></h3>
+<p>Dengan <strong>Enable PWM mode</strong> = yes, kecepatan kipas diatur bertahap mengikuti suhu, bukan hanya on/off. Butuh kipas atau modul driver yang menerima sinyal PWM; relay biasa tidak bisa di-PWM.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PWM frequency</strong></td>
+<td>Frekuensi PWM sesuai kebutuhan kipas atau driver.</td>
+</tr>
+<tr>
+<td><strong>Minimum PWM</strong> / <strong>Maximum PWM</strong></td>
+<td>Batas bawah dan atas duty.</td>
+</tr>
+<tr>
+<td><strong>AC compressor adder</strong></td>
+<td>Duty tambahan saat AC aktif.</td>
+</tr>
+<tr>
+<td><strong>Soft-start time</strong></td>
+<td>Lama naik dari 0 ke 100%, supaya arus awal kipas tidak menghentak. Hanya berlaku saat duty naik.</td>
+</tr>
+</tbody>
+</table>
+<p>Setelah PWM aktif, menu <strong>Fan 1 PWM Curve</strong> / <strong>Fan 2 PWM Curve</strong> muncul di menu Setup: kurva 8 titik suhu CLT → duty (%).</p>
+<p>Perbedaan dengan mode on/off:</p>
+<ul>
+<li>Duty = nilai kurva + AC compressor adder (saat AC aktif), lalu dibatasi Minimum dan Maximum PWM.</li>
+<li><strong>Minimum PWM</strong> di atas 0 berarti kipas <strong>tidak pernah berhenti</strong>, termasuk saat mesin dingin. Isi 0 kalau kipas harus bisa mati.</li>
+<li><strong>On/Off temperature</strong>, <strong>Enable with AC</strong>, <strong>Disable when engine stopped</strong>, <strong>Disable above vehicle speed</strong>, dan larangan saat cranking tidak dipakai di mode PWM.</li>
+<li>Kalau sensor CLT error, kipas jalan di <strong>Maximum PWM</strong>.</li>
+<li>Setelah mengaktifkan PWM mode atau mengubah PWM frequency, burn lalu matikan dan nyalakan ECU.</li>
+</ul>
+<hr />
+<h2 id="air-conditioning">Air Conditioning<a class="headerlink" href="#air-conditioning" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Air Conditioning</strong></p>
+<p><img alt="Air Conditioning" src="../img/tunerstudio/setup-air-conditioning.jpg" /></p>
+<h3 id="input-dan-output">Input dan Output<a class="headerlink" href="#input-dan-output" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A/C switch</strong>: input tombol AC dari kabin, sudah terisi sesuai board. <strong>NONE</strong> = ECU tidak membaca tombol AC, kecuali dikendalikan cara lain seperti Lua.</li>
+<li><strong>A/C switch mode</strong>: mode input sesuai wiring tombol.</li>
+<li><strong>A/C Relay</strong> / <strong>A/C Relay Mode</strong>: output relay kompresor. Mode biarkan default.</li>
+</ul>
+<h3 id="batas-operasi-dan-kompensasi-idle">Batas Operasi dan Kompensasi Idle<a class="headerlink" href="#batas-operasi-dan-kompensasi-idle" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A/C compressor delay</strong></td>
+<td>Jeda dari tombol AC sampai kompresor masuk, supaya udara idle bertambah lebih dulu. 0,3-0,5 detik sudah cukup; jeda lebih lama membuat RPM sempat naik sebelum kompresor masuk. 0 = langsung.</td>
+</tr>
+<tr>
+<td><strong>Max RPM</strong></td>
+<td>AC mati di atas RPM ini. 0 = tidak dicek.</td>
+</tr>
+<tr>
+<td><strong>Max CLT</strong></td>
+<td>AC mati di atas suhu mesin ini, mencegah overheat. 0 = tidak dicek.</td>
+</tr>
+<tr>
+<td><strong>Max TPS</strong></td>
+<td>AC mati di atas bukaan gas ini, supaya tenaga penuh saat akselerasi. 0 = tidak dicek.</td>
+</tr>
+<tr>
+<td><strong>A/C Idle adder</strong></td>
+<td>Tambahan bukaan katup idle (%) saat AC aktif.</td>
+</tr>
+<tr>
+<td><strong>A/C Idle RPM</strong></td>
+<td>Target idle mutlak saat AC aktif (bukan tambahan).</td>
+</tr>
+<tr>
+<td><strong>A/C Idle fuel adder</strong></td>
+<td>Tambahan bahan bakar saat idle selama tombol AC menyala. Hanya aktif kalau Fuel strategy = <strong>Alpha-N</strong> (abu-abu di screenshot karena project memakai Speed Density). Lihat <a href="#mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N</a>.</td>
+</tr>
+<tr>
+<td><strong>RPM low threshold</strong></td>
+<td>AC mati di bawah RPM ini, mencegah mesin mati.</td>
+</tr>
+<tr>
+<td><strong>Pressure Low disable</strong> / <strong>Pressure High disable</strong></td>
+<td>AC mati kalau tekanan freon di luar batas ini. Butuh sensor tekanan AC; isi sesuai spesifikasi sistem AC kendaraan.</td>
+</tr>
+<tr>
+<td><strong>A/C Pressure Enable Hysteresis</strong></td>
+<td>AC aktif lagi setelah tekanan kembali sebesar nilai ini ke dalam batas. Contoh: High disable 240 kPa dan hysteresis 20, AC mati di 240 dan aktif lagi di 220 kPa.</td>
+</tr>
+</tbody>
+</table>
+<p>Alternator yang dikendalikan ECU juga punya <strong>A/C duty adder</strong>, lihat <a href="#battery-and-alternator">Battery and Alternator</a>.</p>
+<h3 id="ac-tidak-menyala-cek-ini">AC Tidak Menyala? Cek Ini<a class="headerlink" href="#ac-tidak-menyala-cek-ini" title="Permanent link">&para;</a></h3>
+<p>Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Tekan tombol AC dan lihat yang menyala:</p>
+<ul>
+<li><strong>m_acEnabled</strong> = No: ECU tidak membaca tombol AC. Cek <strong>A/C switch</strong> dan <strong>switch mode</strong>.</li>
+<li><strong>engineTooSlow</strong> / <strong>engineTooFast</strong>: RPM di luar <strong>RPM low threshold</strong> / <strong>Max RPM</strong>.</li>
+<li><strong>engineTooHot</strong> / <strong>noClt</strong>: CLT di atas <strong>Max CLT</strong>, atau sensor CLT error.</li>
+<li><strong>tpsTooHigh</strong>: TPS di atas <strong>Max TPS</strong>.</li>
+<li><strong>acPressureTooLow</strong> / <strong>acPressureTooHigh</strong>: tekanan freon di luar batas.</li>
+<li><strong>isDisabledByLua</strong>: AC dimatikan oleh script Lua.</li>
+<li><strong>acCompressorState</strong>: status relay kompresor. Kalau Yes tapi kompresor tidak jalan, cek <strong>A/C Relay</strong> dan wiring relay.</li>
+</ul>
+<hr />
+<h2 id="mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N (Tanpa Sensor MAP)<a class="headerlink" href="#mesin-alpha-n-tanpa-sensor-map" title="Permanent link">&para;</a></h2>
+<h3 id="kenapa-rpm-turun-saat-ac-menyala">Kenapa RPM Turun Saat AC Menyala<a class="headerlink" href="#kenapa-rpm-turun-saat-ac-menyala" title="Permanent link">&para;</a></h3>
+<p>Pada mode Alpha-N, ECU menghitung udara yang masuk hanya dari TPS dan RPM. Saat AC menyala, katup idle (stepper atau solenoid) membuka lebih lebar untuk menambah udara. Udara ini lewat jalur bypass, bukan lewat throttle, jadi TPS tidak berubah dan ECU tidak menambah bahan bakar.</p>
+<p>Akibatnya campuran menjadi kurus tepat saat kompresor masuk, RPM turun tajam, dan katup idle membuka lebih lebar lagi sehingga campuran makin kurus. Gejala yang sama bisa muncul saat kipas radiator menyala atau setir diputar.</p>
+<p>Mulai firmware Nightly 9 November 2026 ada <strong>A/C Idle fuel adder</strong> untuk masalah ini (langkah 3). Pengaturan AC lainnya berupa tambahan udara, target RPM, dan jeda kompresor. Pada mesin dengan sensor MAP, masalah ini tidak terjadi karena tekanan manifold ikut naik saat ada beban.</p>
+<p>Pengecualian: jika idle diatur lewat throttle elektronik (ETB), throttle utama yang membuka sehingga TPS ikut naik dan bahan bakar bertambah dengan sendirinya.</p>
+<h3 id="langkah-mengatasi">Langkah Mengatasi<a class="headerlink" href="#langkah-mengatasi" title="Permanent link">&para;</a></h3>
+<p>Kerjakan berurutan, dan rekam log setiap selesai satu langkah.</p>
+<p><strong>1. Tambah udara sebelum beban masuk</strong></p>
+<ul>
+<li><strong>A/C Idle adder</strong>: naikkan 3-5% per percobaan sampai RPM hampir tidak turun saat kompresor masuk.</li>
+<li><strong>A/C compressor delay</strong>: 0,3-0,5 detik sudah cukup agar udara bertambah lebih dulu. Jeda yang terlalu lama membuat RPM sempat naik sebelum kompresor masuk.</li>
+<li><strong>A/C Idle RPM</strong>: nilai ini adalah target mutlak, bukan tambahan. Pastikan lebih tinggi dari target idle berdasarkan suhu mesin, misalnya 50-100 RPM di atas idle saat mesin panas.</li>
+<li><strong>Idle adder</strong> kipas di <a href="#cooling-fans">Cooling Fans</a>: isi juga jika kipas membuat RPM turun.</li>
+</ul>
+<p><strong>2. Aktifkan idle timing PID</strong></p>
+<p>Timing pengapian bereaksi jauh lebih cepat dari katup idle, sehingga paling efektif menahan RPM saat kompresor masuk. Buka <a href="../tunerstudio-idle/#closed-loop-ignition-idle-timing">Idle → Closed-loop Ignition idle timing</a>:</p>
+<ul>
+<li><strong>Enable closed loop idle ignition timing</strong>: aktifkan.</li>
+<li><strong>Proportional gain</strong>: mulai dari 0,1 (sekitar 10° per 100 RPM dari target).</li>
+<li><strong>Min / Max adjustment</strong>: -10° / +10°.</li>
+</ul>
+<p>Lalu aktifkan <strong>Separate idle ignition table</strong> dan isi <strong>Idle Ignition advance</strong> sedikit mundur, misalnya 10-14°, agar PID punya ruang untuk memajukan timing.</p>
+<p><strong>3. Tambah bahan bakar saat AC menyala</strong></p>
+<p>Buka <strong>Setup → Air Conditioning → A/C Idle fuel adder</strong> (firmware Nightly 9 November 2026 atau lebih baru, semua board):</p>
+<ul>
+<li>Bahan bakar ditambah sebesar nilai ini (%) tepat saat ECU menambah udara dari A/C Idle adder: saat idle, saat taper setelah start, dan saat coasting kalau tabel coasting dipakai.</li>
+<li>Mulai bersamaan dengan tombol AC, jadi bahan bakar sudah bertambah sebelum kompresor masuk.</li>
+<li>Saat gas dibuka, ECU tidak menambah udara AC, jadi bahan bakar juga tidak ditambah. Tambahan beban saat jalan sudah tertutup tabel VE karena pengemudi membuka gas lebih dalam.</li>
+<li>Mulai dari 5-10%. Rekam log saat AC menyala setelah STFT stabil, lalu pindahkan sisa koreksi STFT idle ke nilai ini. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.</li>
+<li>Biarkan 0 kalau idle diatur lewat throttle elektronik (ETB), karena TPS sudah melihat udara itu.</li>
+</ul>
+<p>Fuel adder ini hanya untuk AC. Untuk beban lain seperti kipas radiator atau power steering, atau pada firmware lama, pakai cara di bawah: bahan bakar mengikuti bukaan katup idle lewat Lua.</p>
+<p>Cara ini membutuhkan Lua, yang tersedia di semua board Mazduino kecuali Mega100-512.</p>
+<p>Script Lua dimasukkan lewat <code>rusefi_console.jar</code> (ada di setiap bundle firmware) pada tab Lua, lalu burn. TunerStudio tidak memiliki editor script Lua.</p>
+<pre><code class="language-lua">setTickRate(50)
+function onTick()
+  setLuaGauge(1, getOutput(&quot;currentIdlePosition&quot;))
+end
+</code></pre>
+<p>Setelah itu buka <strong>Fuel → VE blend tables → VE blend 1 settings</strong>:</p>
+<ul>
+<li><strong>Blend parameter</strong>: Lua Gauge 1.</li>
+<li><strong>Blend bins</strong>: posisi katup idle (%). Isi bias 0% pada posisi katup saat idle normal tanpa beban, dan 100% pada posisi katup saat AC menyala. Contoh: katup di 25% saat idle normal dan 40% saat AC menyala, maka isi 25 → 0% dan 40 → 100%.</li>
+<li><strong>VE blend table 1</strong>: isi +5% sampai +10% di area idle (600-1200 RPM, TPS 0-3%), dan 0 di area lain.</li>
+</ul>
+<p>Untuk menyetelnya, rekam log saat AC menyala setelah koreksi STFT stabil. Jika STFT idle masih menambah sekitar 4%, naikkan nilai tabel kira-kira sebesar itu. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.</p>
+<p><strong>4. Percepat STFT di area idle</strong></p>
+<p>Di menu <strong>Fuel → Short term fuel trim/Closed loop</strong>:</p>
+<ul>
+<li><strong>Idle region RPM</strong>: sedikit di atas target idle saat AC menyala, misalnya 1100-1200 RPM.</li>
+<li><strong>Time const</strong> (Idle Region): 3-5 detik.</li>
+<li><strong>Max add</strong> (Idle Region): 8-10%.</li>
+</ul>
+<p>Langkah ini membantu saat AC menyala lama, bukan saat kompresor baru masuk.</p>
+<p><strong>5. Jika memungkinkan, pasang sensor MAP</strong></p>
+<p>Fuel strategy tetap Alpha-N, lalu pakai VE blend dengan Blend parameter <strong>MAP</strong>. Beban apa pun akan menaikkan MAP pada bukaan throttle yang sama, sehingga bahan bakar bertambah otomatis.</p>
+<h3 id="data-yang-perlu-direkam-di-log">Data yang Perlu Direkam di Log<a class="headerlink" href="#data-yang-perlu-direkam-di-log" title="Permanent link">&para;</a></h3>
+<p>Rekam di idle saat mesin panas, nyalakan dan matikan AC beberapa kali dengan jeda sekitar 10 detik:</p>
+<ul>
+<li>RPM dan target idle</li>
+<li>Posisi katup idle (IAC)</li>
+<li>AFR atau lambda</li>
+<li>Koreksi timing idle</li>
+<li>Status tombol AC dan relay kompresor</li>
+<li>Koreksi STFT</li>
+</ul>
+<p>Jika AFR naik (kurus) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).</p>
+<hr />
+<h2 id="check-engine-light">Check Engine Light<a class="headerlink" href="#check-engine-light" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Check Engine Light</strong></p>
+<p><img alt="Check Engine Light" src="../img/tunerstudio/setup-check-engine-light.jpg" /></p>
+<h3 id="check-engine-settings">Check Engine Settings<a class="headerlink" href="#check-engine-settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Output</strong>: pin output untuk lampu check engine (NONE di screenshot).</li>
+<li><strong>Output mode</strong>: biarkan default kecuali lampu menyala terbalik.</li>
+<li><strong>Warning Period</strong>: berapa lama sebuah warning dianggap masih aktif setelah terjadi, dalam detik. Nilai di bawah 3 tetap dihitung 3 detik.</li>
+<li><strong>Test Check Engine</strong>: menyalakan lampu sesaat untuk memastikan wiring benar.</li>
+</ul>
+<p>Tanpa pemeriksaan sensor dan shift light, lampu berkedip sekali saat ECU menyala, lalu berkedip saat firmware mencatat warning.</p>
+<h3 id="pemeriksaan-sensor">Pemeriksaan Sensor<a class="headerlink" href="#pemeriksaan-sensor" title="Permanent link">&para;</a></h3>
+<p>Tambahan firmware Mazduino: lampu menyala kalau salah satu sensor yang dipilih berada di luar batas.</p>
+<ul>
+<li><strong>Enable sensor checking</strong>: mengaktifkan pemeriksaan sensor. Semua field lain abu-abu selama <strong>no</strong>.</li>
+<li><strong>Active while engine not running</strong>: jika aktif, lampu menyala selama ECU hidup dan mesin belum menyala, seperti lampu check engine bawaan pabrik saat kunci kontak ON (bulb check). Jika tidak aktif, lampu mati selama mesin belum menyala.</li>
+<li><strong>Delay after start</strong>: jeda setelah mesin menyala sebelum sensor mulai diperiksa, agar pembacaan sensor stabil. Selama jeda ini lampu mati.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pemeriksaan</th>
+<th>Batas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Battery</strong></td>
+<td>Min / max tegangan aki (V)</td>
+</tr>
+<tr>
+<td><strong>MAP</strong>, <strong>TPS</strong>, <strong>AFR / EGO</strong>, <strong>Fuel Pressure</strong>, <strong>MAF</strong></td>
+<td>Min / max tegangan sinyal sensor (V)</td>
+</tr>
+<tr>
+<td><strong>IAT</strong>, <strong>CLT</strong></td>
+<td>Min / max tegangan sensor, plus <strong>Max temperature</strong> (0 = tidak dicek)</td>
+</tr>
+<tr>
+<td><strong>Oil Temperature</strong></td>
+<td><strong>Max temperature</strong> saja</td>
+</tr>
+<tr>
+<td><strong>Oil Pressure</strong></td>
+<td>Min / max tegangan sensor, plus <strong>Min pressure</strong> (kPa, 0 = tidak dicek)</td>
+</tr>
+<tr>
+<td><strong>Sync Loss</strong></td>
+<td>Jumlah trigger error yang diizinkan sejak ECU menyala</td>
+</tr>
+<tr>
+<td><strong>Any Cut (fuel / spark)</strong></td>
+<td>Lampu menyala selama ada fuel atau spark cut, dan tetap menyala selama <strong>Time after cut</strong></td>
+</tr>
+<tr>
+<td><strong>Error Codes</strong></td>
+<td>Lampu menyala kalau ada warning atau kode error</td>
+</tr>
+</tbody>
+</table>
+<p>Pemeriksaan dengan batas min 0 dan max 0 dianggap tidak aktif. Untuk batas tegangan, pakai nilai sedikit di luar rentang normal sensor, supaya kabel putus (mendekati 0 V) atau korslet ke 5 V terdeteksi.</p>
+<h3 id="shift-light">Shift Light<a class="headerlink" href="#shift-light" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Use CEL as shift light</strong>: memakai lampu check engine sebagai shift light. Selama aktif, pemeriksaan sensor tidak dipakai.</li>
+<li><strong>RPM threshold</strong> dan <strong>RPM hysteresis</strong>: lampu menyala di atas RPM threshold dan mati setelah RPM turun sebesar hysteresis.</li>
+<li><strong>Only above TPS</strong>: lampu hanya menyala di atas bukaan gas ini.</li>
+<li><strong>Flash</strong> dan <strong>Flash frequency</strong>: lampu berkedip dengan frekuensi ini, bukan menyala terus.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Saat pemeriksaan sensor atau shift light aktif, hanya fitur ini yang mengatur lampu, termasuk saat ada warning. Pada firmware sebelum Nightly 2026-11-04, lampu bisa berkedip-kedip sendiri atau tetap menyala setelah mesin mati.</p>
+</div>
+<hr />
+<h2 id="status-leds">Status LEDs<a class="headerlink" href="#status-leds" title="Permanent link">&para;</a></h2>
+<p><strong>Setup → Status LEDs</strong>: pin LED status di board, sudah terisi sesuai board. <strong>Community Comms LED</strong> berkedip saat ada komunikasi, <strong>Trigger error LED</strong> untuk debugging trigger. Biarkan nilai bawaan. Pada Mega100 dan Mega100-512, LED komunikasi kosong secara bawaan karena pin-nya dipakai LED error.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-konfigurasi/" class="btn btn-neutral float-left" title="Konfigurasi Project"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-fuel-system/" class="btn btn-neutral float-right" title="Menu Fuel">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-konfigurasi/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-fuel-system/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

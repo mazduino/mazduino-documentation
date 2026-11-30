@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-canbus/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu CAN-bus - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu CAN-bus";
+        var mkdocs_page_input_path = "tunerstudio-canbus.md";
+        var mkdocs_page_url = "/tunerstudio-canbus/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu CAN-bus</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#can-bus-settings">CAN Bus Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#can-bus">CAN Bus</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#frame-opsional-rusefi-can-broadcast">Frame Opsional rusEFI CAN Broadcast</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#frame-base-11-launch-dan-boost-target">Frame Base + 11: Launch dan Boost Target</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#broadcast-melambat-saat-ada-iso-tp">Broadcast Melambat Saat Ada ISO-TP</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-can-dan-secondary-can">Primary CAN dan Secondary CAN</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#setting-untuk-racedash">Setting untuk Racedash</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-vehicle-speed-sensor">CAN Vehicle Speed Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-egt-sensors">CAN EGT Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-ms-io-box-settings">CAN MS IO-Box Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-analog-inputs">CAN Analog Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-sensor-inputs">CAN Sensor Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-switch-inputs">CAN Switch Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-outputs">CAN Outputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#triggered-can-outputs">Triggered CAN Outputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-tidak-jalan-cek-ini">CAN Tidak Jalan? Cek Ini</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu CAN-bus</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-canbus/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:03:48 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-can-bus">Menu CAN-bus<a class="headerlink" href="#menu-can-bus" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>CAN-bus</strong> mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.</p>
+<p>Menu ini ada di tombol <strong>CAN-bus</strong> di bagian atas jendela TunerStudio.</p>
+<div class="admonition note">
+<p class="admonition-title">Nilai di screenshot</p>
+<p>Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi.</p>
+</div>
+<p>Isi menu:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#can-bus-settings"><strong>CAN Bus Settings</strong></a></td>
+<td>Bitrate, pin, baca/tulis CAN, dan broadcast rusEFI</td>
+</tr>
+<tr>
+<td><a href="#can-vehicle-speed-sensor"><strong>CAN Vehicle speed sensor</strong></a></td>
+<td>Kecepatan kendaraan dari CAN mobil</td>
+</tr>
+<tr>
+<td><a href="#can-o2-sensors"><strong>CAN O2 sensors</strong></a></td>
+<td>Wideband lewat CAN</td>
+</tr>
+<tr>
+<td><a href="#can-egt-sensors"><strong>CAN EGT sensors</strong></a></td>
+<td>EGT lewat CAN</td>
+</tr>
+<tr>
+<td><a href="#can-ms-io-box-settings"><strong>CAN MS IO-Box Settings</strong></a></td>
+<td>Modul IO-Box di bus CAN</td>
+</tr>
+<tr>
+<td><a href="#can-analog-inputs"><strong>CAN Analog inputs</strong></a></td>
+<td>Nilai dari frame CAN sebagai input analog virtual</td>
+</tr>
+<tr>
+<td><a href="#can-sensor-inputs"><strong>CAN Sensor inputs</strong></a></td>
+<td>Nilai dari frame CAN langsung ke sensor ECU</td>
+</tr>
+<tr>
+<td><a href="#can-switch-inputs"><strong>CAN Switch inputs</strong></a></td>
+<td>Bit dari frame CAN sebagai switch</td>
+</tr>
+<tr>
+<td><a href="#can-outputs"><strong>CAN Outputs → CAN Output 1–8</strong></a></td>
+<td>Kirim frame berisi data ECU secara berkala</td>
+</tr>
+<tr>
+<td><a href="#triggered-can-outputs"><strong>Triggered CAN Outputs → Triggered CAN Output 1–8</strong></a></td>
+<td>Kirim frame saat input berubah</td>
+</tr>
+</tbody>
+</table>
+<p>Lima menu terakhir adalah tambahan firmware Mazduino. Dialognya menampilkan link ke halaman wiki fitur masing-masing.</p>
+<h2 id="can-bus-settings">CAN Bus Settings<a class="headerlink" href="#can-bus-settings" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Bus Settings</strong></p>
+<p><img alt="CAN Bus Communication" src="../img/tunerstudio/canbus-settings.jpg" /></p>
+<h3 id="can-bus">CAN Bus<a class="headerlink" href="#can-bus" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CAN dash type</strong></td>
+<td>Meniru protokol cluster/dash mobil tertentu. Untuk Racedash dan sebagian besar instalasi: <strong>None</strong>.</td>
+</tr>
+<tr>
+<td><strong>Inertia Measurement Unit</strong></td>
+<td>Sensor gerak (IMU) eksternal. Tanpa IMU: <strong>None</strong>.</td>
+</tr>
+<tr>
+<td><strong>CAN read enabled</strong></td>
+<td>ECU membaca frame dari bus. Wajib aktif untuk wideband CAN, CAN VSS, CAN EGT, dan semua CAN input.</td>
+</tr>
+<tr>
+<td><strong>CAN write enabled</strong></td>
+<td>ECU mengirim frame ke bus. Wajib aktif untuk broadcast, CAN Output, dan wideband tools.</td>
+</tr>
+<tr>
+<td><strong>Enable rusEFI CAN broadcast</strong></td>
+<td>Mengirim data mesin dalam format broadcast rusEFI. Ini yang dibaca Racedash.</td>
+</tr>
+<tr>
+<td><strong>Board state broadcast</strong></td>
+<td>Mengirim statistik board.</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data bus</strong></td>
+<td>Bus tempat broadcast dikirim: first atau second.</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data base address</strong></td>
+<td>ID frame pertama broadcast. Bawaan <strong>512</strong> (<code>0x200</code>).</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data address type</strong></td>
+<td><strong>11 bit</strong> (standar) atau <strong>29 bit</strong> (extended).</td>
+</tr>
+<tr>
+<td><strong>rusEFI CAN data period</strong></td>
+<td>Jarak antar kiriman broadcast dalam ms.</td>
+</tr>
+<tr>
+<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong></td>
+<td>Frame broadcast opsional, lihat di bawah.</td>
+</tr>
+</tbody>
+</table>
+<p>Field broadcast (data bus sampai Send knock frame) baru aktif setelah <strong>Enable rusEFI CAN broadcast</strong> dinyalakan.</p>
+<h3 id="frame-opsional-rusefi-can-broadcast">Frame Opsional rusEFI CAN Broadcast<a class="headerlink" href="#frame-opsional-rusefi-can-broadcast" title="Permanent link">&para;</a></h3>
+<p>Tiga frame broadcast jarang dipakai, sehingga bawaannya <strong>mati</strong>. Opsinya muncul setelah <strong>Enable rusEFI CAN Broadcast</strong> dinyalakan. Nyalakan hanya jika perangkat penerima (dash, logger, PDM) memang membaca datanya:</p>
+<ul>
+<li><strong>Send cams frame</strong> - Frame base + 8 (<code>0x208</code> pada base <code>0x200</code>): posisi VVT aktual dan target.</li>
+<li><strong>Send EGT frame</strong> - Frame base + 9 (<code>0x209</code>): suhu gas buang (EGT).</li>
+<li><strong>Send knock frame</strong> - Frame base + 10 (<code>0x20A</code>): level knock per silinder.</li>
+</ul>
+<p>Frame lain tetap dikirim seperti biasa, dan ID-nya tidak bergeser walaupun frame opsional dimatikan. Mematikan frame yang tidak dipakai mengurangi beban bus CAN.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware Nightly 21 November 2026 atau lebih baru</p>
+<p>Opsi ini ada mulai firmware Nightly 21 November 2026. Pada firmware ini ketiga frame mati, termasuk pada tune lama yang di-load ulang. Jika dash atau logger Anda menampilkan VVT, EGT atau knock per silinder dari broadcast rusEFI, nyalakan lagi opsinya lalu burn.</p>
+</div>
+<h3 id="frame-base-11-launch-dan-boost-target">Frame Base + 11: Launch dan Boost Target<a class="headerlink" href="#frame-base-11-launch-dan-boost-target" title="Permanent link">&para;</a></h3>
+<p>Frame base + 11 (<code>0x20B</code> pada base <code>0x200</code>) sekarang panjangnya 8 byte dan membawa status launch control dan target boost:</p>
+<ul>
+<li><strong>Byte 0</strong>: bit 0 pedal rem (sama seperti sebelumnya), bit 1 launch control sedang membatasi, bit 2 switch launch ON, bit 3 closed-loop boost control berjalan.</li>
+<li><strong>Byte 2–3</strong>: target boost closed-loop, little-endian, 0,0333 kPa per bit (absolut, skala sama dengan MAP di base + 3). Bernilai 0 kalau bit 3 mati.</li>
+<li>Byte 1 dan byte 4–7 dicadangkan dan bernilai 0.</li>
+</ul>
+<p>Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026.</p>
+<h3 id="broadcast-melambat-saat-ada-iso-tp">Broadcast Melambat Saat Ada ISO-TP<a class="headerlink" href="#broadcast-melambat-saat-ada-iso-tp" title="Permanent link">&para;</a></h3>
+<p>Saat ECU menerima frame ISO-TP di bus CAN (misalnya TunerStudio lewat CAN atau alat diagnosa), broadcast rusEFI dikirim 5 kali lebih jarang dari <strong>rusEFI CAN data period</strong>. Mulai firmware Nightly 26 November 2026, broadcast kembali ke kecepatan normal 2 detik setelah frame ISO-TP terakhir. Pada firmware lebih lama, broadcast tetap lambat sampai ECU di-restart. Kalau data di dash terasa lambat setelah memakai alat diagnosa CAN, update firmware atau restart ECU.</p>
+<h3 id="primary-can-dan-secondary-can">Primary CAN dan Secondary CAN<a class="headerlink" href="#primary-can-dan-secondary-can" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verbose Can</strong> / <strong>Verbose Can2</strong></td>
+<td><strong>Print all</strong> menampilkan semua frame masuk dan keluar di rusEFI console. Untuk diagnosa saja, biarkan <strong>Do not print</strong>.</td>
+</tr>
+<tr>
+<td><strong>Bitrate</strong></td>
+<td>Kecepatan bus. Semua perangkat di satu bus harus sama. Racedash dan WBO CAN Controller memakai <strong>500kbps</strong>.</td>
+</tr>
+<tr>
+<td><strong>RX pin</strong> / <strong>TX pin</strong></td>
+<td>Pin CAN bawaan board, sudah terisi sesuai board. Jangan diubah. Secondary CAN yang tidak ada di board: <strong>NONE</strong>.</td>
+</tr>
+<tr>
+<td><strong>Allow OpenBLT</strong></td>
+<td>Izin update firmware lewat bootloader OpenBLT di bus ini. Biarkan <strong>no</strong> kecuali memang memakai OpenBLT.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="setting-untuk-racedash">Setting untuk Racedash<a class="headerlink" href="#setting-untuk-racedash" title="Permanent link">&para;</a></h3>
+<p>Racedash membaca broadcast rusEFI. Yang harus benar:</p>
+<ol>
+<li><strong>CAN read enabled</strong> dan <strong>CAN write enabled</strong>: enable.</li>
+<li><strong>Enable rusEFI CAN broadcast</strong>: yes.</li>
+<li><strong>rusEFI CAN data base address</strong>: 512 (<code>0x200</code>), <strong>address type</strong> 11 bit.</li>
+<li><strong>Bitrate</strong> bus yang dipakai dash: 500kbps.</li>
+<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>: yes hanya kalau dash menampilkan data itu.</li>
+</ol>
+<p>Detail per dash, termasuk cek terminasi CAN, ada di <a href="../setting-ecu-racedash/">Konfigurasi ECU untuk Racedash</a>.</p>
+<h2 id="can-vehicle-speed-sensor">CAN Vehicle Speed Sensor<a class="headerlink" href="#can-vehicle-speed-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Vehicle speed sensor</strong></p>
+<p>Membaca kecepatan kendaraan dari bus CAN mobil (misalnya dari modul ABS) tanpa kabel sensor VSS.</p>
+<ul>
+<li><strong>Enable CAN VSS</strong>: aktif hanya kalau <strong>CAN read enabled</strong> menyala.</li>
+<li><strong>CAN VSS type</strong>: protokol mobil sumber data. Pilih yang sesuai mobil Anda.</li>
+<li><strong>CAN VSS scaling</strong>: pengali. Contoh: 1.1 dan CAN mengirim 50 km/h, ECU membaca 55 km/h.</li>
+</ul>
+<p>Saat CAN VSS aktif, input VSS fisik di <a href="../tunerstudio-sensors/#vehicle-speed-sensor">Sensors → Vehicle speed sensor</a> disembunyikan. Deteksi gigi tetap diatur di sana.</p>
+<h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN O2 sensors</strong></p>
+<p>Dialog yang sama dengan <strong>Sensors → CAN O2 sensors</strong>: aktifkan wideband CAN, pilih bus, jenis controller, dan ID. Penjelasan lengkap ada di <a href="../tunerstudio-sensors/#can-o2-sensors">Menu Sensors</a>, dan wiring modul ada di <a href="../wbo-can-controller/">WBO CAN Controller</a>.</p>
+<h2 id="can-egt-sensors">CAN EGT Sensors<a class="headerlink" href="#can-egt-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN EGT sensors</strong></p>
+<p><strong>CAN EGT (AEM X series of RusEFI)</strong> membaca EGT1 sampai EGT6 dari kit EGT AEM X-series atau sensor EGT dari controller wideband rusEFI. Aktif hanya kalau <strong>CAN read enabled</strong> menyala.</p>
+<p>Untuk mengirim EGT ke dash lewat broadcast, nyalakan <strong>Send EGT frame</strong> di <a href="#can-bus-settings">CAN Bus Settings</a>.</p>
+<h2 id="can-ms-io-box-settings">CAN MS IO-Box Settings<a class="headerlink" href="#can-ms-io-box-settings" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN MS IO-Box Settings</strong></p>
+<p>Untuk modul ekspansi I/O yang memakai protokol MS IO-Box (base ID <code>0x200</code>, <code>0x220</code>, atau <code>0x240</code>).</p>
+<ul>
+<li><strong>Base CAN identifier</strong>: <strong>Off</strong> atau ID1–ID3.</li>
+<li><strong>VSS settings</strong>: input kecepatan modul yang dipakai (VR, Hall, atau semuanya).</li>
+</ul>
+<p>ID1 (<code>0x200</code>) sama dengan base address broadcast rusEFI bawaan. Kalau broadcast dan IO-Box ada di bus yang sama, pilih ID2 atau ID3.</p>
+<p>Untuk membaca frame dari perangkat CAN lain, termasuk <a href="../can-io-extender/">CAN IO Extender</a> Mazduino, pakai CAN Analog inputs, CAN Sensor inputs, atau CAN Switch inputs di bawah.</p>
+<h2 id="can-analog-inputs">CAN Analog Inputs<a class="headerlink" href="#can-analog-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Analog inputs</strong></p>
+<p>Delapan slot yang mengubah nilai dari frame CAN menjadi input analog virtual <strong>CAN Analog 1–8</strong>. Input ini muncul di dropdown input sensor (misalnya input sensor tekanan oli), lalu dikalibrasi seperti sensor biasa.</p>
+<p>Nilai mentah 0 dibaca 0 V dan 255 dibaca 5 V (untuk 16-bit, 65535 = 5 V). Pakai multiplier, divider, dan offset bila perlu.</p>
+<p>Penjelasan dan contoh: <a href="../firmware/can-analog-input/">CAN Analog Input</a>.</p>
+<h2 id="can-sensor-inputs">CAN Sensor Inputs<a class="headerlink" href="#can-sensor-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Sensor inputs</strong></p>
+<p><img alt="CAN Sensor inputs" src="../img/tunerstudio/canbus-sensor-inputs.jpg" /></p>
+<p>Delapan slot yang menulis nilai dari frame CAN langsung ke sensor ECU (MAP, TPS, CLT, IAT, RPM, dan lain-lain). Tiap slot diisi <strong>Sensor</strong> tujuan, <strong>CAN ID</strong> (desimal atau hex dengan <code>0x</code>), <strong>Byte</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>, ukuran 8-bit atau 16-bit, urutan byte, dan <strong>Timeout</strong>.</p>
+<p><strong>Timeout</strong>: kalau tidak ada frame selama waktu ini, nilai kembali ke default.</p>
+<p>Penjelasan dan contoh: <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>.</p>
+<h2 id="can-switch-inputs">CAN Switch Inputs<a class="headerlink" href="#can-switch-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Switch inputs</strong></p>
+<p>Delapan slot yang membaca satu bit dari frame CAN sebagai switch <strong>CAN Switch 1–8</strong>. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (<code>256</code>) atau heksadesimal dengan awalan <code>0x</code> (<code>0x100</code>); tanpa <code>0x</code> angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, <strong>Timeout</strong>, dan <strong>Default value</strong>. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29.</p>
+<p><img alt="CAN Switch inputs" src="../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
+<p>Penjelasan dan contoh: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
+<h2 id="can-outputs">CAN Outputs<a class="headerlink" href="#can-outputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Outputs → CAN Output 1–8</strong></p>
+<p><img alt="CAN Output 1" src="../img/tunerstudio/canbus-output.jpg" /></p>
+<p>Delapan frame yang dikirim ECU terus-menerus, isinya diatur sendiri per byte. Cocok untuk dash, logger, atau modul yang tidak membaca broadcast rusEFI.</p>
+<ul>
+<li><strong>Enable mode</strong>: <strong>Enabled</strong> untuk mengirim. <strong>Enabled via Logic output</strong> belum berfungsi, frame tidak dikirim.</li>
+<li><strong>CAN ID</strong>, <strong>CAN Bus</strong>, <strong>Byte order</strong>, <strong>DLC</strong> (1–8 byte), <strong>Data rate</strong> (1–200 Hz).</li>
+<li>Per byte: <strong>Type</strong> (Fixed atau Variable, 8-bit atau 16-bit), <strong>Variable</strong> (channel ECU), <strong>Fixed value</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>.</li>
+</ul>
+<p>Byte yang tidak dipakai abu-abu sesuai DLC.</p>
+<div class="admonition warning">
+<p class="admonition-title">Firmware sebelum Nightly 20 November 2026</p>
+<p>Firmware lama bisa mengirim channel yang berbeda dari yang dipilih di <strong>Variable</strong>. Update ke Nightly 20 November 2026 atau lebih baru. Pilihan di tune tidak perlu diubah.</p>
+</div>
+<p>Penjelasan lengkap, contoh, dan checklist: <a href="../firmware/can-output/">CAN Output</a>.</p>
+<h2 id="triggered-can-outputs">Triggered CAN Outputs<a class="headerlink" href="#triggered-can-outputs" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → Triggered CAN Outputs → Triggered CAN Output 1–8</strong></p>
+<p>Delapan frame yang dikirim sekali setiap input pemicu berubah, misalnya tombol di kabin yang menyalakan output di modul CAN lain. Pengaturannya: CAN ID, CAN Bus, byte order, DLC, isi byte, lalu input pemicu, mode pin, dan edge (rising, falling, atau keduanya). Tombol <strong>Send frame</strong> mengirim frame sekali untuk pengetesan.</p>
+<p>Penjelasan lengkap: <a href="../firmware/can-output/#triggered-can-output">Triggered CAN Output</a>.</p>
+<h2 id="can-tidak-jalan-cek-ini">CAN Tidak Jalan? Cek Ini<a class="headerlink" href="#can-tidak-jalan-cek-ini" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Bitrate</strong> sama di semua perangkat pada bus itu.</li>
+<li><strong>CAN read enabled</strong> dan <strong>CAN write enabled</strong> menyala sesuai kebutuhan, lalu burn.</li>
+<li><strong>Bus yang benar</strong>: wideband, broadcast, dan CAN Output masing-masing punya pilihan bus. Pastikan sesuai bus tempat perangkat tersambung.</li>
+<li><strong>Terminasi</strong>: bus butuh resistor 120 Ω di kedua ujung. Antara CAN-H dan CAN-L dengan semua perangkat mati harus terukur sekitar 60 Ω, lihat <a href="../setting-ecu-racedash/#cek-terminasi-can-dengan-multimeter">Cek terminasi CAN dengan multimeter</a>.</li>
+<li><strong>Kabel</strong>: CAN-H ke CAN-H, CAN-L ke CAN-L, kabel dipilin, dan ground bersama.</li>
+<li><strong>ID bentrok</strong>: dua perangkat tidak boleh mengirim ID yang sama. Broadcast rusEFI memakai beberapa ID berurutan mulai dari base address (<code>0x200</code> bawaan). Hindari ID itu saat mengisi CAN Output atau IO-Box di bus yang sama.</li>
+<li><strong>Lihat lalu lintas</strong>: set <strong>Verbose Can</strong> ke <strong>Print all</strong> dan buka rusEFI console untuk melihat frame masuk dan keluar. Kembalikan ke <strong>Do not print</strong> setelah selesai.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-sensors/" class="btn btn-neutral float-left" title="Menu Sensors"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-controller/" class="btn btn-neutral float-right" title="Menu Controller">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-sensors/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-controller/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

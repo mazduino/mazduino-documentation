@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-sensors/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Sensors - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Sensors";
+        var mkdocs_page_input_path = "tunerstudio-sensors.md";
+        var mkdocs_page_url = "/tunerstudio-sensors/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Sensors</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chassis-sensors">Chassis Sensors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#misc-sensors">Misc Sensors</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vehicle-speed-sensor">Vehicle Speed Sensor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-input-settings">Analog Input Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#clt-sensor">CLT Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-sensor">IAT Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tps">TPS</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#accelerator-pedal">Accelerator Pedal</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#map-sensor">MAP Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#map-sampling">MAP Sampling</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#baro-sensor">Baro Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#maf-sensor">MAF Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-o2-sensor">Analog O2 Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rusefi-wideband-tools">rusEFI Wideband Tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sent-inputs">SENT Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#oil-sensors">Oil Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-sensors">Fuel Sensors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fuel-pressure-sensor">Fuel Pressure Sensor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#turbo-sensors">Turbo Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#aux-sensors">Aux Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#angka-sensor-salah-cek-ini">Angka Sensor Salah? Cek Ini</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Sensors</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-sensors/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:19:51 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-sensors">Menu Sensors<a class="headerlink" href="#menu-sensors" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Sensors</strong> berisi input, kalibrasi, dan filter untuk semua sensor yang dibaca ECU: suhu, TPS, pedal, MAP, baro, MAF, O2, sampai sensor oli, bahan bakar, turbo, dan sensor tambahan. Kalau angka sensor di dashboard TunerStudio salah, perbaikannya hampir selalu ada di menu ini.</p>
+<p>Menu ini ada di tombol <strong>Sensors</strong> di bagian atas jendela TunerStudio.</p>
+<p>Pin input sudah diisi sesuai board. Nama di dropdown berbeda antar board: ada yang memakai nama fungsi, ada yang hanya menampilkan nama pin MCU. Cocokkan dengan tabel pin di halaman board masing-masing. Revisi board lama mungkin perlu beberapa pin diubah, lihat <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">pin yang perlu diubah</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Nilai di screenshot</p>
+<p>Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi. Isi sesuai sensor yang Anda pakai.</p>
+</div>
+<p>Banyak dialog di menu ini punya gauge <strong>Raw ...</strong> di sisi kanan. Gauge itu menunjukkan tegangan mentah dari sensor. Pakai untuk mengecek wiring sebelum mengubah kalibrasi: kalau tegangan raw sudah salah, masalahnya di kabel atau sensor, bukan di setting.</p>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#chassis-sensors">Chassis Sensors</a></li>
+<li><a href="#analog-input-settings">Analog Input Settings</a></li>
+<li><a href="#clt-sensor">CLT Sensor</a></li>
+<li><a href="#iat-sensor">IAT Sensor</a></li>
+<li><a href="#tps">TPS</a></li>
+<li><a href="#accelerator-pedal">Accelerator Pedal</a></li>
+<li><a href="#map-sensor">MAP Sensor</a></li>
+<li><a href="#map-sampling">MAP Sampling</a></li>
+<li><a href="#baro-sensor">Baro Sensor</a></li>
+<li><a href="#maf-sensor">MAF Sensor</a></li>
+<li><a href="#can-o2-sensors">CAN O2 Sensors</a></li>
+<li><a href="#analog-o2-sensor">Analog O2 Sensor</a></li>
+<li><a href="#rusefi-wideband-tools">rusEFI Wideband Tools</a></li>
+<li><a href="#etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor</a></li>
+<li><a href="#sent-inputs">SENT Inputs</a></li>
+<li><a href="#oil-sensors">Oil Sensors</a></li>
+<li><a href="#fuel-sensors">Fuel Sensors</a></li>
+<li><a href="#turbo-sensors">Turbo Sensors</a></li>
+<li><a href="#aux-sensors">Aux Sensors</a></li>
+<li><a href="#angka-sensor-salah-cek-ini">Angka Sensor Salah? Cek Ini</a></li>
+</ul>
+<hr />
+<h2 id="chassis-sensors">Chassis Sensors<a class="headerlink" href="#chassis-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Chassis sensors</strong> berisi empat dialog:</p>
+<ul>
+<li><strong>Misc sensors</strong>: input switch dan sensor tekanan tambahan (lihat di bawah).</li>
+<li><strong>Vehicle speed sensor</strong>: input VSS dan deteksi gigi.</li>
+<li><strong>Ambient temp sensor</strong>: thermistor suhu udara luar. Pasang sebelum turbo/supercharger, dekat filter udara.</li>
+<li><strong>A/C Pressure</strong>: sensor tekanan freon A/C linear, diisi dua titik tegangan dan nilai (<strong>Low voltage/Low value</strong>, <strong>High voltage/High value</strong>).</li>
+</ul>
+<h3 id="misc-sensors">Misc Sensors<a class="headerlink" href="#misc-sensors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clutch Down</strong> / <strong>Clutch Down mode</strong></td>
+<td>Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai pemicu launch control dan flat shift.</td>
+</tr>
+<tr>
+<td><strong>Clutch Up</strong> / <strong>Clutch Up mode</strong></td>
+<td>Switch kopling saat pedal dilepas penuh.</td>
+</tr>
+<tr>
+<td><strong>Brake Pedal</strong> / <strong>Brake Pedal Mode</strong></td>
+<td>Switch rem.</td>
+</tr>
+<tr>
+<td><strong>Turbo Speed Sensor</strong> / <strong>Turbo Speed Multiplier</strong></td>
+<td>Input sensor putaran turbo. Multiplier aktif setelah pin diisi.</td>
+</tr>
+<tr>
+<td><strong>Throttle inlet pressure sensor</strong></td>
+<td>Sensor tekanan sebelum throttle, setelah turbo dan intercooler. Kalibrasinya sama dengan sensor MAP.</td>
+</tr>
+<tr>
+<td><strong>Compressor discharge pressure sensor</strong></td>
+<td>Sensor tekanan setelah turbo, sebelum intercooler. Kalibrasinya sama dengan sensor MAP.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mode</strong> pin menentukan pull-up/pull-down internal dan apakah sinyal dibalik. Untuk switch yang menghubungkan pin ke ground, pilih <strong>INVERTED PULLUP</strong>: pull-up internal aktif, dan pin yang terhubung ke ground terbaca ON.</p>
+<p>Sensor flex fuel tidak ada di sini, tapi di <strong>Fuel sensors → Flex</strong>.</p>
+<h3 id="vehicle-speed-sensor">Vehicle Speed Sensor<a class="headerlink" href="#vehicle-speed-sensor" title="Permanent link">&para;</a></h3>
+<p>Dialog ini dipakai untuk kecepatan kendaraan dan deteksi gigi. VSS dibutuhkan antara lain oleh <a href="../firmware/fuel-consumption/">konsumsi bahan bakar</a> dan batas kecepatan DFCO.</p>
+<p><strong>Speed sensor:</strong></p>
+<ul>
+<li><strong>Input</strong>: pin sinyal VSS. Banyak board punya pin bawaan.</li>
+<li><strong>Filter parameter</strong>: atur supaya kecepatan responsif tapi tidak bergetar. Nilai lebih besar = lebih halus tapi lebih lambat.</li>
+<li><strong>Wheel revolutions per kilometer</strong>: putaran roda per kilometer. Hitung dari ukuran ban.</li>
+<li><strong>Speed sensor gear ratio</strong>: putaran sensor per putaran roda. Sensor di output transmisi: isi rasio gardan. Sensor di hub roda: isi 1.0.</li>
+<li><strong>Speed sensor tooth count</strong>: jumlah pulsa per putaran poros tempat sensor terpasang.</li>
+</ul>
+<p>Kalau <strong>Enable CAN VSS</strong> aktif (menu <a href="../tunerstudio-canbus/#can-vehicle-speed-sensor">CAN-bus</a>), bagian input fisik disembunyikan.</p>
+<p><strong>Gear Detection:</strong> isi <strong>Wheel revolutions per kilometer</strong>, <strong>Final drive ratio</strong>, <strong>Forward gear count</strong>, lalu rasio setiap gigi. ECU menghitung gigi aktif dari RPM dan kecepatan.</p>
+<p>Cek hasilnya di gauge kecepatan: jalan pada kecepatan tetap dan bandingkan dengan speedometer atau GPS. Kalau beda konsisten, perbaiki revs/km dulu.</p>
+<h2 id="analog-input-settings">Analog Input Settings<a class="headerlink" href="#analog-input-settings" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Analog input settings</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADC vRef voltage</strong></td>
+<td>Tegangan referensi ADC.</td>
+</tr>
+<tr>
+<td><strong>Grab baro value from MAP</strong></td>
+<td>Membaca sensor MAP saat ECU menyala dan memakainya sebagai tekanan baro.</td>
+</tr>
+<tr>
+<td><strong>Analog divider ratio</strong></td>
+<td>Rasio pembagi tegangan input analog di board.</td>
+</tr>
+</tbody>
+</table>
+<p>Nilai <strong>ADC vRef</strong> dan <strong>Analog divider ratio</strong> sudah diisi sesuai board. Jangan diubah kecuali diminta di halaman board. Perubahan di dialog ini baru berlaku setelah ECU di-restart.</p>
+<h2 id="clt-sensor">CLT Sensor<a class="headerlink" href="#clt-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → CLT sensor</strong></p>
+<p><img alt="CLT Sensor" src="../img/tunerstudio/sensors-clt.jpg" /></p>
+<p>Sensor suhu air pendingin (thermistor NTC). CLT dipakai untuk enrichment saat dingin, cranking, idle, kipas, dan banyak proteksi, jadi kalibrasinya harus benar.</p>
+<ul>
+<li><strong>Input channel</strong>: pin CLT bawaan board.</li>
+<li><strong>Pullup resistor</strong>: nilai pull-up di board. Biarkan sesuai default board.</li>
+<li><strong>Common CLT Sensors</strong>: pilih preset (GM CLT, Miata NA, Miata NB, Bosch Various). Preset mengisi tiga pasang suhu dan resistansi di bawahnya.</li>
+<li><strong>Lowest/Middle/Highest temperature</strong> dan <strong>Resistance @ LT/MT/HT</strong>: tiga titik kalibrasi. Kalau sensor Anda tidak ada di preset, ukur resistansi sensor di tiga suhu (misalnya air es, suhu ruang, air mendidih) dan isi di sini. Pakai titik yang berjauhan.</li>
+<li><strong>Linear characteristic</strong>: untuk sensor dengan output linear, bukan thermistor. Thermistor biasa: <strong>no</strong>.</li>
+</ul>
+<p>Cek hasilnya: mesin dingin yang sudah semalaman, CLT harus mendekati suhu udara sekitar. Setelah mesin panas, bandingkan dengan thermometer IR di housing thermostat.</p>
+<h2 id="iat-sensor">IAT Sensor<a class="headerlink" href="#iat-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → IAT sensor</strong></p>
+<p>Sama seperti CLT: <strong>Input channel</strong>, <strong>Pullup resistor</strong>, preset <strong>Common IAT Sensors</strong> (GM IAT, Miata NA/NB, Miata MSM IAT2, Bosch Various), lalu tiga titik suhu dan resistansi. Preset dan field kalibrasi baru aktif setelah <strong>Input channel</strong> diisi.</p>
+<div class="admonition warning">
+<p class="admonition-title">IAT tanpa input</p>
+<p>Kalau <strong>Input channel</strong> IAT dibiarkan <strong>NONE</strong>, firmware menganggap suhu udara masuk 0 °C saat menghitung suhu muatan (charge temperature). Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih kaya dan berubah ketika suhu mesin berubah.</p>
+<p>Isi <strong>Input channel</strong> dengan pin IAT bawaan board dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai <a href="../firmware/can-sensor-input/">CAN Sensor Input</a> dengan target IAT.</p>
+</div>
+<p>Pengaruh IAT ke bahan bakar diatur di menu Fuel (charge temperature), lihat <a href="../tunerstudio-fuel-system/">Menu Fuel</a>.</p>
+<h2 id="tps">TPS<a class="headerlink" href="#tps" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → TPS</strong></p>
+<p><img alt="TPS" src="../img/tunerstudio/sensors-tps.jpg" /></p>
+<p>TPS dipakai untuk acceleration enrichment, deteksi idle, DFCO, dan beban pada mesin Alpha-N.</p>
+<p><strong>Throttle Body #1 Sensor(s):</strong></p>
+<ul>
+<li><strong>Primary sensor input</strong>: pin TPS bawaan board.</li>
+<li><strong>Primary closed</strong> / <strong>Primary open</strong>: tegangan TPS saat throttle tertutup dan terbuka penuh. Firmware memakai volt, bukan nilai ADC.</li>
+<li><strong>Secondary sensor input</strong>: sensor kedua, hanya untuk throttle body elektronik (ETB) yang punya dua sensor. Throttle kabel: <strong>NONE</strong>.</li>
+</ul>
+<p><strong>Kalibrasi throttle kabel:</strong></p>
+<ol>
+<li>Kunci kontak ON, mesin mati.</li>
+<li>Lepas pedal gas, tekan <strong>Grab Closed Throttle voltage</strong>.</li>
+<li>Injak pedal penuh (atau putar throttle sampai mentok), tekan <strong>Grab Fully Opened Throttle voltage</strong>.</li>
+<li>Burn. Cek gauge TPS: 0% saat lepas, 100% saat penuh.</li>
+</ol>
+<p>Jangan pakai fitur kalibrasi TPS bawaan TunerStudio. Tombol Grab di dialog ini yang benar.</p>
+<p>Pada ETB, tombol Grab diganti tombol <strong>Auto Calibrate ETB 1</strong> (dan <strong>Auto Calibrate ETB 2</strong> untuk throttle body kedua). Tombol itu aktif saat ada tegangan kunci kontak dan ETB sudah diaktifkan.</p>
+<p><strong>TPS/PPS Limits:</strong></p>
+<ul>
+<li><strong>TPS/PPS minimum valid value</strong> / <strong>maximum valid value</strong>: persen di luar rentang ini dianggap sensor rusak. Berlaku juga untuk pedal.</li>
+<li><strong>TPS/PPS Error Detection Threshold</strong>: selisih maksimum antara sensor primer dan sekunder sebelum dianggap error (untuk sensor ganda).</li>
+</ul>
+<p>Kalau TPS terbaca error, fitur yang butuh TPS (misalnya DFCO) ikut mati. Cek kabel dan kalibrasi sebelum mengubah batas ini.</p>
+<p><strong>ETB Position Sensors special cases</strong> hanya aktif kalau ETB dipakai. <strong>Ford/Toyota redundant TPS mode</strong> dipakai untuk sensor yang sensor keduanya punya skala khusus. Throttle body lain: <strong>no</strong>.</p>
+<h2 id="accelerator-pedal">Accelerator Pedal<a class="headerlink" href="#accelerator-pedal" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Accelerator pedal</strong></p>
+<p>Hanya untuk sistem drive-by-wire (ETB). Throttle kabel tidak memakai dialog ini.</p>
+<ul>
+<li><strong>Accelerator position primary sensor</strong> dan <strong>secondary sensor</strong>: input dua sensor pedal.</li>
+<li><strong>Up (idle) voltage</strong> / <strong>Down (WOT) voltage</strong>: kalibrasi tiap sensor. Lepas pedal lalu tekan <strong>Grab Idle/Up</strong>, injak penuh lalu tekan <strong>Grab WOT/Down</strong>. Tombol aktif saat kunci kontak ON.</li>
+<li><strong>Accelerator Exp Average</strong>: filter sinyal pedal. 100% = tanpa filter.</li>
+<li><strong>TPS/PPS Limits</strong> dan <strong>Pedal Position Sensors special cases</strong> sama seperti di dialog TPS.</li>
+</ul>
+<p>Kalibrasi TPS dan pedal yang salah atau belum selesai membuat ECU mencatat error dan throttle elektronik tidak mau bergerak. Selesaikan dua-duanya sebelum menyalakan mesin.</p>
+<h2 id="map-sensor">MAP Sensor<a class="headerlink" href="#map-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAP sensor</strong></p>
+<p><img alt="MAP sensor" src="../img/tunerstudio/sensors-map.jpg" /></p>
+<p><strong>MAP common settings:</strong></p>
+<ul>
+<li><strong>Low value threshold</strong> / <strong>High value threshold</strong>: tekanan di bawah atau di atas angka ini dianggap tidak masuk akal, dan sensor MAP dianggap error. Indikator di bawahnya menampilkan <strong>Good MAP Input</strong> atau <strong>BAD Map Input</strong>.</li>
+<li><strong>Measure Map Only In One Cylinder</strong>: untuk intake terpisah per silinder (individual throttle body).</li>
+<li><strong>Cylinder count to sample MAP</strong>: berapa sampel MAP yang diambil, lalu dipakai nilai terkecil. Satu throttle body: <strong>1</strong>. Individual throttle body: jumlah silinder.</li>
+<li><strong>MAP sensor ExpAverage dampening</strong>: filter. <strong>1</strong> = tanpa filter, 0.98 = sedikit filter.</li>
+</ul>
+<p><strong>MAP sensor:</strong></p>
+<ul>
+<li><strong>MAP input</strong>: pin MAP bawaan board.</li>
+<li><strong>MAP type</strong>: pilih sensor yang dipakai dari daftar. Pilih <strong>Custom</strong> kalau sensor tidak ada di daftar, lalu isi <strong>MAP value low point</strong>, <strong>MAP voltage low point</strong>, <strong>MAP value high point</strong>, dan <strong>MAP voltage high value</strong> dari datasheet sensor. Keempat field ini abu-abu kalau bukan Custom.</li>
+</ul>
+<p>Screenshot di atas menampilkan <strong>BAD Map Input</strong> karena diambil offline tanpa ECU. Saat ECU terhubung dengan kunci kontak ON dan mesin mati, MAP harus menunjukkan tekanan udara luar (sekitar 100 kPa di dataran rendah).</p>
+<h2 id="map-sampling">MAP Sampling<a class="headerlink" href="#map-sampling" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAP sampling</strong></p>
+<p>Mengatur kapan MAP dibaca dalam satu siklus mesin.</p>
+<ul>
+<li><strong>Window averaging</strong>: kalau aktif, MAP dirata-rata dalam jendela sudut engkol, bukan dibaca sesaat.</li>
+<li>Kurva <strong>MAP Sampling Start Angle</strong> dan <strong>MAP Sampling Duration</strong>: sudut awal dan lebar jendela pembacaan, per RPM.</li>
+<li><strong>mapExpAverageAlpha</strong>: filter yang sama dengan di dialog MAP sensor.</li>
+</ul>
+<p>Biasanya tidak perlu diubah. Kalau MAP saat idle naik-turun terus, coba filter atau window averaging, dan cek juga selang vakum sensor.</p>
+<h2 id="baro-sensor">Baro Sensor<a class="headerlink" href="#baro-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Baro sensor</strong></p>
+<p>Tekanan udara luar untuk koreksi ketinggian.</p>
+<ul>
+<li><strong>Analog Sensor</strong>: sensor baro analog. Isi <strong>Baro input</strong>, <strong>Low Value</strong>, <strong>High Value</strong>, dan <strong>Type</strong>.</li>
+<li><strong>Digital Sensor</strong>: sensor LPS2x lewat I2C, diisi <strong>LPS2x Baro SCL</strong> dan <strong>LPS2x Baro SDA</strong>. Bagian ini aktif saat <strong>Baro input</strong> analog kosong.</li>
+</ul>
+<p>Mazduino Lite punya sensor baro onboard di PB10 (SCL) dan PB11 (SDA). Pada tune yang dibuat sebelum firmware memasang pin ini (September 2026), kedua field mungkin masih kosong sehingga koreksi baro memakai nilai tetap. Isi PB10 dan PB11, burn, lalu restart ECU.</p>
+<p>Tanpa sensor baro, aktifkan <strong>Grab baro value from MAP</strong> di <a href="#analog-input-settings">Analog input settings</a> supaya ECU membaca baro dari MAP saat ECU menyala.</p>
+<h2 id="maf-sensor">MAF Sensor<a class="headerlink" href="#maf-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAF sensor</strong> dan <strong>Sensors → MAF transfer function</strong></p>
+<p>Hanya untuk mesin yang memakai sensor MAF.</p>
+<ul>
+<li><strong>MAF ADC input</strong> / <strong>MAF 2 ADC input</strong>: input sensor.</li>
+<li><strong>MAF filter parameter</strong>: nilai lebih besar untuk volume intake manifold yang lebih besar.</li>
+</ul>
+<p><strong>MAF transfer function</strong> (kurva tegangan ke aliran udara) baru aktif setelah <strong>MAF ADC input</strong> diisi. Isi kurva dari data sensor yang Anda pakai.</p>
+<h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → CAN O2 sensors</strong></p>
+<p>Untuk wideband yang mengirim data lewat CAN, misalnya <a href="../wbo-can-controller/">WBO CAN Controller</a>. Dialog yang sama juga ada di menu CAN-bus.</p>
+<ul>
+<li><strong>Enable CAN Wideband</strong>: aktif hanya kalau <strong>CAN read enabled</strong> di <a href="../tunerstudio-canbus/#can-bus-settings">CAN Bus Settings</a> menyala.</li>
+<li><strong>Wideband CAN bus</strong>: CAN1 atau CAN2, sesuai bus tempat wideband tersambung.</li>
+<li><strong>Smoothing Factor</strong>: filter pembacaan AFR. <strong>1</strong> = tanpa filter.</li>
+<li><strong>Force O2 sensor heating</strong>: memanaskan sensor sebelum mesin hidup. Hanya untuk pengetesan di bengkel. Jangan biarkan menyala: embun di knalpot saat mesin dingin bisa membuat elemen sensor retak.</li>
+<li>Tombol <strong>Restart all WBO</strong> dan <strong>Update 2023 Firmware from file</strong>.</li>
+</ul>
+<p>Setelah <strong>Enable CAN Wideband</strong> aktif, muncul panel <strong>CAN UEGO 1</strong> dan <strong>CAN UEGO 2</strong>:</p>
+<ul>
+<li><strong>UEGO type</strong>: <strong>RusEFI</strong> (termasuk WBO CAN Controller Mazduino), <strong>AEM X-series</strong>, atau <strong>Disabled/Analog</strong>.</li>
+<li><strong>RusEFI WBO ID</strong> / <strong>AEM ID</strong>: ID controller. Dua controller di satu bus harus memakai ID berbeda.</li>
+<li>Indikator <strong>AFR: Valid</strong> dan <strong>Communication ok</strong> harus hijau. <strong>Timeout reading</strong> berarti tidak ada data dari controller: cek bitrate, kabel CAN, dan terminasi.</li>
+</ul>
+<h2 id="analog-o2-sensor">Analog O2 Sensor<a class="headerlink" href="#analog-o2-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Analog O2 sensor</strong></p>
+<p><img alt="Analog O2 sensor" src="../img/tunerstudio/sensors-analog-o2.jpg" /></p>
+<p>Untuk sensor O2 yang masuk lewat input analog: controller wideband dengan output 0–5 V, atau sensor narrowband. Dialog ini hanya bisa diubah kalau CAN wideband mati (tulisan "Disable CAN O2 sensor(s) to enable this settings").</p>
+<ul>
+<li><strong>O2 Type</strong>: preset yang mengisi tegangan dan AFR di bawahnya. Pilihannya BPSX, Innovate, 14Point7, PLX, Narrow Band, dan AEM.</li>
+<li><strong>Type</strong>: jenis sensor yang disimpan di tune.</li>
+<li><strong>low voltage</strong> / <strong>low value</strong> / <strong>high voltage</strong> / <strong>high value</strong>: skala tegangan ke AFR. Kalau controller wideband Anda tidak ada di preset, isi dari manual controller-nya. Skala yang salah membuat AFR yang terbaca salah dan tuning ikut salah.</li>
+<li><strong>Correction</strong>: koreksi offset nilai O2.</li>
+<li><strong>O2 Sensor 1 I/O → Input channel</strong>: pin AFR bawaan board.</li>
+<li><strong>Narrowband Heater output</strong>: output on/off untuk heater sensor narrowband. Menyala saat mesin hidup, mati saat mesin mati atau cranking. Wideband dengan controller sendiri: <strong>NONE</strong>.</li>
+<li><strong>O2 Sensor 2 I/O</strong>: sensor kedua, misalnya untuk bank kedua.</li>
+<li><strong>Smoothing Factor</strong>: filter pembacaan. <strong>1</strong> = tanpa filter.</li>
+</ul>
+<p>Cara cek skala: bandingkan AFR di TunerStudio dengan layar controller wideband saat mesin idle. Angkanya harus sama.</p>
+<h2 id="rusefi-wideband-tools">rusEFI Wideband Tools<a class="headerlink" href="#rusefi-wideband-tools" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → rusEFI Wideband Tools</strong></p>
+<p>Alat untuk controller wideband rusEFI di bus CAN. Menu ini aktif hanya kalau <strong>CAN read enabled</strong> dan <strong>CAN write enabled</strong> sama-sama menyala.</p>
+<ul>
+<li><strong>2025/2026 firmware</strong>: pilih <strong>Wideband CAN bus</strong> dan <strong>Target device HW ID</strong>, lalu <strong>Ping/Get FW version</strong>, <strong>Set Index</strong> (mengubah CAN ID), <strong>Set sensor type</strong>, update firmware, atau <strong>Restart all WBO</strong>. Versi dan tanggal build firmware controller ditampilkan di bawahnya.</li>
+<li><strong>Legacy 2023 (stock) firmware</strong>: update controller yang masih memakai firmware 2023. Sambungkan tepat satu controller saat menekan tombol ini, dan jangan dipakai kalau controller sudah memakai firmware 2025 ke atas.</li>
+<li><strong>rusEFI Wideband 1/2 auto remap</strong>: ECU mengatur ulang ID controller saat menyala.</li>
+</ul>
+<p>Untuk WBO CAN Controller Mazduino, ikuti juga <a href="../wbo-can-controller/#setelan-di-ecu">Setelan di ECU</a>.</p>
+<h2 id="etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor<a class="headerlink" href="#etb-style-idle-valve-position-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → ETB-style Idle valve position sensor</strong></p>
+<p>Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai katup idle. Isi <strong>Input</strong>, lalu <strong>Min (valve closed, low idle)</strong> dan <strong>Max (valve open, high idle)</strong> dari tegangan sensor posisi katup.</p>
+<h2 id="sent-inputs">SENT Inputs<a class="headerlink" href="#sent-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → SENT inputs</strong></p>
+<p>Input untuk sensor digital protokol SENT. Saat ini hanya ETB pertama yang mendukung TPS SENT. Sebagian besar instalasi Mazduino tidak memakai ini.</p>
+<h2 id="oil-sensors">Oil Sensors<a class="headerlink" href="#oil-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Oil sensors → Oil pressure</strong> dan <strong>Oil temp sensor</strong></p>
+<ul>
+<li><strong>Oil pressure</strong>: sensor tekanan oli linear. Isi <strong>Oil Pressure input</strong>, lalu <strong>low voltage / low pressure</strong> dan <strong>high voltage / high pressure</strong> dari datasheet sensor. Dipakai juga oleh proteksi tekanan oli (menu Setup).</li>
+<li><strong>Oil temp sensor</strong>: thermistor, diisi seperti CLT (input, pull-up, tiga titik suhu dan resistansi).</li>
+</ul>
+<h2 id="fuel-sensors">Fuel Sensors<a class="headerlink" href="#fuel-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Fuel sensors</strong></p>
+<ul>
+<li><strong>Flex</strong>: input sensor kandungan etanol (tipe 50–150 Hz) dan pilihan sinyal normal atau dibalik.</li>
+<li><strong>Fuel pressure</strong>: lihat di bawah.</li>
+<li><strong>Fuel temp sensor</strong>: thermistor suhu bahan bakar, diisi seperti CLT.</li>
+<li><strong>Fuel level sensor</strong>: input pelampung tangki. Isi <strong>Input channel</strong>, <strong>Low threshold</strong> dan <strong>High threshold</strong> (tegangan di luar rentang ini dianggap error), <strong>Filter Alpha</strong>, <strong>Update period</strong>, lalu kurva tegangan ke persen isi tangki.</li>
+</ul>
+<h3 id="fuel-pressure-sensor">Fuel Pressure Sensor<a class="headerlink" href="#fuel-pressure-sensor" title="Permanent link">&para;</a></h3>
+<p>Di Mazduino Tuner, dialog ini ada di kelompok input sensor, bukan di menu Fuel.</p>
+<p><strong>Fuel Low Pressure Sensor</strong> (sistem injeksi port biasa):</p>
+<ul>
+<li><strong>Analog input</strong>: input sensor. Tanpa sensor: <strong>NONE</strong>.</li>
+<li><strong>sensor type</strong>: <strong>Absolute</strong> (termasuk tekanan atmosfer), <strong>Gauge</strong> (tekanan di atas atmosfer), atau <strong>Differential</strong>. Pilih sesuai sensor, kalau salah tekanan yang terbaca akan bergeser.</li>
+<li><strong>low voltage / low pressure</strong> dan <strong>high voltage / high pressure</strong>: skala sensor dari datasheet.</li>
+</ul>
+<p><strong>Fuel High Pressure Sensor</strong> hanya untuk mesin injeksi langsung (GDI). Mesin injeksi port: biarkan <strong>NONE</strong>.</p>
+<p>Gauge di sisi kanan menampilkan tekanan dan tegangan raw sensor tekanan rendah.</p>
+<h2 id="turbo-sensors">Turbo Sensors<a class="headerlink" href="#turbo-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Turbo sensors</strong></p>
+<ul>
+<li><strong>EGT</strong>: sensor suhu gas buang. EGT lewat CAN (controller wideband rusEFI atau AEM X-series) diaktifkan di panel CAN, EGT lewat chip SPI (MAX31855) di panel SPI. Kalau keduanya dipakai, sisakan dua EGT pertama untuk CAN.</li>
+<li><strong>Electronic Wastegate position sensor</strong>: aktif hanya kalau H-bridge ETB dipakai sebagai wastegate elektronik. Isi <strong>Input</strong>, <strong>Min (fully closed, most boost)</strong>, dan <strong>Max (fully open, least boost)</strong>.</li>
+<li><strong>Compressor discharge temp</strong>: thermistor setelah turbo, sebelum intercooler.</li>
+</ul>
+<h2 id="aux-sensors">Aux Sensors<a class="headerlink" href="#aux-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Aux sensors</strong></p>
+<ul>
+<li><strong>AuxTemp1 sensor</strong> / <strong>AuxTemp2 sensor</strong>: dua thermistor tambahan untuk monitoring, diisi seperti CLT.</li>
+<li><strong>Aux Sensors</strong>: dua sensor linear tambahan (<strong>Input</strong>, <strong>Low voltage/Low value</strong>, <strong>High voltage/High value</strong>), dua input kecepatan tambahan (<strong>Aux Speed Input 1/2</strong>), serta opsi <strong>Use Aux Speed Sensors for slip ratio</strong> dan <strong>Use VSS As Second Wheel Speed</strong> untuk traction control.</li>
+</ul>
+<p>Nilai sensor tambahan bisa dikirim ke dash lewat <a href="../firmware/can-output/">CAN Output</a>.</p>
+<h2 id="angka-sensor-salah-cek-ini">Angka Sensor Salah? Cek Ini<a class="headerlink" href="#angka-sensor-salah-cek-ini" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Gauge raw</strong>: lihat tegangan mentah di gauge Raw. Tegangan 0 V atau 5 V terus berarti kabel putus, korsleting ke ground, atau korsleting ke 5 V.</li>
+<li><strong>Input channel</strong>: pastikan pin yang dipilih sesuai pin tempat sensor tersambung. Revisi board lama bisa memakai pin berbeda.</li>
+<li><strong>Kalibrasi</strong>: preset atau skala harus sesuai sensor yang terpasang, bukan sensor mobil lain.</li>
+<li><strong>Burn</strong>: perubahan belum berlaku sebelum di-burn. Perubahan <strong>Analog input settings</strong> butuh restart ECU.</li>
+<li><strong>Batas error</strong>: untuk TPS dan MAP, cek indikator error di status bar TunerStudio. Sensor yang dianggap error mematikan fitur yang bergantung padanya.</li>
+<li><strong>Sensor dari CAN</strong>: kalau sensor diisi oleh <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>, nilai yang tampil datang dari frame CAN, bukan dari input fisik. Cek slot CAN Sensor Input sebelum mencari masalah di kabel.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-advanced/" class="btn btn-neutral float-left" title="Menu Advanced"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-canbus/" class="btn btn-neutral float-right" title="Menu CAN-bus">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-advanced/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-canbus/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

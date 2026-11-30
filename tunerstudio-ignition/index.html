@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-ignition/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Ignition - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Ignition";
+        var mkdocs_page_input_path = "tunerstudio-ignition.md";
+        var mkdocs_page_url = "/tunerstudio-ignition/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Ignition</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-advance">Ignition Advance</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#panduan-mengisi">Panduan Mengisi</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ignition-table">Second Ignition Table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#clt-timing-correction">CLT Timing Correction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-timing-correction">IAT Timing Correction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dwell">Dwell</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-hardware">Ignition Hardware</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pengaturan-dasar">Pengaturan Dasar</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cek-timing-dengan-timing-light">Cek Timing dengan Timing Light</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ignition-outputs">Ignition Outputs</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-blend-tables">Ignition Blend Tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-ign-trims">Cylinder Ign Trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#multispark">Multispark</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#knock-control">Knock Control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#knock-control-software-knock">Knock Control (Software Knock)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#max-knock-retard">Max Knock Retard</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#knock-sensor-gain">Knock Sensor Gain</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#masalah-pengapian-cek-ini">Masalah Pengapian? Cek Ini</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rekomendasi-sesuai-pemakaian">Rekomendasi Sesuai Pemakaian</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Ignition</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-ignition/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-ignition">Menu Ignition<a class="headerlink" href="#menu-ignition" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Ignition</strong> berisi semua pengaturan pengapian: tabel timing, koreksi timing dari suhu, dwell coil, output coil, dan knock control. Menu ini ada di tombol <strong>Ignition</strong> pada baris menu atas TunerStudio.</p>
+<p>Pengaturan trigger (CKP/CMP, Trigger Angle Advance) tidak ada di sini, tapi di menu Setup. Lihat <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. Timing yang benar di tabel tidak ada artinya kalau trigger offset belum dicek dengan timing light.</p>
+<p><a id="ignition-menu-overview"></a></p>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#ignition-advance"><strong>Ignition advance</strong></a></td>
+<td>Tabel timing utama (RPM x load)</td>
+</tr>
+<tr>
+<td><a href="#second-ignition-table"><strong>Second Ignition Table</strong></a></td>
+<td>Tabel timing kedua, dipilih dengan switch atau blend</td>
+</tr>
+<tr>
+<td><a href="#clt-timing-correction"><strong>CLT timing correction</strong></a></td>
+<td>Koreksi timing dari suhu mesin</td>
+</tr>
+<tr>
+<td><a href="#iat-timing-correction"><strong>IAT timing correction</strong></a></td>
+<td>Koreksi timing dari suhu udara masuk</td>
+</tr>
+<tr>
+<td><a href="#dwell"><strong>Dwell</strong></a></td>
+<td>Waktu pengisian coil</td>
+</tr>
+<tr>
+<td><a href="#ignition-hardware"><strong>Ignition hardware</strong></a></td>
+<td>Mode pengapian, firing order, output coil, fixed timing</td>
+</tr>
+<tr>
+<td><a href="#ignition-blend-tables"><strong>Ignition blend tables</strong></a></td>
+<td>4 tabel tambahan timing (map switching)</td>
+</tr>
+<tr>
+<td><a href="#cylinder-ign-trims"><strong>Cylinder ign trims</strong></a></td>
+<td>Koreksi timing per silinder</td>
+</tr>
+<tr>
+<td><a href="#multispark"><strong>Multispark</strong></a></td>
+<td>Beberapa spark per siklus di RPM rendah</td>
+</tr>
+<tr>
+<td><a href="#knock-control"><strong>Knock Control</strong>, <strong>Max knock retard</strong>, <strong>Knock sensor gain</strong></a></td>
+<td>Deteksi knock dan respon retard (hanya board dengan input knock)</td>
+</tr>
+</tbody>
+</table>
+<p>Ignition advance sampai Dwell, Multispark, dan blend tables abu-abu selama <strong>Spark</strong> di Ignition hardware masih <strong>disabled</strong>.</p>
+<hr />
+<p><a id="ignition-timing-table"></a></p>
+<h2 id="ignition-advance">Ignition Advance<a class="headerlink" href="#ignition-advance" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition advance</strong></p>
+<p><img alt="Ignition advance" src="../img/tunerstudio/ignition-advance.jpg" /></p>
+<p>Tabel timing utama dalam derajat BTDC. Sumbu X = RPM, sumbu Y = load (default MAP dalam kPa). Ukuran 16x16, atau 32x32 pada board BIGFUEL.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Angka di screenshot berasal dari project contoh, bukan rekomendasi. Timing sangat tergantung desain mesin, kompresi, dan bahan bakar.</p>
+</div>
+<ul>
+<li><strong>Indikator di atas tabel</strong>: <strong>Using normal ignition table</strong>, atau <strong>Using idle ignition table</strong> saat mesin idle dan <strong>Separate idle ignition table</strong> (menu Idle) aktif. Saat indikator itu hijau, perubahan di tabel ini tidak berpengaruh ke idle. Lihat <a href="../tunerstudio-idle/#idle-ignition-advance">Idle Ignition Advance</a>.</li>
+<li><strong>Override ignition table load axis</strong>: mengganti sumbu Y: <strong>None</strong> (load default), <strong>MAP</strong>, <strong>TPS</strong>, <strong>Acc Pedal</strong>, atau <strong>Cyl Filling %</strong>. Untuk mesin Alpha-N tanpa MAP, pilih <strong>TPS</strong>. Kalau tidak yakin, biarkan <strong>None</strong>. Field yang sama ada di Ignition hardware.</li>
+</ul>
+<h3 id="panduan-mengisi">Panduan Mengisi<a class="headerlink" href="#panduan-mengisi" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Area boost</strong> (MAP di atas 100 kPa): timing konservatif untuk mencegah knock. Naikkan sedikit demi sedikit sambil memantau knock.</li>
+<li><strong>Area load rendah / cruise</strong>: timing paling maju, misalnya 30-40°, karena campuran tipis terbakar lebih lambat.</li>
+<li><strong>Area deselerasi</strong>: timing rendah atau negatif hanya untuk efek burble, dan sebaiknya hanya di area yang fuel-nya di-cut oleh DFCO, supaya tidak membuang bahan bakar.</li>
+<li><strong>RPM tinggi</strong>: timing biasanya naik dari mid-range lalu mendatar.</li>
+<li>Mulai dari tabel yang aman, lalu tambah timing bertahap. Tambahan timing yang tidak menambah tenaga hanya mendekatkan mesin ke knock.</li>
+</ul>
+<hr />
+<h2 id="second-ignition-table">Second Ignition Table<a class="headerlink" href="#second-ignition-table" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Second Ignition Table</strong></p>
+<p>Tabel timing kedua yang <strong>menggantikan</strong> tabel utama, untuk dua map yang benar-benar berbeda (misalnya bensin dan E85, atau map harian dan balap). Dipilih dengan switch digital (<strong>Second Ignition table input pin</strong>) atau dicampur bertahap lewat <strong>Blend parameter</strong> dan kurva bias.</p>
+<p>Penjelasan lengkap, termasuk catatan firmware lama, ada di <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Second VE Table dan Second Ignition Table</a>.</p>
+<hr />
+<h2 id="clt-timing-correction">CLT Timing Correction<a class="headerlink" href="#clt-timing-correction" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → CLT timing correction</strong></p>
+<p><img alt="CLT timing correction" src="../img/tunerstudio/ignition-clt-correction.jpg" /></p>
+<p>Dialog berjudul <strong>Warmup timing correction</strong>. Tabel 5x5 dalam derajat yang <strong>ditambahkan</strong> ke timing: sumbu X = suhu CLT, sumbu Y = ignition load.</p>
+<ul>
+<li>Nilai positif = timing maju, negatif = timing mundur. 0 = tidak ada koreksi (seperti di screenshot).</li>
+<li>Mesin dingin biasanya boleh sedikit lebih maju untuk idle dan respon yang lebih baik saat warm-up.</li>
+<li>Mesin terlalu panas (misalnya di atas 100 °C) bisa diberi sedikit retard sebagai pengaman knock.</li>
+</ul>
+<h2 id="iat-timing-correction">IAT Timing Correction<a class="headerlink" href="#iat-timing-correction" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → IAT timing correction</strong></p>
+<p>Tabel 8x8 yang sama konsepnya dengan CLT, tapi sumbu X = suhu udara masuk (IAT). Dipakai terutama pada mesin turbo atau intake yang menyedot udara panas: kurangi timing saat IAT tinggi, terutama di load tinggi.</p>
+<hr />
+<p><a id="dwell-configuration"></a></p>
+<h2 id="dwell">Dwell<a class="headerlink" href="#dwell" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Dwell</strong></p>
+<p><img alt="Dwell" src="../img/tunerstudio/ignition-dwell.jpg" /></p>
+<p>Dwell adalah lama coil diisi sebelum spark. Terlalu pendek membuat spark lemah dan misfire di RPM tinggi atau beban tinggi. Terlalu panjang membuat coil dan driver panas, sampai rusak.</p>
+<p><strong>Dwell time base</strong> (kurva atas): dwell dalam ms terhadap RPM, 8 titik.</p>
+<p><strong>Dwell voltage correction</strong> (kurva bawah): pengali dwell terhadap tegangan aki. 1.00 = tanpa koreksi. Saat tegangan rendah (misalnya saat cranking) coil butuh waktu lebih lama untuk terisi, jadi pengali di atas 1.00. Saat tegangan tinggi, pengali di bawah 1.00 supaya coil tidak terlalu panas.</p>
+<p>Di screenshot, dwell rata 4.00 ms dan pengali rata 1.00. Itu nilai project contoh, bukan spesifikasi coil Anda.</p>
+<p>Tips:</p>
+<ul>
+<li>Pakai dwell dari spesifikasi coil. Coil COP modern umumnya 2-4 ms di tegangan normal.</li>
+<li>Kalau dwell harus diturunkan di RPM tinggi, turunkan bertahap dan cek misfire di log.</li>
+<li>Coil terasa sangat panas setelah idle beberapa menit = dwell terlalu panjang.</li>
+</ul>
+<hr />
+<p><a id="ignition-settings"></a></p>
+<h2 id="ignition-hardware">Ignition Hardware<a class="headerlink" href="#ignition-hardware" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition hardware</strong></p>
+<p><img alt="Ignition hardware" src="../img/tunerstudio/ignition-hardware.jpg" /></p>
+<h3 id="pengaturan-dasar">Pengaturan Dasar<a class="headerlink" href="#pengaturan-dasar" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark</strong></td>
+<td><strong>enabled</strong> untuk menyalakan pengapian. Menu timing abu-abu selama disabled.</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td><strong>Single Coil</strong> (distributor), <strong>Individual Coils</strong> (satu coil per silinder, butuh mode sequential dengan sensor cam), <strong>Wasted Spark</strong> (dua silinder berpasangan menyala bersamaan, tidak butuh sensor cam), <strong>Two Distributors</strong>.</td>
+</tr>
+<tr>
+<td><strong>Spark hardware latency correction</strong></td>
+<td>Kompensasi delay dalam µs. Menaikkan nilai ini <strong>memajukan</strong> timing. Biarkan 0 kecuali timing light menunjukkan selisih yang naik seiring RPM.</td>
+</tr>
+<tr>
+<td><strong>Individually wired Wasted Spark</strong></td>
+<td>Muncul pada mode Wasted Spark. <strong>yes</strong> kalau setiap silinder punya coil sendiri (COP) yang dikabel ke output masing-masing, tapi tetap dijalankan wasted spark.</td>
+</tr>
+<tr>
+<td><strong>Override ignition table load axis</strong></td>
+<td>Sama dengan field di Ignition advance.</td>
+</tr>
+<tr>
+<td><strong>Timing Mode</strong></td>
+<td><strong>dynamic</strong> = timing dari tabel. <strong>fixed</strong> = timing dikunci ke <strong>Fixed Timing</strong>.</td>
+</tr>
+<tr>
+<td><strong>Fixed Timing</strong></td>
+<td>Aktif saat Timing Mode = fixed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cek-timing-dengan-timing-light">Cek Timing dengan Timing Light<a class="headerlink" href="#cek-timing-dengan-timing-light" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Set <strong>Timing Mode</strong> = <strong>fixed</strong> dan <strong>Fixed Timing</strong> misalnya 10°. Burn.</li>
+<li>Hidupkan mesin dan arahkan timing light ke tanda timing di pulley.</li>
+<li>Kalau tanda tidak di 10°, ubah <strong>Trigger Angle Advance</strong> di <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a> sampai pas.</li>
+<li>Kembalikan <strong>Timing Mode</strong> ke <strong>dynamic</strong> dan burn.</li>
+</ol>
+<p>Selama Timing Mode = fixed, semua koreksi timing tidak dipakai, termasuk Timing while active dari Rotational Idle.</p>
+<h3 id="ignition-outputs">Ignition Outputs<a class="headerlink" href="#ignition-outputs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Firing order</strong>: pilih sesuai mesin. Firmware yang mengatur urutan pengapian.</li>
+<li><strong>Ignition Output Mode</strong>: biarkan <strong>default</strong>. Mode inverted bisa membuat coil menyala terus dan terbakar. Hanya ubah kalau modul coil memang butuh sinyal terbalik.</li>
+<li><strong>Ignition Cylinder 1..N</strong>: output coil per silinder. Wire setiap output ke silinder yang namanya sama, bukan ke urutan firing order. Pin sudah ter-preset per board. Lihat halaman board Anda untuk label konektornya.</li>
+</ul>
+<p>Pada <strong>Wasted Spark</strong> tanpa Individually wired, hanya output silinder pertama dari tiap pasangan yang muncul. Contoh 4 silinder 1-3-4-2: <strong>Ignition Cylinder 1</strong> (silinder 1 dan 4) dan <strong>Ignition Cylinder 3</strong> (silinder 3 dan 2). Cylinder 2 dan 4 abu-abu, seperti di screenshot.</p>
+<hr />
+<h2 id="ignition-blend-tables">Ignition Blend Tables<a class="headerlink" href="#ignition-blend-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Ignition blend tables → Ignition blend 1-4 bias / Ignition blend table 1-4</strong></p>
+<p>Empat tabel tambahan yang <strong>ditambahkan</strong> ke timing utama, untuk map switching (misalnya +3° saat memakai bahan bakar oktan tinggi).</p>
+<ul>
+<li><strong>Ignition blend N bias</strong>: pilih <strong>Blend parameter</strong> (sumber, misalnya input analog atau posisi switch), lalu isi kurva bias 0-100%. Contoh dari dialog: nilai +10 di tabel dengan bias 50% menambah 5° timing.</li>
+<li><strong>Y axis override</strong>: mengganti sumbu Y tabel blend. Isi Zero untuk memakai load biasa.</li>
+<li><strong>Ignition blend table N</strong>: abu-abu sampai Blend parameter diisi.</li>
+</ul>
+<p>Cara kerja bias dan contohnya ada di <a href="../tunerstudio-examples/#blend-table">Map Switching dan Second Table</a>. Untuk switch beberapa posisi dari satu input analog, lihat <a href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>.</p>
+<hr />
+<p><a id="cylinder-individual-trims"></a></p>
+<h2 id="cylinder-ign-trims">Cylinder Ign Trims<a class="headerlink" href="#cylinder-ign-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Cylinder ign trims → Ignition trim cyl 1..N</strong></p>
+<p>Tabel 4x4 (RPM x load) per silinder, dalam derajat, -25 sampai +25. Dipakai untuk menyamakan silinder yang lebih cepat knock, misalnya silinder yang paling panas. Item hanya muncul sampai jumlah silinder mesin.</p>
+<p>Biarkan 0 kecuali ada data per silinder (knock per silinder atau EGT per silinder) yang menunjukkan perbedaan.</p>
+<hr />
+<p><a id="advanced-ignition-features"></a>
+<a id="multispark-configuration"></a></p>
+<h2 id="multispark">Multispark<a class="headerlink" href="#multispark" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Multispark</strong></p>
+<p>Menembakkan beberapa spark tambahan per siklus di RPM rendah, untuk idle yang lebih stabil pada mesin yang susah terbakar.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Dialog memperingatkan multispark bisa membuat komponen pengapian terlalu panas. <strong>Tidak disarankan untuk distributor atau wasted spark.</strong></p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable multiple sparks</strong></td>
+<td>Nyalakan fitur. Field lain abu-abu selama <strong>no</strong>.</td>
+</tr>
+<tr>
+<td><strong>Maximum engine speed</strong></td>
+<td>Multispark mati di atas RPM ini (maksimal 3000).</td>
+</tr>
+<tr>
+<td><strong>Fire sparks for this angle duration</strong></td>
+<td>Batas sudut setelah spark utama. Contoh dari help: timing 30° BTDC dan nilai 45 = tidak ada spark tambahan setelah 15° ATDC.</td>
+</tr>
+<tr>
+<td><strong>Maximum extra spark count</strong></td>
+<td>Jumlah spark tambahan, 1-5, tidak termasuk spark utama.</td>
+</tr>
+<tr>
+<td><strong>Spark duration</strong></td>
+<td>Waktu tunggu spark selesai sebelum coil diisi lagi.</td>
+</tr>
+<tr>
+<td><strong>Subsequent spark dwell</strong></td>
+<td>Dwell untuk spark tambahan. Dwell spark utama tetap dari tabel Dwell.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a id="knock-control-system"></a></p>
+<h2 id="knock-control">Knock Control<a class="headerlink" href="#knock-control" title="Permanent link">&para;</a></h2>
+<p><strong>Ignition → Knock Control</strong>, <strong>Max knock retard</strong>, <strong>Knock sensor gain</strong></p>
+<p>Menu knock hanya muncul pada board yang firmware-nya punya software knock:</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Menu knock</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mazduino LITE</td>
+<td>Tidak ada</td>
+<td></td>
+</tr>
+<tr>
+<td>Mazduino Compact</td>
+<td>Ada</td>
+<td>Input knock tersedia</td>
+</tr>
+<tr>
+<td>Mazduino Mini 6CH</td>
+<td>Ada</td>
+<td>Input knock tersedia</td>
+</tr>
+<tr>
+<td>Mazduino Core</td>
+<td>Ada</td>
+<td><strong>Default off.</strong> Konektor 48-pin tidak membawa input knock keluar, jadi biarkan off. Tune lama yang sudah on tetap on.</td>
+</tr>
+<tr>
+<td>Mazduino Mega100</td>
+<td>Ada</td>
+<td>Pin knock dipakai untuk MAP pada pinout Speeduino v0.4, jadi biarkan off</td>
+</tr>
+<tr>
+<td>Mazduino Mega100-512</td>
+<td>Tidak ada</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="knock-control-software-knock">Knock Control (Software Knock)<a class="headerlink" href="#knock-control-software-knock" title="Permanent link">&para;</a></h3>
+<p><strong>Sense</strong>:</p>
+<ul>
+<li><strong>Knock sensing</strong>: enabled untuk menyalakan. Field lain abu-abu selama disabled.</li>
+<li><strong>Cylinder Bore</strong>: diameter silinder dalam mm, dipakai untuk memperkirakan frekuensi knock.</li>
+<li><strong>Estimated Knock Frequency</strong>: kalau diisi lebih dari 0, nilai ini yang dipakai dan Cylinder Bore diabaikan.</li>
+<li><strong>Detection mode</strong>: <strong>first harmonic</strong> atau <strong>second harmonic</strong>. Second harmonic biasanya derau latarnya lebih kecil.</li>
+<li><strong>Detection Window Start</strong> dan <strong>Sampling Duration</strong>: jendela sudut tempat sinyal knock dibaca.</li>
+<li><strong>Select the nearest sensor for each cylinder</strong>: sensor terdekat untuk tiap silinder.</li>
+</ul>
+<p><strong>Response</strong>:</p>
+<ul>
+<li><strong>Retard Aggression</strong>: persentase timing yang dikurangi setiap ada knock. Saran dari help: 5% (ringan), 10% (turbo / kompresi tinggi), 15%, sampai 20%.</li>
+<li><strong>Retard Reapply Rate</strong>: kecepatan timing dikembalikan setelah knock (deg/s).</li>
+<li><strong>Fuel Trim Aggression</strong>, <strong>Fuel Trim Reapply Rate</strong>, <strong>Fuel Trim</strong>: tambahan bahan bakar saat knock, kecepatan pengembaliannya, dan batas maksimalnya.</li>
+<li><strong>Suppress Min Tps</strong>: di bawah TPS ini, semua respon knock dimatikan.</li>
+</ul>
+<p><strong>Engine Knock Threshold RPM Based</strong>: kurva ambang knock terhadap RPM. Rekam log level knock di berbagai RPM tanpa knock, lalu set ambang sedikit di atas derau latar.</p>
+<p>Knock spectrogram tidak ada di firmware Mazduino (dihapus untuk memberi Lua lebih banyak memori). Deteksi knock, channel level knock, dan knock retard tetap jalan.</p>
+<h3 id="max-knock-retard">Max Knock Retard<a class="headerlink" href="#max-knock-retard" title="Permanent link">&para;</a></h3>
+<p>Tabel 6x6 (RPM x load): retard maksimal dalam derajat yang boleh diberikan knock control, 0-30°.</p>
+<h3 id="knock-sensor-gain">Knock Sensor Gain<a class="headerlink" href="#knock-sensor-gain" title="Permanent link">&para;</a></h3>
+<p>Tabel gain per silinder dalam dB (RPM x load). Muncul setelah Knock sensing enabled. Dipakai untuk menyamakan silinder yang jauh dari sensor.</p>
+<hr />
+<p><a id="troubleshooting-ignition-issues"></a></p>
+<h2 id="masalah-pengapian-cek-ini">Masalah Pengapian? Cek Ini<a class="headerlink" href="#masalah-pengapian-cek-ini" title="Permanent link">&para;</a></h2>
+<p><strong>Tidak ada spark sama sekali</strong></p>
+<ol>
+<li><strong>Spark</strong> di Ignition hardware = enabled, dan tune sudah di-burn.</li>
+<li>RPM terbaca saat cranking. Kalau RPM 0, masalahnya di trigger, lihat <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>.</li>
+<li><strong>Ignition Cylinder</strong> terisi pin, bukan NONE.</li>
+<li><strong>Mode</strong> Individual Coils tanpa sensor cam yang tersinkron tidak akan menembak. Coba Wasted Spark dulu.</li>
+</ol>
+<p><strong>Misfire, idle kasar, akselerasi berat</strong></p>
+<ul>
+<li>Cek timing aktual dengan timing light (fixed timing) dibanding timing yang diperintahkan.</li>
+<li>Dwell terlalu pendek untuk coil yang dipakai.</li>
+<li>Firing order atau kabel output tertukar antar silinder.</li>
+<li>Nilai tabel timing tidak wajar di area yang sedang dipakai.</li>
+</ul>
+<p><strong>Coil panas atau rusak</strong></p>
+<ul>
+<li>Dwell terlalu panjang, terutama di RPM tinggi atau tegangan tinggi. Cek kurva voltage correction.</li>
+<li><strong>Ignition Output Mode</strong> tidak default.</li>
+<li>Multispark aktif pada wasted spark atau distributor.</li>
+</ul>
+<p><strong>Knock terbaca palsu atau tidak terbaca</strong></p>
+<ul>
+<li>Ambang knock terlalu rendah atau terlalu tinggi dibanding derau latar di log.</li>
+<li>Sensor knock longgar, kabel tidak berpelindung, atau board tidak membawa input knock (lihat tabel board di atas).</li>
+<li>Timing terlalu maju di area boost.</li>
+</ul>
+<hr />
+<h2 id="rekomendasi-sesuai-pemakaian">Rekomendasi Sesuai Pemakaian<a class="headerlink" href="#rekomendasi-sesuai-pemakaian" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Harian</strong>: timing konservatif, prioritaskan idle halus dan tidak ada knock. Aktifkan knock control kalau board punya input knock.</li>
+<li><strong>Performa / balap</strong>: tambah timing bertahap dengan logging terus-menerus, dan pakai komponen pengapian yang sesuai.</li>
+<li><strong>Turbo / supercharger</strong>: timing konservatif di area boost, aktifkan koreksi IAT, dan beri margin aman lebih besar.</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-fuel-system/" class="btn btn-neutral float-left" title="Menu Fuel"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-cranking/" class="btn btn-neutral float-right" title="Menu Cranking">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-fuel-system/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-cranking/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

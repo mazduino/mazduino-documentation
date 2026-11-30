@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/firmware/can-virtual-input/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>CAN Virtual Input (Digital) - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "CAN Virtual Input (Digital)";
+        var mkdocs_page_input_path = "firmware/can-virtual-input.md";
+        var mkdocs_page_url = "/firmware/can-virtual-input/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >CAN Input</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">CAN Virtual Input (Digital)</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#cara-kerja">Cara Kerja</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#konfigurasi-di-tunerstudio">Konfigurasi di TunerStudio</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#memilih-timeout">Memilih Timeout</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#memilih-default-value">Memilih Default value</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#contoh-tombol-launch-control-via-can">Contoh: Tombol Launch Control via CAN</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+          <li class="breadcrumb-item">CAN Input</li>
+      <li class="breadcrumb-item active">CAN Virtual Input (Digital)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../../en/firmware/can-virtual-input/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 14:06:44 UTC">30 November 2026</span></em></p>
+  <h1 id="can-virtual-input-digital">CAN Virtual Input (Digital)<a class="headerlink" href="#can-virtual-input-digital" title="Permanent link">&para;</a></h1>
+<p>CAN Virtual Input membuat satu bit dalam frame CAN dibaca sebagai <strong>switch
+digital</strong> di ECU, sama seperti switch fisik yang tersambung ke konektor ECU.</p>
+<p>Berguna untuk menerima sinyal ON/OFF dari perangkat CAN, misalnya tombol di
+setir, Switch Panel di Racedash Pro, atau modul eksternal.</p>
+<hr />
+<h2 id="cara-kerja">Cara Kerja<a class="headerlink" href="#cara-kerja" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ada 8 slot, <strong>CAN Switch 1</strong> sampai <strong>CAN Switch 8</strong>.</li>
+<li>Setiap slot membaca satu bit dari satu byte pada satu CAN ID. Nilai bit itu
+  menjadi status switch (1 = ON).</li>
+<li>Setiap frame dengan CAN ID itu memperbarui status dan mengulang hitungan
+  <strong>Timeout</strong>.</li>
+<li>Kalau tidak ada frame selama <strong>Timeout</strong>, switch terbaca sesuai <strong>Default
+  value</strong>. Sejak ECU menyala sampai frame pertama datang, switch juga terbaca
+  Default value.</li>
+<li><strong>Timeout</strong> 0: ECU menahan status terakhir sampai frame berikutnya datang
+  atau ECU dimatikan.</li>
+</ul>
+<p>CAN Switch 1–8 muncul di daftar pin input, sehingga bisa dipilih di field pin
+switch fitur apa pun: launch, anti-lag, DFCO, STFT, rotational idle, tombol
+start, dan lainnya.</p>
+<div class="admonition note">
+<p class="admonition-title">Versi firmware</p>
+<p><strong>Timeout</strong> dan <strong>Default value</strong> bekerja mulai firmware Mazduino FW yang
+lebih baru dari Nightly 2026-11-29. Firmware yang lebih lama mengabaikan
+keduanya dan selalu menahan status terakhir.</p>
+</div>
+<hr />
+<h2 id="konfigurasi-di-tunerstudio">Konfigurasi di TunerStudio<a class="headerlink" href="#konfigurasi-di-tunerstudio" title="Permanent link">&para;</a></h2>
+<p>Buka <strong>CAN-bus → CAN Switch inputs</strong>. Satu baris per slot:</p>
+<p><img alt="CAN Switch inputs" src="../../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kolom</th>
+<th style="text-align: left;">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CAN ID</strong></td>
+<td style="text-align: left;">ID frame dari perangkat pengirim, desimal (<code>256</code>) atau heksadesimal dengan awalan <code>0x</code> (<code>0x100</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Byte</strong></td>
+<td style="text-align: left;">Posisi byte di data frame (0–7)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bit</strong></td>
+<td style="text-align: left;">Posisi bit di byte itu (0–7)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Timeout (sec)</strong></td>
+<td style="text-align: left;">Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir). Tune baru mulai dengan 1,0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Default value</strong></td>
+<td style="text-align: left;">Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Cara menulis CAN ID di TunerStudio</p>
+<p>Kolom <strong>CAN ID</strong> menerima heksadesimal <strong>dengan awalan <code>0x</code></strong> (<code>0x100</code>,
+huruf besar atau kecil) atau desimal (<code>256</code>). Isian disimpan apa adanya:
+<code>0x100</code> tetap tampil <code>0x100</code> setelah Burn dan dibaca ulang dari ECU.</p>
+<ul>
+<li>Heksadesimal tanpa <code>0x</code> dibaca sebagai desimal dan berhenti di huruf
+  pertama: <code>7E0</code> terbaca 7, <code>100</code> terbaca 100 (<code>0x64</code>).</li>
+<li>Akhiran <code>h</code> tidak dikenali: <code>100h</code> terbaca 100.</li>
+<li>Isian tanpa angka, atau <code>0</code>, berarti slot mati. Tidak ada pesan error,
+  jadi CAN ID yang salah tulis membuat switch diam saja.</li>
+</ul>
+<p>Aturan yang sama berlaku untuk CAN Sensor inputs, CAN Analog inputs dan
+CAN Outputs.</p>
+</div>
+<p>Lalu di dialog fitur, pilih <strong>CAN Switch N</strong> di field pin-nya dan set mode
+pin ke <strong>DEFAULT</strong>. Slot CAN Switch tidak punya pilihan active-low; untuk
+membalik status, pakai mode pin INVERTED di dialog fitur.</p>
+<h3 id="memilih-timeout">Memilih Timeout<a class="headerlink" href="#memilih-timeout" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Isi lebih dari dua kali jarak kirim perangkat pengirim, supaya satu frame
+  yang terlambat tidak membuat switch berkedip. Untuk Racedash Pro (kirim
+  ulang tiap 400 ms) pakai 1,0 detik.</li>
+<li>Kalau perangkat hanya mengirim saat tombol ditekan, Timeout membuat
+  tekanan itu menjadi pulsa sepanjang Timeout.</li>
+<li>Isi 0 hanya kalau perangkat mengirim frame OFF sendiri dan status harus
+  tertahan walau pengiriman berhenti.</li>
+</ul>
+<h3 id="memilih-default-value">Memilih Default value<a class="headerlink" href="#memilih-default-value" title="Permanent link">&para;</a></h3>
+<p>Isi dengan status yang aman saat perangkat pengirim mati atau kabel CAN
+lepas. Untuk launch, anti-lag, atau tombol start: 0. Untuk fitur yang
+normalnya boleh bekerja, seperti DFCO dan STFT: 1.</p>
+<hr />
+<h2 id="contoh-tombol-launch-control-via-can">Contoh: Tombol Launch Control via CAN<a class="headerlink" href="#contoh-tombol-launch-control-via-can" title="Permanent link">&para;</a></h2>
+<p>Tombol launch di setir mengirim status di CAN ID <code>0x101</code>, byte 0, bit 3,
+diulang tiap 100 ms:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kolom</th>
+<th style="text-align: left;">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CAN ID</strong></td>
+<td style="text-align: left;"><code>0x101</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Byte</strong></td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bit</strong></td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Timeout (sec)</strong></td>
+<td style="text-align: left;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Default value</strong></td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Di <strong>Advanced → Launch Control</strong>, set <strong>Activation Mode</strong> ke <strong>Launch
+Button</strong> dan pilih <strong>CAN Switch 1</strong> di <strong>Launch Button</strong>. Kalau modul setir
+mati, launch mati sendiri setelah 0,5 detik.</p>
+<p>Contoh lengkap dengan Racedash Pro:
+<a href="../../racedash-switch-panel-ecu/">Switch Panel Racedash Pro untuk Fitur ECU</a>.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../can-analog-input/" class="btn btn-neutral float-left" title="CAN Analog Input"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../can-output/" class="btn btn-neutral float-right" title="CAN Output">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../can-analog-input/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../can-output/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

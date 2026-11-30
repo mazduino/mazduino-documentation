@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/tunerstudio-sensors/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Sensors Menu - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Sensors Menu";
+        var mkdocs_page_input_path = "tunerstudio-sensors.en.md";
+        var mkdocs_page_url = "/en/tunerstudio-sensors/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Sensors Menu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#menu-contents">Menu Contents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chassis-sensors">Chassis Sensors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#misc-sensors">Misc Sensors</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vehicle-speed-sensor">Vehicle Speed Sensor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-input-settings">Analog Input Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#clt-sensor">CLT Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-sensor">IAT Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tps">TPS</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#accelerator-pedal">Accelerator Pedal</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#map-sensor">MAP Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#map-sampling">MAP Sampling</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#baro-sensor">Baro Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#maf-sensor">MAF Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#analog-o2-sensor">Analog O2 Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rusefi-wideband-tools">rusEFI Wideband Tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sent-inputs">SENT Inputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#oil-sensors">Oil Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-sensors">Fuel Sensors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fuel-pressure-sensor">Fuel Pressure Sensor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#turbo-sensors">Turbo Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#aux-sensors">Aux Sensors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wrong-sensor-reading-check-this">Wrong Sensor Reading? Check This</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">TunerStudio Manual</li>
+      <li class="breadcrumb-item active">Sensors Menu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../tunerstudio-sensors/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:19:51 UTC">November 30, 2026</span></em></p>
+  <h1 id="sensors-menu">Sensors Menu<a class="headerlink" href="#sensors-menu" title="Permanent link">&para;</a></h1>
+<p>The <strong>Sensors</strong> menu holds the inputs, calibration and filters for every sensor the ECU reads: temperatures, TPS, pedal, MAP, baro, MAF, O2, and the oil, fuel, turbo and auxiliary sensors. When a sensor reading in the TunerStudio dashboard is wrong, the fix is almost always in this menu.</p>
+<p>The menu is the <strong>Sensors</strong> button at the top of the TunerStudio window.</p>
+<p>Input pins come preset for each board. The names in the dropdown differ between boards: some use the function name, others show only the MCU pin name. Match them against the pin table on each board's page. Older board revisions may need a few pins changed, see <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">pins to change</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Values in the screenshots</p>
+<p>The screenshots on this page come from a sample Mazduino LITE project. The numbers are that project's values, not recommendations. Fill in the values for the sensors you use.</p>
+</div>
+<p>Many dialogs in this menu have a <strong>Raw ...</strong> gauge on the right. It shows the raw sensor voltage. Use it to check the wiring before changing the calibration: if the raw voltage is already wrong, the problem is the wire or the sensor, not the setting.</p>
+<h2 id="menu-contents">Menu Contents<a class="headerlink" href="#menu-contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#chassis-sensors">Chassis Sensors</a></li>
+<li><a href="#analog-input-settings">Analog Input Settings</a></li>
+<li><a href="#clt-sensor">CLT Sensor</a></li>
+<li><a href="#iat-sensor">IAT Sensor</a></li>
+<li><a href="#tps">TPS</a></li>
+<li><a href="#accelerator-pedal">Accelerator Pedal</a></li>
+<li><a href="#map-sensor">MAP Sensor</a></li>
+<li><a href="#map-sampling">MAP Sampling</a></li>
+<li><a href="#baro-sensor">Baro Sensor</a></li>
+<li><a href="#maf-sensor">MAF Sensor</a></li>
+<li><a href="#can-o2-sensors">CAN O2 Sensors</a></li>
+<li><a href="#analog-o2-sensor">Analog O2 Sensor</a></li>
+<li><a href="#rusefi-wideband-tools">rusEFI Wideband Tools</a></li>
+<li><a href="#etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor</a></li>
+<li><a href="#sent-inputs">SENT Inputs</a></li>
+<li><a href="#oil-sensors">Oil Sensors</a></li>
+<li><a href="#fuel-sensors">Fuel Sensors</a></li>
+<li><a href="#turbo-sensors">Turbo Sensors</a></li>
+<li><a href="#aux-sensors">Aux Sensors</a></li>
+<li><a href="#wrong-sensor-reading-check-this">Wrong Sensor Reading? Check This</a></li>
+</ul>
+<hr />
+<h2 id="chassis-sensors">Chassis Sensors<a class="headerlink" href="#chassis-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Chassis sensors</strong> holds four dialogs:</p>
+<ul>
+<li><strong>Misc sensors</strong>: switch inputs and extra pressure sensors (see below).</li>
+<li><strong>Vehicle speed sensor</strong>: VSS input and gear detection.</li>
+<li><strong>Ambient temp sensor</strong>: outside air temperature thermistor. Fit it before any turbo/supercharger, near the air filter.</li>
+<li><strong>A/C Pressure</strong>: linear A/C refrigerant pressure sensor, set with two voltage and value points (<strong>Low voltage/Low value</strong>, <strong>High voltage/High value</strong>).</li>
+</ul>
+<h3 id="misc-sensors">Misc Sensors<a class="headerlink" href="#misc-sensors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clutch Down</strong> / <strong>Clutch Down mode</strong></td>
+<td>Clutch switch with the pedal fully pressed. Can trigger launch control and flat shift.</td>
+</tr>
+<tr>
+<td><strong>Clutch Up</strong> / <strong>Clutch Up mode</strong></td>
+<td>Clutch switch with the pedal fully released.</td>
+</tr>
+<tr>
+<td><strong>Brake Pedal</strong> / <strong>Brake Pedal Mode</strong></td>
+<td>Brake switch.</td>
+</tr>
+<tr>
+<td><strong>Turbo Speed Sensor</strong> / <strong>Turbo Speed Multiplier</strong></td>
+<td>Turbo shaft speed input. The multiplier is enabled once the pin is set.</td>
+</tr>
+<tr>
+<td><strong>Throttle inlet pressure sensor</strong></td>
+<td>Pressure sensor before the throttle, after the turbo and intercooler. Uses the same calibration as the MAP sensor.</td>
+</tr>
+<tr>
+<td><strong>Compressor discharge pressure sensor</strong></td>
+<td>Pressure sensor after the turbo, before the intercooler. Uses the same calibration as the MAP sensor.</td>
+</tr>
+</tbody>
+</table>
+<p>The pin <strong>mode</strong> sets the internal pull-up/pull-down and whether the signal is inverted. For a switch that connects the pin to ground, pick <strong>INVERTED PULLUP</strong>: the internal pull-up is on, and a pin pulled to ground reads ON.</p>
+<p>The flex fuel sensor is not here but under <strong>Fuel sensors → Flex</strong>.</p>
+<h3 id="vehicle-speed-sensor">Vehicle Speed Sensor<a class="headerlink" href="#vehicle-speed-sensor" title="Permanent link">&para;</a></h3>
+<p>This dialog sets vehicle speed and gear detection. VSS is needed by, among others, <a href="../firmware/fuel-consumption/">fuel consumption</a> and the DFCO speed limits.</p>
+<p><strong>Speed sensor:</strong></p>
+<ul>
+<li><strong>Input</strong>: the VSS signal pin. Many boards have a default pin.</li>
+<li><strong>Filter parameter</strong>: set it so speed responds quickly without jitter. A larger value is smoother but slower.</li>
+<li><strong>Wheel revolutions per kilometer</strong>: wheel turns per kilometer. Work it out from the tyre size.</li>
+<li><strong>Speed sensor gear ratio</strong>: sensor turns per wheel turn. Sensor on the transmission output: enter the differential ratio. Sensor on the wheel hub: enter 1.0.</li>
+<li><strong>Speed sensor tooth count</strong>: pulses per turn of the shaft the sensor reads.</li>
+</ul>
+<p>When <strong>Enable CAN VSS</strong> is on (in the <a href="../tunerstudio-canbus/#can-vehicle-speed-sensor">CAN-bus menu</a>), the physical input part is hidden.</p>
+<p><strong>Gear Detection:</strong> enter <strong>Wheel revolutions per kilometer</strong>, <strong>Final drive ratio</strong>, <strong>Forward gear count</strong>, then each gear ratio. The ECU works out the current gear from RPM and speed.</p>
+<p>Check the result on the speed gauge: drive at a steady speed and compare with the speedometer or a GPS. If the error is constant, fix revs/km first.</p>
+<h2 id="analog-input-settings">Analog Input Settings<a class="headerlink" href="#analog-input-settings" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Analog input settings</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADC vRef voltage</strong></td>
+<td>ADC reference voltage.</td>
+</tr>
+<tr>
+<td><strong>Grab baro value from MAP</strong></td>
+<td>Reads the MAP sensor when the ECU starts and uses it as baro pressure.</td>
+</tr>
+<tr>
+<td><strong>Analog divider ratio</strong></td>
+<td>Ratio of the board's analog input voltage dividers.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ADC vRef</strong> and <strong>Analog divider ratio</strong> come preset for the board. Do not change them unless the board page says so. Changes in this dialog apply only after an ECU restart.</p>
+<h2 id="clt-sensor">CLT Sensor<a class="headerlink" href="#clt-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → CLT sensor</strong></p>
+<p><img alt="CLT Sensor" src="../../img/tunerstudio/sensors-clt.jpg" /></p>
+<p>Coolant temperature sensor (NTC thermistor). CLT drives cold enrichment, cranking, idle, fans and many protections, so its calibration must be right.</p>
+<ul>
+<li><strong>Input channel</strong>: the board's CLT pin.</li>
+<li><strong>Pullup resistor</strong>: the board's pull-up value. Keep the board default.</li>
+<li><strong>Common CLT Sensors</strong>: pick a preset (GM CLT, Miata NA, Miata NB, Bosch Various). The preset fills the three temperature and resistance pairs below it.</li>
+<li><strong>Lowest/Middle/Highest temperature</strong> and <strong>Resistance @ LT/MT/HT</strong>: three calibration points. If your sensor is not in the presets, measure its resistance at three temperatures (for example ice water, room temperature, boiling water) and enter them here. Use points far apart.</li>
+<li><strong>Linear characteristic</strong>: for a sensor with linear output rather than a thermistor. Normal thermistor: <strong>no</strong>.</li>
+</ul>
+<p>Check the result: on an engine that has sat overnight, CLT should be close to the outside air temperature. Once hot, compare with an IR thermometer on the thermostat housing.</p>
+<h2 id="iat-sensor">IAT Sensor<a class="headerlink" href="#iat-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → IAT sensor</strong></p>
+<p>Same as CLT: <strong>Input channel</strong>, <strong>Pullup resistor</strong>, the <strong>Common IAT Sensors</strong> preset (GM IAT, Miata NA/NB, Miata MSM IAT2, Bosch Various), then three temperature and resistance points. The preset and calibration fields are enabled once <strong>Input channel</strong> is set.</p>
+<div class="admonition warning">
+<p class="admonition-title">IAT with no input</p>
+<p>If the IAT <strong>Input channel</strong> is left at <strong>NONE</strong>, the firmware assumes 0 °C intake air when it works out the charge temperature. Fuel is then calculated for denser air than is really there, so the mixture runs richer and shifts as the engine temperature changes.</p>
+<p>Set <strong>Input channel</strong> to the board's IAT pin and fit the sensor. If intake air temperature comes from another device on the CAN bus, use <a href="../firmware/can-sensor-input/">CAN Sensor Input</a> with IAT as the target.</p>
+</div>
+<p>How IAT affects fuel is set in the Fuel menu (charge temperature), see <a href="../tunerstudio-fuel-system/">Fuel Menu</a>.</p>
+<h2 id="tps">TPS<a class="headerlink" href="#tps" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → TPS</strong></p>
+<p><img alt="TPS" src="../../img/tunerstudio/sensors-tps.jpg" /></p>
+<p>TPS drives acceleration enrichment, idle detection, DFCO, and the load on Alpha-N engines.</p>
+<p><strong>Throttle Body #1 Sensor(s):</strong></p>
+<ul>
+<li><strong>Primary sensor input</strong>: the board's TPS pin.</li>
+<li><strong>Primary closed</strong> / <strong>Primary open</strong>: TPS voltage with the throttle closed and fully open. The firmware works in volts, not ADC counts.</li>
+<li><strong>Secondary sensor input</strong>: second sensor, only for an electronic throttle body (ETB) with two sensors. Cable throttle: <strong>NONE</strong>.</li>
+</ul>
+<p><strong>Calibrating a cable throttle:</strong></p>
+<ol>
+<li>Ignition ON, engine off.</li>
+<li>Release the pedal, press <strong>Grab Closed Throttle voltage</strong>.</li>
+<li>Press the pedal fully (or turn the throttle to its stop), press <strong>Grab Fully Opened Throttle voltage</strong>.</li>
+<li>Burn. Check the TPS gauge: 0% released, 100% fully open.</li>
+</ol>
+<p>Do not use the TPS calibration built into TunerStudio. The Grab buttons in this dialog are the right ones.</p>
+<p>With an ETB, the Grab buttons are replaced by <strong>Auto Calibrate ETB 1</strong> (and <strong>Auto Calibrate ETB 2</strong> for a second throttle body). They are enabled with ignition voltage present and the ETB turned on.</p>
+<p><strong>TPS/PPS Limits:</strong></p>
+<ul>
+<li><strong>TPS/PPS minimum valid value</strong> / <strong>maximum valid value</strong>: a percentage outside this range means a failed sensor. Also applies to the pedal.</li>
+<li><strong>TPS/PPS Error Detection Threshold</strong>: the largest allowed difference between the primary and secondary sensor before it counts as an error (for dual sensors).</li>
+</ul>
+<p>When TPS reads as failed, features that need TPS (such as DFCO) turn off too. Check the wiring and calibration before changing these limits.</p>
+<p><strong>ETB Position Sensors special cases</strong> is enabled only when an ETB is used. <strong>Ford/Toyota redundant TPS mode</strong> is for sensors whose second channel has a special scale. Other throttle bodies: <strong>no</strong>.</p>
+<h2 id="accelerator-pedal">Accelerator Pedal<a class="headerlink" href="#accelerator-pedal" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Accelerator pedal</strong></p>
+<p>Only for drive-by-wire (ETB). A cable throttle does not use this dialog.</p>
+<ul>
+<li><strong>Accelerator position primary sensor</strong> and <strong>secondary sensor</strong>: the two pedal sensor inputs.</li>
+<li><strong>Up (idle) voltage</strong> / <strong>Down (WOT) voltage</strong>: calibration for each sensor. Release the pedal and press <strong>Grab Idle/Up</strong>, press it fully and press <strong>Grab WOT/Down</strong>. The buttons are enabled with the ignition ON.</li>
+<li><strong>Accelerator Exp Average</strong>: pedal signal filter. 100% = no filtering.</li>
+<li><strong>TPS/PPS Limits</strong> and <strong>Pedal Position Sensors special cases</strong> work as in the TPS dialog.</li>
+</ul>
+<p>A wrong or unfinished TPS and pedal calibration makes the ECU log an error and the electronic throttle will not move. Finish both before starting the engine.</p>
+<h2 id="map-sensor">MAP Sensor<a class="headerlink" href="#map-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAP sensor</strong></p>
+<p><img alt="MAP sensor" src="../../img/tunerstudio/sensors-map.jpg" /></p>
+<p><strong>MAP common settings:</strong></p>
+<ul>
+<li><strong>Low value threshold</strong> / <strong>High value threshold</strong>: pressure below or above these values is not believable, and the MAP sensor counts as failed. The indicator below shows <strong>Good MAP Input</strong> or <strong>BAD Map Input</strong>.</li>
+<li><strong>Measure Map Only In One Cylinder</strong>: for individual intakes per cylinder (individual throttle bodies).</li>
+<li><strong>Cylinder count to sample MAP</strong>: how many MAP samples are taken; the lowest one is used. Single throttle body: <strong>1</strong>. Individual throttle bodies: the number of cylinders.</li>
+<li><strong>MAP sensor ExpAverage dampening</strong>: filter. <strong>1</strong> = no filtering, 0.98 = some filtering.</li>
+</ul>
+<p><strong>MAP sensor:</strong></p>
+<ul>
+<li><strong>MAP input</strong>: the board's MAP pin.</li>
+<li><strong>MAP type</strong>: pick the sensor from the list. Pick <strong>Custom</strong> if the sensor is not listed, then fill in <strong>MAP value low point</strong>, <strong>MAP voltage low point</strong>, <strong>MAP value high point</strong> and <strong>MAP voltage high value</strong> from the sensor datasheet. These four fields are greyed out unless the type is Custom.</li>
+</ul>
+<p>The screenshot above shows <strong>BAD Map Input</strong> because it was taken offline without an ECU. With the ECU connected, ignition ON and engine off, MAP should show the outside air pressure (about 100 kPa near sea level).</p>
+<h2 id="map-sampling">MAP Sampling<a class="headerlink" href="#map-sampling" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAP sampling</strong></p>
+<p>Sets when MAP is read within an engine cycle.</p>
+<ul>
+<li><strong>Window averaging</strong>: when on, MAP is averaged over a crank angle window instead of read at one instant.</li>
+<li>The <strong>MAP Sampling Start Angle</strong> and <strong>MAP Sampling Duration</strong> curves: start angle and width of the reading window, per RPM.</li>
+<li><strong>mapExpAverageAlpha</strong>: the same filter as in the MAP sensor dialog.</li>
+</ul>
+<p>Usually no change is needed. If MAP at idle keeps moving up and down, try the filter or window averaging, and check the sensor's vacuum hose too.</p>
+<h2 id="baro-sensor">Baro Sensor<a class="headerlink" href="#baro-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Baro sensor</strong></p>
+<p>Outside air pressure for altitude correction.</p>
+<ul>
+<li><strong>Analog Sensor</strong>: an analog baro sensor. Fill in <strong>Baro input</strong>, <strong>Low Value</strong>, <strong>High Value</strong> and <strong>Type</strong>.</li>
+<li><strong>Digital Sensor</strong>: an LPS2x sensor over I2C, set with <strong>LPS2x Baro SCL</strong> and <strong>LPS2x Baro SDA</strong>. This part is enabled when the analog <strong>Baro input</strong> is empty.</li>
+</ul>
+<p>The Mazduino Lite has an onboard baro sensor on PB10 (SCL) and PB11 (SDA). On a tune made before the firmware set these pins (September 2026), both fields may still be empty, so baro correction uses a fixed value. Set PB10 and PB11, burn, then restart the ECU.</p>
+<p>Without a baro sensor, turn on <strong>Grab baro value from MAP</strong> in <a href="#analog-input-settings">Analog input settings</a> so the ECU reads baro from MAP when it starts.</p>
+<h2 id="maf-sensor">MAF Sensor<a class="headerlink" href="#maf-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → MAF sensor</strong> and <strong>Sensors → MAF transfer function</strong></p>
+<p>Only for engines that use a MAF sensor.</p>
+<ul>
+<li><strong>MAF ADC input</strong> / <strong>MAF 2 ADC input</strong>: the sensor inputs.</li>
+<li><strong>MAF filter parameter</strong>: a larger value for a larger intake manifold volume.</li>
+</ul>
+<p><strong>MAF transfer function</strong> (the voltage to airflow curve) is enabled once <strong>MAF ADC input</strong> is set. Fill the curve from the data for your sensor.</p>
+<h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → CAN O2 sensors</strong></p>
+<p>For a wideband that sends its data over CAN, for example the <a href="../wbo-can-controller/">WBO CAN Controller</a>. The same dialog is also in the CAN-bus menu.</p>
+<ul>
+<li><strong>Enable CAN Wideband</strong>: enabled only when <strong>CAN read enabled</strong> in <a href="../tunerstudio-canbus/#can-bus-settings">CAN Bus Settings</a> is on.</li>
+<li><strong>Wideband CAN bus</strong>: CAN1 or CAN2, the bus the wideband is on.</li>
+<li><strong>Smoothing Factor</strong>: AFR reading filter. <strong>1</strong> = no filtering.</li>
+<li><strong>Force O2 sensor heating</strong>: heats the sensor before the engine starts. Only for workshop testing. Do not leave it on: condensation in the exhaust on a cold engine can crack the sensor element.</li>
+<li>The <strong>Restart all WBO</strong> and <strong>Update 2023 Firmware from file</strong> buttons.</li>
+</ul>
+<p>Once <strong>Enable CAN Wideband</strong> is on, the <strong>CAN UEGO 1</strong> and <strong>CAN UEGO 2</strong> panels appear:</p>
+<ul>
+<li><strong>UEGO type</strong>: <strong>RusEFI</strong> (including the Mazduino WBO CAN Controller), <strong>AEM X-series</strong>, or <strong>Disabled/Analog</strong>.</li>
+<li><strong>RusEFI WBO ID</strong> / <strong>AEM ID</strong>: the controller ID. Two controllers on one bus need different IDs.</li>
+<li>The <strong>AFR: Valid</strong> and <strong>Communication ok</strong> indicators must be green. <strong>Timeout reading</strong> means no data from the controller: check the bitrate, the CAN wiring and the termination.</li>
+</ul>
+<h2 id="analog-o2-sensor">Analog O2 Sensor<a class="headerlink" href="#analog-o2-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Analog O2 sensor</strong></p>
+<p><img alt="Analog O2 sensor" src="../../img/tunerstudio/sensors-analog-o2.jpg" /></p>
+<p>For an O2 sensor read through an analog input: a wideband controller with a 0–5 V output, or a narrowband sensor. This dialog can be changed only while the CAN wideband is off (the line "Disable CAN O2 sensor(s) to enable this settings").</p>
+<ul>
+<li><strong>O2 Type</strong>: a preset that fills the voltages and AFR values below. The choices are BPSX, Innovate, 14Point7, PLX, Narrow Band and AEM.</li>
+<li><strong>Type</strong>: the sensor type stored in the tune.</li>
+<li><strong>low voltage</strong> / <strong>low value</strong> / <strong>high voltage</strong> / <strong>high value</strong>: the voltage to AFR scale. If your wideband controller is not in the presets, take these from its manual. A wrong scale gives a wrong AFR reading, and the tune ends up wrong too.</li>
+<li><strong>Correction</strong>: offset correction of the O2 value.</li>
+<li><strong>O2 Sensor 1 I/O → Input channel</strong>: the board's AFR pin.</li>
+<li><strong>Narrowband Heater output</strong>: on/off output for a narrowband sensor heater. On while the engine runs, off when stopped or cranking. A wideband with its own controller: <strong>NONE</strong>.</li>
+<li><strong>O2 Sensor 2 I/O</strong>: a second sensor, for example for a second bank.</li>
+<li><strong>Smoothing Factor</strong>: reading filter. <strong>1</strong> = no filtering.</li>
+</ul>
+<p>To check the scale, compare the AFR in TunerStudio with the wideband controller's display at idle. The numbers must match.</p>
+<h2 id="rusefi-wideband-tools">rusEFI Wideband Tools<a class="headerlink" href="#rusefi-wideband-tools" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → rusEFI Wideband Tools</strong></p>
+<p>Tools for rusEFI wideband controllers on the CAN bus. This menu is enabled only when <strong>CAN read enabled</strong> and <strong>CAN write enabled</strong> are both on.</p>
+<ul>
+<li><strong>2025/2026 firmware</strong>: pick <strong>Wideband CAN bus</strong> and <strong>Target device HW ID</strong>, then <strong>Ping/Get FW version</strong>, <strong>Set Index</strong> (changes the CAN ID), <strong>Set sensor type</strong>, update the firmware, or <strong>Restart all WBO</strong>. The controller's firmware version and build date show below.</li>
+<li><strong>Legacy 2023 (stock) firmware</strong>: updates a controller still on the 2023 firmware. Connect exactly one controller when pressing this button, and do not use it if the controller already runs 2025 or newer firmware.</li>
+<li><strong>rusEFI Wideband 1/2 auto remap</strong>: the ECU sets the controller ID again at start-up.</li>
+</ul>
+<p>For the Mazduino WBO CAN Controller, also follow <a href="../wbo-can-controller/#ecu-settings">ECU settings</a>.</p>
+<h2 id="etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor<a class="headerlink" href="#etb-style-idle-valve-position-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → ETB-style Idle valve position sensor</strong></p>
+<p>Enabled only when one of the ETB H-bridges drives an idle valve. Fill in <strong>Input</strong>, then <strong>Min (valve closed, low idle)</strong> and <strong>Max (valve open, high idle)</strong> from the valve position sensor voltage.</p>
+<h2 id="sent-inputs">SENT Inputs<a class="headerlink" href="#sent-inputs" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → SENT inputs</strong></p>
+<p>Inputs for digital sensors using the SENT protocol. For now only the first ETB supports a SENT TPS. Most Mazduino installations do not use this.</p>
+<h2 id="oil-sensors">Oil Sensors<a class="headerlink" href="#oil-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Oil sensors → Oil pressure</strong> and <strong>Oil temp sensor</strong></p>
+<ul>
+<li><strong>Oil pressure</strong>: linear oil pressure sensor. Fill in <strong>Oil Pressure input</strong>, then <strong>low voltage / low pressure</strong> and <strong>high voltage / high pressure</strong> from the sensor datasheet. Also used by the oil pressure protection (Setup menu).</li>
+<li><strong>Oil temp sensor</strong>: a thermistor, set up like CLT (input, pull-up, three temperature and resistance points).</li>
+</ul>
+<h2 id="fuel-sensors">Fuel Sensors<a class="headerlink" href="#fuel-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Fuel sensors</strong></p>
+<ul>
+<li><strong>Flex</strong>: ethanol content sensor input (50–150 Hz type) and a normal or inverted signal choice.</li>
+<li><strong>Fuel pressure</strong>: see below.</li>
+<li><strong>Fuel temp sensor</strong>: fuel temperature thermistor, set up like CLT.</li>
+<li><strong>Fuel level sensor</strong>: tank sender input. Fill in <strong>Input channel</strong>, <strong>Low threshold</strong> and <strong>High threshold</strong> (voltage outside this range counts as an error), <strong>Filter Alpha</strong>, <strong>Update period</strong>, then the voltage to tank percent curve.</li>
+</ul>
+<h3 id="fuel-pressure-sensor">Fuel Pressure Sensor<a class="headerlink" href="#fuel-pressure-sensor" title="Permanent link">&para;</a></h3>
+<p>In Mazduino Tuner, this dialog is in the sensor input group, not the Fuel menu.</p>
+<p><strong>Fuel Low Pressure Sensor</strong> (normal port injection):</p>
+<ul>
+<li><strong>Analog input</strong>: the sensor input. No sensor: <strong>NONE</strong>.</li>
+<li><strong>sensor type</strong>: <strong>Absolute</strong> (includes atmospheric pressure), <strong>Gauge</strong> (pressure above atmospheric) or <strong>Differential</strong>. Match the sensor; the wrong choice shifts the reading.</li>
+<li><strong>low voltage / low pressure</strong> and <strong>high voltage / high pressure</strong>: the sensor scale from its datasheet.</li>
+</ul>
+<p><strong>Fuel High Pressure Sensor</strong> is only for direct injection (GDI). Port injection engines: leave it at <strong>NONE</strong>.</p>
+<p>The gauges on the right show the low pressure sensor's pressure and raw voltage.</p>
+<h2 id="turbo-sensors">Turbo Sensors<a class="headerlink" href="#turbo-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Turbo sensors</strong></p>
+<ul>
+<li><strong>EGT</strong>: exhaust gas temperature sensors. EGT over CAN (rusEFI or AEM X-series wideband controller) is turned on in the CAN panel, EGT through an SPI chip (MAX31855) in the SPI panel. If both are used, keep the first two EGTs for CAN.</li>
+<li><strong>Electronic Wastegate position sensor</strong>: enabled only when an ETB H-bridge drives an electronic wastegate. Fill in <strong>Input</strong>, <strong>Min (fully closed, most boost)</strong> and <strong>Max (fully open, least boost)</strong>.</li>
+<li><strong>Compressor discharge temp</strong>: thermistor after the turbo, before the intercooler.</li>
+</ul>
+<h2 id="aux-sensors">Aux Sensors<a class="headerlink" href="#aux-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Sensors → Aux sensors</strong></p>
+<ul>
+<li><strong>AuxTemp1 sensor</strong> / <strong>AuxTemp2 sensor</strong>: two extra thermistors for monitoring, set up like CLT.</li>
+<li><strong>Aux Sensors</strong>: two extra linear sensors (<strong>Input</strong>, <strong>Low voltage/Low value</strong>, <strong>High voltage/High value</strong>), two extra speed inputs (<strong>Aux Speed Input 1/2</strong>), and the <strong>Use Aux Speed Sensors for slip ratio</strong> and <strong>Use VSS As Second Wheel Speed</strong> options for traction control.</li>
+</ul>
+<p>Extra sensor values can be sent to a dash with <a href="../firmware/can-output/">CAN Output</a>.</p>
+<h2 id="wrong-sensor-reading-check-this">Wrong Sensor Reading? Check This<a class="headerlink" href="#wrong-sensor-reading-check-this" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Raw gauge</strong>: look at the raw voltage on the Raw gauge. A steady 0 V or 5 V means a broken wire, a short to ground, or a short to 5 V.</li>
+<li><strong>Input channel</strong>: make sure the selected pin is the pin the sensor is wired to. Older board revisions may use different pins.</li>
+<li><strong>Calibration</strong>: the preset or scale must match the sensor fitted, not a sensor from another car.</li>
+<li><strong>Burn</strong>: a change does not apply until it is burned. <strong>Analog input settings</strong> changes need an ECU restart.</li>
+<li><strong>Error limits</strong>: for TPS and MAP, check the error indicators in the TunerStudio status bar. A sensor counted as failed turns off the features that depend on it.</li>
+<li><strong>Sensor from CAN</strong>: if the sensor is filled by <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>, the value shown comes from a CAN frame, not the physical input. Check the CAN Sensor Input slots before looking for a wiring fault.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tunerstudio-advanced/" class="btn btn-neutral float-left" title="Advanced Menu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tunerstudio-canbus/" class="btn btn-neutral float-right" title="CAN-bus Menu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-advanced/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tunerstudio-canbus/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

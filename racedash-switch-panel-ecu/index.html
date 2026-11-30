@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/racedash-switch-panel-ecu/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Switch Panel untuk Fitur ECU - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Switch Panel untuk Fitur ECU";
+        var mkdocs_page_input_path = "racedash-switch-panel-ecu.md";
+        var mkdocs_page_url = "/racedash-switch-panel-ecu/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Mazduino Dash</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Switch Panel untuk Fitur ECU</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#isi">Isi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#before-you-start">Sebelum mulai</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-dash">Langkah 1: Switch di dash</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#mengisi-dari-layar-dash">Mengisi dari layar dash</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#mengisi-dari-dashtune">Mengisi dari DashTune</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-can-switch">Langkah 2: CAN Switch inputs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-features">Langkah 3: Pilih switch di tiap fitur</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#start-engine">Start Engine dan relay starter</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#check">Cek hasilnya</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Kalau tidak bekerja</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#can-id-range">Butuh CAN ID lain?</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Dash Display</li>
+          <li class="breadcrumb-item">Mazduino Dash</li>
+      <li class="breadcrumb-item active">Switch Panel untuk Fitur ECU</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/racedash-switch-panel-ecu/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:16:49 UTC">30 November 2026</span></em></p>
+  <h1 id="switch-panel-racedash-pro-untuk-fitur-ecu">Switch Panel Racedash Pro untuk Fitur ECU<a class="headerlink" href="#switch-panel-racedash-pro-untuk-fitur-ecu" title="Permanent link">&para;</a></h1>
+<p>Dengan Switch Panel di layar sentuh Racedash Pro, fitur ECU Mazduino bisa
+dinyalakan dan dimatikan dari dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
+<strong>DFCO</strong>, <strong>STFT</strong>, <strong>Launch Control</strong> dan <strong>Anti-Lag (ALS)</strong>.</p>
+<p>Pengaturannya ada di tiga tempat:</p>
+<ol>
+<li><a href="#step-dash">Switch di dash</a>: jenis switch dan alamat CAN-nya.</li>
+<li><a href="#step-can-switch">CAN Switch inputs di TunerStudio</a>: supaya ECU membaca
+   switch dari dash.</li>
+<li><a href="#step-features">Dialog tiap fitur di TunerStudio</a>: supaya fitur memakai
+   switch itu.</li>
+</ol>
+<p>Ketiganya harus diisi. Kalau satu terlewat, tombol di dash tidak berpengaruh
+apa-apa.</p>
+<p><img alt="Switch Panel di Racedash Pro M7" src="../img/dash/racedash-pro-m7-can-buttons.jpeg" /></p>
+<h2 id="isi">Isi<a class="headerlink" href="#isi" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#before-you-start">Sebelum mulai</a></li>
+<li><a href="#step-dash">Langkah 1: Switch di dash</a></li>
+<li><a href="#step-can-switch">Langkah 2: CAN Switch inputs</a></li>
+<li><a href="#step-features">Langkah 3: Pilih switch di tiap fitur</a></li>
+<li><a href="#start-engine">Start Engine dan relay starter</a></li>
+<li><a href="#check">Cek hasilnya</a></li>
+<li><a href="#troubleshooting">Kalau tidak bekerja</a></li>
+<li><a href="#can-id-range">Butuh CAN ID lain?</a></li>
+</ul>
+<h2 id="before-you-start">Sebelum mulai<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dash dan ECU tersambung di bus CAN yang sama, dan data ECU sudah tampil di
+  dash. Lihat <a href="../setting-ecu-racedash/#rusefi">Konfigurasi ECU untuk Racedash</a>.</li>
+<li>Protokol dash <strong>bukan OBD-II</strong>, dan <strong>Setting → CAN → Listen only</strong> di dash
+  <strong>OFF</strong>. Dalam dua kondisi itu dash tidak mengirim apa pun dari Switch Panel.</li>
+<li>Firmware Mazduino FW versi terbaru (lebih baru dari Nightly 2026-11-29) dan
+  firmware Racedash Pro terbaru.</li>
+</ul>
+<h2 id="step-dash">Langkah 1: Switch di dash<a class="headerlink" href="#step-dash" title="Permanent link">&para;</a></h2>
+<p>Dash sudah punya switch bawaan dengan nama di bawah ini. CAN ID, byte dan
+bit-nya sudah benar. Yang perlu diubah hanya <strong>Mode</strong>: semua switch bawaan
+memakai <strong>PUSH</strong>, sedangkan fitur yang harus tetap ON memakai <strong>SWITCH</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: center;">Mode</th>
+<th style="text-align: center;">CAN ID</th>
+<th style="text-align: center;">Byte</th>
+<th style="text-align: center;">Bit</th>
+<th style="text-align: center;">Hold to activate</th>
+<th style="text-align: center;">Stay ON after power-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Start Engine</td>
+<td style="text-align: center;">PUSH</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1 s</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rotation Idle</td>
+<td style="text-align: center;"><strong>SWITCH</strong></td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">OFF</td>
+<td style="text-align: center;">OFF</td>
+</tr>
+<tr>
+<td style="text-align: left;">DFCO</td>
+<td style="text-align: center;"><strong>SWITCH</strong></td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">OFF</td>
+<td style="text-align: center;"><strong>ON</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">STFT</td>
+<td style="text-align: center;"><strong>SWITCH</strong></td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">OFF</td>
+<td style="text-align: center;"><strong>ON</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch</td>
+<td style="text-align: center;"><strong>SWITCH</strong></td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,5 s</td>
+<td style="text-align: center;">OFF</td>
+</tr>
+<tr>
+<td style="text-align: left;">Antilag</td>
+<td style="text-align: center;"><strong>SWITCH</strong></td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,5 s</td>
+<td style="text-align: center;">OFF</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>PUSH</strong>: sekali tekan, satu perintah. Dipakai untuk Start Engine.</li>
+<li><strong>SWITCH</strong>: tekan sekali ON, tekan lagi OFF.</li>
+<li><strong>Hold to activate</strong>: switch harus ditahan selama waktu itu, supaya tidak
+  aktif karena tersentuh tanpa sengaja.</li>
+<li><strong>Stay ON after power-off</strong>: switch tetap ON saat dash dinyalakan lagi.
+  DFCO dan STFT dibuat ON supaya keduanya selalu aktif seperti biasa.</li>
+</ul>
+<h3 id="mengisi-dari-layar-dash">Mengisi dari layar dash<a class="headerlink" href="#mengisi-dari-layar-dash" title="Permanent link">&para;</a></h3>
+<p><strong>Menu → Setting → CAN → Switch Panel</strong>, pilih switch-nya, lalu isi sesuai
+tabel. <strong>Value</strong> diisi 1.</p>
+<h3 id="mengisi-dari-dashtune">Mengisi dari DashTune<a class="headerlink" href="#mengisi-dari-dashtune" title="Permanent link">&para;</a></h3>
+<p>Buka <strong>Switch Panel</strong>, tekan ikon pensil di switch-nya. DashTune tidak punya
+kolom bit; bit dipilih lewat <strong>Nilai saat ON</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: left;">Jenis</th>
+<th style="text-align: center;">Byte ke-</th>
+<th style="text-align: center;">Nilai saat ON</th>
+<th style="text-align: center;">Nilai saat OFF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Start Engine</td>
+<td style="text-align: left;">Push</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rotation Idle</td>
+<td style="text-align: left;">Switch (ON/OFF)</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">DFCO</td>
+<td style="text-align: left;">Switch (ON/OFF)</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">STFT</td>
+<td style="text-align: left;">Switch (ON/OFF)</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch</td>
+<td style="text-align: left;">Switch (ON/OFF)</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Antilag</td>
+<td style="text-align: left;">Switch (ON/OFF)</td>
+<td style="text-align: center;">Byte 0</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CAN ID</strong> <code>0x100</code> sama dengan <code>256</code>. Kalau di DashTune <strong>Settings → Format
+CAN ID</strong> dipilih <strong>Desimal</strong>, dash menampilkan dan meminta <code>256</code>.</p>
+<h2 id="step-can-switch">Langkah 2: CAN Switch inputs<a class="headerlink" href="#step-can-switch" title="Permanent link">&para;</a></h2>
+<p><strong>TunerStudio → CAN-bus → CAN Switch inputs</strong>. Isi satu baris per switch,
+lalu <strong>Burn</strong>:</p>
+<p><img alt="CAN Switch inputs berisi enam switch Racedash Pro" src="../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Baris</th>
+<th style="text-align: left;">Untuk</th>
+<th style="text-align: center;">CAN ID</th>
+<th style="text-align: center;">Byte</th>
+<th style="text-align: center;">Bit</th>
+<th style="text-align: center;">Timeout (sec)</th>
+<th style="text-align: center;">Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CAN Switch 1</td>
+<td style="text-align: left;">Start Engine</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch 2</td>
+<td style="text-align: left;">Rotational Idle</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch 3</td>
+<td style="text-align: left;">DFCO</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch 4</td>
+<td style="text-align: left;">STFT</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch 5</td>
+<td style="text-align: left;">Launch</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch 6</td>
+<td style="text-align: left;">Antilag</td>
+<td style="text-align: center;"><code>0x100</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CAN ID</strong>: tulis <code>0x100</code> atau <code>256</code>. Jangan tulis <code>100</code> saja, karena itu
+  dibaca sebagai angka lain.</li>
+<li><strong>Byte</strong> dan <strong>Bit</strong>: harus sama dengan di dash.</li>
+<li><strong>Timeout (sec)</strong>: kalau dash mati atau kabel CAN lepas, setelah waktu ini
+  switch kembali ke Default value. Isi 1.0.</li>
+<li><strong>Default value</strong>: status switch saat dash tidak terbaca. DFCO dan STFT 1
+  (tetap aktif), yang lain 0 (mati).</li>
+</ul>
+<h2 id="step-features">Langkah 3: Pilih switch di tiap fitur<a class="headerlink" href="#step-features" title="Permanent link">&para;</a></h2>
+<p>Di dialog tiap fitur, nyalakan fiturnya dan pilih CAN Switch-nya. Untuk
+semua field <strong>mode</strong> (pin mode / button mode) pilih <strong>DEFAULT</strong>. Lalu
+<strong>Burn</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fitur</th>
+<th style="text-align: left;">Menu di TunerStudio</th>
+<th style="text-align: left;">Yang diisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Start Engine</td>
+<td style="text-align: left;">Setup → Outputs</td>
+<td style="text-align: left;"><strong>Start/Stop Button input</strong> = CAN Switch 1, <strong>Starter Control</strong> = output relay starter (lihat <a href="#start-engine">di bawah</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rotational Idle</td>
+<td style="text-align: left;">Idle → Rotational Idle</td>
+<td style="text-align: left;"><strong>Enable</strong> = enabled, <strong>Switch pin</strong> = CAN Switch 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">DFCO</td>
+<td style="text-align: left;">Fuel → Deceleration fuel cutoff (DFCO)</td>
+<td style="text-align: left;"><strong>Enable Coasting Fuel Cutoff</strong> = enabled, <strong>Enable switch pin</strong> = CAN Switch 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">STFT</td>
+<td style="text-align: left;">Fuel → Short term fuel trim/Closed loop</td>
+<td style="text-align: left;"><strong>Short term fuel trim</strong> = enabled, <strong>Enable switch pin</strong> = CAN Switch 4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Control</td>
+<td style="text-align: left;">Advanced → Launch Control</td>
+<td style="text-align: left;"><strong>Launch Control</strong> = enabled, <strong>Activation Mode</strong> = Launch Button, <strong>Launch Button</strong> = CAN Switch 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anti-Lag (ALS)</td>
+<td style="text-align: left;">Advanced → Anti-Lag ALS</td>
+<td style="text-align: left;"><strong>AntiLag</strong> = enabled, <strong>Activation Mode</strong> = Switch Input, <strong>Switch Input</strong> = CAN Switch 6</td>
+</tr>
+</tbody>
+</table>
+<p>Setelah Burn, matikan dan nyalakan ECU sekali (dibutuhkan tombol Start
+Engine).</p>
+<p>Switch ON hanya mengizinkan fitur bekerja. Fiturnya tetap mengikuti
+pengaturannya sendiri, misalnya batas RPM dan TPS untuk Launch, atau suhu
+mesin untuk Rotational Idle. Pengaturan itu ada di
+<a href="../tunerstudio-advanced/#launch-control">Launch Control</a>,
+<a href="../tunerstudio-advanced/#anti-lag-als">Anti-Lag ALS</a>,
+<a href="../firmware/rotational-idle/#pemicu">Rotational Idle</a>,
+<a href="../tunerstudio-fuel-system/#enable-switch-opsional">DFCO</a> dan
+<a href="../tunerstudio-fuel-system/#enable-switch-stft-opsional">STFT</a>.</p>
+<h2 id="start-engine">Start Engine dan relay starter<a class="headerlink" href="#start-engine" title="Permanent link">&para;</a></h2>
+<p>ECU tidak menggerakkan dinamo starter langsung, tetapi lewat relay. Pakai
+satu <strong>output low-side</strong> ECU yang belum dipakai untuk menyalakan relay itu.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kaki relay</th>
+<th style="text-align: left;">Sambung ke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>85</strong></td>
+<td style="text-align: left;">Output low-side ECU yang dipilih di <strong>Starter Control</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>86</strong></td>
+<td style="text-align: left;">+12 V dari kunci kontak posisi ON</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>30</strong></td>
+<td style="text-align: left;">+12 V dari aki, lewat sekring</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>87</strong></td>
+<td style="text-align: left;">Kabel solenoid starter (kabel yang biasanya mendapat +12 V dari kunci kontak posisi START)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pakai output yang belum dipakai. Contoh: kalau output <strong>Main relay</strong> tidak
+  dipakai, set <strong>Output</strong> di panel <strong>Main relay output</strong> ke <strong>NONE</strong>, lalu
+  pilih pin yang sama di <strong>Starter Control</strong>. Satu pin hanya untuk satu
+  fungsi.</li>
+<li>Pakai relay otomotif 12 V biasa. Jangan sambungkan solenoid starter
+  langsung ke output ECU.</li>
+<li>Kabel START dari kunci kontak boleh tetap terpasang, jadi mesin masih bisa
+  dinyalakan dengan kunci.</li>
+</ul>
+<p><strong>Setup → Outputs</strong>, panel <strong>Starter Control</strong>:</p>
+<p><img alt="Starter Control dengan Start/Stop Button input CAN Switch 1" src="../img/tunerstudio/setup-starter-can-switch.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Start/Stop Button input</strong></td>
+<td style="text-align: left;">CAN Switch 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start/Stop Button input mode</strong></td>
+<td style="text-align: left;">DEFAULT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start Button</strong></td>
+<td style="text-align: left;">Normal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Starter Control</strong></td>
+<td style="text-align: left;">Output low-side untuk relay starter (nama pin berbeda per board)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start cranking maximum time</strong></td>
+<td style="text-align: left;">Batas lama starter berputar (bawaan 3 detik)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Require Foot On Pedal To Crank</strong></td>
+<td style="text-align: left;">Opsional: starter hanya jalan kalau rem atau kopling diinjak</td>
+</tr>
+</tbody>
+</table>
+<p>Tekan <strong>Test Starter Relay</strong> dengan transmisi netral: relay harus bunyi dan
+starter berputar sebentar.</p>
+<p>Cara pakai: mesin mati, tahan <strong>Start Engine</strong> 1 detik, starter jalan sampai
+mesin hidup. Mesin hidup, tahan lagi 1 detik, mesin mati.</p>
+<h2 id="check">Cek hasilnya<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<p>Buka dialog fiturnya di TunerStudio saat terhubung ke ECU. Panel di sebelah
+kanan dialog menampilkan status switch:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fitur</th>
+<th style="text-align: left;">Yang dilihat</th>
+<th style="text-align: center;">Switch ON</th>
+<th style="text-align: center;">Switch OFF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Start Engine</td>
+<td style="text-align: left;">Starter</td>
+<td style="text-align: center;">berputar</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rotational Idle</td>
+<td style="text-align: left;"><code>rotationalIdleEngaged</code> (saat idle)</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">DFCO</td>
+<td style="text-align: left;">Indikator <strong>Decel fuel cut</strong> saat engine brake</td>
+<td style="text-align: center;">menyala</td>
+<td style="text-align: center;">tidak menyala</td>
+</tr>
+<tr>
+<td style="text-align: left;">STFT</td>
+<td style="text-align: left;">Status closed loop</td>
+<td style="text-align: center;">bukan <strong>Not active: Settings</strong></td>
+<td style="text-align: center;"><strong>Not active: Settings</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Control</td>
+<td style="text-align: left;"><code>launchActivatePinState</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anti-Lag (ALS)</td>
+<td style="text-align: left;"><code>ALSActivatePinState</code> (View → antilag_system_state)</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table>
+<h2 id="troubleshooting">Kalau tidak bekerja<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Data ECU tidak tampil di dash</strong>: sambungan CAN belum benar. Selesaikan
+   dulu <a href="../setting-ecu-racedash/#rusefi">Konfigurasi ECU untuk Racedash</a>.</li>
+<li><strong>CAN ID</strong>: di TunerStudio harus <code>0x100</code> atau <code>256</code>, bukan <code>100</code>.</li>
+<li><strong>Byte dan bit</strong> di dash dan di CAN Switch inputs harus sama. Di
+   DashTune, cek <strong>Nilai saat ON</strong> (1, 2, 4, 8, 16, 32).</li>
+<li><strong>Mode</strong> di dialog fitur harus <strong>DEFAULT</strong>.</li>
+<li><strong>Launch dan ALS</strong>: <strong>Activation Mode</strong> harus Launch Button / Switch
+   Input.</li>
+<li><strong>Fitur mati sendiri sesaat</strong>: Timeout terlalu kecil, isi 1.0.</li>
+<li><strong>Fitur tidak mati saat switch OFF</strong>: switch di dash masih <strong>PUSH</strong>, ubah
+   ke <strong>SWITCH</strong>. Atau Timeout masih 0, isi 1.0.</li>
+<li><strong>Beberapa fitur ikut menyala bersamaan</strong>: beberapa switch memakai bit
+   (atau Nilai saat ON) yang sama.</li>
+<li>Sudah <strong>Burn</strong>, dan ECU sudah dimatikan-nyalakan sekali.</li>
+</ol>
+<h2 id="can-id-range">Butuh CAN ID lain?<a class="headerlink" href="#can-id-range" title="Permanent link">&para;</a></h2>
+<p>Kalau butuh CAN ID tambahan, misalnya untuk switch lebih dari 8, pakai ID di
+range <strong><code>0x100</code>–<code>0x17F</code></strong> (desimal <strong>256–383</strong>). Range ini aman dipakai
+bersama ECU Mazduino dan Racedash Pro. Isi CAN ID yang sama di dash dan di
+CAN Switch inputs.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../setting-ecu-racedash/" class="btn btn-neutral float-left" title="Konfigurasi ECU"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../wbo-can-controller/" class="btn btn-neutral float-right" title="WBO CAN Controller">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../setting-ecu-racedash/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../wbo-can-controller/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

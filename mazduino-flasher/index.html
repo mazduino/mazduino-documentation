@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/mazduino-flasher/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Mazduino Flasher - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Mazduino Flasher";
+        var mkdocs_page_input_path = "mazduino-flasher.md";
+        var mkdocs_page_url = "/mazduino-flasher/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Mazduino Flasher</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi">Isi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#download-dan-instalasi">Download dan Instalasi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sebelum-update-ecu">Sebelum Update ECU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-update-ecu">Langkah Update ECU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#memakai-file-sendiri">Memakai File Sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ecu-yang-sudah-dalam-mode-update">ECU yang Sudah dalam Mode Update</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setelah-update">Setelah Update</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#racedash-dan-can-io-extender">Racedash dan CAN IO Extender</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#jika-update-gagal">Jika Update Gagal</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Mazduino Flasher</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/mazduino-flasher/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:16:29 UTC">30 November 2026</span></em></p>
+  <h1 id="update-firmware-dengan-mazduino-flasher">Update Firmware dengan Mazduino Flasher<a class="headerlink" href="#update-firmware-dengan-mazduino-flasher" title="Permanent link">&para;</a></h1>
+<p><strong>Mazduino Flasher</strong> adalah aplikasi desktop untuk mengupdate firmware ECU Mazduino, dash Racedash, dan CAN IO Extender. Untuk ECU, aplikasi ini memasukkan ECU ke mode update sendiri, jadi tidak perlu jumper BOOT0, tidak perlu membuka case, dan tidak perlu software lain.</p>
+<p>Cara lain untuk update firmware ECU adalah lewat <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Pakai salah satu saja.</p>
+<div class="admonition warning">
+<p class="admonition-title">Masih versi alpha</p>
+<p>Mazduino Flasher masih dalam tahap uji dan saat ini baru tersedia untuk <strong>macOS di Mac Apple Silicon (M1 atau lebih baru)</strong>. Mac Intel belum didukung, dan versi Windows menyusul.</p>
+</div>
+<h2 id="isi">Isi<a class="headerlink" href="#isi" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#download-dan-instalasi">Download dan Instalasi</a></li>
+<li><a href="#sebelum-update-ecu">Sebelum Update ECU</a></li>
+<li><a href="#langkah-update-ecu">Langkah Update ECU</a></li>
+<li><a href="#memakai-file-sendiri">Memakai File Sendiri</a></li>
+<li><a href="#ecu-yang-sudah-dalam-mode-update">ECU yang Sudah dalam Mode Update</a></li>
+<li><a href="#setelah-update">Setelah Update</a></li>
+<li><a href="#racedash-dan-can-io-extender">Racedash dan CAN IO Extender</a></li>
+<li><a href="#jika-update-gagal">Jika Update Gagal</a></li>
+</ul>
+<h2 id="download-dan-instalasi">Download dan Instalasi<a class="headerlink" href="#download-dan-instalasi" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Download file <code>MazduinoFlasher-&lt;versi&gt;-macos.zip</code> dari <a href="https://github.com/mazduino/mazduino-flasher/releases">halaman Releases Mazduino Flasher</a>.</li>
+<li>Unzip, lalu pindahkan <strong>Mazduino Flasher</strong> ke folder <strong>Applications</strong>.</li>
+<li>Buka aplikasinya. Versi alpha belum dinotarisasi Apple, jadi macOS menampilkan pesan bahwa aplikasi tidak bisa diperiksa. Klik <strong>Done</strong>, buka <strong>System Settings › Privacy &amp; Security</strong>, lalu klik <strong>Open Anyway</strong> di samping Mazduino Flasher.</li>
+<li>Login dengan akun Mazduino (<strong>Sign in with Google</strong>). Login dibutuhkan untuk firmware dash; untuk ECU, daftar rilis diambil dari halaman rilis <a href="https://github.com/mazduino/mazduino-fw/releases">mazduino-fw</a>.</li>
+</ol>
+<p>Tidak ada software lain yang perlu dipasang. Semua alat untuk menulis firmware sudah ada di dalam aplikasi.</p>
+<h2 id="sebelum-update-ecu">Sebelum Update ECU<a class="headerlink" href="#sebelum-update-ecu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Lepas suplai 12V dan pastikan mesin mati.</strong> Selama update, ECU hidup dari daya USB saja.</li>
+<li>Jangan cabut kabel USB sampai proses selesai.</li>
+<li>Simpan tune ECU dulu (file <code>.msq</code> dari TunerStudio atau proyek dari Mazduino Tuner). Mazduino Flasher hanya menulis firmware dan tidak menyimpan tune.</li>
+<li>Firmware untuk board yang salah membuat ECU mati sampai di-flash ulang secara manual dalam mode update. Pastikan <strong>Board</strong> sesuai dengan ECU Anda.</li>
+</ul>
+<h2 id="langkah-update-ecu">Langkah Update ECU<a class="headerlink" href="#langkah-update-ecu" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Pilih tab <strong>ECU</strong> di bagian atas.</li>
+<li>Hubungkan ECU ke Mac dengan kabel USB. Dalam beberapa detik ECU muncul di <strong>Serial port</strong>. Hanya ECU Mazduino yang ditampilkan di daftar ini.</li>
+<li>
+<p>Klik <strong>Read</strong> kalau board belum terbaca. Di bawah port akan tertulis nama board dan tanggal build firmware yang sekarang terpasang, misalnya <code>mazduino-core, built 2026-10-22</code>.</p>
+<p><img alt="Mazduino Flasher, tab ECU" src="../img/flasher/flasher-ecu.png" /></p>
+</li>
+<li>
+<p>Di bagian <strong>Firmware</strong>, pilih <strong>Published Release</strong>, lalu pilih tanggal di <strong>Release</strong>. <strong>Board</strong> terisi otomatis dari hasil Read.</p>
+</li>
+<li>Klik <strong>Flash ECU</strong>. Aplikasi menampilkan ringkasan <strong>Write this firmware to the ECU?</strong>. Periksa board dan rilisnya, lalu konfirmasi.</li>
+</ol>
+<p>Aplikasi lalu bekerja sendiri:</p>
+<ol>
+<li>meminta ECU masuk ke mode update (<em>Putting the ECU into update mode...</em>)</li>
+<li>menghapus dan menulis flash. Progresnya terlihat di panel <strong>Status</strong> sebelah kanan</li>
+<li>menunggu ECU restart dan membaca ulang board-nya</li>
+</ol>
+<p><img alt="Proses menulis firmware" src="../img/flasher/flasher-ecu-writing.png" /></p>
+<p>Update selesai jika status berubah menjadi <strong>DONE</strong> dan di <strong>Activity</strong> tertulis <em>Done - the ECU is restarting on the new firmware</em>.</p>
+<p><img alt="Update selesai" src="../img/flasher/flasher-ecu-done.png" /></p>
+<h2 id="memakai-file-sendiri">Memakai File Sendiri<a class="headerlink" href="#memakai-file-sendiri" title="Permanent link">&para;</a></h2>
+<p>Pilih <strong>Your Own File</strong> di bagian <strong>Firmware</strong>, klik <strong>Choose File</strong>, lalu pilih file <code>.bin</code> atau <code>.hex</code>. Aplikasi tidak bisa memastikan file itu dibuat untuk board yang terhubung, jadi muncul peringatan merah dan kotak <strong>I understand the risk, continue</strong>. Centang kotak itu setelah Anda yakin filenya benar, lalu klik <strong>Flash ECU</strong>.</p>
+<p>Peringatan dan kotak yang sama juga muncul kalau board belum dibaca (<strong>Read</strong>), kalau ECU dalam mode update, atau kalau board yang dipilih berbeda dari board yang dilaporkan ECU.</p>
+<h2 id="ecu-yang-sudah-dalam-mode-update">ECU yang Sudah dalam Mode Update<a class="headerlink" href="#ecu-yang-sudah-dalam-mode-update" title="Permanent link">&para;</a></h2>
+<p>ECU yang sudah berada dalam mode update (misalnya setelah update sebelumnya gagal, atau setelah BOOT0 ditahan) dikenali langsung. Bagian ECU menampilkan <strong>UPDATE MODE - Ready to flash</strong>, dan serial port tidak dibutuhkan.</p>
+<p><img alt="ECU dalam mode update" src="../img/flasher/flasher-ecu-update-mode.png" /></p>
+<p>Dalam mode ini ECU tidak bisa melaporkan board-nya, jadi <strong>Board</strong> harus dipilih sendiri. Pilih dengan teliti, centang <strong>I understand the risk, continue</strong>, lalu klik <strong>Flash ECU</strong>.</p>
+<h2 id="setelah-update">Setelah Update<a class="headerlink" href="#setelah-update" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Pasang kembali suplai 12V setelah ECU menyala lagi.</li>
+<li>Ganti file <code>.ini</code> di project TunerStudio dengan file dari rilis yang sama. Lihat <a href="../downloads/#file-ini-per-versi-firmware">File INI per Versi Firmware</a>. Mazduino Tuner membaca menu langsung dari ECU, jadi tidak perlu file <code>.ini</code>.</li>
+<li>Periksa tune. Firmware baru bisa mengembalikan sebagian pengaturan ke nilai bawaan. Bandingkan dengan tune yang disimpan sebelum update, lalu burn kalau perlu.</li>
+</ul>
+<h2 id="racedash-dan-can-io-extender">Racedash dan CAN IO Extender<a class="headerlink" href="#racedash-dan-can-io-extender" title="Permanent link">&para;</a></h2>
+<p>Mazduino Flasher juga dipakai untuk:</p>
+<ul>
+<li><strong>Racedash</strong> (tab <strong>DASH</strong>): lewat USB atau WiFi dash. Model dan revisi hardware dibaca dari dash sendiri. <strong>Update firmware</strong> mempertahankan pengaturan dash, sedangkan <strong>Full flash</strong> (hanya lewat USB) menulis ulang semuanya dan menghapus pengaturan. Firmware dash diambil dari akun Mazduino, jadi harus login dulu. Lihat juga <a href="../mazduino-racedash/#update-firmware">Update Firmware Racedash</a>.</li>
+<li><strong>CAN IO Extender</strong> (tab <strong>IO EXTENDER</strong>): menulis rilis yang sesuai dengan kristal board dan nomor node CAN. Lihat <a href="../can-io-extender/#firmware">CAN IO Extender → Firmware</a>.</li>
+</ul>
+<h2 id="jika-update-gagal">Jika Update Gagal<a class="headerlink" href="#jika-update-gagal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pesan / masalah</th>
+<th>Solusi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No ECU found</strong></td>
+<td>Cek kabel USB dan pastikan kabelnya bisa untuk data, bukan hanya untuk mengisi daya. ECU muncul beberapa detik setelah dicolok.</td>
+</tr>
+<tr>
+<td><strong>The ECU did not enter update mode</strong></td>
+<td>Masuk mode update secara manual: tahan BOOT0, tekan reset atau cabut lalu colok lagi USB, lepas BOOT0, lalu klik <strong>Flash ECU</strong> lagi. ECU akan terdeteksi sebagai <strong>UPDATE MODE</strong>.</td>
+</tr>
+<tr>
+<td><strong>Writing did not finish</strong></td>
+<td>Cek kabel, lalu ulangi. Kalau ECU tidak menyala lagi, ulangi dari mode update.</td>
+</tr>
+<tr>
+<td><strong>Could not load the firmware list</strong></td>
+<td>Cek koneksi internet, lalu tekan tombol refresh di kanan atas.</td>
+</tr>
+<tr>
+<td>ECU mati setelah flash board yang salah</td>
+<td>Masuk mode update secara manual, pilih board yang benar, lalu flash ulang.</td>
+</tr>
+</tbody>
+</table>
+<p>Log tersimpan di <code>~/Library/Logs/MazduinoFlasher/flasher.log</code>. Tombol <strong>Log file</strong> di panel Activity membuka file ini. Untuk melaporkan masalah, pakai <strong>Report a problem</strong> di menu aplikasi (ikon titik tiga) dan lampirkan log, atau buka <a href="https://github.com/mazduino/mazduino-flasher/issues">issue di GitHub</a>. Sertakan versi aplikasi (menu › <strong>About Mazduino Flasher</strong>), board dan firmware yang ditulis, serta apa yang terjadi.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../mazduino-tuner-diagnostik/" class="btn btn-neutral float-left" title="Diagnostik"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-manual/" class="btn btn-neutral float-right" title="Ringkasan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../mazduino-tuner-diagnostik/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-manual/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

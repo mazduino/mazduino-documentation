@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-examples/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Map Switching dan Second Table - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Map Switching dan Second Table";
+        var mkdocs_page_input_path = "tunerstudio-examples.md";
+        var mkdocs_page_url = "/tunerstudio-examples/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Map Switching dan Second Table</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-halaman">Isi Halaman</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ve-table-dan-second-ignition-table">Second table: pindah map dengan switch</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#langkah-setting">Langkah setting</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pakai-tombol-di-racedash-pro">Pakai tombol di Racedash Pro</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cek-tabel-yang-aktif">Cek tabel yang aktif</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#hal-yang-perlu-diperhatikan">Hal yang perlu diperhatikan</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-table-blend">Second table: campur bertahap dari sensor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#blend-table">Blend table: koreksi kecil dari tabel utama</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#langkah-setting_1">Langkah setting</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contoh">Contoh pemakaian</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#map-harian-dan-map-balap-dengan-satu-tombol">Map harian dan map balap dengan satu tombol</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#bensin-dan-e85-otomatis-dari-sensor-flex-fuel">Bensin dan E85 otomatis dari sensor flex fuel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#timing-dikurangi-di-gigi-1">Timing dikurangi di gigi 1</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Kalau tidak bekerja</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Map Switching dan Second Table</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-examples/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <h1 id="map-switching-second-table-dan-blend-table">Map Switching: Second Table dan Blend Table<a class="headerlink" href="#map-switching-second-table-dan-blend-table" title="Permanent link">&para;</a></h1>
+<p>Dengan map switching, satu ECU bisa memakai lebih dari satu map. Contohnya map
+harian dan map balap, bensin dan E85, atau timing yang dikurangi di gigi 1.</p>
+<p>Ada dua cara, dan keduanya bisa dipakai bersamaan:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Second table</strong></th>
+<th style="text-align: left;"><strong>Blend table</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fungsi</td>
+<td style="text-align: left;"><strong>Mengganti</strong> tabel utama dengan tabel kedua</td>
+<td style="text-align: left;"><strong>Menambah atau mengurangi</strong> sedikit dari tabel utama</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cocok untuk</td>
+<td style="text-align: left;">Dua map yang benar-benar berbeda</td>
+<td style="text-align: left;">Koreksi kecil di kondisi tertentu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dipilih dengan</td>
+<td style="text-align: left;">Switch ON/OFF (switch fisik atau CAN Switch), atau nilai sensor</td>
+<td style="text-align: left;">Nilai sensor (misalnya gigi, suhu, Ethanol %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tersedia untuk</td>
+<td style="text-align: left;">VE dan Ignition</td>
+<td style="text-align: left;">VE, Ignition, Target AFR, Boost</td>
+</tr>
+</tbody>
+</table>
+<h2 id="isi-halaman">Isi Halaman<a class="headerlink" href="#isi-halaman" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#second-ve-table-dan-second-ignition-table">Second table: pindah map dengan switch</a></li>
+<li><a href="#second-table-blend">Second table: campur bertahap dari sensor</a></li>
+<li><a href="#blend-table">Blend table: koreksi kecil dari tabel utama</a></li>
+<li><a href="#contoh">Contoh pemakaian</a></li>
+<li><a href="#troubleshooting">Kalau tidak bekerja</a></li>
+</ul>
+<h2 id="second-ve-table-dan-second-ignition-table">Second table: pindah map dengan switch<a class="headerlink" href="#second-ve-table-dan-second-ignition-table" title="Permanent link">&para;</a></h2>
+<p>ECU punya dua tabel kedua:</p>
+<ul>
+<li><strong>Second VE Table</strong>: bahan bakar, di menu <strong>Fuel → Second VE Table</strong>.</li>
+<li><strong>Second Ignition Table</strong>: timing, di menu <strong>Ignition → Second Ignition
+  Table</strong>.</li>
+</ul>
+<p>Di Mazduino Tuner: <strong>Tuning → Extra fuel tables → Second fuel table</strong> dan
+<strong>Tuning → Extra ignition tables → Second ignition table</strong>.</p>
+<p>Saat switch <strong>ON</strong>, ECU memakai tabel kedua sepenuhnya. Saat switch <strong>OFF</strong>,
+ECU kembali ke tabel utama.</p>
+<h3 id="langkah-setting">Langkah setting<a class="headerlink" href="#langkah-setting" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Buka <strong>Fuel → Second VE Table</strong>, isi:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Second VE table input pin</strong></td>
+<td style="text-align: left;">Pin switch, atau <strong>CAN Switch N</strong> kalau dari dash</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Second VE table input mode</strong></td>
+<td style="text-align: left;">Lihat tabel di bawah</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Blend parameter</strong></td>
+<td style="text-align: left;"><strong>Zero</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Buka <strong>Ignition → Second Ignition Table</strong>, isi sama: <strong>Second Ignition
+   table input pin</strong>, <strong>Second Ignition table input mode</strong>, dan <strong>Blend
+   parameter</strong> = Zero.</p>
+</li>
+<li>Isi tabel kedua. Awalnya isinya salinan tabel utama, jadi ubah bagian yang
+   perlu berbeda saja.</li>
+<li><strong>Burn</strong>. Tidak perlu mematikan ECU.</li>
+</ol>
+<p>Pilihan <strong>input mode</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: left;">Input mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Switch fisik yang menghubungkan pin ke ground saat ON</td>
+<td style="text-align: left;"><strong>INVERTED PULLUP</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">CAN Switch dari Racedash Pro atau perangkat CAN lain</td>
+<td style="text-align: left;"><strong>DEFAULT</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Fuel dan ignition <strong>boleh memakai switch yang sama</strong>, jadi satu tombol
+  memindahkan keduanya. Boleh juga hanya salah satu (misalnya timing saja).</li>
+<li>Tabel kedua punya sumbu RPM dan load sendiri. Kalau sumbu tabel utama
+  diubah, sumbu tabel kedua tidak ikut berubah.</li>
+</ul>
+<h3 id="pakai-tombol-di-racedash-pro">Pakai tombol di Racedash Pro<a class="headerlink" href="#pakai-tombol-di-racedash-pro" title="Permanent link">&para;</a></h3>
+<p>Siapkan dulu satu switch di dash dan satu baris di <strong>CAN Switch inputs</strong>,
+seperti di <a href="../racedash-switch-panel-ecu/">Switch Panel Racedash Pro</a>. Untuk
+tombol ini:</p>
+<ul>
+<li>Mode di dash <strong>SWITCH</strong>, supaya tekan sekali ON dan tekan lagi OFF.</li>
+<li>Di CAN Switch inputs: <strong>Timeout</strong> 1.0 dan <strong>Default value</strong> 0. Kalau dash
+  mati atau kabel CAN lepas, ECU kembali ke tabel utama.</li>
+<li>Contoh alamat yang belum dipakai tombol bawaan: CAN ID <code>0x100</code>, Byte 1,
+  Bit 2.</li>
+</ul>
+<h3 id="cek-tabel-yang-aktif">Cek tabel yang aktif<a class="headerlink" href="#cek-tabel-yang-aktif" title="Permanent link">&para;</a></h3>
+<p>Di dialog Second VE Table dan Second Ignition Table ada indikator yang
+menunjukkan tabel yang sedang dipakai: <strong>Primary VE table</strong> atau <strong>Second VE
+table</strong>, dan <strong>Primary Ignition table</strong> atau <strong>Second Ignition table</strong>.</p>
+<h3 id="hal-yang-perlu-diperhatikan">Hal yang perlu diperhatikan<a class="headerlink" href="#hal-yang-perlu-diperhatikan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Perpindahan langsung, tanpa transisi.</strong> Kalau switch dipindah saat gas
+  terbuka lebar dan isi kedua tabel jauh berbeda, mesin bisa tersentak.
+  Pindahkan switch saat beban ringan, atau buat kedua tabel tidak terlalu
+  jauh berbeda.</li>
+<li><strong>Saat idle</strong>: kalau <strong>Separate idle VE table</strong> atau <strong>Separate idle
+  ignition table</strong> di menu Idle aktif, tabel idle tetap dipakai saat idle.
+  Perbedaan dua map baru terasa saat gas dibuka.</li>
+<li><strong>Koreksi lain tetap berlaku</strong>: koreksi suhu, blend table, dan lainnya tetap
+  ditambahkan ke tabel yang aktif.</li>
+<li>Kalau dialog tidak muncul, cek apakah injeksi (untuk VE) atau pengapian
+  (untuk Ignition) sudah diaktifkan.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Firmware lama</p>
+<ul>
+<li>Sebelum Nightly 20 November 2026: switch tabel kedua tidak terbaca dengan
+  benar, tabel tidak berpindah walaupun switch ON.</li>
+<li>Sebelum Nightly 21 November 2026: Burn tabel kedua saat mesin hidup
+  membuat mesin mati. Burn hanya saat mesin mati.</li>
+</ul>
+<p>Update firmware ke versi yang lebih baru.</p>
+</div>
+<h2 id="second-table-blend">Second table: campur bertahap dari sensor<a class="headerlink" href="#second-table-blend" title="Permanent link">&para;</a></h2>
+<p>Tanpa switch, tabel kedua juga bisa dicampur bertahap dengan tabel utama
+mengikuti nilai sebuah sensor. Contoh paling umum: sensor flex fuel, supaya
+map berpindah pelan-pelan dari bensin ke E85 sesuai kadar ethanol.</p>
+<ol>
+<li>Kosongkan <strong>input pin</strong> (isi NONE).</li>
+<li>Pilih sensornya di <strong>Blend parameter</strong>, misalnya <strong>Ethanol (Flex) %</strong>.</li>
+<li>Isi kurva <strong>blend bias</strong>: berapa persen tabel kedua dipakai di setiap nilai
+   sensor.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Bias</th>
+<th style="text-align: left;">Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0%</td>
+<td style="text-align: left;">Tabel utama saja</td>
+</tr>
+<tr>
+<td style="text-align: center;">50%</td>
+<td style="text-align: left;">Nilai tengah antara tabel utama dan tabel kedua</td>
+</tr>
+<tr>
+<td style="text-align: center;">100%</td>
+<td style="text-align: left;">Tabel kedua saja</td>
+</tr>
+</tbody>
+</table>
+<p>Contoh kurva untuk flex fuel: Ethanol 10% → bias 0%, Ethanol 85% → bias 100%.</p>
+<p>Kalau input pin diisi dan switch ON, tabel kedua dipakai penuh dan kurva bias
+diabaikan.</p>
+<h2 id="blend-table">Blend table: koreksi kecil dari tabel utama<a class="headerlink" href="#blend-table" title="Permanent link">&para;</a></h2>
+<p>Blend table tidak mengganti tabel utama. Isinya hanya <strong>tambahan atau
+pengurangan</strong> yang diberikan ke tabel utama di kondisi tertentu.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Blend table</th>
+<th style="text-align: left;">Menu</th>
+<th style="text-align: left;">Isi tabel berarti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">VE blend 1–4</td>
+<td style="text-align: left;"><strong>Fuel → VE blend tables</strong></td>
+<td style="text-align: left;">% VE: <code>+5</code> = VE naik 5%, <code>-5</code> = turun 5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ignition blend 1–4</td>
+<td style="text-align: left;"><strong>Ignition → Ignition blend tables</strong></td>
+<td style="text-align: left;">Derajat timing: <code>+2</code> = maju 2°, <code>-2</code> = mundur 2°</td>
+</tr>
+<tr>
+<td style="text-align: left;">Target AFR adder 1–2</td>
+<td style="text-align: left;"><strong>Fuel → Target AFR adder tables</strong></td>
+<td style="text-align: left;">Tambahan target AFR</td>
+</tr>
+<tr>
+<td style="text-align: left;">Boost blend</td>
+<td style="text-align: left;"><strong>Advanced → Boost blend tables</strong></td>
+<td style="text-align: left;">Tambahan duty atau target boost</td>
+</tr>
+</tbody>
+</table>
+<h3 id="langkah-setting_1">Langkah setting<a class="headerlink" href="#langkah-setting_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Buka dialog pengaturan blend (misalnya <strong>VE blend 1 settings</strong> atau
+   <strong>Ignition blend 1 bias</strong>) dan pilih <strong>Blend parameter</strong>:
+   sumber yang menentukan kapan koreksi dipakai, misalnya <strong>Gear
+   (detected)</strong>, <strong>CLT</strong>, <strong>Ethanol (Flex) %</strong>, <strong>Vehicle speed</strong> atau <strong>Aux
+   Linear 1</strong>. Tabel blend baru bisa diisi setelah Blend parameter dipilih.</li>
+<li>Isi kurva <strong>bias</strong>: berapa persen isi tabel blend dipakai di setiap nilai
+   parameter. 0% = tidak dipakai, 100% = dipakai penuh.</li>
+<li>Biarkan <strong>Y axis override</strong> = <strong>Zero</strong>, supaya tabel blend memakai sumbu
+   load yang sama dengan tabel utama.</li>
+<li>Isi <strong>blend table N</strong> dengan koreksi yang diinginkan, lalu <strong>Burn</strong>.</li>
+</ol>
+<p>Contoh hitungan: isi tabel blend <code>+10</code>, bias 50% → yang ditambahkan <code>+5</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Blend table tidak bisa dipilih langsung dengan switch</p>
+<p>Blend parameter hanya berisi nilai sensor, bukan switch ON/OFF atau CAN
+Switch. Untuk pindah map dengan tombol, pakai
+<a href="#second-ve-table-dan-second-ignition-table">Second table</a>.</p>
+</div>
+<h2 id="contoh">Contoh pemakaian<a class="headerlink" href="#contoh" title="Permanent link">&para;</a></h2>
+<h3 id="map-harian-dan-map-balap-dengan-satu-tombol">Map harian dan map balap dengan satu tombol<a class="headerlink" href="#map-harian-dan-map-balap-dengan-satu-tombol" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Tabel utama: map harian.</li>
+<li>Second VE Table dan Second Ignition Table: map balap.</li>
+<li>Input pin kedua tabel: switch yang sama (switch fisik atau CAN Switch dari
+  dash).</li>
+</ul>
+<h3 id="bensin-dan-e85-otomatis-dari-sensor-flex-fuel">Bensin dan E85 otomatis dari sensor flex fuel<a class="headerlink" href="#bensin-dan-e85-otomatis-dari-sensor-flex-fuel" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Tabel utama: map bensin. Tabel kedua: map E85.</li>
+<li>Blend parameter kedua tabel: <strong>Ethanol (Flex) %</strong>, dengan kurva bias seperti
+  contoh di <a href="#second-table-blend">atas</a>.</li>
+</ul>
+<h3 id="timing-dikurangi-di-gigi-1">Timing dikurangi di gigi 1<a class="headerlink" href="#timing-dikurangi-di-gigi-1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ignition blend 1</strong>, Blend parameter <strong>Gear (detected)</strong>. Deteksi gigi
+  harus sudah disetting supaya nilai gigi terbaca.</li>
+<li>Kurva bias: gigi 1 = 100%, gigi 2 ke atas = 0%.</li>
+<li>Isi tabel blend <code>-3</code> di area beban tinggi, <code>0</code> di area lain.</li>
+</ul>
+<h2 id="troubleshooting">Kalau tidak bekerja<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Tabel tidak berpindah saat switch ON</strong>:<ul>
+<li>Cek <strong>input pin</strong> dan <strong>input mode</strong> (switch ke ground: INVERTED
+  PULLUP; CAN Switch: DEFAULT).</li>
+<li>Untuk CAN Switch, cek dulu dengan fitur lain atau indikator di dialog
+  bahwa switch-nya terbaca. Lihat
+  <a href="../racedash-switch-panel-ecu/#troubleshooting">Kalau tidak bekerja di halaman Switch Panel</a>.</li>
+<li>Firmware lebih lama dari Nightly 20 November 2026: update.</li>
+</ul>
+</li>
+<li><strong>Indikator sudah Second, tapi mesin terasa sama</strong>: tabel kedua masih
+   salinan tabel utama, atau mesin sedang idle dengan tabel idle terpisah
+   aktif.</li>
+<li><strong>Tabel blend abu-abu</strong>: Blend parameter masih Zero.</li>
+<li><strong>Blend tidak berpengaruh</strong>: kurva bias masih 0% di nilai parameter saat
+   itu, atau tabel blend masih 0 di area RPM dan load yang sedang dipakai.</li>
+<li><strong>Perubahan hilang setelah ECU mati</strong>: belum di-<strong>Burn</strong>.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-troubleshooting/" class="btn btn-neutral float-left" title="Troubleshooting"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../firmware/" class="btn btn-neutral float-right" title="Overview">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-troubleshooting/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../firmware/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

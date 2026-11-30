@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/tunerstudio-fuel-system/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menu Fuel - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menu Fuel";
+        var mkdocs_page_input_path = "tunerstudio-fuel-system.md";
+        var mkdocs_page_url = "/tunerstudio-fuel-system/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Menu Fuel</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#isi-menu">Isi Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve">VE</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve-3d-view">VE 3D View</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#second-ve-table">Second VE Table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#injector-setup">Injector Setup</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-configuration">Injection configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-hardware">Injection hardware</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-deadtime">Injector deadtime</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injection-timing">Injection Timing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#injector-small-pulse-correction">Injector small-pulse correction</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cylinder-fuel-trims">Cylinder fuel trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#staged-injection">Staged injection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ve-blend-tables">VE blend tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#target-afr">Target AFR</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#warmup-enrichment">Warmup enrichment</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iat-multiplier">IAT multiplier</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#enabledisable-settings">Enable/Disable Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#activation-thresholds">Activation Thresholds</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#advanced-settings">Advanced Settings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#enable-switch-opsional">Enable Switch (Opsional)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#dfco-tidak-aktif-cek-ini">DFCO Tidak Aktif? Cek Ini</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-consumption">Fuel Consumption</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#enable-switch-stft-opsional">Enable Switch STFT (Opsional)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#long-term-fuel-trims">Long term fuel trims</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#target-afr-adder-tables">Target AFR adder tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fuel-corrections">Fuel Corrections</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#charge-temperature-estimation">Charge temperature estimation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#barometric-pressure-correction">Barometric pressure correction</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#acceleration-enrichment">Acceleration enrichment</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tpstps-acceleration-extra-fuel">TPS/TPS acceleration extra fuel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tpstps-extra-fuel-rpm-correction">TPS/TPS extra fuel RPM correction</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#map-estimate-dan-predictive-map-blend">MAP estimate dan Predictive MAP blend</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wall-wetting-ae">Wall wetting AE</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Manual TunerStudio</li>
+      <li class="breadcrumb-item active">Menu Fuel</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/tunerstudio-fuel-system/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <h1 id="menu-fuel">Menu Fuel<a class="headerlink" href="#menu-fuel" title="Permanent link">&para;</a></h1>
+<p>Menu <strong>Fuel</strong> berisi semua yang menentukan berapa banyak bahan bakar disuntikkan: tabel VE, data injector, target AFR, koreksi suhu, DFCO, closed loop (STFT/LTFT), dan acceleration enrichment. Bahan bakar saat start ada di <a href="../tunerstudio-cranking/">Menu Cranking</a>.</p>
+<p>Lokasi: tombol <strong>Fuel</strong> di baris menu atas TunerStudio.</p>
+<div class="admonition note">
+<p class="admonition-title">Nilai di screenshot</p>
+<p>Semua screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angka di dalamnya adalah nilai project itu, <strong>bukan rekomendasi</strong> untuk mesin anda.</p>
+</div>
+<p>Beberapa item hanya tampil kalau <strong>Tuning View</strong> (Setup → Vehicle Information) diset <strong>Full</strong>, misalnya Injection hardware, Injector small-pulse correction, Barometric pressure correction dan MAP estimate table. Semua item menu Fuel abu-abu kalau <strong>Injection</strong> belum diset <strong>enabled</strong> (lihat <a href="#injection-configuration">Injection configuration</a>).</p>
+<h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#ve">VE</a></li>
+<li><a href="#ve-3d-view">VE 3D View</a></li>
+<li><a href="#second-ve-table">Second VE Table</a></li>
+<li><a href="#injector-setup">Injector Setup</a></li>
+<li><a href="#cylinder-fuel-trims">Cylinder fuel trims</a></li>
+<li><a href="#staged-injection">Staged injection</a></li>
+<li><a href="#ve-blend-tables">VE blend tables</a></li>
+<li><a href="#target-afr">Target AFR</a></li>
+<li><a href="#warmup-enrichment">Warmup enrichment</a></li>
+<li><a href="#iat-multiplier">IAT multiplier</a></li>
+<li><a href="#coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)</a></li>
+<li><a href="#fuel-consumption">Fuel Consumption</a></li>
+<li><a href="#short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop</a></li>
+<li><a href="#long-term-fuel-trims">Long term fuel trims</a></li>
+<li><a href="#target-afr-adder-tables">Target AFR adder tables</a></li>
+<li><a href="#fuel-corrections">Fuel Corrections</a></li>
+<li><a href="#tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE</a></li>
+<li><a href="#wall-wetting-ae">Wall wetting AE</a></li>
+</ul>
+<hr />
+<h2 id="ve">VE<a class="headerlink" href="#ve" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE</strong></p>
+<p><img alt="VE" src="../img/tunerstudio/fuel-ve-table.jpg" /></p>
+<p>Tabel utama bahan bakar: volumetric efficiency (%) terhadap RPM (sumbu X) dan load (sumbu Y, biasanya MAP dalam kPa).</p>
+<ul>
+<li><strong>Fuel strategy</strong>: cara ECU menghitung udara yang masuk.<ul>
+<li><strong>Speed Density</strong>: dari MAP dan IAT. Pilihan umum untuk mesin dengan sensor MAP, NA maupun turbo.</li>
+<li><strong>Alpha-N</strong>: dari bukaan throttle (TPS). Untuk mesin individual throttle body atau tanpa sinyal MAP yang stabil.</li>
+<li>Pilihan lain (MAF, Lua) jarang dipakai di Mazduino.</li>
+</ul>
+</li>
+<li><strong>Override VE table load axis</strong>: ganti sumbu Y tabel VE. Biarkan <strong>None</strong> kalau tidak yakin perlu.</li>
+</ul>
+<p>Tips:</p>
+<ul>
+<li>Nilai VE yang wajar: sekitar 30–50% di idle, 80–100% di beban penuh mesin NA, bisa di atas 100% saat boost.</li>
+<li>Kalau VE jauh dari kisaran itu, biasanya data injector belum benar: <strong>Injector flow</strong>, deadtime, atau tekanan bensin.</li>
+<li>Ukuran tabel 16x16, atau 32x32 pada <a href="../firmware/bigfuel/">varian BIGFUEL</a>.</li>
+<li>VE Analyze (AutoTune) di TunerStudio butuh INI terbaru. INI lama membuat AutoTune selalu mengurangi bahan bakar walaupun mesin lean. Kalau tabel VE pernah di-tune dengan INI lama itu, kembalikan dari restore point.</li>
+</ul>
+<h2 id="ve-3d-view">VE 3D View<a class="headerlink" href="#ve-3d-view" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE 3D view</strong></p>
+<p>Tabel VE yang sama dalam tampilan 3D. Berguna untuk melihat sel yang "melompat" dibanding tetangganya. Isi tabel tetap sama dengan dialog VE.</p>
+<h2 id="second-ve-table">Second VE Table<a class="headerlink" href="#second-ve-table" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Second VE Table</strong></p>
+<p>Tabel VE kedua yang <strong>menggantikan</strong> tabel utama, lewat switch (ON/OFF) atau blend bertahap (misalnya dari sensor flex fuel). Cocok untuk dua map yang benar-benar berbeda, misalnya bensin dan E85.</p>
+<p>Penjelasan lengkap (pin switch, blend, burn saat mesin hidup, catatan firmware) ada di <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Second VE Table dan Second Ignition Table</a>.</p>
+<h2 id="injector-setup">Injector Setup<a class="headerlink" href="#injector-setup" title="Permanent link">&para;</a></h2>
+<h3 id="injection-configuration">Injection configuration<a class="headerlink" href="#injection-configuration" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection configuration</strong></p>
+<p><img alt="Injection configuration" src="../img/tunerstudio/fuel-injection-configuration.jpg" /></p>
+<p><strong>Injection</strong></p>
+<ul>
+<li><strong>Injection</strong>: harus <strong>enabled</strong>, kalau tidak injector tidak pernah menyala.</li>
+<li><strong>Mode</strong>:<ul>
+<li><strong>Sequential</strong>: tiap injector menyemprot sesuai firing order. Butuh satu output per injector dan sensor cam (sinkron fase).</li>
+<li><strong>Batch</strong>: injector menyemprot berpasangan, dua kali per siklus.</li>
+<li><strong>Simultaneous</strong>: semua injector menyemprot bersamaan.</li>
+<li><strong>Single Point</strong>: satu injector untuk semua silinder (throttle body injection).</li>
+</ul>
+</li>
+<li><strong>Alpha-N uses IAT density correction</strong>: hanya aktif kalau Fuel strategy = Alpha-N.</li>
+<li><strong>Override VE table load axis</strong> / <strong>Override AFR table load axis</strong>: biarkan <strong>None</strong> kecuali tahu alasannya.</li>
+<li><strong>Injection timing control mode</strong>: patokan sudut di tabel <a href="#injection-timing">Injection Timing</a>: <strong>End of injection</strong> (default), <strong>Start of injection</strong>, atau <strong>Center of injection</strong>.</li>
+</ul>
+<p><strong>Injector Settings</strong></p>
+<ul>
+<li><strong>Injector flow</strong>: flow injector pada tekanan bensin yang dipakai di kendaraan.</li>
+<li><strong>Injector flow units</strong>: <strong>cc/min</strong> atau <strong>grams per second</strong>.</li>
+<li><strong>Injector flow compensation mode</strong>:<ul>
+<li><strong>None</strong>: regulator tekanan bensin memakai referensi MAP (tekanan bensin naik-turun mengikuti vakum).</li>
+<li><strong>Fixed rail pressure</strong>: regulator referensi atmosfer (umumnya sistem returnless). Isi <strong>Injector reference pressure</strong>, tekanan saat flow injector diukur.</li>
+<li><strong>Sensed Rail Pressure</strong>: ada sensor tekanan bensin. <strong>Fuel rail pressure sensor</strong> baru aktif kalau sensornya sudah diset di menu Sensors.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Fuel characteristics</strong></p>
+<ul>
+<li><strong>Stoichiometric ratio</strong>: 14.7 untuk bensin (E10 sekitar 14.1, E85 sekitar 9.9).</li>
+<li><strong>E100 stoichiometric ratio</strong>: hanya aktif kalau sensor flex fuel terpasang.</li>
+</ul>
+<p><strong>Experimental settings, do not touch</strong>: biarkan <strong>Use absolute fuel pressure for dead time calculation</strong> = <strong>no</strong>.</p>
+<h3 id="injection-hardware">Injection hardware<a class="headerlink" href="#injection-hardware" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection hardware</strong></p>
+<p><img alt="Injection hardware" src="../img/tunerstudio/fuel-injection-hardware.jpg" /></p>
+<ul>
+<li><strong>Firing order</strong>: urutan pengapian mesin (misalnya 1-3-4-2).</li>
+<li><strong>Injection Output 1..n</strong>: pin output injector. Pin sudah diisi sesuai board. Sambungkan output 1 ke injector silinder 1, output 2 ke silinder 2, dan seterusnya; firmware yang mengatur urutan menyemprot. Lihat halaman board anda, misalnya <a href="../mazduino-lite-v0.3/">Mazduino LITE v0.3</a>.</li>
+<li><strong>injection Output(s) Mode</strong>: biarkan <strong>default</strong>.</li>
+<li><strong>Injector Test</strong>: tombol <strong>Injector #1..#n</strong> menyalakan injector satu per satu untuk cek wiring (dengar bunyi klik). <strong>Abort test</strong> menghentikan tes.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Tes injector menyemprotkan bensin kalau pompa menyala. Cabut soket injector atau matikan pompa kalau hanya ingin cek klik.</p>
+</div>
+<p><strong>Cylinder bank selection</strong> (hanya di sebagian board) dipakai untuk mesin V dengan dua sensor O2 per bank. Mesin segaris biarkan semua di bank 1.</p>
+<h3 id="injector-deadtime">Injector deadtime<a class="headerlink" href="#injector-deadtime" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injector deadtime (BatV vs fuel pressure)</strong></p>
+<p><img alt="Injector deadtime" src="../img/tunerstudio/fuel-injector-deadtime.jpg" /></p>
+<p>Waktu (ms) yang dibutuhkan injector untuk mulai membuka, terhadap tegangan aki (sumbu X) dan tekanan bensin (sumbu Y). Makin rendah tegangan, makin lama deadtime.</p>
+<ul>
+<li>Isi dari data sheet injector anda. Nilai di screenshot adalah contoh project, bukan data injector anda.</li>
+<li>Deadtime yang salah paling terasa di idle dan beban rendah, karena pulsa injector di sana pendek.</li>
+</ul>
+<h3 id="injection-timing">Injection Timing<a class="headerlink" href="#injection-timing" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injection Timing</strong></p>
+<p><img alt="Injection Timing" src="../img/tunerstudio/fuel-injection-timing.jpg" /></p>
+<p>Sudut injeksi (derajat) terhadap RPM dan load. Patokannya mengikuti <strong>Injection timing control mode</strong> (default <strong>End of injection</strong>): sudut negatif = sebelum TDC kompresi silinder itu.</p>
+<ul>
+<li>Nilai <strong>-400</strong> di semua sel adalah default firmware untuk port injection: injeksi selesai 400° sebelum TDC kompresi, sedikit sebelum katup intake membuka.</li>
+<li>Tabel ini hanya berpengaruh di mode <strong>Sequential</strong>. Untuk mulai, biarkan default.</li>
+</ul>
+<h3 id="injector-small-pulse-correction">Injector small-pulse correction<a class="headerlink" href="#injector-small-pulse-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Injector Setup → Injector small-pulse correction</strong></p>
+<p>Koreksi untuk pulsa sangat pendek, di mana flow injector tidak lagi linear. <strong>Small pulse correction mode</strong>: <strong>None</strong> (default), <strong>Polynomial</strong>, atau <strong>Ford (dual slope)</strong>. Biarkan <strong>None</strong> kecuali punya data karakterisasi injector.</p>
+<h2 id="cylinder-fuel-trims">Cylinder fuel trims<a class="headerlink" href="#cylinder-fuel-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Cylinder fuel trims → Fuel trim cyl 1..n</strong></p>
+<p>Tabel koreksi bahan bakar per silinder dalam % (+5 = tambah 5%), terhadap RPM dan load. Item untuk silinder di atas jumlah silinder mesin tidak tampil. Dipakai kalau satu silinder terbukti lebih lean atau rich (dari EGT per silinder atau busi). Biarkan 0 untuk mulai.</p>
+<h2 id="staged-injection">Staged injection<a class="headerlink" href="#staged-injection" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Staged injection</strong></p>
+<p>Untuk injector kedua (secondary) yang ikut menyemprot di beban tinggi. Setelah <strong>Enable</strong> aktif, isi flow injector kedua dan deadtime-nya; item <strong>Staged injection outputs</strong> dan <strong>Staged injection % table</strong> baru tampil setelah itu. Kebanyakan mesin tidak memakai ini.</p>
+<h2 id="ve-blend-tables">VE blend tables<a class="headerlink" href="#ve-blend-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → VE blend tables → VE blend 1..4 settings / VE blend table 1..4</strong></p>
+<p>Tabel tambahan yang menambah atau mengurangi VE dalam % terhadap nilai sekarang, dengan bias dari sebuah parameter (nilai sensor seperti gigi, CLT, atau Ethanol %; switch tidak bisa dipilih di sini). Tabel blend baru tampil setelah <strong>Blend parameter</strong> diisi. Contoh pemakaian ada di <a href="../tunerstudio-examples/#blend-table">Map Switching dan Second Table</a>.</p>
+<h2 id="target-afr">Target AFR<a class="headerlink" href="#target-afr" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Target AFR</strong> (atau <strong>Target lambda</strong>)</p>
+<p><img alt="Target AFR" src="../img/tunerstudio/fuel-target-afr.jpg" /></p>
+<p>Target campuran udara-bensin terhadap RPM dan load. Dipakai oleh closed loop (STFT/LTFT) dan VE Analyze, juga oleh rumus bahan bakar.</p>
+<ul>
+<li>Menu bernama <strong>Target lambda</strong> kalau <strong>Lambda display</strong> (Setup → Vehicle Information) diset <strong>Lambda</strong>, dan <strong>Target AFR</strong> kalau diset <strong>AFR</strong>.</li>
+<li>Screenshot adalah contoh mesin turbo: 14.7 di vakum, makin rich saat boost (10.7–11.0 di 200–250 kPa). Mesin NA tidak butuh baris di atas 100 kPa.</li>
+<li>Patokan umum: sekitar stoikiometri di idle dan cruise, lebih rich di beban penuh untuk melindungi mesin.</li>
+</ul>
+<h2 id="warmup-enrichment">Warmup enrichment<a class="headerlink" href="#warmup-enrichment" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Warmup enrichment</strong></p>
+<p><img alt="Warmup enrichment" src="../img/tunerstudio/fuel-warmup-enrichment.jpg" /></p>
+<p>Pengali bahan bakar terhadap suhu coolant (CLT). <strong>1.00</strong> = tanpa koreksi, <strong>1.20</strong> = tambah 20%, <strong>0.80</strong> = kurang 20%.</p>
+<ul>
+<li>Mesin dingin butuh lebih banyak bahan bakar karena bensin kurang menguap. Nilai harus turun ke 1.00 di suhu kerja.</li>
+<li>Atur saat mesin masih dingin, setelah VE di suhu kerja sudah benar.</li>
+</ul>
+<h2 id="iat-multiplier">IAT multiplier<a class="headerlink" href="#iat-multiplier" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → IAT multiplier</strong></p>
+<p>Pengali bahan bakar terhadap suhu udara masuk (IAT), sama seperti warmup enrichment. Rumus Speed Density sudah menghitung kepadatan udara dari IAT (lihat <a href="#charge-temperature-estimation">Charge temperature estimation</a>), jadi kurva ini biasanya dibiarkan 1.00.</p>
+<h2 id="coasting-fuel-cutoff-dfco">Coasting Fuel Cutoff (DFCO)<a class="headerlink" href="#coasting-fuel-cutoff-dfco" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Deceleration fuel cutoff (DFCO)</strong></p>
+<p><img alt="Fuel Cutoff Settings" src="../img/tunerstudio/fuel-dfco.jpg" /></p>
+<p>DFCO memutus injeksi saat engine brake, yaitu gas dilepas pada RPM tinggi. Bahan bakar lebih hemat dan engine brake terasa lebih kuat.</p>
+<p>Lokasi menu:</p>
+<ul>
+<li>TunerStudio: <strong>Fuel → Deceleration fuel cutoff (DFCO)</strong></li>
+<li>Mazduino Tuner: <strong>Fuel → Overrun cut</strong></li>
+</ul>
+<p>DFCO hanya aktif kalau <strong>semua</strong> syarat di bawah terpenuhi: CLT, TPS, MAP, RPM, kecepatan kendaraan, dan switch (kalau dipasang). Semua field abu-abu sampai <strong>Enable Coasting Fuel Cutoff</strong> diset <strong>enabled</strong>.</p>
+<h3 id="enabledisable-settings">Enable/Disable Settings<a class="headerlink" href="#enabledisable-settings" title="Permanent link">&para;</a></h3>
+<p><strong>Enable Coasting Fuel Cutoff</strong>: Mengaktifkan fuel cutoff selama coasting</p>
+<p><strong>No cut below CLT(C)</strong>: DFCO hanya aktif di atas suhu coolant ini. Default 60 °C, jadi mesin yang masih dingin tidak kena cut.</p>
+<h3 id="activation-thresholds">Activation Thresholds<a class="headerlink" href="#activation-thresholds" title="Permanent link">&para;</a></h3>
+<p><strong>RPM cut fuel above</strong>: Fuel di-cut kalau RPM di atas nilai ini. Default 1500 RPM.</p>
+<p><strong>RPM restore fuel below</strong>: Fuel kembali disuntik kalau RPM turun di bawah nilai ini. Default 1300 RPM. Nilai ini harus lebih rendah dari RPM cut, selisihnya mencegah DFCO on-off terus.</p>
+<p><strong>Vehicle speed cut above/restore below</strong>: Batas kecepatan kendaraan untuk cut dan restore. <strong>Kalau tidak ada sensor kecepatan (VSS), isi keduanya 0.</strong> Kalau "cut above" diisi lebih dari 0 tanpa VSS, kecepatan terbaca 0 dan DFCO tidak pernah aktif.</p>
+<p><strong>Cut fuel below TPS(%)</strong>: DFCO hanya aktif kalau TPS (atau pedal, pada ETB) di bawah nilai ini. Default 2%. Cek nilai TPS di gauge saat gas dilepas penuh: TPS yang belum dikalibrasi sering terbaca 3–5% dan DFCO tidak pernah aktif.</p>
+<p><strong>Cut fuel below MAP(kPa)</strong>: DFCO hanya aktif kalau MAP di bawah nilai ini. Default 30 kPa. Saat engine brake MAP biasanya 20–30 kPa. Kalau di mesin anda MAP saat engine brake lebih tinggi, naikkan nilai ini sedikit di atasnya. Tanpa sensor MAP, syarat ini diabaikan.</p>
+<h3 id="advanced-settings">Advanced Settings<a class="headerlink" href="#advanced-settings" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel cut delay</strong>: Delay sebelum fuel cutoff engage setelah kondisi terpenuhi. 0 = langsung cut.</p>
+<p><strong>Inhibit closed loop fuel after cut</strong>: closed loop (STFT) berhenti selama sekian detik setelah bahan bakar kembali disuntik, supaya pembacaan O2 yang lean sisa cut tidak dikoreksi.</p>
+<p><strong>Ignition retard during cut</strong>: Timing dimundurkan sebanyak ini (maksimal 30°) selama cut, supaya hentakan saat fuel kembali lebih halus.</p>
+<p><strong>After cut timing ramp-in time</strong>: Waktu untuk mengembalikan timing ke normal setelah fuel kembali disuntik.</p>
+<h3 id="enable-switch-opsional">Enable Switch (Opsional)<a class="headerlink" href="#enable-switch-opsional" title="Permanent link">&para;</a></h3>
+<p>Switch untuk menyalakan atau mematikan DFCO dari kabin, misalnya saat balap atau saat setting.</p>
+<ul>
+<li><strong>Switch ON</strong>: DFCO aktif mengikuti semua syarat di atas</li>
+<li><strong>Switch OFF</strong>: DFCO tidak pernah aktif</li>
+<li><strong>Pin tidak diisi (unassigned)</strong>: DFCO hanya mengikuti syarat di atas, tanpa switch</li>
+</ul>
+<p><strong>Enable switch pin</strong>: Pin input untuk switch.</p>
+<p><strong>Enable switch pin mode</strong>: Untuk switch yang menghubungkan pin ke ground, pilih <strong>INVERTED PULLUP</strong>: pull-up internal aktif, dan pin yang terhubung ke ground terbaca ON.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware sebelum Nightly 20 November 2026</p>
+<p>Pada firmware lama, pin switch DFCO hanya dibaca tanpa di-setup sebagai input, jadi pull-up atau pull-down dari pin mode tidak aktif dan switch tidak terbaca dengan benar. Update ke firmware Nightly 20 November 2026 atau lebih baru. Kalau belum bisa update, kosongkan pin switch supaya DFCO mengikuti syarat saja.</p>
+</div>
+<h3 id="dfco-tidak-aktif-cek-ini">DFCO Tidak Aktif? Cek Ini<a class="headerlink" href="#dfco-tidak-aktif-cek-ini" title="Permanent link">&para;</a></h3>
+<p>Tambahkan indikator <strong><code>dfcoActive</code></strong> ke dashboard, lalu cek satu per satu saat engine brake:</p>
+<ol>
+<li><strong>Enable Coasting Fuel Cutoff</strong> aktif dan tune sudah di-burn.</li>
+<li><strong>Switch</strong>: kalau pin switch diisi, switch harus ON. Kalau tidak memakai switch, kosongkan pin.</li>
+<li><strong>CLT</strong> di atas "No cut below CLT".</li>
+<li><strong>TPS</strong> saat gas dilepas di bawah "Cut fuel below TPS".</li>
+<li><strong>MAP</strong> saat engine brake di bawah "Cut fuel below MAP".</li>
+<li><strong>RPM</strong> di atas "RPM cut fuel above".</li>
+<li><strong>Kecepatan kendaraan</strong>: tanpa VSS, isi kedua nilai kecepatan 0.</li>
+<li><strong>Sensor</strong>: kalau sensor TPS atau CLT error, DFCO dimatikan. Begitu juga MAP kalau sensor MAP terpasang tapi error.</li>
+<li><strong>Sedang setting VE</strong>: kalau <strong>Detect Tuning and Suspend</strong> aktif (di pengaturan closed loop fuel), DFCO dan STFT berhenti selama 20 detik setelah setiap perubahan tabel VE, termasuk dari autotune. Indikator <code>isTuningNow</code> menyala selama masa itu.</li>
+<li><strong>Fuel cut delay</strong> yang terlalu panjang membuat cut baru terjadi lama setelah gas dilepas.</li>
+</ol>
+<h2 id="fuel-consumption">Fuel Consumption<a class="headerlink" href="#fuel-consumption" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Fuel Consumption</strong></p>
+<p><img alt="Fuel Consumption" src="../img/tunerstudio/fuel-consumption.jpg" /></p>
+<p>Menghitung konsumsi rata-rata perjalanan (L/100km) dan flow sesaat (L/jam).</p>
+<ul>
+<li><strong>Enable fuel consumption</strong>: nyalakan fitur.</li>
+<li><strong>Fuel density (g/L)</strong>: bensin sekitar 750, E85 sekitar 787, diesel sekitar 840.</li>
+<li>L/jam butuh injeksi aktif dan <strong>Injector flow</strong> terisi. L/100km juga butuh sensor kecepatan (VSS), dan baru tampil setelah minimal 100 m perjalanan.</li>
+<li><strong>Current vehicle speed (VSS check)</strong> untuk cek VSS terbaca.</li>
+</ul>
+<p>Penjelasan lengkap dan gauge-nya ada di <a href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>.</p>
+<h2 id="short-term-fuel-trimclosed-loop">Short term fuel trim/Closed loop<a class="headerlink" href="#short-term-fuel-trimclosed-loop" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Short term fuel trim/Closed loop</strong></p>
+<p><img alt="Short term fuel trim" src="../img/tunerstudio/fuel-stft.jpg" /></p>
+<p>STFT mengoreksi bahan bakar secara langsung dari sensor O2 (wideband) supaya AFR mendekati target. Semua field abu-abu sampai <strong>Short term fuel trim</strong> diset <strong>enabled</strong>.</p>
+<p><strong>Settings used for both correction and learning</strong></p>
+<ul>
+<li><strong>Minimum CLT(C)</strong>: STFT baru bekerja di atas suhu coolant ini.</li>
+<li><strong>Startup delay(seconds)</strong>: jeda setelah mesin hidup sebelum STFT mulai, menunggu sensor O2 panas.</li>
+<li><strong>After DFCO delay(sec)</strong>: jeda setelah DFCO selesai.</li>
+<li><strong>Detect Tuning and Suspend</strong>: STFT dan DFCO berhenti sementara saat tabel VE sedang diubah.</li>
+</ul>
+<p><strong>Settings used for learning only</strong></p>
+<ul>
+<li><strong>Minimum/Maximum AFR for learning(afr)</strong>: di luar rentang ini koreksi berhenti (misalnya sensor O2 belum siap atau pembacaan tidak masuk akal).</li>
+<li><strong>Adjustment deadband(%)</strong>: error sekecil ini diabaikan supaya koreksi tidak naik-turun terus.</li>
+<li><strong>Ignore error magnitude</strong>: biarkan <strong>no</strong>.</li>
+</ul>
+<p><strong>Region Configuration</strong></p>
+<ul>
+<li><strong>Idle region RPM</strong>: di bawah RPM ini dianggap region Idle.</li>
+<li><strong>Overrun region load</strong>: di bawah load ini dianggap region Overrun (engine brake).</li>
+<li><strong>Power region load</strong>: di atas load ini dianggap region Power.</li>
+<li>Sisanya region Main.</li>
+</ul>
+<p>Tiap region (Idle, Overrun, Power, Main) punya <strong>Time const(sec)</strong> (makin kecil makin cepat bereaksi), <strong>Max add(%)</strong> dan <strong>Max remove(%)</strong> (batas koreksi).</p>
+<p>Panel kiri dan kanan menunjukkan error input dan koreksi untuk bank 1 dan bank 2, plus lampu alasan STFT tidak aktif (Tuning, RPM, Cranking Delay, CLT, AFR out of range, DFCO, TPS Accel, Fuel Cut, Rotational idle). Panel <strong>Status</strong> di tengah menunjukkan region yang sedang dipakai.</p>
+<h3 id="enable-switch-stft-opsional">Enable Switch STFT (Opsional)<a class="headerlink" href="#enable-switch-stft-opsional" title="Permanent link">&para;</a></h3>
+<p>Switch untuk menyalakan atau mematikan short term fuel trim (STFT) dari kabin, misalnya saat setting VE atau saat memakai bahan bakar lain.</p>
+<ul>
+<li><strong>Switch ON</strong>: STFT bekerja mengikuti semua pengaturan closed loop</li>
+<li><strong>Switch OFF</strong>: STFT berhenti, dan long term fuel trim (LTFT) juga berhenti belajar</li>
+<li><strong>Pin tidak diisi (unassigned)</strong>: STFT bekerja tanpa switch</li>
+</ul>
+<p><strong>Enable switch pin</strong>: Pin input untuk switch.</p>
+<p><strong>Enable switch pin mode</strong>: Untuk switch yang menghubungkan pin ke ground, pilih <strong>INVERTED PULLUP</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware sebelum Nightly 20 November 2026</p>
+<p>Pada firmware lama, pin switch STFT hanya dibaca tanpa di-setup sebagai input, jadi pin mode tidak berlaku dan switch tidak terbaca dengan benar. Update ke firmware Nightly 20 November 2026 atau lebih baru, atau kosongkan pin switch.</p>
+</div>
+<p>STFT juga berhenti sementara dengan sendirinya saat setting VE (kalau <strong>Detect Tuning and Suspend</strong> aktif) dan saat <a href="../firmware/rotational-idle/">Rotational Idle</a> aktif dengan <strong>Stop short term fuel trim while active</strong>. Alasan STFT tidak aktif tampil di panel status closed loop.</p>
+<h2 id="long-term-fuel-trims">Long term fuel trims<a class="headerlink" href="#long-term-fuel-trims" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Long term fuel trims</strong></p>
+<p><img alt="Long term fuel trims" src="../img/tunerstudio/fuel-ltft.jpg" /></p>
+<p>LTFT mengumpulkan koreksi STFT ke tabel trim per RPM dan load, supaya koreksi tersimpan untuk kondisi yang sama berikutnya. STFT harus aktif dan sudah diatur dulu; tanpa itu semua field abu-abu.</p>
+<ul>
+<li>Dialog menyebut <strong>Requires SD card</strong>.</li>
+<li><strong>Gathering Data</strong>: mulai mengumpulkan data.</li>
+<li><strong>Time const</strong> per region: makin besar makin lambat belajar. Region sama dengan definisi di STFT.</li>
+<li><strong>Max add(%)</strong> / <strong>Max remove(%)</strong>: batas trim.</li>
+<li><strong>Learning deadband(%)</strong>: error kecil diabaikan.</li>
+<li><strong>Apply Correction</strong>: pakai trim di atas tabel VE saat mesin jalan. Tabel VE sendiri tidak berubah.</li>
+<li><strong>Reset LTFT trims</strong>: hapus trim. <strong>Apply LTFT to VE and reset</strong>: pindahkan trim ke tabel VE lalu reset.</li>
+<li>Tabel trimnya ada di <strong>Long Term Fuel Trim Bank 1/2</strong>, tampil setelah Gathering Data aktif.</li>
+</ul>
+<p>Status di tengah menunjukkan apakah data sedang dikumpulkan, koreksi sedang dipakai, dan jumlah hit/miss/deadband.</p>
+<h2 id="target-afr-adder-tables">Target AFR adder tables<a class="headerlink" href="#target-afr-adder-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Target AFR adder tables → Target AFR 1..2 settings / table</strong></p>
+<p>Sama seperti VE blend, tapi menambah atau mengurangi target AFR. Tabel baru tampil setelah <strong>Blend parameter</strong> diisi. Jarang dipakai.</p>
+<h2 id="fuel-corrections">Fuel Corrections<a class="headerlink" href="#fuel-corrections" title="Permanent link">&para;</a></h2>
+<h3 id="charge-temperature-estimation">Charge temperature estimation<a class="headerlink" href="#charge-temperature-estimation" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Fuel Corrections → Charge temperature estimation</strong></p>
+<p><img alt="Charge temperature estimation" src="../img/tunerstudio/fuel-charge-temperature.jpg" /></p>
+<p>Memperkirakan suhu udara di dalam silinder dari IAT dan CLT, karena udara ikut panas melewati intake. Suhu ini dipakai Speed Density untuk menghitung kepadatan udara.</p>
+<ul>
+<li><strong>Mode</strong>: <strong>RPM+TPS (Default)</strong>, <strong>Air Mass Interpolation</strong>, atau <strong>Table</strong>. Field yang tampil mengikuti mode.</li>
+<li><strong>Increase/Decrease rate limit(deg/sec)</strong>: batas kecepatan perubahan perkiraan suhu.</li>
+<li><strong>RPM+TPS mode</strong>: koefisien per kondisi. 0 = udara dianggap sepanas CLT, 1 = udara sesuai IAT. Di RPM dan bukaan tinggi udara lewat cepat, jadi koefisien lebih dekat ke 1.</li>
+</ul>
+<p>Biarkan default kecuali campuran berubah jelas saat suhu mesin atau udara berubah.</p>
+<h3 id="barometric-pressure-correction">Barometric pressure correction<a class="headerlink" href="#barometric-pressure-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → Fuel Corrections → Barometric pressure correction</strong></p>
+<p>Hanya tampil di Speed Density. MAP sudah mengoreksi ketinggian di sisi intake; tabel ini koreksi kecil untuk sisi buang. Biarkan default.</p>
+<h2 id="tps-acceleration-enrichment-wall-wetting-ae">TPS Acceleration Enrichment / Wall Wetting AE<a class="headerlink" href="#tps-acceleration-enrichment-wall-wetting-ae" title="Permanent link">&para;</a></h2>
+<p>Bahan bakar tambahan saat gas dibuka cepat. Tanpa ini mesin bisa tersendat (lean sesaat) saat gas dibuka mendadak.</p>
+<h3 id="acceleration-enrichment">Acceleration enrichment<a class="headerlink" href="#acceleration-enrichment" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → Acceleration enrichment</strong></p>
+<p><img alt="Acceleration enrichment" src="../img/tunerstudio/fuel-acceleration-enrichment.jpg" /></p>
+<p><strong>TPS</strong></p>
+<ul>
+<li><strong>Accel Enrichment Mode</strong>:<ul>
+<li><strong>MS Adder</strong>: nilai tabel <a href="#tpstps-acceleration-extra-fuel">TPS/TPS</a> = milidetik yang ditambahkan ke setiap injeksi.</li>
+<li><strong>Percent Adder</strong>: nilai tabel dipakai sebagai pengali terhadap bahan bakar injeksi, bukan ms.</li>
+<li><strong>MAP Prediction</strong>: tidak memakai tabel TPS/TPS; MAP diprediksi dari <a href="#map-estimate-dan-predictive-map-blend">MAP estimate table</a>. Hanya untuk Speed Density.</li>
+</ul>
+</li>
+<li><strong>Detect Tuning and Suspend</strong>: AE berhenti saat tabel VE sedang diubah.</li>
+<li><strong>Length(sec)</strong>: jendela waktu untuk melihat gerakan TPS. <strong>0 = AE mati total.</strong></li>
+<li><strong>Inhibit closed loop fuel after accel(sec)</strong>: STFT berhenti sebentar setelah AE.</li>
+<li><strong>Accel Activation Threshold(roc)</strong>: AE aktif kalau TPS naik lebih dari nilai ini <strong>dalam satu sampel 50 ms</strong> (langkah terbesar di dalam jendela Length). Jadi 4 berarti 4% per 50 ms, atau 80%/detik. Teks bantuan di dialog menyebut "over the 'length'", tapi firmware membandingkan dengan langkah per 50 ms.</li>
+<li><strong>Decel Threshold(roc)</strong>: batas untuk pengurangan saat gas ditutup. Biarkan default.</li>
+<li><strong>Fraction Period(cycles)</strong>: membagi tambahan bahan bakar ke beberapa siklus (meniru pompa akselerasi karburator). 0 atau 1 = semua sekaligus.</li>
+</ul>
+<p><strong>Wall Wetting</strong>: model bensin yang menempel di dinding intake. Ini terpisah dari AE TPS dan tetap bekerja walaupun Length = 0.</p>
+<ul>
+<li><strong>Wall fueling model type</strong>: <strong>Basic (constants)</strong> memakai tau dan beta di bawah; <strong>Advanced (tables)</strong> memakai kurva di <a href="#wall-wetting-ae">Wall wetting AE</a>.</li>
+<li><strong>evaporation time constant / tau</strong>: berapa lama bensin di dinding menguap.</li>
+<li><strong>added to wall coef / beta</strong>: bagian bahan bakar yang menempel di dinding. 0 = wall wetting mati.</li>
+<li><strong>Flex fuel transient compensation</strong>: koreksi AE dan wall wetting berdasarkan kadar etanol dan CLT. Item <strong>Flex fuel: ...</strong> di menu baru tampil setelah ini aktif.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Nilai di screenshot adalah nilai lama</p>
+<p>Project contoh dibuat dari default lama: <strong>Length 0.00</strong> (AE mati), <strong>Accel Activation Threshold 40</strong>, dan tabel TPS/TPS berisi 10–37. Jangan menyalin nilai itu. Kalau Length dinaikkan tanpa mengganti tabel, mode MS Adder akan menambah 10–37 ms per injeksi dan mesin banjir bensin.</p>
+</div>
+<p><strong>Default firmware sejak 26 November 2026</strong> (tune baru atau reset konfigurasi; tune lama tetap memakai nilainya):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default baru</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>0.3 detik</td>
+</tr>
+<tr>
+<td>Accel Activation Threshold</td>
+<td>4 (% per 50 ms)</td>
+</tr>
+<tr>
+<td>Tabel TPS/TPS</td>
+<td>0 sampai 5 ms (lihat di bawah)</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk tune lama, isi nilai ini sendiri lalu sesuaikan dengan mesin: gas dibuka cepat masih tersendat = tambah nilai tabel; AFR terlalu rich sesaat setelah gas dibuka = kurangi.</p>
+<h3 id="tpstps-acceleration-extra-fuel">TPS/TPS acceleration extra fuel<a class="headerlink" href="#tpstps-acceleration-extra-fuel" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → TPS/TPS acceleration extra fuel</strong></p>
+<p><img alt="TPS/TPS table" src="../img/tunerstudio/fuel-tps-tps-table.jpg" /></p>
+<p>Besar tambahan bahan bakar saat AE aktif.</p>
+<ul>
+<li><strong>Baris (tpsTo)</strong>: posisi TPS tujuan. <strong>Kolom (tpsFrom)</strong>: posisi TPS awal.</li>
+<li>Isi bagian di mana tujuan lebih besar dari awal (di screenshot: kiri atas). Bagian lain tidak terpakai karena AE hanya aktif saat TPS naik.</li>
+<li><strong>Mode</strong> di atas tabel sama dengan Accel Enrichment Mode. Di <strong>MS Adder</strong>, nilai adalah ms per injeksi. Injector yang biasa membuka 2–5 ms saat idle, jadi 10–37 ms (nilai di screenshot) adalah bahan bakar berlipat-lipat.</li>
+<li>Default baru: 5 ms untuk gas dari tertutup ke penuh, makin kecil kalau tujuan lebih rendah atau posisi awal sudah terbuka (nilai = 5 × to/100 × (1 − from/100)). Contoh: 0→100% = 5 ms, 0→60% = 3 ms, 40→100% = 3 ms.</li>
+</ul>
+<h3 id="tpstps-extra-fuel-rpm-correction">TPS/TPS extra fuel RPM correction<a class="headerlink" href="#tpstps-extra-fuel-rpm-correction" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → TPS/TPS extra fuel RPM correction</strong></p>
+<p>Pengali AE terhadap RPM (4 titik). Default 1.0 semua. Di RPM tinggi waktu per siklus pendek, jadi AE bisa dikurangi di sana. Nilai 0 mematikan AE di RPM itu.</p>
+<h3 id="map-estimate-dan-predictive-map-blend">MAP estimate dan Predictive MAP blend<a class="headerlink" href="#map-estimate-dan-predictive-map-blend" title="Permanent link">&para;</a></h3>
+<p><strong>Fuel → TPS Acceleration Enrichment / Wall Wetting AE → MAP estimate table</strong> dan <strong>Predictive Map Blend Duration</strong></p>
+<p>Hanya dipakai di mode <strong>MAP Prediction</strong> (MAP estimate juga hanya tampil di Speed Density). <strong>MAP estimate table</strong> berisi MAP yang diharapkan pada TPS dan RPM tertentu; tabel yang sama dipakai kalau sensor MAP rusak. <strong>Predictive Map Blend Duration</strong> mengatur berapa detik prediksi dicampur kembali ke MAP asli. Kalau memakai MS Adder, abaikan keduanya.</p>
+<h2 id="wall-wetting-ae">Wall wetting AE<a class="headerlink" href="#wall-wetting-ae" title="Permanent link">&para;</a></h2>
+<p><strong>Fuel → Wall wetting AE → Evap time / Impact fraction</strong></p>
+<p>Kurva tau (waktu menguap) dan beta (bagian yang menempel) terhadap CLT dan MAP. Hanya tampil kalau <strong>Wall fueling model type</strong> = <strong>Advanced (tables)</strong>. Untuk mulai, cukup pakai mode Basic.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tunerstudio-setup/" class="btn btn-neutral float-left" title="Menu Setup"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tunerstudio-ignition/" class="btn btn-neutral float-right" title="Menu Ignition">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tunerstudio-setup/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tunerstudio-ignition/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/firmware/rotational-idle/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Rotational Idle - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Rotational Idle";
+        var mkdocs_page_input_path = "firmware/rotational-idle.md";
+        var mkdocs_page_url = "/firmware/rotational-idle/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">3.5" & 4"</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Rotational Idle</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#cara-kerja">Cara Kerja</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pengaturan">Pengaturan</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#umum">Umum</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pemicu">Pemicu</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#batas">Batas</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#accumulator-pola-cut">Accumulator (Pola Cut)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#offset">Offset</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#memilih-max">Memilih Max</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#irama-dan-rpm">Irama dan RPM</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#preset">Preset</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setelan-pendukung">Setelan Pendukung</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cut-mode-dan-timing">Cut Mode dan Timing</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contoh-setup">Contoh Setup</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#hanya-dari-switch">Hanya dari Switch</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#otomatis-saat-gas-dilepas">Otomatis Saat Gas Dilepas</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#live-data">Live Data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rotational-idle-tidak-aktif-cek-ini">Rotational Idle Tidak Aktif? Cek Ini</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+      <li class="breadcrumb-item active">Rotational Idle</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../../en/firmware/rotational-idle/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 November 2026 21:34:02 UTC">23 November 2026</span></em></p>
+  <h1 id="rotational-idle">Rotational Idle<a class="headerlink" href="#rotational-idle" title="Permanent link">&para;</a></h1>
+<p>Rotational idle memotong spark, fuel, atau keduanya pada sebagian siklus secara bergiliran antar silinder. Hasilnya suara idle yang "lumpy" seperti mesin dengan cam besar.</p>
+<p>Fitur ini masih <strong>experimental</strong> dan bukan fitur yang dipakai semua orang.</p>
+<p>Lokasi menu:</p>
+<ul>
+<li>TunerStudio: <strong>Idle → Rotational Idle</strong></li>
+<li>Mazduino Tuner: <strong>Expert → Rotational Idle</strong></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Firmware Nightly 20 November 2026 atau lebih baru</p>
+<p>Batas CLT dan TPS, Stop short term fuel trim, Add idle air, dan Timing while active ada mulai firmware Nightly 20 November 2026. Firmware itu juga memperbaiki switch pin rotational idle: pada firmware lama pin hanya dibaca tanpa di-setup sebagai input, sehingga switch tidak terbaca dengan benar.</p>
+<p>Tune dari firmware lama tetap terbaca tanpa perubahan. Field baru terisi 0: Minimum CLT 0 °C, Maximum TPS/PPS tanpa batas, timing normal, STFT dan idle air tidak diubah.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Firmware Nightly 24 November 2026 atau lebih baru</p>
+<p><strong>Fuel multiplier while active</strong> dan sinkron spark dengan fuel pada cut mode <strong>Both</strong> ada mulai firmware Nightly 24 November 2026. Nightly 23 November 2026 yang di-build ulang pada malam hari juga sudah memuatnya. Tune lama terbaca dengan Fuel multiplier 1.00.</p>
+</div>
+<hr />
+<h2 id="cara-kerja">Cara Kerja<a class="headerlink" href="#cara-kerja" title="Permanent link">&para;</a></h2>
+<p>Rotational idle aktif kalau ketiga syarat ini terpenuhi:</p>
+<ol>
+<li><strong>Enable</strong> aktif.</li>
+<li><strong>Semua batas terpenuhi</strong>: RPM di antara Minimum dan Maximum RPM, CLT di atas Minimum CLT, dan TPS/PPS tidak di atas Maximum TPS/PPS.</li>
+<li><strong>Salah satu pemicu aktif</strong>: switch ON, atau auto enable CLT, atau auto enable TPS/PPS.</li>
+</ol>
+<p>Batas di poin 2 berlaku untuk semua pemicu, <strong>termasuk saat switch ON</strong>. Jadi switch ON saat mesin dingin atau saat gas diinjak tidak menyalakan rotational idle.</p>
+<table>
+<thead>
+<tr>
+<th>Pemicu</th>
+<th>Aktif kalau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch</td>
+<td>Pin switch diisi dan switch ON</td>
+</tr>
+<tr>
+<td>Auto enable based on CLT</td>
+<td>CLT di atas "Engage above this CLT"</td>
+</tr>
+<tr>
+<td>Auto enable based on TPS/PPS</td>
+<td>TPS/PPS sama dengan atau di bawah "Engage at or below this TPS/PPS"</td>
+</tr>
+</tbody>
+</table>
+<p>Kalau hanya ingin dinyalakan dari switch, matikan kedua auto enable. Rotational idle tidak akan menyala sendiri selama switch OFF.</p>
+<hr />
+<h2 id="pengaturan">Pengaturan<a class="headerlink" href="#pengaturan" title="Permanent link">&para;</a></h2>
+<h3 id="umum">Umum<a class="headerlink" href="#umum" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable</strong></td>
+<td>Menyalakan fitur. Field lain hanya bisa diubah kalau ini aktif.</td>
+</tr>
+<tr>
+<td><strong>Cut mode</strong></td>
+<td><strong>Spark</strong>: hanya spark di-cut. <strong>Fuel</strong>: hanya injeksi di-cut. <strong>Both</strong>: spark dan fuel.</td>
+</tr>
+<tr>
+<td><strong>Stop short term fuel trim while active</strong></td>
+<td>STFT berhenti selama rotational idle aktif, dan LTFT berhenti belajar. Disarankan <strong>yes</strong> kalau memakai closed loop lambda.</td>
+</tr>
+<tr>
+<td><strong>Add idle air while active</strong></td>
+<td>Menambah udara idle selama aktif, untuk mengganti tenaga silinder yang di-cut.</td>
+</tr>
+<tr>
+<td><strong>Idle air adder</strong></td>
+<td>Persentase yang ditambahkan ke posisi idle valve open loop. Nilai negatif mengurangi udara.</td>
+</tr>
+<tr>
+<td><strong>Fuel multiplier while active</strong></td>
+<td>Pengali bahan bakar selama aktif. 1.00 = normal, 1.20 = 20% lebih banyak, 0.80 = 20% lebih sedikit. Range 0.50 sampai 2.50: di bawah 0.50 mesin misfire atau mati. Tune lama terbaca 1.00.</td>
+</tr>
+<tr>
+<td><strong>Timing while active</strong></td>
+<td>Timing pengapian selama aktif, menggantikan timing normal termasuk semua koreksinya. 0 = timing normal. Negatif berarti setelah TDC: -30 = 30° ATDC. Range -40 sampai 10.</td>
+</tr>
+</tbody>
+</table>
+<p>Kenapa STFT perlu dihentikan: silinder yang di-cut memompa udara (dan bahan bakar, pada mode Spark) ke exhaust. Sensor O2 membaca lean, lalu STFT menambah bahan bakar ke silinder yang masih menyala. Saat dihentikan, status STFT di dashboard tampil <strong>Rotational idle</strong>.</p>
+<p>Timing while active tidak berlaku saat <strong>Timing mode</strong> diset fixed (untuk cek timing light). Timing fixed tetap dipakai.</p>
+<h3 id="pemicu">Pemicu<a class="headerlink" href="#pemicu" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Switch pin</strong></td>
+<td>Pin input switch. Kosongkan kalau tidak memakai switch.</td>
+</tr>
+<tr>
+<td><strong>Switch pin mode</strong></td>
+<td>Untuk switch yang menghubungkan pin ke ground, pilih <strong>INVERTED PULLUP</strong>.</td>
+</tr>
+<tr>
+<td><strong>Auto enable based on CLT</strong></td>
+<td>Menyala otomatis berdasarkan suhu coolant.</td>
+</tr>
+<tr>
+<td><strong>Engage above this CLT</strong></td>
+<td>Menyala kalau CLT di atas nilai ini.</td>
+</tr>
+<tr>
+<td><strong>Auto enable based on TPS/PPS</strong></td>
+<td>Menyala otomatis saat gas dilepas.</td>
+</tr>
+<tr>
+<td><strong>Engage at or below this TPS/PPS</strong></td>
+<td>Menyala kalau TPS/PPS sama dengan atau di bawah nilai ini. <strong>Jangan isi 0</strong>: TPS saat gas lepas jarang terbaca tepat 0%. Isi 1–2%, atau sedikit di atas nilai TPS saat gas dilepas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="batas">Batas<a class="headerlink" href="#batas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum CLT</strong></td>
+<td>Rotational idle mati di bawah suhu coolant ini.</td>
+</tr>
+<tr>
+<td><strong>Maximum TPS/PPS</strong></td>
+<td>Rotational idle mati di atas TPS/PPS ini. 0 = tanpa batas.</td>
+</tr>
+<tr>
+<td><strong>Minimum RPM</strong></td>
+<td>Mati di bawah RPM ini. 0 = tanpa batas.</td>
+</tr>
+<tr>
+<td><strong>Maximum RPM</strong></td>
+<td>Mati di atas RPM ini. 0 = tanpa batas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accumulator-pola-cut">Accumulator (Pola Cut)<a class="headerlink" href="#accumulator-pola-cut" title="Permanent link">&para;</a></h3>
+<p>Ada 3 accumulator. Masing-masing punya <strong>Max</strong>, <strong>Adder</strong>, dan <strong>Offset</strong>. Setiap event spark menambah counter, dan setiap event injeksi menambah counter-nya sendiri. Event itu di-cut kalau:</p>
+<pre><code>((counter + Offset) mod Max) + Adder &gt;= Max
+</code></pre>
+<p>Event di-cut kalau salah satu accumulator meminta cut. Di contoh pola di halaman ini, <code>x</code> = event menyala dan <code>_</code> = event di-cut.</p>
+<ul>
+<li><strong>Max</strong> = panjang pola dalam event. 0 = accumulator ini tidak dipakai.</li>
+<li><strong>Adder</strong> = berapa event di-cut dalam satu pola. Yang di-cut selalu event terakhir dalam pola, berurutan. Max 5 Adder 1: <code>xxxx_</code>. Max 5 Adder 2: <code>xxx__</code>.</li>
+<li><strong>Offset</strong> = menggeser posisi cut di dalam pola. Lihat penjelasan di bawah.</li>
+</ul>
+<p><strong>Kalau semua Max bernilai 0, tidak ada yang di-cut</strong>, walaupun rotational idle aktif.</p>
+<h4 id="offset">Offset<a class="headerlink" href="#offset" title="Permanent link">&para;</a></h4>
+<p>Offset memajukan posisi cut sebanyak Offset event. Contoh Max 7 Adder 1:</p>
+<pre><code>Offset 0:  xxxxxx_
+Offset 3:  xxx_xxx
+</code></pre>
+<p>Dengan <strong>satu</strong> accumulator, Offset tidak mengubah suara: counter terus berjalan, jadi yang bergeser hanya titik mulai pola.</p>
+<p>Offset baru berguna kalau beberapa accumulator dipakai dengan <strong>Max yang sama</strong>. Adder yang besar selalu memotong event secara berurutan. Beberapa accumulator dengan Offset berbeda bisa menyebar cut di dalam pola:</p>
+<pre><code>1 accumulator: Max 11, Adder 3                      xxxxxxxx___   cut berurutan, terdengar tersendat
+3 accumulator: Max 11, Adder 1, Offset 0 / 4 / 7    xxx_xx_xxx_   cut tersebar, lope lebih rata
+</code></pre>
+<p>Keduanya sama-sama memotong 3 dari 11 event (27%), tapi iramanya berbeda.</p>
+<p>Kalau Max-nya berbeda (misalnya 5 dan 7), Offset menggeser satu pola terhadap pola lainnya. Persentase cut tetap, tapi jarak antar cut dan iramanya berubah.</p>
+<h4 id="memilih-max">Memilih Max<a class="headerlink" href="#memilih-max" title="Permanent link">&para;</a></h4>
+<p>Max dan jumlah silinder tidak boleh punya faktor yang sama. Kalau punya, cut hanya jatuh di sebagian silinder. Contoh di mesin 4 silinder:</p>
+<ul>
+<li>Max 4: yang di-cut selalu silinder yang sama.</li>
+<li>Max 6: hanya 2 dari 4 silinder yang pernah di-cut.</li>
+</ul>
+<p>Silinder yang terus di-cut lebih dingin, dan businya cepat kotor.</p>
+<table>
+<thead>
+<tr>
+<th>Jumlah silinder</th>
+<th>Max yang cocok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 atau 8</td>
+<td>Ganjil: 3, 5, 7, 9, 11, 13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tidak habis dibagi 2 atau 3: 5, 7, 11, 13</td>
+</tr>
+</tbody>
+</table>
+<p>Aturan ini berlaku untuk setiap accumulator yang dipakai.</p>
+<h4 id="irama-dan-rpm">Irama dan RPM<a class="headerlink" href="#irama-dan-rpm" title="Permanent link">&para;</a></h4>
+<p>Jumlah event per detik = RPM × jumlah silinder / 120. Mesin 4 silinder di 900 RPM punya 30 event per detik, jadi pola Max 5 berulang 6 kali per detik. RPM idle yang lebih rendah atau Max yang lebih besar membuat irama lebih lambat dan lebih berat.</p>
+<hr />
+<h2 id="preset">Preset<a class="headerlink" href="#preset" title="Permanent link">&para;</a></h2>
+<p>Isi accumulator sesuai tabel. Accumulator yang tidak dipakai diisi <strong>Max 0</strong>. Format kolom accumulator: Max / Adder / Offset.</p>
+<p>Semua preset merata di mesin 4, 6 dan 8 silinder, kecuali preset 5.</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Accumulator 1</th>
+<th>Accumulator 2</th>
+<th>Accumulator 3</th>
+<th>Cut</th>
+<th>Pola</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7 / 1 / 0</td>
+<td>0</td>
+<td>0</td>
+<td>14%</td>
+<td><code>xxxxxx_</code></td>
+<td>Paling halus, seperti cam sedikit lebih besar dari standar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 / 1 / 0</td>
+<td>0</td>
+<td>0</td>
+<td>20%</td>
+<td><code>xxxx_</code></td>
+<td>Seperti cam besar. Titik awal yang disarankan</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7 / 1 / 0</td>
+<td>7 / 1 / 3</td>
+<td>0</td>
+<td>29%</td>
+<td><code>xxx_xx_</code></td>
+<td>Dua hentakan dengan jarak tidak sama</td>
+</tr>
+<tr>
+<td>4</td>
+<td>11 / 3 / 0</td>
+<td>0</td>
+<td>0</td>
+<td>27%</td>
+<td><code>xxxxxxxx___</code></td>
+<td>Jalan rata lalu tersendat</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3 / 1 / 0</td>
+<td>0</td>
+<td>0</td>
+<td>33%</td>
+<td><code>xx_</code></td>
+<td>Derap teratur seperti langkah kuda. <strong>Hanya 4 dan 8 silinder</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>5 / 2 / 0</td>
+<td>0</td>
+<td>0</td>
+<td>40%</td>
+<td><code>xxx__</code></td>
+<td>Sangat kasar, gaya mesin drag</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5 / 1 / 0</td>
+<td>7 / 1 / 2</td>
+<td>0</td>
+<td>31%</td>
+<td><code>xxxx_xxxx_x_xx_xxx__…</code></td>
+<td>Tidak beraturan, mirip idle rotary. Berulang tiap 35 event</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5 / 2 / 0</td>
+<td>7 / 1 / 3</td>
+<td>0</td>
+<td>49%</td>
+<td><code>xxx__xxx___xx__xx___…</code></td>
+<td>Mirip rotary bridgeport. Butuh tambahan udara idle</td>
+</tr>
+<tr>
+<td>9</td>
+<td>5 / 1 / 0</td>
+<td>7 / 1 / 3</td>
+<td>11 / 1 / 5</td>
+<td>38%</td>
+<td><code>xxx___xxx__xxx_x__x_…</code></td>
+<td>Hampir tidak berulang (pola 385 event)</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk mesin 6 silinder, preset 5 hanya memotong 2 dari 6 silinder. Pakai preset 3 atau 6 sebagai gantinya.</p>
+<p>Suara rotary asli berasal dari 2 rotor dan port exhaust yang terbuka lebar, jadi nadanya tidak bisa ditiru mesin piston. Preset 7 dan 8 hanya meniru iramanya. Knalpot sangat menentukan hasil akhirnya.</p>
+<h3 id="setelan-pendukung">Setelan Pendukung<a class="headerlink" href="#setelan-pendukung" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Stop short term fuel trim while active</strong>: yes untuk semua preset.</li>
+<li><strong>Add idle air while active</strong>: makin besar persentase cut, makin banyak udara yang dibutuhkan supaya RPM tidak turun. Sebagai titik awal, isi <strong>Idle air adder</strong> sekitar 5% untuk preset dengan cut 20% atau kurang, dan sekitar 10% untuk yang lebih berat. Lalu sesuaikan sampai RPM idle sama seperti saat rotational idle mati.</li>
+<li><strong>Maximum RPM</strong> dan <strong>Maximum TPS/PPS</strong>: selalu isi, terutama untuk preset dengan cut di atas 30%.</li>
+</ul>
+<h3 id="cut-mode-dan-timing">Cut Mode dan Timing<a class="headerlink" href="#cut-mode-dan-timing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cut mode</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fuel</strong></td>
+<td>Paling halus dan bersih. Silinder yang di-cut hanya memompa udara.</td>
+</tr>
+<tr>
+<td><strong>Both</strong></td>
+<td>Sama seperti Fuel, dan spark juga tidak dinyalakan pada event yang di-cut. Dengan injeksi sequential, spark mengikuti fuel per silinder: silinder yang tidak dapat bensin juga tidak dapat spark.</td>
+</tr>
+<tr>
+<td><strong>Spark</strong></td>
+<td>Paling keras, ada letupan di knalpot. Bahan bakar silinder yang di-cut ikut terbuang dan bisa terbakar di exhaust. Exhaust jadi panas, dan catalytic converter serta sensor O2 bisa rusak.</td>
+</tr>
+</tbody>
+</table>
+<p>Pola di tabel preset berlaku untuk spark, dan untuk fuel pada injeksi <strong>sequential</strong>. Pada injeksi batch atau simultaneous, satu event injeksi melayani lebih dari satu silinder, jadi pola fuel tidak sama dengan tabel. Pakai cut mode <strong>Spark</strong> kalau injeksinya batch.</p>
+<p>Untuk letupan di knalpot, pakai cut mode <strong>Spark</strong> dengan <strong>Fuel multiplier while active</strong> sedikit di atas 1.00, misalnya 1.10 sampai 1.30. Bensin tambahan dari silinder yang di-cut terbakar di exhaust, jadi suhu exhaust ikut naik.</p>
+<p><strong>Timing while active</strong> di 0 memakai timing normal. Timing mundur, misalnya 0 sampai -10 (ATDC), membuat suara lebih berat tapi menaikkan suhu exhaust. Mulai dari nilai kecil, dan pantau EGT kalau ada sensornya.</p>
+<div class="admonition warning">
+<p class="admonition-title">Jangan dipakai terus-menerus</p>
+<p>Preset berat, cut mode Spark, dan timing yang sangat mundur sama-sama menaikkan suhu exhaust. Untuk pemakaian show, nyalakan dari <strong>switch</strong> saja, bukan auto enable.</p>
+</div>
+<hr />
+<h2 id="contoh-setup">Contoh Setup<a class="headerlink" href="#contoh-setup" title="Permanent link">&para;</a></h2>
+<h3 id="hanya-dari-switch">Hanya dari Switch<a class="headerlink" href="#hanya-dari-switch" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Enable</strong>: enabled</li>
+<li><strong>Cut mode</strong>: Spark</li>
+<li><strong>Switch pin</strong>: pin input yang dipakai, <strong>Switch pin mode</strong>: INVERTED PULLUP</li>
+<li><strong>Auto enable based on CLT</strong> dan <strong>Auto enable based on TPS/PPS</strong>: disabled</li>
+<li><strong>Minimum CLT</strong>: 60, <strong>Maximum TPS/PPS</strong>: 5</li>
+<li><strong>Maximum RPM</strong>: sedikit di atas RPM idle, misalnya 1500</li>
+<li><strong>Accumulator</strong>: preset 2 (Max 5, Adder 1, Offset 0, accumulator lain Max 0)</li>
+<li><strong>Stop short term fuel trim while active</strong>: yes</li>
+</ol>
+<h3 id="otomatis-saat-gas-dilepas">Otomatis Saat Gas Dilepas<a class="headerlink" href="#otomatis-saat-gas-dilepas" title="Permanent link">&para;</a></h3>
+<p>Sama seperti di atas, tapi switch pin dikosongkan dan <strong>Auto enable based on TPS/PPS</strong> diaktifkan dengan <strong>Engage at or below this TPS/PPS</strong> 1–2%. Maximum RPM wajib diisi supaya tidak menyala saat engine brake di RPM tinggi.</p>
+<hr />
+<h2 id="live-data">Live Data<a class="headerlink" href="#live-data" title="Permanent link">&para;</a></h2>
+<p>Panel live data ada di sebelah kanan dialog Rotational Idle:</p>
+<table>
+<thead>
+<tr>
+<th>Indikator</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rotationalIdleEngaged</code></td>
+<td>Rotational idle sedang aktif</td>
+</tr>
+<tr>
+<td><code>rotIdleEngineTooSlow</code></td>
+<td>RPM di bawah Minimum RPM</td>
+</tr>
+<tr>
+<td><code>rotIdleEngineTooFast</code></td>
+<td>RPM di atas Maximum RPM</td>
+</tr>
+<tr>
+<td><code>rotIdleEngineTooLowClt</code></td>
+<td>CLT di bawah Minimum CLT, atau di bawah "Engage above this CLT" pada auto enable CLT</td>
+</tr>
+<tr>
+<td><code>rotIdleTpsTooHigh</code></td>
+<td>TPS/PPS di atas Maximum TPS/PPS, atau di atas "Engage at or below this TPS/PPS" pada auto enable TPS/PPS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="rotational-idle-tidak-aktif-cek-ini">Rotational Idle Tidak Aktif? Cek Ini<a class="headerlink" href="#rotational-idle-tidak-aktif-cek-ini" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Enable</strong> aktif dan tune sudah di-burn.</li>
+<li><strong>Accumulator Max</strong> tidak semuanya 0.</li>
+<li><strong>Pemicu</strong>: switch ON, atau salah satu auto enable aktif. Kalau memakai auto TPS/PPS, "Engage at or below this TPS/PPS" tidak 0.</li>
+<li><strong>Batas</strong>: cek indikator live data di atas untuk melihat batas mana yang menahan.</li>
+<li><strong>Switch</strong>: pin mode sesuai rangkaian, dan firmware Nightly 20 November 2026 atau lebih baru.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../fuel-spark-cut/" class="btn btn-neutral float-left" title="Spark Cut & Fuel Cut"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../analog-multi-switch/" class="btn btn-neutral float-right" title="Analog Multi-Switch">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../fuel-spark-cut/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../analog-multi-switch/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
