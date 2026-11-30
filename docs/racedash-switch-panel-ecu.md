@@ -109,23 +109,13 @@ berbeda.
   memakai awalan `0x`; detailnya di
   [CAN Virtual Input](firmware/can-virtual-input.md).
 
-### ID yang sudah dipakai
+### Range CAN ID yang aman
 
-`0x100` tidak dipakai ECU Mazduino FW maupun dash dengan pengaturan bawaan.
-Kalau ingin memakai ID lain, hindari ID berikut:
-
-| Pemakai | CAN ID (heksadesimal) | Desimal |
-| :--- | :---: | :---: |
-| Broadcast data ECU ke dash (bawaan) | `0x200`–`0x20B` | 512–523 |
-| Wideband controller | `0x180`–`0x19F` | 384–415 |
-| TunerStudio lewat CAN | `0x710`, `0x720` | 1808, 1824 |
-| OBD-II | `0x7DF`, `0x7E0`–`0x7EF` | 2015, 2016–2031 |
-| CAN IO Extender dan M-Link | `0x640`–`0x67F` | 1600–1663 |
-| Protokol ECU lain di dash (Haltech, Link, MaxxECU, ECUmaster) | `0x360`–`0x3E9`, `0x469`–`0x474`, `0x520`–`0x542`, `0x600`–`0x607` | — |
-
-Juga jangan pakai ID yang sudah diisi di **CAN Sensor inputs**, **CAN Analog
-inputs** atau **CAN Outputs** di TunerStudio. Frame 29-bit (misalnya bench
-test lewat CAN) tidak bentrok dengan ID 11-bit.
+Kalau butuh CAN ID tambahan, misalnya untuk switch lebih dari 8 atau
+perangkat lain, pakai ID di range **`0x100`–`0x17F`** (desimal **256–383**).
+Range ini aman dipakai bersama ECU Mazduino FW dan Racedash Pro dengan
+pengaturan bawaan. Pastikan ID itu belum dipakai di pengaturan CAN lain di
+TunerStudio.
 
 ### Susunan switch
 

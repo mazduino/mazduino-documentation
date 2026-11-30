@@ -104,23 +104,13 @@ This page uses the Switch Panel's default set: every switch on CAN ID
   decimal (`0x64`), not `0x100`. Hex always needs the `0x` prefix; details in
   [CAN Virtual Input](firmware/can-virtual-input.md).
 
-### IDs already in use
+### Safe CAN ID range
 
-Neither the Mazduino FW ECU nor the dash uses `0x100` with default settings.
-If you pick another ID, avoid these:
-
-| Used by | CAN ID (hex) | Decimal |
-| :--- | :---: | :---: |
-| ECU data broadcast to the dash (default) | `0x200`–`0x20B` | 512–523 |
-| Wideband controller | `0x180`–`0x19F` | 384–415 |
-| TunerStudio over CAN | `0x710`, `0x720` | 1808, 1824 |
-| OBD-II | `0x7DF`, `0x7E0`–`0x7EF` | 2015, 2016–2031 |
-| CAN IO Extender and M-Link | `0x640`–`0x67F` | 1600–1663 |
-| Other ECU protocols on the dash (Haltech, Link, MaxxECU, ECUmaster) | `0x360`–`0x3E9`, `0x469`–`0x474`, `0x520`–`0x542`, `0x600`–`0x607` | — |
-
-Also avoid IDs already set in **CAN Sensor inputs**, **CAN Analog inputs** or
-**CAN Outputs** in TunerStudio. 29-bit frames (such as bench test over CAN) do
-not collide with 11-bit IDs.
+If you need extra CAN IDs, for example for more than 8 switches or another
+device, use an ID in the range **`0x100`–`0x17F`** (decimal **256–383**). This
+range is safe alongside the Mazduino FW ECU and the Racedash Pro with default
+settings. Make sure the ID is not already used in another CAN setting in
+TunerStudio.
 
 ### Switch layout
 
