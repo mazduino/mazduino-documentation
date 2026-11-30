@@ -31,7 +31,7 @@ Holds RPM while the car waits at the line, for consistent starts. The dialog als
 
 - **Launch Control**: enabled turns it on.
 - **Activation Mode**: **Launch Button** (a separate button), **Clutch Down Switch** (clutch pedal switch), **Speed Based**, **Brake Pedal** or **Lua**.
-- **Launch Button** / **Clutch Down** and their pin modes: the input pin for the chosen Activation Mode. The clutch pin comes preset on some boards, for example **Clutch (PE13)** on LITE. For a switch to ground pick **INVERTED PULLUP**, like the Clutch Down preset in the screenshot.
+- **Launch Button** / **Clutch Down** and their pin modes: the input pin for the chosen Activation Mode. The clutch pin comes preset on some boards. For a switch to ground pick **INVERTED PULLUP**, like the Clutch Down preset in the screenshot.
 - **Speed Threshold**: launch is off above this speed (when above 0).
 
 ### RPM Limit and Corrections

@@ -81,7 +81,7 @@ Saat ECU menerima frame ISO-TP di bus CAN (misalnya TunerStudio lewat CAN atau a
 |---|---|
 | **Verbose Can** / **Verbose Can2** | **Print all** menampilkan semua frame masuk dan keluar di rusEFI console. Untuk diagnosa saja, biarkan **Do not print**. |
 | **Bitrate** | Kecepatan bus. Semua perangkat di satu bus harus sama. Racedash dan WBO CAN Controller memakai **500kbps**. |
-| **RX pin** / **TX pin** | Pin CAN bawaan board, misalnya PD0/PD1 di Mazduino Lite. Jangan diubah. Secondary CAN yang tidak ada di board: **NONE**. |
+| **RX pin** / **TX pin** | Pin CAN bawaan board, sudah terisi sesuai board. Jangan diubah. Secondary CAN yang tidak ada di board: **NONE**. |
 | **Allow OpenBLT** | Izin update firmware lewat bootloader OpenBLT di bus ini. Biarkan **no** kecuali memang memakai OpenBLT. |
 
 ### Setting untuk Racedash

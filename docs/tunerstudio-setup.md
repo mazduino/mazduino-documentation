@@ -175,7 +175,7 @@ Trigger memberi tahu ECU posisi poros engkol. Tanpa sinkronisasi trigger yang be
 | **Trigger type** | Jenis roda trigger, misalnya **60-2** atau **36-1**, atau pola khusus mesin tertentu. **custom toothed wheel** untuk roda dengan gigi hilang yang tidak ada di daftar: isi **Total tooth count** dan **Missing/skipped tooth count**. |
 | **Skipped wheel location** | **On crankshaft** atau **On camshaft**, tempat roda bergigi itu dipasang. |
 | **Trigger Angle Advance** | Sudut antara titik sinkron trigger dan TDC silinder 1, dalam derajat. Positif kalau titik sinkron sebelum TDC. |
-| **Crank Sensor (Primary channel)** | Input sensor crank. Sudah terisi sesuai board, misalnya **CKP (PC6)**. Labelnya menjadi **Cam Sensor (Primary channel)** kalau roda trigger ada di cam. |
+| **Crank Sensor (Primary channel)** | Input sensor crank. Sudah terisi sesuai board. Labelnya menjadi **Cam Sensor (Primary channel)** kalau roda trigger ada di cam. |
 | **Primary Edge** | **Rising** atau **Falling**, sisi sinyal yang dibaca. |
 | **Secondary channel** / **Secondary Edge** | Hanya untuk jenis trigger dengan dua roda. Abu-abu untuk trigger lain. |
 
@@ -255,7 +255,7 @@ Fitur lanjutan untuk debugging sinkronisasi: mengganti rasio gap bawaan sebuah j
 
 ![Outputs](img/tunerstudio/setup-outputs.jpg)
 
-Pin output sudah terisi sesuai board, misalnya **Main Relay (PE8)**, **Fuel Pump (PC8)**, **Tach (PC9)** di screenshot. **Output mode** biarkan **default** kecuali relay memang butuh sinyal terbalik. Setiap bagian punya tombol **Test** untuk mengecek wiring.
+Pin output sudah terisi sesuai board. Pin dan namanya berbeda antar board: di sebagian board dropdown menampilkan nama fungsi (misalnya Main Relay atau Fuel Pump), di board lain hanya nama pin MCU. Cocokkan dengan tabel pin di halaman board Anda. **Output mode** biarkan **default** kecuali relay memang butuh sinyal terbalik. Setiap bagian punya tombol **Test** untuk mengecek wiring.
 
 ### Main Relay dan Fuel Pump
 
@@ -306,7 +306,7 @@ ECU bisa mengendalikan dua kipas radiator secara terpisah. Fan 2 biasanya dipaka
 
 | Field | Keterangan |
 |---|---|
-| **Output** / **Output mode** | Pin relay kipas, sudah terisi sesuai board (misalnya **Fan (PA15)**). Fan 2 = NONE kalau tidak dipakai. |
+| **Output** / **Output mode** | Pin relay kipas, sudah terisi sesuai board. Fan 2 = NONE kalau tidak dipakai. |
 | **Enable with AC** | Kipas menyala setiap AC aktif. Disarankan **yes** kalau ada AC. |
 | **Disable when engine stopped** | Kipas tidak menyala saat mesin mati, supaya aki tidak terkuras. |
 | **Disable above vehicle speed** | Kipas dimatikan di atas kecepatan ini (km/jam), karena aliran udara sudah cukup. 0 = tidak dipakai. Butuh sensor kecepatan (VSS). |
@@ -346,9 +346,9 @@ Perbedaan dengan mode on/off:
 
 ### Input dan Output
 
-- **A/C switch**: input tombol AC dari kabin, sudah terisi sesuai board (misalnya **AC Switch (PB0)**). **NONE** = ECU tidak membaca tombol AC, kecuali dikendalikan cara lain seperti Lua.
+- **A/C switch**: input tombol AC dari kabin, sudah terisi sesuai board. **NONE** = ECU tidak membaca tombol AC, kecuali dikendalikan cara lain seperti Lua.
 - **A/C switch mode**: mode input sesuai wiring tombol.
-- **A/C Relay** / **A/C Relay Mode**: output relay kompresor (misalnya **AC Relay (PC7)**). Mode biarkan default.
+- **A/C Relay** / **A/C Relay Mode**: output relay kompresor. Mode biarkan default.
 
 ### Batas Operasi dan Kompensasi Idle
 
@@ -524,7 +524,7 @@ Pemeriksaan dengan batas min 0 dan max 0 dianggap tidak aktif. Untuk batas tegan
 
 ## Status LEDs
 
-**Setup → Status LEDs**: pin LED status di board, sudah terisi sesuai board. **Community Comms LED** berkedip saat ada komunikasi, **Trigger error LED** untuk debugging trigger. Biarkan nilai bawaan. Pada Mega100 dan Mega100-512, LED komunikasi kosong secara bawaan karena PB7 dipakai LED error.
+**Setup → Status LEDs**: pin LED status di board, sudah terisi sesuai board. **Community Comms LED** berkedip saat ada komunikasi, **Trigger error LED** untuk debugging trigger. Biarkan nilai bawaan. Pada Mega100 dan Mega100-512, LED komunikasi kosong secara bawaan karena pin-nya dipakai LED error.
 
 ---
 

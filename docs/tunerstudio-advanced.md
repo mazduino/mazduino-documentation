@@ -31,7 +31,7 @@ Membatasi RPM saat mobil diam menunggu start, supaya start konsisten. Dialog men
 
 - **Launch Control**: enabled untuk menyalakan.
 - **Activation Mode**: **Launch Button** (tombol terpisah), **Clutch Down Switch** (switch pedal kopling), **Speed Based**, **Brake Pedal**, atau **Lua**.
-- **Launch Button** / **Clutch Down** dan mode pin-nya: pin input sesuai Activation Mode. Pin kopling sudah ter-preset pada beberapa board, misalnya **Clutch (PE13)** pada LITE. Untuk switch ke ground pilih mode **INVERTED PULLUP**, seperti preset Clutch Down di screenshot.
+- **Launch Button** / **Clutch Down** dan mode pin-nya: pin input sesuai Activation Mode. Pin kopling sudah ter-preset pada beberapa board. Untuk switch ke ground pilih mode **INVERTED PULLUP**, seperti preset Clutch Down di screenshot.
 - **Speed Threshold**: launch mati di atas kecepatan ini (kalau lebih dari 0).
 
 ### Batas RPM dan Koreksi

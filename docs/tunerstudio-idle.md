@@ -99,7 +99,7 @@ Kotak merah: **ECU reboot needed to apply these settings**. Setelah burn, matika
 
 | Field | Keterangan |
 |---|---|
-| **Idle Solenoid Primary output** | Output solenoid. Sudah ter-preset per board, misalnya **Idle Solenoid (PD9)** pada LITE. |
+| **Idle Solenoid Primary output** | Output solenoid. Sudah ter-preset per board. |
 | **Double Solenoid Mode** | Untuk katup dua kumparan (gaya Subaru/BMW): solenoid pertama membuka lebih lebar, solenoid kedua menutup lebih rapat dari posisi diam. Katup idle biasa dua kabel: **no**. |
 | **Idle Solenoid Secondary output** | Output solenoid kedua, hanya dipakai pada Double Solenoid Mode. |
 | **Idle Solenoid output(s) Mode** | Biarkan **default**. |

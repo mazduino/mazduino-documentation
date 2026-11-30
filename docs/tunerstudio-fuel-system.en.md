@@ -110,7 +110,7 @@ The full description (switch pin, blend, burning with the engine running, firmwa
 ![Injection hardware](img/tunerstudio/fuel-injection-hardware.jpg)
 
 - **Firing order**: the engine's firing order (for example 1-3-4-2).
-- **Injection Output 1..n**: injector output pins. They come preset per board, for example **INJ 1 (PD8)** on the Mazduino LITE. Wire output 1 to the cylinder 1 injector, output 2 to cylinder 2 and so on; the firmware handles the firing order. See your board page, for example [Mazduino LITE v0.3](mazduino-lite-v0.3.md).
+- **Injection Output 1..n**: injector output pins. They come preset per board. Wire output 1 to the cylinder 1 injector, output 2 to cylinder 2 and so on; the firmware handles the firing order. See your board page, for example [Mazduino LITE v0.3](mazduino-lite-v0.3.md).
 - **injection Output(s) Mode**: leave at **default**.
 - **Injector Test**: the **Injector #1..#n** buttons fire one injector at a time to check the wiring (listen for the click). **Abort test** stops the test.
 

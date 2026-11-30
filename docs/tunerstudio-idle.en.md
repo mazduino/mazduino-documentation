@@ -99,7 +99,7 @@ Red box: **ECU reboot needed to apply these settings**. After burning, power the
 
 | Field | Description |
 |---|---|
-| **Idle Solenoid Primary output** | Solenoid output. Preset per board, for example **Idle Solenoid (PD9)** on LITE. |
+| **Idle Solenoid Primary output** | Solenoid output. Preset per board. |
 | **Double Solenoid Mode** | For two-coil valves (Subaru/BMW style): the first solenoid opens the valve further, the second closes it beyond its rest position. A normal two-wire idle valve: **no**. |
 | **Idle Solenoid Secondary output** | Second solenoid output, only used in Double Solenoid Mode. |
 | **Idle Solenoid output(s) Mode** | Leave at **default**. |

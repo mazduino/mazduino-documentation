@@ -138,7 +138,7 @@ While Timing Mode = fixed, no timing correction is applied, including Timing whi
 
 - **Firing order**: pick the engine's order. The firmware handles the firing sequence.
 - **Ignition Output Mode**: leave at **default**. An inverted mode can keep a coil switched on until it burns. Only change it if the coil module really needs an inverted signal.
-- **Ignition Cylinder 1..N**: coil output per cylinder. Wire each output to the cylinder with the same number, not in firing order. Pins come preset per board, for example **IGN 1 (PE15)** and **IGN 2 (PE14)** on the Mazduino LITE in the screenshot. See your board's page for the connector labels.
+- **Ignition Cylinder 1..N**: coil output per cylinder. Wire each output to the cylinder with the same number, not in firing order. Pins come preset per board. See your board's page for the connector labels.
 
 In **Wasted Spark** without Individually wired, only the first output of each pair is shown. Example 4 cylinders 1-3-4-2: **Ignition Cylinder 1** (cylinders 1 and 4) and **Ignition Cylinder 3** (cylinders 3 and 2). Cylinders 2 and 4 are greyed out, as in the screenshot.
 
@@ -204,10 +204,10 @@ The knock menus only appear on boards whose firmware has software knock:
 | Board | Knock menu | Notes |
 |---|---|---|
 | Mazduino LITE | No | |
-| Mazduino Compact | Yes | Knock input on PA3 |
-| Mazduino Mini 6CH | Yes | Knock input on PA3 |
+| Mazduino Compact | Yes | Knock input available |
+| Mazduino Mini 6CH | Yes | Knock input available |
 | Mazduino Core | Yes | **Off by default.** The 48-pin connector does not bring the knock input out, so leave it off. An older tune that already has it on keeps it on. |
-| Mazduino Mega100 | Yes | PA3 is MAP on the Speeduino v0.4 pinout, so leave it off |
+| Mazduino Mega100 | Yes | The knock pin is used for MAP on the Speeduino v0.4 pinout, so leave it off |
 | Mazduino Mega100-512 | No | |
 
 ### Knock Control (Software Knock)

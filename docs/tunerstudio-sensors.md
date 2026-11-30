@@ -4,7 +4,7 @@ Menu **Sensors** berisi input, kalibrasi, dan filter untuk semua sensor yang dib
 
 Menu ini ada di tombol **Sensors** di bagian atas jendela TunerStudio.
 
-Pin input sudah diisi sesuai board, misalnya **CLT (PA4)** atau **MAP (PA0)** di Mazduino Lite. Nama di dropdown menunjukkan fungsi dan pin STM32-nya. Lokasi pin di konektor ada di halaman board masing-masing. Revisi board lama mungkin perlu beberapa pin diubah, lihat [pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
+Pin input sudah diisi sesuai board. Nama di dropdown berbeda antar board: ada yang memakai nama fungsi, ada yang hanya menampilkan nama pin MCU. Cocokkan dengan tabel pin di halaman board masing-masing. Revisi board lama mungkin perlu beberapa pin diubah, lihat [pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Nilai di screenshot"
     Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi. Isi sesuai sensor yang Anda pakai.
@@ -66,7 +66,7 @@ Dialog ini dipakai untuk kecepatan kendaraan dan deteksi gigi. VSS dibutuhkan an
 
 **Speed sensor:**
 
-- **Input**: pin sinyal VSS. Banyak board punya pin bawaan, misalnya **VSS (PD7)** di Mazduino Lite.
+- **Input**: pin sinyal VSS. Banyak board punya pin bawaan.
 - **Filter parameter**: atur supaya kecepatan responsif tapi tidak bergetar. Nilai lebih besar = lebih halus tapi lebih lambat.
 - **Wheel revolutions per kilometer**: putaran roda per kilometer. Hitung dari ukuran ban.
 - **Speed sensor gear ratio**: putaran sensor per putaran roda. Sensor di output transmisi: isi rasio gardan. Sensor di hub roda: isi 1.0.
@@ -98,7 +98,7 @@ Nilai **ADC vRef** dan **Analog divider ratio** sudah diisi sesuai board. Jangan
 
 Sensor suhu air pendingin (thermistor NTC). CLT dipakai untuk enrichment saat dingin, cranking, idle, kipas, dan banyak proteksi, jadi kalibrasinya harus benar.
 
-- **Input channel**: pin CLT bawaan board, misalnya **CLT (PA4)**.
+- **Input channel**: pin CLT bawaan board.
 - **Pullup resistor**: nilai pull-up di board. Biarkan sesuai default board.
 - **Common CLT Sensors**: pilih preset (GM CLT, Miata NA, Miata NB, Bosch Various). Preset mengisi tiga pasang suhu dan resistansi di bawahnya.
 - **Lowest/Middle/Highest temperature** dan **Resistance @ LT/MT/HT**: tiga titik kalibrasi. Kalau sensor Anda tidak ada di preset, ukur resistansi sensor di tiga suhu (misalnya air es, suhu ruang, air mendidih) dan isi di sini. Pakai titik yang berjauhan.
@@ -115,7 +115,7 @@ Sama seperti CLT: **Input channel**, **Pullup resistor**, preset **Common IAT Se
 !!! warning "IAT tanpa input"
     Kalau **Input channel** IAT dibiarkan **NONE**, firmware menganggap suhu udara masuk 0 °C saat menghitung suhu muatan (charge temperature). Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih kaya dan berubah ketika suhu mesin berubah.
 
-    Isi **Input channel** dengan pin IAT bawaan board (misalnya **IAT (PA5)** di Mazduino Lite) dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai [CAN Sensor Input](firmware/can-sensor-input.md) dengan target IAT.
+    Isi **Input channel** dengan pin IAT bawaan board dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai [CAN Sensor Input](firmware/can-sensor-input.md) dengan target IAT.
 
 Pengaruh IAT ke bahan bakar diatur di menu Fuel (charge temperature), lihat [Menu Fuel](tunerstudio-fuel-system.md).
 
@@ -129,7 +129,7 @@ TPS dipakai untuk acceleration enrichment, deteksi idle, DFCO, dan beban pada me
 
 **Throttle Body #1 Sensor(s):**
 
-- **Primary sensor input**: pin TPS bawaan board, misalnya **TPS (PA3)**.
+- **Primary sensor input**: pin TPS bawaan board.
 - **Primary closed** / **Primary open**: tegangan TPS saat throttle tertutup dan terbuka penuh. Firmware memakai volt, bukan nilai ADC.
 - **Secondary sensor input**: sensor kedua, hanya untuk throttle body elektronik (ETB) yang punya dua sensor. Throttle kabel: **NONE**.
 
@@ -181,7 +181,7 @@ Kalibrasi TPS dan pedal yang salah atau belum selesai membuat ECU mencatat error
 
 **MAP sensor:**
 
-- **MAP input**: pin MAP bawaan board, misalnya **MAP (PA0)**.
+- **MAP input**: pin MAP bawaan board.
 - **MAP type**: pilih sensor yang dipakai dari daftar. Pilih **Custom** kalau sensor tidak ada di daftar, lalu isi **MAP value low point**, **MAP voltage low point**, **MAP value high point**, dan **MAP voltage high value** dari datasheet sensor. Keempat field ini abu-abu kalau bukan Custom.
 
 Screenshot di atas menampilkan **BAD Map Input** karena diambil offline tanpa ECU. Saat ECU terhubung dengan kunci kontak ON dan mesin mati, MAP harus menunjukkan tekanan udara luar (sekitar 100 kPa di dataran rendah).
@@ -252,7 +252,7 @@ Untuk sensor O2 yang masuk lewat input analog: controller wideband dengan output
 - **Type**: jenis sensor yang disimpan di tune.
 - **low voltage** / **low value** / **high voltage** / **high value**: skala tegangan ke AFR. Kalau controller wideband Anda tidak ada di preset, isi dari manual controller-nya. Skala yang salah membuat AFR yang terbaca salah dan tuning ikut salah.
 - **Correction**: koreksi offset nilai O2.
-- **O2 Sensor 1 I/O → Input channel**: pin AFR bawaan board, misalnya **AFR (PA1)**.
+- **O2 Sensor 1 I/O → Input channel**: pin AFR bawaan board.
 - **Narrowband Heater output**: output on/off untuk heater sensor narrowband. Menyala saat mesin hidup, mati saat mesin mati atau cranking. Wideband dengan controller sendiri: **NONE**.
 - **O2 Sensor 2 I/O**: sensor kedua, misalnya untuk bank kedua.
 - **Smoothing Factor**: filter pembacaan. **1** = tanpa filter.

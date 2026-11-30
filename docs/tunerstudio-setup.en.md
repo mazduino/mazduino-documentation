@@ -175,7 +175,7 @@ The trigger tells the ECU where the crankshaft is. Without correct trigger sync 
 | **Trigger type** | Trigger wheel type, for example **60-2** or **36-1**, or an engine-specific pattern. **custom toothed wheel** for a missing-tooth wheel that is not in the list: fill in **Total tooth count** and **Missing/skipped tooth count**. |
 | **Skipped wheel location** | **On crankshaft** or **On camshaft**, where the toothed wheel sits. |
 | **Trigger Angle Advance** | Angle between the trigger sync point and cylinder 1 TDC, in degrees. Positive when the sync point is before TDC. |
-| **Crank Sensor (Primary channel)** | Crank sensor input. Preset per board, for example **CKP (PC6)**. The label changes to **Cam Sensor (Primary channel)** when the trigger wheel is on the cam. |
+| **Crank Sensor (Primary channel)** | Crank sensor input. Preset per board. The label changes to **Cam Sensor (Primary channel)** when the trigger wheel is on the cam. |
 | **Primary Edge** | **Rising** or **Falling**, the signal edge that is read. |
 | **Secondary channel** / **Secondary Edge** | Only for trigger types with two wheels. Grey for other triggers. |
 
@@ -255,7 +255,7 @@ An advanced feature for debugging sync: it replaces the built-in gap ratios of a
 
 ![Outputs](img/tunerstudio/setup-outputs.jpg)
 
-Output pins are preset per board, for example **Main Relay (PE8)**, **Fuel Pump (PC8)**, **Tach (PC9)** in the screenshot. Leave **Output mode** at **default** unless the relay really needs an inverted signal. Each section has a **Test** button to check the wiring.
+Output pins are preset per board. The pins and their names differ between boards: on some boards the dropdown shows a function name (such as Main Relay or Fuel Pump), on others only the MCU pin name. Match them against the pin table on your board's page. Leave **Output mode** at **default** unless the relay really needs an inverted signal. Each section has a **Test** button to check the wiring.
 
 ### Main Relay and Fuel Pump
 
@@ -306,7 +306,7 @@ The ECU can drive two radiator fans separately. Fan 2 is usually used for high s
 
 | Field | Description |
 |---|---|
-| **Output** / **Output mode** | Fan relay pin, preset per board (for example **Fan (PA15)**). Fan 2 = NONE when not used. |
+| **Output** / **Output mode** | Fan relay pin, preset per board. Fan 2 = NONE when not used. |
 | **Enable with AC** | The fan runs whenever AC is active. Recommended **yes** when the car has AC. |
 | **Disable when engine stopped** | The fan does not run while the engine is off, so the battery does not drain. |
 | **Disable above vehicle speed** | The fan is switched off above this speed (km/h), since airflow is enough. 0 = not used. Needs a vehicle speed sensor (VSS). |
@@ -346,9 +346,9 @@ Differences from on/off mode:
 
 ### Input and Output
 
-- **A/C switch**: AC button input from the cabin, preset per board (for example **AC Switch (PB0)**). **NONE** = the ECU does not read the AC button, unless something else such as Lua controls it.
+- **A/C switch**: AC button input from the cabin, preset per board. **NONE** = the ECU does not read the AC button, unless something else such as Lua controls it.
 - **A/C switch mode**: input mode to match the button wiring.
-- **A/C Relay** / **A/C Relay Mode**: compressor relay output (for example **AC Relay (PC7)**). Leave the mode at default.
+- **A/C Relay** / **A/C Relay Mode**: compressor relay output. Leave the mode at default.
 
 ### Operating Limits and Idle Compensation
 
@@ -526,7 +526,7 @@ A check with min 0 and max 0 is treated as disabled. For voltage limits, use val
 
 ## Status LEDs
 
-**Setup → Status LEDs**: pins of the status LEDs on the board, preset per board. **Community Comms LED** blinks with communication, **Trigger error LED** is for trigger debugging. Leave the defaults. On Mega100 and Mega100-512 the comms LED is unassigned by default because PB7 is the error LED.
+**Setup → Status LEDs**: pins of the status LEDs on the board, preset per board. **Community Comms LED** blinks with communication, **Trigger error LED** is for trigger debugging. Leave the defaults. On Mega100 and Mega100-512 the comms LED is unassigned by default because its pin is used by the error LED.
 
 ---
 

@@ -110,7 +110,7 @@ Penjelasan lengkap (pin switch, blend, burn saat mesin hidup, catatan firmware) 
 ![Injection hardware](img/tunerstudio/fuel-injection-hardware.jpg)
 
 - **Firing order**: urutan pengapian mesin (misalnya 1-3-4-2).
-- **Injection Output 1..n**: pin output injector. Pin sudah diisi sesuai board, misalnya **INJ 1 (PD8)** pada Mazduino LITE. Sambungkan output 1 ke injector silinder 1, output 2 ke silinder 2, dan seterusnya; firmware yang mengatur urutan menyemprot. Lihat halaman board anda, misalnya [Mazduino LITE v0.3](mazduino-lite-v0.3.md).
+- **Injection Output 1..n**: pin output injector. Pin sudah diisi sesuai board. Sambungkan output 1 ke injector silinder 1, output 2 ke silinder 2, dan seterusnya; firmware yang mengatur urutan menyemprot. Lihat halaman board anda, misalnya [Mazduino LITE v0.3](mazduino-lite-v0.3.md).
 - **injection Output(s) Mode**: biarkan **default**.
 - **Injector Test**: tombol **Injector #1..#n** menyalakan injector satu per satu untuk cek wiring (dengar bunyi klik). **Abort test** menghentikan tes.
 

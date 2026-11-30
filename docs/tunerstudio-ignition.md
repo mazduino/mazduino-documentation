@@ -138,7 +138,7 @@ Selama Timing Mode = fixed, semua koreksi timing tidak dipakai, termasuk Timing 
 
 - **Firing order**: pilih sesuai mesin. Firmware yang mengatur urutan pengapian.
 - **Ignition Output Mode**: biarkan **default**. Mode inverted bisa membuat coil menyala terus dan terbakar. Hanya ubah kalau modul coil memang butuh sinyal terbalik.
-- **Ignition Cylinder 1..N**: output coil per silinder. Wire setiap output ke silinder yang namanya sama, bukan ke urutan firing order. Pin sudah ter-preset per board, misalnya **IGN 1 (PE15)** dan **IGN 2 (PE14)** pada Mazduino LITE di screenshot. Lihat halaman board Anda untuk label konektornya.
+- **Ignition Cylinder 1..N**: output coil per silinder. Wire setiap output ke silinder yang namanya sama, bukan ke urutan firing order. Pin sudah ter-preset per board. Lihat halaman board Anda untuk label konektornya.
 
 Pada **Wasted Spark** tanpa Individually wired, hanya output silinder pertama dari tiap pasangan yang muncul. Contoh 4 silinder 1-3-4-2: **Ignition Cylinder 1** (silinder 1 dan 4) dan **Ignition Cylinder 3** (silinder 3 dan 2). Cylinder 2 dan 4 abu-abu, seperti di screenshot.
 
@@ -204,10 +204,10 @@ Menu knock hanya muncul pada board yang firmware-nya punya software knock:
 | Board | Menu knock | Catatan |
 |---|---|---|
 | Mazduino LITE | Tidak ada | |
-| Mazduino Compact | Ada | Input knock di PA3 |
-| Mazduino Mini 6CH | Ada | Input knock di PA3 |
+| Mazduino Compact | Ada | Input knock tersedia |
+| Mazduino Mini 6CH | Ada | Input knock tersedia |
 | Mazduino Core | Ada | **Default off.** Konektor 48-pin tidak membawa input knock keluar, jadi biarkan off. Tune lama yang sudah on tetap on. |
-| Mazduino Mega100 | Ada | PA3 adalah MAP pada pinout Speeduino v0.4, jadi biarkan off |
+| Mazduino Mega100 | Ada | Pin knock dipakai untuk MAP pada pinout Speeduino v0.4, jadi biarkan off |
 | Mazduino Mega100-512 | Tidak ada | |
 
 ### Knock Control (Software Knock)

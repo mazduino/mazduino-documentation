@@ -4,7 +4,7 @@ The **Sensors** menu holds the inputs, calibration and filters for every sensor 
 
 The menu is the **Sensors** button at the top of the TunerStudio window.
 
-Input pins come preset for each board, for example **CLT (PA4)** or **MAP (PA0)** on the Mazduino Lite. The dropdown name shows the function and the STM32 pin. Where the pin sits on the connector is on each board's page. Older board revisions may need a few pins changed, see [pins to change](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
+Input pins come preset for each board. The names in the dropdown differ between boards: some use the function name, others show only the MCU pin name. Match them against the pin table on each board's page. Older board revisions may need a few pins changed, see [pins to change](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Values in the screenshots"
     The screenshots on this page come from a sample Mazduino LITE project. The numbers are that project's values, not recommendations. Fill in the values for the sensors you use.
@@ -66,7 +66,7 @@ This dialog sets vehicle speed and gear detection. VSS is needed by, among other
 
 **Speed sensor:**
 
-- **Input**: the VSS signal pin. Many boards have a default pin, for example **VSS (PD7)** on the Mazduino Lite.
+- **Input**: the VSS signal pin. Many boards have a default pin.
 - **Filter parameter**: set it so speed responds quickly without jitter. A larger value is smoother but slower.
 - **Wheel revolutions per kilometer**: wheel turns per kilometer. Work it out from the tyre size.
 - **Speed sensor gear ratio**: sensor turns per wheel turn. Sensor on the transmission output: enter the differential ratio. Sensor on the wheel hub: enter 1.0.
@@ -98,7 +98,7 @@ Check the result on the speed gauge: drive at a steady speed and compare with th
 
 Coolant temperature sensor (NTC thermistor). CLT drives cold enrichment, cranking, idle, fans and many protections, so its calibration must be right.
 
-- **Input channel**: the board's CLT pin, for example **CLT (PA4)**.
+- **Input channel**: the board's CLT pin.
 - **Pullup resistor**: the board's pull-up value. Keep the board default.
 - **Common CLT Sensors**: pick a preset (GM CLT, Miata NA, Miata NB, Bosch Various). The preset fills the three temperature and resistance pairs below it.
 - **Lowest/Middle/Highest temperature** and **Resistance @ LT/MT/HT**: three calibration points. If your sensor is not in the presets, measure its resistance at three temperatures (for example ice water, room temperature, boiling water) and enter them here. Use points far apart.
@@ -115,7 +115,7 @@ Same as CLT: **Input channel**, **Pullup resistor**, the **Common IAT Sensors** 
 !!! warning "IAT with no input"
     If the IAT **Input channel** is left at **NONE**, the firmware assumes 0 °C intake air when it works out the charge temperature. Fuel is then calculated for denser air than is really there, so the mixture runs richer and shifts as the engine temperature changes.
 
-    Set **Input channel** to the board's IAT pin (for example **IAT (PA5)** on the Mazduino Lite) and fit the sensor. If intake air temperature comes from another device on the CAN bus, use [CAN Sensor Input](firmware/can-sensor-input.md) with IAT as the target.
+    Set **Input channel** to the board's IAT pin and fit the sensor. If intake air temperature comes from another device on the CAN bus, use [CAN Sensor Input](firmware/can-sensor-input.md) with IAT as the target.
 
 How IAT affects fuel is set in the Fuel menu (charge temperature), see [Fuel Menu](tunerstudio-fuel-system.md).
 
@@ -129,7 +129,7 @@ TPS drives acceleration enrichment, idle detection, DFCO, and the load on Alpha-
 
 **Throttle Body #1 Sensor(s):**
 
-- **Primary sensor input**: the board's TPS pin, for example **TPS (PA3)**.
+- **Primary sensor input**: the board's TPS pin.
 - **Primary closed** / **Primary open**: TPS voltage with the throttle closed and fully open. The firmware works in volts, not ADC counts.
 - **Secondary sensor input**: second sensor, only for an electronic throttle body (ETB) with two sensors. Cable throttle: **NONE**.
 
@@ -181,7 +181,7 @@ A wrong or unfinished TPS and pedal calibration makes the ECU log an error and t
 
 **MAP sensor:**
 
-- **MAP input**: the board's MAP pin, for example **MAP (PA0)**.
+- **MAP input**: the board's MAP pin.
 - **MAP type**: pick the sensor from the list. Pick **Custom** if the sensor is not listed, then fill in **MAP value low point**, **MAP voltage low point**, **MAP value high point** and **MAP voltage high value** from the sensor datasheet. These four fields are greyed out unless the type is Custom.
 
 The screenshot above shows **BAD Map Input** because it was taken offline without an ECU. With the ECU connected, ignition ON and engine off, MAP should show the outside air pressure (about 100 kPa near sea level).
@@ -252,7 +252,7 @@ For an O2 sensor read through an analog input: a wideband controller with a 0–
 - **Type**: the sensor type stored in the tune.
 - **low voltage** / **low value** / **high voltage** / **high value**: the voltage to AFR scale. If your wideband controller is not in the presets, take these from its manual. A wrong scale gives a wrong AFR reading, and the tune ends up wrong too.
 - **Correction**: offset correction of the O2 value.
-- **O2 Sensor 1 I/O → Input channel**: the board's AFR pin, for example **AFR (PA1)**.
+- **O2 Sensor 1 I/O → Input channel**: the board's AFR pin.
 - **Narrowband Heater output**: on/off output for a narrowband sensor heater. On while the engine runs, off when stopped or cranking. A wideband with its own controller: **NONE**.
 - **O2 Sensor 2 I/O**: a second sensor, for example for a second bank.
 - **Smoothing Factor**: reading filter. **1** = no filtering.
