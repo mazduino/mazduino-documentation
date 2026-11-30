@@ -1,43 +1,87 @@
 # CAN Virtual Input (Digital)
 
-CAN Virtual Input lets one bit in a CAN frame be used as a **digital pin (switch)** on the ECU — like a physical switch wired to the ECU connector.
+CAN Virtual Input makes one bit of a CAN frame read as a **digital switch** in
+the ECU, like a physical switch wired to the ECU connector.
 
-Useful for receiving on/off signals from CAN devices, for example: steering wheel buttons, a signal from a gearbox controller, or a confirmation from an external module.
+Use it to take ON/OFF signals from CAN devices, for example steering wheel
+buttons, the Racedash Pro Switch Panel, or an external module.
 
 ---
 
 ## How It Works
 
-The ECU reads a specific bit from a received CAN frame and treats it as a digital pin. There are **8 virtual pins** (`CAN_INPUT_0` to `CAN_INPUT_7`) that can be used anywhere a digital input is needed — clutch switch, launch enable, AC request, etc.
+- There are 8 slots, **CAN Switch 1** to **CAN Switch 8**.
+- Each slot reads one bit of one byte on one CAN ID. That bit becomes the
+  switch state (1 = ON).
+- Each frame with that CAN ID updates the state and restarts the **Timeout**
+  count.
+- If no frame arrives for **Timeout**, the switch reads its **Default value**.
+  From ECU power-up until the first frame arrives, the switch also reads its
+  Default value.
+- **Timeout** 0: the ECU keeps the last state until the next frame arrives or
+  the ECU is turned off.
+
+CAN Switch 1–8 appear in the input pin list, so you can pick them in any
+feature's switch pin field: launch, anti-lag, DFCO, STFT, rotational idle, the
+start button and others.
+
+!!! note "Firmware version"
+    **Timeout** and **Default value** work from Mazduino FW firmware newer than
+    Nightly 2026-11-29. Older firmware ignores both and always keeps the last
+    state.
 
 ---
 
-## Configuration in TunerStudio
+## Setting It Up in TunerStudio
 
-Open: **CAN Bus → CAN Input → CAN Virtual Input**
+Open **CAN-bus → CAN Switch inputs**. One row per slot:
 
-There are **8 slots**. For each slot:
+| Column | Description |
+| :--- | :--- |
+| **CAN ID** | ID of the frame from the sending device, decimal (`256`) or hex with a `0x` prefix (`0x100`) |
+| **Byte** | Byte position in the frame data (0–7) |
+| **Bit** | Bit position in that byte (0–7) |
+| **Timeout (sec)** | Time without frames before the switch goes back to its Default value (0–10 seconds, 0 = keep the last state) |
+| **Default value** | Switch state on timeout or before the first frame: 0 = OFF, 1 = ON |
 
-| Parameter | Description |
-|---|---|
-| **CAN ID** | CAN frame ID of the source device |
-| **Byte Offset** | Byte position in the CAN payload (0–7) |
-| **Bit Position** | Bit position within that byte (0–7) |
-| **Active Low** | Check if the logic is inverted (0 = active) |
+Then in the feature's dialog, pick **CAN Switch N** in its pin field and set
+the pin mode to **DEFAULT**. The CAN Switch slot has no active-low option; to
+flip the state, use an INVERTED pin mode in the feature's dialog.
 
-Once configured, pins `CAN_INPUT_0` to `CAN_INPUT_7` appear in the pin selection dropdown for digital inputs (clutch, launch, AC, etc.).
+### Choosing the Timeout
+
+- Use more than twice the sending device's send interval, so one late frame
+  does not make the switch blink. For the Racedash Pro (resends every 400 ms)
+  use 1.0 second.
+- If the device sends only when a button is pressed, the Timeout turns that
+  press into a pulse as long as the Timeout.
+- Use 0 only if the device sends its own OFF frame and the state must hold
+  even when the frames stop.
+
+### Choosing the Default value
+
+Use the state that is safe when the sending device is off or the CAN wire
+comes loose. For launch, anti-lag or the start button: 0. For features that
+normally stay allowed, such as DFCO and STFT: 1.
 
 ---
 
-## Example: Launch Control Button via CAN
+## Example: Launch Control Button over CAN
 
-The launch button on the steering wheel sends a status byte on CAN ID `0x101`, byte 0, bit 3:
+A launch button on the steering wheel sends its state on CAN ID `0x101`,
+byte 0, bit 3, repeated every 100 ms:
 
-```
-CAN ID       = 0x101
-Byte Offset  = 0
-Bit Position = 3
-Active Low   = No
-```
+| Column | Value |
+| :--- | :--- |
+| **CAN ID** | `0x101` |
+| **Byte** | 0 |
+| **Bit** | 3 |
+| **Timeout (sec)** | 0.5 |
+| **Default value** | 0 |
 
-Then in the Launch Control configuration, select `CAN_INPUT_0` as the enable pin.
+In **Advanced → Launch Control**, set **Activation Mode** to **Launch Button**
+and pick **CAN Switch 1** in **Launch Button**. If the steering wheel module
+shuts down, launch turns off by itself after 0.5 seconds.
+
+Full example with the Racedash Pro:
+[Racedash Pro Switch Panel for ECU Features](../racedash-switch-panel-ecu.md).

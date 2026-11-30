@@ -61,7 +61,7 @@ Penjelasan cara kerja cut ada di [Fuel & Spark Cut](firmware/fuel-spark-cut.md).
 
 Panel **launch_control_state** di kanan dialog menunjukkan syarat mana yang belum terpenuhi:
 
-1. **isSwitchActivated** / **isClutchActivated** / **isBrakePedalActivated**: input aktivasi terbaca ON. Kalau tidak, cek pin dan pin mode.
+1. **activateSwitchCondition**: input aktivasi terbaca ON. **isSwitchActivated** / **isClutchActivated** / **isBrakePedalActivated** hanya menunjukkan Activation Mode yang dipilih. Untuk Launch Button, status pin-nya ada di **launchActivatePinState**. Kalau tidak ON, cek pin dan pin mode.
 2. **isValidInputPin**: pin untuk Activation Mode yang dipilih sudah diisi.
 3. **speedCondition**: kecepatan di bawah Speed Threshold. Tanpa sensor kecepatan, isi 0.
 4. **tpsCondition**: gas dibuka di atas TPS Threshold.
@@ -81,7 +81,7 @@ Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan
 
 - **AntiLag**: enabled untuk menyalakan.
 - **Activation Mode**: **Switch Input**, **Always Active**, atau **Lua**. Switch Input memakai **Switch Input** dan **ALS Button mode**.
-- **ALS timeout**: batas lama ALS aktif (detik, maksimal 10).
+- **ALS timeout**: batas lama ALS aktif (detik, maksimal 10). Firmware saat ini belum memakai nilai ini, jadi ALS tetap aktif selama input aktivasi ON dan syaratnya terpenuhi.
 - **Max TPS**, **Min RPM** / **Max RPM**, **Min CLT** / **Max CLT**: syarat ALS boleh aktif.
 - **Idle Air Add** / **ETB Air Add**: tambahan udara lewat katup idle atau throttle elektronik.
 - **Fuel adjustment** dan **Ignition adjustment**: tabel RPM x TPS untuk bahan bakar dan timing selama ALS.

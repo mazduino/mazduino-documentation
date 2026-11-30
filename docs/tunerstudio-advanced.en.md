@@ -61,7 +61,7 @@ How the cuts work is described in [Fuel & Spark Cut](firmware/fuel-spark-cut.md)
 
 The **launch_control_state** panel on the right of the dialog shows which condition is not met:
 
-1. **isSwitchActivated** / **isClutchActivated** / **isBrakePedalActivated**: the activation input reads ON. If not, check the pin and pin mode.
+1. **activateSwitchCondition**: the activation input reads ON. **isSwitchActivated** / **isClutchActivated** / **isBrakePedalActivated** only show which Activation Mode is selected. For Launch Button, its pin state is in **launchActivatePinState**. If it is not ON, check the pin and pin mode.
 2. **isValidInputPin**: the pin for the chosen Activation Mode is set.
 3. **speedCondition**: speed is below Speed Threshold. Without a speed sensor, set it to 0.
 4. **tpsCondition**: throttle is open above TPS Threshold.
@@ -81,7 +81,7 @@ Anti-lag for turbo engines: keeps the turbo spinning off throttle by adding air 
 
 - **AntiLag**: enabled turns it on.
 - **Activation Mode**: **Switch Input**, **Always Active** or **Lua**. Switch Input uses **Switch Input** and **ALS Button mode**.
-- **ALS timeout**: how long ALS may stay active (seconds, 10 max).
+- **ALS timeout**: how long ALS may stay active (seconds, 10 max). The current firmware does not use this value yet, so ALS stays active while the activation input is ON and its conditions are met.
 - **Max TPS**, **Min RPM** / **Max RPM**, **Min CLT** / **Max CLT**: conditions for ALS to be allowed.
 - **Idle Air Add** / **ETB Air Add**: extra air through the idle valve or the electronic throttle.
 - **Fuel adjustment** and **Ignition adjustment**: RPM x TPS tables for fuel and timing during ALS.

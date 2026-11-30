@@ -1,43 +1,87 @@
 # CAN Virtual Input (Digital)
 
-CAN Virtual Input memungkinkan satu bit dalam frame CAN digunakan sebagai **pin digital (saklar)** di ECU — seperti saklar fisik yang terhubung ke konektor ECU.
+CAN Virtual Input membuat satu bit dalam frame CAN dibaca sebagai **switch
+digital** di ECU, sama seperti switch fisik yang tersambung ke konektor ECU.
 
-Berguna untuk menerima sinyal on/off dari perangkat CAN, misalnya: tombol pada setir, sinyal dari gearbox controller, atau konfirmasi dari modul eksternal.
+Berguna untuk menerima sinyal ON/OFF dari perangkat CAN, misalnya tombol di
+setir, Switch Panel di Racedash Pro, atau modul eksternal.
 
 ---
 
 ## Cara Kerja
 
-ECU membaca bit tertentu dari frame CAN yang diterima dan memperlakukannya sebagai pin digital. Tersedia **8 pin virtual** (`CAN_INPUT_0` s/d `CAN_INPUT_7`) yang dapat digunakan di mana pun input digital diperlukan — clutch switch, launch enable, AC request, dll.
+- Ada 8 slot, **CAN Switch 1** sampai **CAN Switch 8**.
+- Setiap slot membaca satu bit dari satu byte pada satu CAN ID. Nilai bit itu
+  menjadi status switch (1 = ON).
+- Setiap frame dengan CAN ID itu memperbarui status dan mengulang hitungan
+  **Timeout**.
+- Kalau tidak ada frame selama **Timeout**, switch terbaca sesuai **Default
+  value**. Sejak ECU menyala sampai frame pertama datang, switch juga terbaca
+  Default value.
+- **Timeout** 0: ECU menahan status terakhir sampai frame berikutnya datang
+  atau ECU dimatikan.
+
+CAN Switch 1–8 muncul di daftar pin input, sehingga bisa dipilih di field pin
+switch fitur apa pun: launch, anti-lag, DFCO, STFT, rotational idle, tombol
+start, dan lainnya.
+
+!!! note "Versi firmware"
+    **Timeout** dan **Default value** bekerja mulai firmware Mazduino FW yang
+    lebih baru dari Nightly 2026-11-29. Firmware yang lebih lama mengabaikan
+    keduanya dan selalu menahan status terakhir.
 
 ---
 
 ## Konfigurasi di TunerStudio
 
-Buka: **CAN Bus → CAN Input → CAN Virtual Input**
+Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 
-Tersedia **8 slot**. Untuk setiap slot:
+| Kolom | Keterangan |
+| :--- | :--- |
+| **CAN ID** | ID frame dari perangkat pengirim, desimal (`256`) atau heksadesimal dengan awalan `0x` (`0x100`) |
+| **Byte** | Posisi byte di data frame (0–7) |
+| **Bit** | Posisi bit di byte itu (0–7) |
+| **Timeout (sec)** | Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir) |
+| **Default value** | Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON |
 
-| Parameter | Keterangan |
-|---|---|
-| **CAN ID** | ID frame CAN dari perangkat sumber |
-| **Byte Offset** | Posisi byte dalam payload CAN (0–7) |
-| **Bit Position** | Posisi bit dalam byte tersebut (0–7) |
-| **Active Low** | Centang jika logika terbalik (0 = aktif) |
+Lalu di dialog fitur, pilih **CAN Switch N** di field pin-nya dan set mode
+pin ke **DEFAULT**. Slot CAN Switch tidak punya pilihan active-low; untuk
+membalik status, pakai mode pin INVERTED di dialog fitur.
 
-Setelah dikonfigurasi, pin `CAN_INPUT_0` s/d `CAN_INPUT_7` akan muncul di dropdown pilihan pin untuk input digital (clutch, launch, AC, dll.).
+### Memilih Timeout
+
+- Isi lebih dari dua kali jarak kirim perangkat pengirim, supaya satu frame
+  yang terlambat tidak membuat switch berkedip. Untuk Racedash Pro (kirim
+  ulang tiap 400 ms) pakai 1,0 detik.
+- Kalau perangkat hanya mengirim saat tombol ditekan, Timeout membuat
+  tekanan itu menjadi pulsa sepanjang Timeout.
+- Isi 0 hanya kalau perangkat mengirim frame OFF sendiri dan status harus
+  tertahan walau pengiriman berhenti.
+
+### Memilih Default value
+
+Isi dengan status yang aman saat perangkat pengirim mati atau kabel CAN
+lepas. Untuk launch, anti-lag, atau tombol start: 0. Untuk fitur yang
+normalnya boleh bekerja, seperti DFCO dan STFT: 1.
 
 ---
 
 ## Contoh: Tombol Launch Control via CAN
 
-Tombol launch pada setir mengirim byte status di CAN ID `0x101`, byte 0, bit 3:
+Tombol launch di setir mengirim status di CAN ID `0x101`, byte 0, bit 3,
+diulang tiap 100 ms:
 
-```
-CAN ID       = 0x101
-Byte Offset  = 0
-Bit Position = 3
-Active Low   = No
-```
+| Kolom | Isi |
+| :--- | :--- |
+| **CAN ID** | `0x101` |
+| **Byte** | 0 |
+| **Bit** | 3 |
+| **Timeout (sec)** | 0.5 |
+| **Default value** | 0 |
 
-Lalu di konfigurasi Launch Control, pilih `CAN_INPUT_0` sebagai pin enable.
+Di **Advanced → Launch Control**, set **Activation Mode** ke **Launch
+Button** dan pilih **CAN Switch 1** di **Launch Button**. Kalau modul setir
+mati, launch mati sendiri setelah 0,5 detik.
+
+Contoh lengkap dengan Racedash Pro:
+[Switch Panel Racedash Pro untuk Fitur ECU](../racedash-switch-panel-ecu.md).

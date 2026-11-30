@@ -241,7 +241,7 @@ DashTune app. There are two kinds of switch:
 - **PUSH**: sends the command once each time it is pressed. Formerly called Momentary.
 
 On a Racedash Pro with the latest firmware, each switch has three extra
-settings. All three are set in DashTune: **Switch Panel**, then edit the switch.
+settings. The icon is set in DashTune (**Switch Panel**, then edit the switch). **Hold to activate** and **Stay ON after power-off** can be set in DashTune or on the screen (Setting → CAN → Switch Panel).
 
 - **Icon**: choose from a list of automotive icons, for example engine, fan, nitrous,
   launch, anti-lag, turbo, lights, horn, A/C and wiper. The icon is shown on the switch
@@ -260,6 +260,9 @@ settings. All three are set in DashTune: **Switch Panel**, then edit the switch.
 > would come back ON after the dash was switched off and on again. Now every
 > switch starts OFF, except switches whose **Stay ON after power-off**
 > setting is turned on.
+
+Using the Switch Panel for start engine, rotational idle, DFCO, STFT, launch
+control and anti-lag: [Switch Panel for ECU Features](racedash-switch-panel-ecu.md).
 
 ### Other settings only in DashTune
 

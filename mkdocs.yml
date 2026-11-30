@@ -39,6 +39,7 @@ nav:
           - Dash R4 (4" bulat): mazduino-dash-r4.md
           - Input Tambahan Dash R4: input-tambahan-dash-r4.md
           - Konfigurasi ECU: setting-ecu-racedash.md
+          - Switch Panel untuk Fitur ECU: racedash-switch-panel-ecu.md
   - Aksesori:
       - WBO CAN Controller: wbo-can-controller.md
       - CAN IO Extender: can-io-extender.md
@@ -115,6 +116,7 @@ plugins:
             Dash R4 (4" bulat): Dash R4 (4" round)
             Input Tambahan Dash R4: Dash R4 Extra Inputs
             Konfigurasi ECU: ECU Configuration
+            Switch Panel untuk Fitur ECU: Switch Panel for ECU Features
             Aksesori: Accessories
             Sensor dan Wiring: Sensors and Wiring
             Persiapan: Preparation

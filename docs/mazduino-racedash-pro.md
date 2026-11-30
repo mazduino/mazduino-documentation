@@ -241,7 +241,7 @@ aplikasi DashTune. Ada dua jenis switch:
 - **PUSH** — mengirim perintah sekali setiap ditekan. Dulu bernama Momentary.
 
 Pada Racedash Pro dengan firmware terbaru, setiap switch punya tiga pengaturan
-tambahan. Ketiganya diatur di DashTune: **Switch Panel**, lalu edit switch-nya.
+tambahan. Ikon diatur di DashTune (**Switch Panel**, lalu edit switch-nya). **Tahan untuk aktif** dan **Tetap ON setelah dash mati** bisa diatur di DashTune maupun di layar (Setting → CAN → Switch Panel).
 
 - **Ikon** — pilih dari daftar ikon otomotif, misalnya engine, fan, nitrous,
   launch, anti-lag, turbo, lampu, horn, A/C, dan wiper. Ikonnya tampil di kartu
@@ -260,6 +260,9 @@ tambahan. Ketiganya diatur di DashTune: **Switch Panel**, lalu edit switch-nya.
 > akan kembali ON setelah dash dimatikan dan dinyalakan lagi. Sekarang setiap
 > switch mulai OFF, kecuali switch yang pengaturan **Tetap ON setelah dash
 > mati**-nya dinyalakan.
+
+Cara memakai Switch Panel untuk start engine, rotational idle, DFCO, STFT,
+launch control dan anti-lag: [Switch Panel untuk Fitur ECU](racedash-switch-panel-ecu.md).
 
 ### Pengaturan lain yang hanya ada di DashTune
 

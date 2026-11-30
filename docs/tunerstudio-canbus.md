@@ -161,7 +161,7 @@ Penjelasan dan contoh: [CAN Sensor Input](firmware/can-sensor-input.md).
 
 **CAN-bus → CAN Switch inputs**
 
-Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1–8**. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. Tiap slot diisi CAN ID, byte, bit, timeout, dan nilai default saat timeout.
+Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1–8**. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. Tiap slot diisi CAN ID, byte, bit, **Timeout**, dan **Default value**. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29.
 
 Penjelasan dan contoh: [CAN Virtual Input](firmware/can-virtual-input.md).
 
