@@ -41,7 +41,7 @@ Open **CAN-bus → CAN Switch inputs**. One row per slot:
 | **CAN ID** | ID of the frame from the sending device, decimal (`256`) or hex with a `0x` prefix (`0x100`) |
 | **Byte** | Byte position in the frame data (0–7) |
 | **Bit** | Bit position in that byte (0–7) |
-| **Timeout (sec)** | Time without frames before the switch goes back to its Default value (0–10 seconds, 0 = keep the last state) |
+| **Timeout (sec)** | Time without frames before the switch goes back to its Default value (0–10 seconds, 0 = keep the last state). A new tune starts at 1.0 |
 | **Default value** | Switch state on timeout or before the first frame: 0 = OFF, 1 = ON |
 
 Then in the feature's dialog, pick **CAN Switch N** in its pin field and set

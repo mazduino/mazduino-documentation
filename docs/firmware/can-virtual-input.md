@@ -41,7 +41,7 @@ Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 | **CAN ID** | ID frame dari perangkat pengirim, desimal (`256`) atau heksadesimal dengan awalan `0x` (`0x100`) |
 | **Byte** | Posisi byte di data frame (0–7) |
 | **Bit** | Posisi bit di byte itu (0–7) |
-| **Timeout (sec)** | Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir) |
+| **Timeout (sec)** | Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir). Tune baru mulai dengan 1,0 |
 | **Default value** | Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON |
 
 Lalu di dialog fitur, pilih **CAN Switch N** di field pin-nya dan set mode
