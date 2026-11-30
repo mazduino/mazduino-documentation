@@ -69,7 +69,7 @@ Frame base + 11 (`0x20B` at base `0x200`) is now 8 bytes long and carries the la
 - **Bytes 2–3**: closed-loop boost target, little-endian, 0.0333 kPa per bit (absolute, same scale as MAP in base + 3). It reads 0 when bit 3 is off.
 - Byte 1 and bytes 4–7 are reserved and read 0.
 
-The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026. The full broadcast frame definition is the `rusEFI_CAN_verbose.dbc` file in the firmware source.
+The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026.
 
 ### Broadcast Slows Down During ISO-TP
 

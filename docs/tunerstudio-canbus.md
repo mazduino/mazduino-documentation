@@ -69,7 +69,7 @@ Frame base + 11 (`0x20B` pada base `0x200`) sekarang panjangnya 8 byte dan memba
 - **Byte 2–3**: target boost closed-loop, little-endian, 0,0333 kPa per bit (absolut, skala sama dengan MAP di base + 3). Bernilai 0 kalau bit 3 mati.
 - Byte 1 dan byte 4–7 dicadangkan dan bernilai 0.
 
-Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026. Definisi lengkap frame broadcast ada di file `rusEFI_CAN_verbose.dbc` di source firmware.
+Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026.
 
 ### Broadcast Melambat Saat Ada ISO-TP
 
