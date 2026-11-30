@@ -1,350 +1,315 @@
-# Konfigurasi Sensor TunerStudio
+# Menu Sensors
 
-## Pengantar
-Menu **Sensors** menyediakan akses untuk mengkonfigurasi berbagai sensor yang diperlukan untuk operasi ECU Mazduino. Setiap opsi didedikasikan untuk sensor atau jenis pengukuran tertentu dan memungkinkan penyesuaian parameter sensor yang tepat.
+Menu **Sensors** berisi input, kalibrasi, dan filter untuk semua sensor yang dibaca ECU: suhu, TPS, pedal, MAP, baro, MAF, O2, sampai sensor oli, bahan bakar, turbo, dan sensor tambahan. Kalau angka sensor di dashboard TunerStudio salah, perbaikannya hampir selalu ada di menu ini.
 
-![Sensor Configuration Menu](images/sensor-configuration-menu.png)
+Menu ini ada di tombol **Sensors** di bagian atas jendela TunerStudio.
 
-## Opsi Konfigurasi Sensor
+Pin input sudah diisi sesuai board, misalnya **CLT (PA4)** atau **MAP (PA0)** di Mazduino Lite. Nama di dropdown menunjukkan fungsi dan pin STM32-nya. Lokasi pin di konektor ada di halaman board masing-masing. Revisi board lama mungkin perlu beberapa pin diubah, lihat [pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
-### 1. Misc Sensors
-Mengkonfigurasi sensor non-standar atau input umum untuk berbagai kebutuhan.
+!!! note "Nilai di screenshot"
+    Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi. Isi sesuai sensor yang Anda pakai.
 
-### 2. Analog Input Settings
-Mendefinisikan pengaturan untuk input analog tambahan yang terhubung ke ECU.
+Banyak dialog di menu ini punya gauge **Raw ...** di sisi kanan. Gauge itu menunjukkan tegangan mentah dari sensor. Pakai untuk mengecek wiring sebelum mengubah kalibrasi: kalau tegangan raw sudah salah, masalahnya di kabel atau sensor, bukan di setting.
 
-### 3. CLT Sensor (Coolant Temperature)
-Mengatur kalibrasi sensor suhu coolant, penting untuk pengkayaan cold start dan kontrol kipas.
+## Chassis Sensors
 
-### 4. IAT Sensor (Intake Air Temperature) 
-Mengkonfigurasi parameter sensor suhu udara masuk yang membantu menghitung kepadatan udara untuk bahan bakar.
+**Sensors → Chassis sensors** berisi empat dialog:
 
-### 5. Auxiliary Temperature Sensors (1 & 2)
-Menetapkan dan mengkalibrasi sensor suhu tambahan untuk monitoring komponen tambahan.
+- **Misc sensors**: input switch dan sensor tekanan tambahan (lihat di bawah).
+- **Vehicle speed sensor**: input VSS dan deteksi gigi.
+- **Ambient temp sensor**: thermistor suhu udara luar. Pasang sebelum turbo/supercharger, dekat filter udara.
+- **A/C Pressure**: sensor tekanan freon A/C linear, diisi dua titik tegangan dan nilai (**Low voltage/Low value**, **High voltage/High value**).
 
-### 6. TPS (Throttle Position Sensor)
-Menyesuaikan pengaturan sensor posisi throttle, vital untuk acceleration enrichment dan idle control.
+### Misc Sensors
 
-### 7. Accelerator Pedal Sensor
-Mengatur kalibrasi untuk sistem drive-by-wire dimana posisi pedal dimonitor secara elektronik.
+| Field | Keterangan |
+|---|---|
+| **Clutch Down** / **Clutch Down mode** | Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai pemicu launch control dan flat shift. |
+| **Clutch Up** / **Clutch Up mode** | Switch kopling saat pedal dilepas penuh. |
+| **Brake Pedal** / **Brake Pedal Mode** | Switch rem. |
+| **Turbo Speed Sensor** / **Turbo Speed Multiplier** | Input sensor putaran turbo. Multiplier aktif setelah pin diisi. |
+| **Throttle inlet pressure sensor** | Sensor tekanan sebelum throttle, setelah turbo dan intercooler. Kalibrasinya sama dengan sensor MAP. |
+| **Compressor discharge pressure sensor** | Sensor tekanan setelah turbo, sebelum intercooler. Kalibrasinya sama dengan sensor MAP. |
 
-### 8. MAP Sensor (Manifold Absolute Pressure)
-Mengkonfigurasi sensor MAP untuk kalkulasi load, manajemen turbo boost, atau koreksi barometrik.
+**Mode** pin menentukan pull-up/pull-down internal dan apakah sinyal dibalik. Untuk switch yang menghubungkan pin ke ground, pilih **INVERTED PULLUP**: pull-up internal aktif, dan pin yang terhubung ke ground terbaca ON.
 
-### 9. MAP Sampling
-Menyesuaikan interval sampling sensor MAP untuk pembacaan yang konsisten dan akurat.
+Sensor flex fuel tidak ada di sini, tapi di **Fuel sensors → Flex**.
 
-### 10. Barometric Pressure Sensor
-Mengkonfigurasi sensor barometrik untuk penyesuaian bahan bakar berdasarkan ketinggian.
+### Vehicle Speed Sensor
 
-### 11. MAF Sensor (Mass Airflow)
-Mengatur sensor mass airflow untuk mengukur udara masuk untuk kalkulasi bahan bakar.
+Dialog ini dipakai untuk kecepatan kendaraan dan deteksi gigi. VSS dibutuhkan antara lain oleh [konsumsi bahan bakar](firmware/fuel-consumption.md) dan batas kecepatan DFCO.
 
-### 12. MAF Transfer Function
-Mendefinisikan kurva kalibrasi sensor MAF untuk konversi voltase ke airflow.
+**Speed sensor:**
 
-### 13. O2 Sensor
-Mengkonfigurasi sensor oksigen untuk monitoring air-fuel ratio.
+- **Input**: pin sinyal VSS. Banyak board punya pin bawaan, misalnya **VSS (PD7)** di Mazduino Lite.
+- **Filter parameter**: atur supaya kecepatan responsif tapi tidak bergetar. Nilai lebih besar = lebih halus tapi lebih lambat.
+- **Wheel revolutions per kilometer**: putaran roda per kilometer. Hitung dari ukuran ban.
+- **Speed sensor gear ratio**: putaran sensor per putaran roda. Sensor di output transmisi: isi rasio gardan. Sensor di hub roda: isi 1.0.
+- **Speed sensor tooth count**: jumlah pulsa per putaran poros tempat sensor terpasang.
 
-### 14. rusEFI Wideband Controller
-Mengkalibrasi dan mengintegrasikan kontroler O2 wideband untuk tuning AFR yang presisi.
+Kalau **Enable CAN VSS** aktif (menu [CAN-bus](tunerstudio-canbus.md#can-vehicle-speed-sensor)), bagian input fisik disembunyikan.
 
-### 15. VR Sensor Threshold
-Menyesuaikan parameter untuk sensor VR (Variable Reluctance), biasanya digunakan untuk deteksi posisi crankshaft dan camshaft.
+**Gear Detection:** isi **Wheel revolutions per kilometer**, **Final drive ratio**, **Forward gear count**, lalu rasio setiap gigi. ECU menghitung gigi aktif dari RPM dan kecepatan.
 
-### 16. Vehicle Speed Sensor
-Mengatur sensor kecepatan untuk menentukan kecepatan kendaraan, digunakan dalam fitur kontrol lanjutan seperti launch control atau manajemen boost.
+Cek hasilnya di gauge kecepatan: jalan pada kecepatan tetap dan bandingkan dengan speedometer atau GPS. Kalau beda konsisten, perbaiki revs/km dulu.
 
-### 17. Oil Pressure Sensor
-Mengkonfigurasi pengaturan untuk monitoring tekanan oli mesin untuk mencegah kerusakan.
+## Analog Input Settings
 
-### 18. Oil Temperature Sensor
-Mengatur kalibrasi untuk tracking suhu oli untuk monitoring keselamatan dan performa.
+**Sensors → Analog input settings**
 
-### 19. Fuel Pressure Sensor
-Mengkonfigurasi sensor untuk memastikan pengiriman bahan bakar yang konsisten di berbagai beban.
+| Field | Keterangan |
+|---|---|
+| **ADC vRef voltage** | Tegangan referensi ADC. |
+| **Grab baro value from MAP** | Membaca sensor MAP saat ECU menyala dan memakainya sebagai tekanan baro. |
+| **Analog divider ratio** | Rasio pembagi tegangan input analog di board. |
 
-### 20. Fuel Temperature Sensor
-Mengatur sensor untuk monitoring suhu bahan bakar yang dapat mempengaruhi densitas dan aliran.
+Nilai **ADC vRef** dan **Analog divider ratio** sudah diisi sesuai board. Jangan diubah kecuali diminta di halaman board. Perubahan di dialog ini baru berlaku setelah ECU di-restart.
 
-### 21. Fuel Level Sensor
-Menyesuaikan kalibrasi sensor level bahan bakar untuk menampilkan pembacaan yang akurat.
+## CLT Sensor
 
-### 22. Ambient Temperature Sensor
-Mengkonfigurasi sensor untuk monitoring suhu lingkungan.
+**Sensors → CLT sensor**
 
-### 23. Compressor Discharge Temp
-Mengatur sensor ini untuk monitoring suhu output turbocharger/intercooler.
+![CLT Sensor](img/tunerstudio/sensors-clt.jpg)
 
-### 24. Wastegate and Idle Position Sensors
-Mengkalibrasi sensor posisi wastegate atau bypass valve untuk manajemen boost.
+Sensor suhu air pendingin (thermistor NTC). CLT dipakai untuk enrichment saat dingin, cranking, idle, kipas, dan banyak proteksi, jadi kalibrasinya harus benar.
 
-### 25. AC Pressure Sensor
-Mengkonfigurasi sensor untuk monitoring sistem air conditioning.
+- **Input channel**: pin CLT bawaan board, misalnya **CLT (PA4)**.
+- **Pullup resistor**: nilai pull-up di board. Biarkan sesuai default board.
+- **Common CLT Sensors**: pilih preset (GM CLT, Miata NA, Miata NB, Bosch Various). Preset mengisi tiga pasang suhu dan resistansi di bawahnya.
+- **Lowest/Middle/Highest temperature** dan **Resistance @ LT/MT/HT**: tiga titik kalibrasi. Kalau sensor Anda tidak ada di preset, ukur resistansi sensor di tiga suhu (misalnya air es, suhu ruang, air mendidih) dan isi di sini. Pakai titik yang berjauhan.
+- **Linear characteristic**: untuk sensor dengan output linear, bukan thermistor. Thermistor biasa: **no**.
 
-### 26. Aux Sensors
-Input sensor tambahan yang dapat dikustomisasi untuk monitoring berbagai komponen atau sistem.
+Cek hasilnya: mesin dingin yang sudah semalaman, CLT harus mendekati suhu udara sekitar. Setelah mesin panas, bandingkan dengan thermometer IR di housing thermostat.
 
-## Input Sensor Lainnya
+## IAT Sensor
 
-![Other Sensor Inputs](images/other-sensor-inputs.png)
+**Sensors → IAT sensor**
 
-Dialog **Other Sensor Inputs** memungkinkan konfigurasi sensor tambahan yang berperan dalam kontrol mesin khusus atau fitur lanjutan. Ini termasuk input untuk kopling, rem, throttle, turbo, dan berbagai sensor terkait tekanan.
+Sama seperti CLT: **Input channel**, **Pullup resistor**, preset **Common IAT Sensors** (GM IAT, Miata NA/NB, Miata MSM IAT2, Bosch Various), lalu tiga titik suhu dan resistansi. Preset dan field kalibrasi baru aktif setelah **Input channel** diisi.
 
-### Opsi Input Sensor
+!!! warning "IAT tanpa input"
+    Kalau **Input channel** IAT dibiarkan **NONE**, firmware menganggap suhu udara masuk 0 °C saat menghitung suhu muatan (charge temperature). Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih kaya dan berubah ketika suhu mesin berubah.
 
-#### 1. Clutch Down
-- **Signal**: Menetapkan pin dan jenis input untuk mendeteksi ketika kopling ditekan penuh
+    Isi **Input channel** dengan pin IAT bawaan board (misalnya **IAT (PA5)** di Mazduino Lite) dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai [CAN Sensor Input](firmware/can-sensor-input.md) dengan target IAT.
 
-- **Mode**: Opsi termasuk **Pull-up** atau **Pull-down** untuk mengkonfigurasi polaritas sinyal  
+Pengaruh IAT ke bahan bakar diatur di menu Fuel (charge temperature), lihat [Menu Fuel](tunerstudio-fuel-system.md).
 
-- **Signal Polarity**: Dapat diatur ke **Normal** atau **Inverted**, tergantung cara kerja sensor
+## TPS
 
-#### 2. Clutch Up
-- **Signal**: Mengkonfigurasi pin untuk mendeteksi ketika kopling dilepas penuh
+**Sensors → TPS**
 
-- **Mode**: Mirip dengan clutch down, dapat diatur ke **Pull-up** atau **Pull-down**
+![TPS](img/tunerstudio/sensors-tps.jpg)
 
-- **Signal Polarity**: Pilih antara **Normal** dan **Inverted**
+TPS dipakai untuk acceleration enrichment, deteksi idle, DFCO, dan beban pada mesin Alpha-N.
 
-#### 3. Throttle Up Switch
-Menetapkan sinyal untuk aktuasi throttle ketika input sekunder diperlukan.
+**Throttle Body #1 Sensor(s):**
 
-#### 4. Brake Pedal
-- **Signal**: Mendeteksi aktivasi pedal rem
+- **Primary sensor input**: pin TPS bawaan board, misalnya **TPS (PA3)**.
+- **Primary closed** / **Primary open**: tegangan TPS saat throttle tertutup dan terbuka penuh. Firmware memakai volt, bukan nilai ADC.
+- **Secondary sensor input**: sensor kedua, hanya untuk throttle body elektronik (ETB) yang punya dua sensor. Throttle kabel: **NONE**.
 
-- **Mode**: Mengkonfigurasi polaritas sinyal untuk input rem (mis. Pull-up atau Pull-down)
+**Kalibrasi throttle kabel:**
 
-- **Signal Polarity**: Opsi termasuk **Normal** atau **Inverted**
+1. Kunci kontak ON, mesin mati.
+2. Lepas pedal gas, tekan **Grab Closed Throttle voltage**.
+3. Injak pedal penuh (atau putar throttle sampai mentok), tekan **Grab Fully Opened Throttle voltage**.
+4. Burn. Cek gauge TPS: 0% saat lepas, 100% saat penuh.
 
-#### 5. Flex Fuel Sensor
-- Menetapkan sinyal untuk monitoring konten ethanol untuk memungkinkan penyesuaian bahan bakar dinamis
-- **Signal Type**: Mengkonfigurasi format input yang diharapkan (mis. Pull-up atau Pull-down)
+Jangan pakai fitur kalibrasi TPS bawaan TunerStudio. Tombol Grab di dialog ini yang benar.
 
-#### 6. Turbo Speed Sensor
-- Menetapkan input sensor untuk monitoring RPM turbocharger
-- **Turbo Speed Multiplier**: Memungkinkan kalibrasi berdasarkan setup turbocharger spesifik
+Pada ETB, tombol Grab diganti tombol **Auto Calibrate ETB 1** (dan **Auto Calibrate ETB 2** untuk throttle body kedua). Tombol itu aktif saat ada tegangan kunci kontak dan ETB sudah diaktifkan.
 
-#### 7. Throttle Inlet Pressure Sensor
-Mengkonfigurasi sensor tekanan khusus untuk mengukur tekanan manifold sebelum throttle body.
+**TPS/PPS Limits:**
 
-#### 8. Compressor Discharge Pressure Sensor
-Mengkalibrasi sensor untuk monitoring tekanan output dari turbocharger atau supercharger.
+- **TPS/PPS minimum valid value** / **maximum valid value**: persen di luar rentang ini dianggap sensor rusak. Berlaku juga untuk pedal.
+- **TPS/PPS Error Detection Threshold**: selisih maksimum antara sensor primer dan sekunder sebelum dianggap error (untuk sensor ganda).
 
-### Catatan Penggunaan
+Kalau TPS terbaca error, fitur yang butuh TPS (misalnya DFCO) ikut mati. Cek kabel dan kalibrasi sebelum mengubah batas ini.
 
-- **Signal Polarity (Normal/Inverted)**: Saat mengkonfigurasi input dengan opsi **Normal/Inverted**, pastikan pengaturan sesuai dengan perilaku sensor yang diharapkan. Misalnya, sinyal inverted membalik logika input untuk mencocokkan wiring perangkat keras.
+**ETB Position Sensors special cases** hanya aktif kalau ETB dipakai. **Ford/Toyota redundant TPS mode** dipakai untuk sensor yang sensor keduanya punya skala khusus. Throttle body lain: **no**.
 
-- **Flex Fuel dan Turbo Sensors**: Ini opsional tetapi direkomendasikan untuk setup yang memerlukan manajemen ethanol atau turbocharger yang presisi.
+## Accelerator Pedal
 
-- Kalibrasi yang tepat sangat penting untuk sensor seperti **turbo speed** dan **pressure sensors** untuk memastikan akurasi dan menghindari masalah performa.
+**Sensors → Accelerator pedal**
 
-## Konfigurasi TPS dan Accelerator Pedal
+Hanya untuk sistem drive-by-wire (ETB). Throttle kabel tidak memakai dialog ini.
 
-![TPS and Accelerator Pedal Setup](images/tps-accelerator-setup.png)
+- **Accelerator position primary sensor** dan **secondary sensor**: input dua sensor pedal.
+- **Up (idle) voltage** / **Down (WOT) voltage**: kalibrasi tiap sensor. Lepas pedal lalu tekan **Grab Idle/Up**, injak penuh lalu tekan **Grab WOT/Down**. Tombol aktif saat kunci kontak ON.
+- **Accelerator Exp Average**: filter sinyal pedal. 100% = tanpa filter.
+- **TPS/PPS Limits** dan **Pedal Position Sensors special cases** sama seperti di dialog TPS.
 
-Window **TPS (Throttle Position Sensor)** dan **Accelerator Pedal Sensor (PPS)** digunakan untuk mengkalibrasi dan mengkonfigurasi sensor yang diperlukan saat menggunakan **electronic throttle bodies (ETB)**. Kalibrasi yang tepat di bagian ini sangat penting untuk fungsi mesin, karena setup yang salah atau tidak lengkap dapat menyebabkan ECU mengeluarkan error dan menolak untuk berjalan sampai masalah diselesaikan.
+Kalibrasi TPS dan pedal yang salah atau belum selesai membuat ECU mencatat error dan throttle elektronik tidak mau bergerak. Selesaikan dua-duanya sebelum menyalakan mesin.
 
-### Setup TPS
+## MAP Sensor
 
-- **Ford/Toyota Redundant TPS Mode**:
-  - Mode ini dirancang khusus untuk **sensor TPS/PPS tertentu yang dibuat oleh Ford dan Toyota**, yang memiliki skala berbeda dibandingkan setup TPS/PPS biasa
-  - Semua TPS/PPS menggunakan sensor redundan, tetapi mode ini hanya diperlukan ketika sensor kedua menunjukkan skala ganjil yang unik untuk manufaktur ini
-  - Pastikan mode ini diaktifkan jika sensor tersebut digunakan
+**Sensors → MAP sensor**
 
-- **TPS/PPS Limits**:
-  - **Minimum Valid Value (%)**: Nilai sensor terendah yang dapat diterima
-  - **Maximum Valid Value (%)**: Nilai sensor tertinggi yang dapat diterima  
-  - **Error Detection Threshold (%)**: Menentukan kapan ECU menandai fault berdasarkan deviasi dari nilai yang diharapkan
+![MAP sensor](img/tunerstudio/sensors-map.jpg)
 
-- **Throttle Body #1 dan #2 Sensors**:
-  - Kalibrasi melibatkan pengaturan nilai **minimum (ADC)** dan **maximum (ADC)** menggunakan tombol **Auto Calibrate**
-  - Pastikan input sensor ditetapkan dengan benar (mis. TPS1 Primary, TPS1 Secondary)
-  - **Catatan**: Jika kalibrasi tidak lengkap atau salah, ECU akan menandai error dan menolak untuk berfungsi sampai dibersihkan
+**MAP common settings:**
 
-### Setup Accelerator Pedal
+- **Low value threshold** / **High value threshold**: tekanan di bawah atau di atas angka ini dianggap tidak masuk akal, dan sensor MAP dianggap error. Indikator di bawahnya menampilkan **Good MAP Input** atau **BAD Map Input**.
+- **Measure Map Only In One Cylinder**: untuk intake terpisah per silinder (individual throttle body).
+- **Cylinder count to sample MAP**: berapa sampel MAP yang diambil, lalu dipakai nilai terkecil. Satu throttle body: **1**. Individual throttle body: jumlah silinder.
+- **MAP sensor ExpAverage dampening**: filter. **1** = tanpa filter, 0.98 = sedikit filter.
 
-- **Accelerator Position Sensor**:
-  - Tetapkan input untuk sensor pedal **primary** dan **secondary**
-  - Gunakan tombol **Grab Up** untuk merekam voltase ketika pedal **tidak ditekan**
-  - Gunakan tombol **Grab Down** untuk merekam voltase ketika pedal **ditekan penuh**
-  - Pastikan kalibrasi presisi; deviasi dapat memicu error ECU
+**MAP sensor:**
 
-### Catatan Penting
+- **MAP input**: pin MAP bawaan board, misalnya **MAP (PA0)**.
+- **MAP type**: pilih sensor yang dipakai dari daftar. Pilih **Custom** kalau sensor tidak ada di daftar, lalu isi **MAP value low point**, **MAP voltage low point**, **MAP value high point**, dan **MAP voltage high value** dari datasheet sensor. Keempat field ini abu-abu kalau bukan Custom.
 
-- **Persyaratan Kalibrasi**: Kalibrasi TPS dan PPS harus diselesaikan dengan sukses agar ECU berfungsi dengan baik dengan ETB
+Screenshot di atas menampilkan **BAD Map Input** karena diambil offline tanpa ECU. Saat ECU terhubung dengan kunci kontak ON dan mesin mati, MAP harus menunjukkan tekanan udara luar (sekitar 100 kPa di dataran rendah).
 
-- **Penanganan Error**: Jika kalibrasi gagal atau pengaturan salah, ECU akan menampilkan error dan mencegah mesin berjalan sampai masalah diselesaikan dan error dibersihkan
+## MAP Sampling
 
-- Pengaturan ini **hanya diperlukan untuk setup ETB**. Untuk setup throttle drive-by-cable tradisional, konfigurasi ini tidak berlaku
+**Sensors → MAP sampling**
 
-## Konfigurasi Sensor O2
+Mengatur kapan MAP dibaca dalam satu siklus mesin.
 
-![O2 Sensor Configuration](images/o2-sensor-config.png)
+- **Window averaging**: kalau aktif, MAP dirata-rata dalam jendela sudut engkol, bukan dibaca sesaat.
+- Kurva **MAP Sampling Start Angle** dan **MAP Sampling Duration**: sudut awal dan lebar jendela pembacaan, per RPM.
+- **mapExpAverageAlpha**: filter yang sama dengan di dialog MAP sensor.
 
-Window **O2 Sensor** memungkinkan konfigurasi **unit wideband CAN** atau **sensor berbasis analog-input**, menyediakan fleksibilitas untuk berbagai setup.
+Biasanya tidak perlu diubah. Kalau MAP saat idle naik-turun terus, coba filter atau window averaging, dan cek juga selang vakum sensor.
 
-### Konfigurasi CAN Wideband
+## Baro Sensor
 
-- **Enable CAN Wideband**:
-  - Bekerja dengan **unit wideband AEM** atau **Mazduino** yang dihubungkan melalui CAN
-  - Pilih **channel CAN bus** tempat wideband terhubung
-  - Jika channel tertukar, aktifkan **Swap Channels 1 and 2**
-  - Opsi **Force O2 sensor heating** dapat mengesampingkan kontrol heating otomatis, meskipun biasanya diatur ke "No"
+**Sensors → Baro sensor**
 
-- **CAN Indicators**:
-  - Menampilkan status operasional sistem wideband
-  - Indikator hijau menandakan operasi yang tepat (mis. Heating Allowed, Communication OK)
-  - Indikator merah menyoroti masalah seperti kegagalan heating atau sensor underheating/overheating
+Tekanan udara luar untuk koreksi ketinggian.
 
-### Konfigurasi Analog Input
+- **Analog Sensor**: sensor baro analog. Isi **Baro input**, **Low Value**, **High Value**, dan **Type**.
+- **Digital Sensor**: sensor LPS2x lewat I2C, diisi **LPS2x Baro SCL** dan **LPS2x Baro SDA**. Bagian ini aktif saat **Baro input** analog kosong.
 
-- **O2 Sensor I/O**:
-  - **Input Channel**: Pilih input analog yang terhubung ke sensor
-  - **Heater Output**: Tentukan channel output untuk kontrol heater
+Mazduino Lite punya sensor baro onboard di PB10 (SCL) dan PB11 (SDA). Pada tune yang dibuat sebelum firmware memasang pin ini (September 2026), kedua field mungkin masih kosong sehingga koreksi baro memakai nilai tetap. Isi PB10 dan PB11, burn, lalu restart ECU.
 
-### Opsi Tipe O2
+Tanpa sensor baro, aktifkan **Grab baro value from MAP** di [Analog input settings](#analog-input-settings) supaya ECU membaca baro dari MAP saat ECU menyala.
 
-Dropdown **O2 Type** memungkinkan konfigurasi tipe sensor O2 yang digunakan untuk input analog:
+## MAF Sensor
 
-- **Custom**: Memungkinkan konfigurasi manual skala voltase-ke-AFR sensor. Anda dapat mendefinisikan:
-  - **Low Voltage (Volts)**: Voltase minimum yang dikeluarkan sensor
-  - **Low Value (AFR)**: AFR yang sesuai dengan voltase rendah
-  - **High Voltage (Volts)**: Voltase maksimum yang dikeluarkan sensor
-  - **High Value (AFR)**: AFR yang sesuai dengan voltase tinggi
+**Sensors → MAF sensor** dan **Sensors → MAF transfer function**
 
-- **BP SX**: Skala predefined untuk sensor wideband BP SX
+Hanya untuk mesin yang memakai sensor MAF.
 
-- **Innovate**: Skala predefined untuk kontroler wideband Innovate
+- **MAF ADC input** / **MAF 2 ADC input**: input sensor.
+- **MAF filter parameter**: nilai lebih besar untuk volume intake manifold yang lebih besar.
 
-- **14Point7**: Skala predefined untuk sensor wideband 14Point7
+**MAF transfer function** (kurva tegangan ke aliran udara) baru aktif setelah **MAF ADC input** diisi. Isi kurva dari data sensor yang Anda pakai.
 
-- **PLX**: Skala predefined untuk kontroler wideband PLX
+## CAN O2 Sensors
 
-- **Narrow Band**: Untuk sensor O2 narrowband tradisional. Terbatas pada perilaku switching stoichiometric
+**Sensors → CAN O2 sensors**
 
-- **AEM**: Skala predefined untuk kontroler wideband AEM
+Untuk wideband yang mengirim data lewat CAN, misalnya [WBO CAN Controller](wbo-can-controller.md). Dialog yang sama juga ada di menu CAN-bus.
 
-### Pengaturan Opsi yang Benar
+- **Enable CAN Wideband**: aktif hanya kalau **CAN read enabled** di [CAN Bus Settings](tunerstudio-canbus.md#can-bus-settings) menyala.
+- **Wideband CAN bus**: CAN1 atau CAN2, sesuai bus tempat wideband tersambung.
+- **Smoothing Factor**: filter pembacaan AFR. **1** = tanpa filter.
+- **Force O2 sensor heating**: memanaskan sensor sebelum mesin hidup. Hanya untuk pengetesan di bengkel. Jangan biarkan menyala: embun di knalpot saat mesin dingin bisa membuat elemen sensor retak.
+- Tombol **Restart all WBO** dan **Update 2023 Firmware from file**.
 
-- Pilih **tipe predefined yang sesuai** jika menggunakan unit wideband umum untuk skala otomatis
-- Gunakan **Custom** hanya jika tipe sensor Anda tidak terdaftar atau jika Anda perlu penyesuaian skala yang presisi. Masukkan data voltase dan AFR sensor di field yang disediakan
-- Memilih tipe yang salah atau skala yang salah akan menghasilkan pembacaan AFR yang tidak akurat, yang dapat menyebabkan error tuning
+Setelah **Enable CAN Wideband** aktif, muncul panel **CAN UEGO 1** dan **CAN UEGO 2**:
 
-### Catatan
+- **UEGO type**: **RusEFI** (termasuk WBO CAN Controller Mazduino), **AEM X-series**, atau **Disabled/Analog**.
+- **RusEFI WBO ID** / **AEM ID**: ID controller. Dua controller di satu bus harus memakai ID berbeda.
+- Indikator **AFR: Valid** dan **Communication ok** harus hijau. **Timeout reading** berarti tidak ada data dari controller: cek bitrate, kabel CAN, dan terminasi.
 
-- Skala yang tepat memastikan pembacaan AFR (Air-Fuel Ratio) yang akurat untuk sensor wideband dan narrowband
-- Saat menggunakan wideband berbasis CAN, konfigurasi input analog di bagian bawah tidak diperlukan. Sebaliknya, untuk sensor analog, konfigurasi dan indikator CAN diabaikan
+## Analog O2 Sensor
 
-## VR Sensor Threshold
+**Sensors → Analog O2 sensor**
 
-![VR Sensor Threshold](images/vr-sensor-threshold.png)
+![Analog O2 sensor](img/tunerstudio/sensors-analog-o2.jpg)
 
-Screen ini digunakan untuk mengkonfigurasi **VR (Voltage Reference) Sensor Thresholds** untuk input sensor VR diskrit, yang hanya tersedia di unit Mazduino wire-in. Sensor VR umumnya digunakan untuk sensing posisi crankshaft dan camshaft.
+Untuk sensor O2 yang masuk lewat input analog: controller wideband dengan output 0–5 V, atau sensor narrowband. Dialog ini hanya bisa diubah kalau CAN wideband mati (tulisan "Disable CAN O2 sensor(s) to enable this settings").
 
-### Konfigurasi
+- **O2 Type**: preset yang mengisi tegangan dan AFR di bawahnya. Pilihannya BPSX, Innovate, 14Point7, PLX, Narrow Band, dan AEM.
+- **Type**: jenis sensor yang disimpan di tune.
+- **low voltage** / **low value** / **high voltage** / **high value**: skala tegangan ke AFR. Kalau controller wideband Anda tidak ada di preset, isi dari manual controller-nya. Skala yang salah membuat AFR yang terbaca salah dan tuning ikut salah.
+- **Correction**: koreksi offset nilai O2.
+- **O2 Sensor 1 I/O → Input channel**: pin AFR bawaan board, misalnya **AFR (PA1)**.
+- **Narrowband Heater output**: output on/off untuk heater sensor narrowband. Menyala saat mesin hidup, mati saat mesin mati atau cranking. Wideband dengan controller sendiri: **NONE**.
+- **O2 Sensor 2 I/O**: sensor kedua, misalnya untuk bank kedua.
+- **Smoothing Factor**: filter pembacaan. **1** = tanpa filter.
 
-- **VR 1 Threshold**:
-  - Mendefinisikan threshold voltase untuk sensor VR primer pada nilai RPM yang berbeda
-  - ECU menggunakan threshold ini untuk mendeteksi zero-crossing sinyal VR secara akurat, memastikan pengukuran timing yang presisi
-  - Tabel dan grafik memungkinkan penyesuaian untuk level voltase yang bervariasi pada RPM spesifik
+Cara cek skala: bandingkan AFR di TunerStudio dengan layar controller wideband saat mesin idle. Angkanya harus sama.
 
-- **VR 2 Threshold**:
-  - Mengkonfigurasi threshold voltase untuk sensor VR sekunder (jika berlaku)
-  - Mirip dengan VR 1, penyesuaian memastikan deteksi akurat dan pemrosesan sinyal untuk input VR sekunder
+## rusEFI Wideband Tools
 
-### Catatan Penting
+**Sensors → rusEFI Wideband Tools**
 
-- **Wire-in Only**: Fitur ini eksklusif untuk ECU wire-in dan tidak tersedia di unit plug-and-play
+Alat untuk controller wideband rusEFI di bus CAN. Menu ini aktif hanya kalau **CAN read enabled** dan **CAN write enabled** sama-sama menyala.
 
-- **Kalibrasi**: Kalibrasi threshold yang tepat sangat penting untuk mencegah deteksi sinyal palsu atau pulse yang terlewat, terutama pada RPM tinggi
+- **2025/2026 firmware**: pilih **Wideband CAN bus** dan **Target device HW ID**, lalu **Ping/Get FW version**, **Set Index** (mengubah CAN ID), **Set sensor type**, update firmware, atau **Restart all WBO**. Versi dan tanggal build firmware controller ditampilkan di bawahnya.
+- **Legacy 2023 (stock) firmware**: update controller yang masih memakai firmware 2023. Sambungkan tepat satu controller saat menekan tombol ini, dan jangan dipakai kalau controller sudah memakai firmware 2025 ke atas.
+- **rusEFI Wideband 1/2 auto remap**: ECU mengatur ulang ID controller saat menyala.
 
-- **Penyesuaian**: Pastikan output voltase sensor VR selaras dengan threshold yang diatur dalam tabel untuk operasi yang akurat. Gunakan scope jika diperlukan untuk mengamati waveform VR dan memverifikasi pengaturan
+Untuk WBO CAN Controller Mazduino, ikuti juga [Setelan di ECU](wbo-can-controller.md#setelan-di-ecu).
 
-Mengkonfigurasi threshold VR dengan benar memastikan operasi optimal sistem ignition dan timing, terutama dalam setup high-performance atau custom dimana sensor VR umumnya digunakan.
+## ETB-style Idle Valve Position Sensor
 
-## Konfigurasi Speed Sensor
+**Sensors → ETB-style Idle valve position sensor**
 
-![Speed Sensor Configuration](images/speed-sensor-config.png)
+Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai katup idle. Isi **Input**, lalu **Min (valve closed, low idle)** dan **Max (valve open, high idle)** dari tegangan sensor posisi katup.
 
-Screen ini digunakan untuk mengkonfigurasi pengaturan speed sensor dan menghitung kecepatan kendaraan atau mendeteksi gear berdasarkan sinyal input.
+## SENT Inputs
 
-### Pengaturan Speed Sensor
+**Sensors → SENT inputs**
 
-1. **Input**: Pilih pin input untuk sinyal speed sensor. Dalam contoh, "3B/4B - VR2" digunakan, menunjukkan speed sensor berbasis VR.
+Input untuk sensor digital protokol SENT. Saat ini hanya ETB pertama yang mendukung TPS SENT. Sebagian besar instalasi Mazduino tidak memakai ini.
 
-2. **Filter Parameter**: Menentukan filtering yang diterapkan pada sinyal speed sensor. Nilai yang lebih tinggi menghaluskan sinyal noise tetapi dapat mengurangi responsivitas.
+## Oil Sensors
 
-3. **Wheel Revolutions per Kilometer (revs/km)**: Menentukan jumlah rotasi roda yang diperlukan untuk menempuh satu kilometer. Nilai ini tergantung pada ukuran ban dan harus akurat untuk kalkulasi kecepatan yang benar.
+**Sensors → Oil sensors → Oil pressure** dan **Oil temp sensor**
 
-4. **Speed Sensor Gear Ratio**: Menentukan rasio gear dari speed sensor ke roda. Ini umumnya digunakan dalam kendaraan dimana speed sensor dipasang di gearbox.
+- **Oil pressure**: sensor tekanan oli linear. Isi **Oil Pressure input**, lalu **low voltage / low pressure** dan **high voltage / high pressure** dari datasheet sensor. Dipakai juga oleh proteksi tekanan oli (menu Setup).
+- **Oil temp sensor**: thermistor, diisi seperti CLT (input, pull-up, tiga titik suhu dan resistansi).
 
-5. **Speed Sensor Tooth Count**: Jumlah gigi atau pulsa yang dihasilkan per revolusi oleh speed sensor. Nilai ini penting untuk komputasi kecepatan yang akurat.
+## Fuel Sensors
 
-### CAN Vehicle Speed
+**Sensors → Fuel sensors**
 
-1. **Enable CAN VSS**: Mengaktifkan penggunaan CAN-based Vehicle Speed Sensor (VSS) alih-alih input speed sensor langsung.
+- **Flex**: input sensor kandungan etanol (tipe 50–150 Hz) dan pilihan sinyal normal atau dibalik.
+- **Fuel pressure**: lihat di bawah.
+- **Fuel temp sensor**: thermistor suhu bahan bakar, diisi seperti CLT.
+- **Fuel level sensor**: input pelampung tangki. Isi **Input channel**, **Low threshold** dan **High threshold** (tegangan di luar rentang ini dianggap error), **Filter Alpha**, **Update period**, lalu kurva tegangan ke persen isi tangki.
 
-2. **CAN VSS Type**: Memilih tipe kendaraan untuk data kecepatan berbasis CAN (mis. BMW e46 dalam contoh).
+### Fuel Pressure Sensor
 
-3. **CAN VSS Scaling (ratio)**: Menyesuaikan faktor skala untuk data CAN VSS agar sesuai dengan kecepatan aktual.
+Di Mazduino Tuner, dialog ini ada di kelompok input sensor, bukan di menu Fuel.
 
-### Pengaturan Gear Detection
+**Fuel Low Pressure Sensor** (sistem injeksi port biasa):
 
-1. **Wheel Revolutions per Kilometer (revs/km)**: Digunakan lagi di sini untuk menghitung kecepatan untuk deteksi gear.
+- **Analog input**: input sensor. Tanpa sensor: **NONE**.
+- **sensor type**: **Absolute** (termasuk tekanan atmosfer), **Gauge** (tekanan di atas atmosfer), atau **Differential**. Pilih sesuai sensor, kalau salah tekanan yang terbaca akan bergeser.
+- **low voltage / low pressure** dan **high voltage / high pressure**: skala sensor dari datasheet.
 
-2. **Final Drive Ratio**: Menentukan rasio antara driveshaft dan roda. Ini diperlukan untuk kalkulasi gear yang akurat.
+**Fuel High Pressure Sensor** hanya untuk mesin injeksi langsung (GDI). Mesin injeksi port: biarkan **NONE**.
 
-3. **Forward Gear Count**: Jumlah gear maju yang tersedia. Dalam contoh ini, enam gear dikonfigurasi.
+Gauge di sisi kanan menampilkan tekanan dan tegangan raw sensor tekanan rendah.
 
-4. **Gear Ratios**: Mendefinisikan rasio gear untuk setiap gear. Rasio ini digunakan untuk menghitung dan mendeteksi gear mana yang terlibat berdasarkan kecepatan kendaraan dan RPM mesin.
+## Turbo Sensors
 
-### Catatan Kunci
+**Sensors → Turbo sensors**
 
-- **Akurasi**: Konfigurasi yang tepat dari semua parameter sangat penting untuk deteksi kecepatan dan gear yang akurat
+- **EGT**: sensor suhu gas buang. EGT lewat CAN (controller wideband rusEFI atau AEM X-series) diaktifkan di panel CAN, EGT lewat chip SPI (MAX31855) di panel SPI. Kalau keduanya dipakai, sisakan dua EGT pertama untuk CAN.
+- **Electronic Wastegate position sensor**: aktif hanya kalau H-bridge ETB dipakai sebagai wastegate elektronik. Isi **Input**, **Min (fully closed, most boost)**, dan **Max (fully open, least boost)**.
+- **Compressor discharge temp**: thermistor setelah turbo, sebelum intercooler.
 
-- **Kalibrasi**: Pastikan ukuran ban dan rasio gear diukur atau diverifikasi untuk menghindari error dalam kalkulasi kecepatan dan gear
+## Aux Sensors
 
-- **CAN VSS**: Saat menggunakan CAN untuk kecepatan kendaraan, pastikan jaringan dikonfigurasi dan operasional untuk menghindari fallback ke pembacaan kecepatan yang salah
+**Sensors → Aux sensors**
 
-## Konfigurasi Sensor Fuel Pressure
+- **AuxTemp1 sensor** / **AuxTemp2 sensor**: dua thermistor tambahan untuk monitoring, diisi seperti CLT.
+- **Aux Sensors**: dua sensor linear tambahan (**Input**, **Low voltage/Low value**, **High voltage/High value**), dua input kecepatan tambahan (**Aux Speed Input 1/2**), serta opsi **Use Aux Speed Sensors for slip ratio** dan **Use VSS As Second Wheel Speed** untuk traction control.
 
-![Fuel Pressure Sensor Configuration](images/fuel-pressure-sensor.png)
+Nilai sensor tambahan bisa dikirim ke dash lewat [CAN Output](firmware/can-output.md).
 
-Screen ini memungkinkan konfigurasi sensor fuel pressure untuk sistem low-pressure dan high-pressure.
+## Angka Sensor Salah? Cek Ini
 
-### Fuel Low Pressure Sensor
-
-1. **Fuel Low Pressure Input**: Memilih channel input analog yang terhubung ke sensor low-pressure fuel. Jika tidak ada sensor yang digunakan, biarkan diatur ke `NONE`.
-
-2. **Low Voltage (volts)**: Mendefinisikan voltase yang sesuai dengan tekanan terendah yang dapat diukur dari sensor.
-
-3. **Low Pressure**: Menentukan tekanan aktual (dalam kPa atau unit lain) yang sesuai dengan voltase terendah sensor.
-
-4. **High Voltage (volts)**: Mendefinisikan voltase yang sesuai dengan tekanan tertinggi yang dapat diukur dari sensor.
-
-5. **High Pressure**: Menentukan tekanan aktual (dalam kPa atau unit lain) yang sesuai dengan voltase tertinggi sensor.
-
-6. **Sensor Type**: Menunjukkan apakah sensor menyediakan pembacaan *Absolute* atau *Gauge*. Absolute termasuk tekanan atmosfer dalam pengukurannya, sedangkan Gauge hanya mengukur di atas tekanan atmosfer.
-
-### Fuel High Pressure Sensor (Spesifik GDI)
-
-1. **Fuel High Pressure Input**: Input ini khusus digunakan untuk sistem *Gasoline Direct Injection (GDI)*, yang memerlukan manajemen bahan bakar tekanan tinggi. Biarkan diatur ke `NONE` jika tidak berlaku.
-
-2. **Low Voltage (volts)**: Mendefinisikan voltase yang sesuai dengan tekanan terendah yang dapat diukur untuk sensor high-pressure.
-
-3. **Low Pressure**: Menentukan tekanan aktual (dalam bar atau unit lain) yang sesuai dengan voltase terendah.
-
-4. **High Voltage (volts)**: Mendefinisikan voltase yang sesuai dengan tekanan tertinggi yang dapat diukur untuk sensor high-pressure.
-
-5. **High Pressure**: Menentukan tekanan aktual (dalam bar atau unit lain) yang sesuai dengan voltase tertinggi.
-
-### Catatan Penting
-
-- **Kalibrasi**: Konfigurasi yang tepat dari voltase rendah dan tinggi dengan tekanan yang sesuai memastikan pembacaan sensor yang akurat
-
-- **Raw Voltage Readout**: Gauge di sebelah kanan menampilkan sinyal voltase raw real-time dari sensor yang terhubung
-
-- **Sensor Type**: Pastikan tipe sensor yang benar (Absolute atau Gauge) dipilih untuk menghindari misinterpretasi data
-
-- **High Pressure**: Bagian *High Pressure* **hanya berlaku untuk sistem GDI**. Sistem port-injected tradisional tidak menggunakan fitur ini
+1. **Gauge raw**: lihat tegangan mentah di gauge Raw. Tegangan 0 V atau 5 V terus berarti kabel putus, korsleting ke ground, atau korsleting ke 5 V.
+2. **Input channel**: pastikan pin yang dipilih sesuai pin tempat sensor tersambung. Revisi board lama bisa memakai pin berbeda.
+3. **Kalibrasi**: preset atau skala harus sesuai sensor yang terpasang, bukan sensor mobil lain.
+4. **Burn**: perubahan belum berlaku sebelum di-burn. Perubahan **Analog input settings** butuh restart ECU.
+5. **Batas error**: untuk TPS dan MAP, cek indikator error di status bar TunerStudio. Sensor yang dianggap error mematikan fitur yang bergantung padanya.
+6. **Sensor dari CAN**: kalau sensor diisi oleh [CAN Sensor Input](firmware/can-sensor-input.md), nilai yang tampil datang dari frame CAN, bukan dari input fisik. Cek slot CAN Sensor Input sebelum mencari masalah di kabel.

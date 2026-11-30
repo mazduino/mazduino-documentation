@@ -20,7 +20,7 @@ Berikut fitur yang ditambahkan pada custom firmware Mazduino:
 - **[Konsumsi Bahan Bakar](#konsumsi-bahan-bakar)** — perhitungan L/100km dan L/jam
 - **[Varian BIGFUEL](bigfuel.md)** — tabel VE dan ignition 32x32 dengan hardware yang sama
 - **[TunerStudio lewat Bluetooth](bluetooth.md)** — modul HC-05/HC-06 di semua board
-- **[AC Idle fuel adder](../tunerstudio-ac-settings.md#mesin-alpha-n-tanpa-sensor-map)** — tambahan bahan bakar saat AC menyala untuk mesin Alpha-N
+- **[AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map)** — tambahan bahan bakar saat AC menyala untuk mesin Alpha-N
 - **[STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional)** — short term fuel trim bisa dimatikan dari switch
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO bisa dinyalakan dan dimatikan dari switch di kabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — mematikan silinder sementara untuk mencari silinder yang lemah (dari Mazduino Tuner)
@@ -85,7 +85,7 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 
 | Fitur | Kegunaan |
 |---|---|
-| [AC Idle fuel adder](../tunerstudio-ac-settings.md#mesin-alpha-n-tanpa-sensor-map) | Tambahan bahan bakar saat AC menyala, untuk mesin Alpha-N dengan katup idle bypass |
+| [AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map) | Tambahan bahan bakar saat AC menyala, untuk mesin Alpha-N dengan katup idle bypass |
 | [STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional) | Switch untuk menyalakan atau mematikan short term fuel trim |
 | [DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional) | Switch untuk menyalakan atau mematikan DFCO dari kabin |
 

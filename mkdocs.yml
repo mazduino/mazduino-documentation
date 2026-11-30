@@ -54,17 +54,18 @@ nav:
     - Logger dan Real Time: mazduino-tuner-logger.md
     - Diagnostik: mazduino-tuner-diagnostik.md
   - Manual TunerStudio:
-    - Manual Lengkap: tunerstudio-manual.md
+    - Ringkasan: tunerstudio-manual.md
     - Instalasi: tunerstudio-instalasi.md
     - Konfigurasi Project: tunerstudio-konfigurasi.md
-    - Interface Pengguna: tunerstudio-interface.md
-    - Base Engine Settings: tunerstudio-base-engine.md
-    - Limits & Protection: tunerstudio-limits-protection.md
-    - Fuel System: tunerstudio-fuel-system.md
-    - Ignition System: tunerstudio-ignition.md
-    - Sensor Configuration: tunerstudio-sensors.md
-    - CAN Bus Configuration: tunerstudio-canbus.md
-    - Controller & Diagnostics: tunerstudio-controller.md
+    - Menu Setup: tunerstudio-setup.md
+    - Menu Fuel: tunerstudio-fuel-system.md
+    - Menu Ignition: tunerstudio-ignition.md
+    - Menu Cranking: tunerstudio-cranking.md
+    - Menu Idle: tunerstudio-idle.md
+    - Menu Advanced: tunerstudio-advanced.md
+    - Menu Sensors: tunerstudio-sensors.md
+    - Menu CAN-bus: tunerstudio-canbus.md
+    - Menu Controller: tunerstudio-controller.md
     - Troubleshooting: tunerstudio-troubleshooting.md
     - Examples & Map Switching: tunerstudio-examples.md
   - Custom Firmware:
@@ -125,10 +126,18 @@ plugins:
             Logger dan Real Time: Logger and Real Time
             Diagnostik: Diagnostics
             Manual TunerStudio: TunerStudio Manual
-            Manual Lengkap: Full Manual
+            Ringkasan: Overview
             Instalasi: Installation
             Konfigurasi Project: Project Configuration
-            Interface Pengguna: User Interface
+            Menu Setup: Setup Menu
+            Menu Fuel: Fuel Menu
+            Menu Ignition: Ignition Menu
+            Menu Cranking: Cranking Menu
+            Menu Idle: Idle Menu
+            Menu Advanced: Advanced Menu
+            Menu Sensors: Sensors Menu
+            Menu CAN-bus: CAN-bus Menu
+            Menu Controller: Controller Menu
             Math Channels (belum tersedia): Math Channels (not available yet)
             User Tables (belum tersedia): User Tables (not available yet)
             Logic Outputs (belum tersedia): Logic Outputs (not available yet)

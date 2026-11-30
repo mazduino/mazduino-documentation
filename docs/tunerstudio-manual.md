@@ -1,271 +1,95 @@
-# Manual Tuning TunerStudio untuk ECU Mazduino
+# Manual TunerStudio untuk ECU Mazduino
 
-Manual ini berlaku untuk semua ECU Mazduino (Compact dan Mini 6CH) yang menggunakan firmware rusEFI dengan TunerStudio sebagai software tuning. Panduan ini mencakup kebutuhan sistem, instalasi hardware, wiring, dan navigasi ke semua halaman konfigurasi TunerStudio.
+Manual ini menjelaskan menu TunerStudio untuk semua ECU Mazduino yang memakai **Mazduino FW**, yaitu firmware rusEFI versi Mazduino dari [github.com/mazduino/mazduino-fw](https://github.com/mazduino/mazduino-fw). Halaman-halamannya disusun mengikuti tombol menu di bagian atas TunerStudio: satu halaman untuk setiap menu.
 
-## Kebutuhan Sistem
+Screenshot diambil dari TunerStudio dengan project Mazduino LITE dan firmware 23 November 2026. Angka yang terlihat di screenshot adalah isi project contoh, **bukan rekomendasi**. Isi menu sedikit berbeda antar board:
 
-Untuk menggunakan TunerStudio dengan Mazduino, pastikan perangkat Anda memenuhi persyaratan minimum berikut:
+- Menu knock hanya muncul di board yang punya input knock.
+- Menu Electronic Throttle hanya berguna di board yang punya H-bridge.
+- Varian [BIGFUEL](firmware/bigfuel.md) memakai tabel VE dan ignition 32x32.
 
-- **Sistem Operasi**: Windows 10 atau yang lebih baru, macOS, atau Linux
-
-- **Hardware**: Minimum RAM 4GB, processor 2GHz, dan storage tersedia 500MB
-
-- **Koneksi**: Port USB untuk komunikasi langsung dengan Mazduino
-
-## Wiring dan Instalasi
-
-### Mengapa Output untuk Beban Berat Membutuhkan Relay
-
-ECU, termasuk Mazduino, menyediakan **output tingkat logika arus rendah** untuk mengontrol perangkat seperti fan, fuel pump, atau solenoid. Output ini tidak dirancang untuk menangani arus tinggi yang dibutuhkan oleh perangkat tersebut. Menggunakan relay memungkinkan ECU untuk mengontrol perangkat bertenaga tinggi dengan aman:
-
-1. **Mengisolasi Arus Tinggi dari ECU**:
-   - ECU hanya perlu mengirim sinyal kecil ke relay, yang menangani aliran arus tinggi ke perangkat
-   - Ini mencegah kerusakan pada rangkaian output ECU
-
-2. **Mencegah Kelebihan Beban**:
-   - Menghubungkan perangkat beban tinggi langsung ke ECU dapat menyebabkan panas berlebih atau kerusakan permanen karena tarikan arus yang berlebihan
-
-3. **Menyediakan Operasi yang Aman**:
-   - Relay melindungi wiring dan komponen elektrik dengan bertindak sebagai switch, mengurangi risiko hubung singkat atau panas berlebih
-
-### Rekomendasi untuk Wiring: Crimping vs. Soldering
-
-#### Crimping Kabel
-
-Crimping lebih disukai untuk wiring otomotif karena lebih cepat, tahan lama, dan tahan getaran jika dilakukan dengan benar:
-
-1. **Alat yang Dibutuhkan**:
-   - Gunakan **ratcheting crimp tool** yang dirancang untuk konektor otomotif
-   - Sesuaikan mata crimp tool dengan jenis terminal (open barrel, insulated, dll.)
-
-2. **Teknik**:
-   - Kupas kabel sepanjang yang benar (biasanya 4-6mm) tanpa merusak untaian kawat
-   - Masukkan kabel ke dalam terminal dan crimp dengan kuat
-   - Periksa hasil crimp untuk memastikan kencang dan aman, tanpa untaian kawat yang lepas
-
-3. **Heat Shrink**:
-   - Gunakan heat shrink tubing di atas sambungan untuk melindungi dari kelembaban dan korosi
-
-#### Soldering Kabel
-
-Soldering memberikan konektivitas elektrik yang sangat baik tetapi kurang tahan getaran:
-
-1. **Alat yang Dibutuhkan**:
-   - Gunakan **soldering iron berkualitas tinggi** dan **solder grade otomotif** (rosin-core, leaded solder ideal)
-
-2. **Teknik**:
-   - Kupas kabel, puntir untaian kawat bersama, dan aplikasikan flux
-   - Panaskan sambungan dengan soldering iron dan aplikasikan solder hingga mengalir dengan halus ke dalam sambungan
-   - Biarkan dingin tanpa mengganggu sambungan
-
-3. **Isolasi**:
-   - Tutupi sambungan yang di-solder dengan heat shrink atau electrical tape untuk perlindungan
-
-### Tips Instalasi ECU Aftermarket Umum
-
-#### Persiapan
-
-1. **Merencanakan Wiring**:
-   - Gunakan diagram wiring yang spesifik untuk ECU dan kendaraan Anda
-   - Beri label pada kabel dan rencanakan jalur untuk menghindari kebingungan selama instalasi
-
-2. **Tes Sensor dan Perangkat**:
-   - Verifikasi kesehatan dan kompatibilitas sensor (misalnya TPS, MAP, IAT) sebelum menghubungkannya ke ECU
-
-#### Power dan Grounding
-
-1. **Suplai Daya Khusus**:
-   - Hubungkan ECU ke sumber daya +12V yang bersih dan menggunakan fuse
-   - Gunakan rangkaian daya yang dikontrol relay untuk ECU agar memastikan mati saat ignition dimatikan
-
-2. **Grounding**:
-   - Pastikan semua ground (ECU, sensor, dan mesin) terhubung ke **titik ground bersama**
-   - Gunakan kabel ground yang tebal dan berkualitas tinggi untuk meminimalkan voltage drop
-
-### Pentingnya Grounding yang Tepat dalam Sistem ECU
-
-Grounding adalah aspek kritis dari sistem elektrik apapun, terutama dalam aplikasi otomotif. Untuk ECU seperti Mazduino, grounding yang tepat memastikan operasi yang stabil, pembacaan sensor yang akurat, dan mencegah kerusakan pada komponen sensitif.
-
-#### Mengapa Grounding yang Tepat Sangat Penting
-
-1. **Melengkapi Rangkaian**:
-   - Ground adalah jalur kembali untuk arus listrik, melengkapi rangkaian untuk semua perangkat
-   - Ground yang buruk dapat menyebabkan koneksi listrik yang terputus-putus, mengakibatkan perilaku sistem yang tidak stabil
-
-2. **Mencegah Noise Elektrik**:
-   - Grounding yang baik meminimalkan interferensi elektrik, atau "noise," yang dapat mengganggu sinyal dalam rangkaian sensitif
-
-3. **Memastikan Pengukuran yang Akurat**:
-   - Banyak sensor bergantung pada referensi ground yang konsisten. Variasi dalam potensial ground dapat mengakibatkan pembacaan sensor yang tidak akurat
-
-4. **Melindungi Komponen**:
-   - Grounding yang tepat membantu membuang kelebihan arus dengan aman, melindungi ECU dan perangkat yang terhubung dari kerusakan
-
-#### Mengapa Power Ground dan Sensor Ground Terpisah
-
-ECU memiliki **power ground** dan **sensor ground** yang khusus karena rangkaian ini melayani tujuan yang berbeda dan memiliki persyaratan yang unik:
-
-**1. Power Ground**
-- **Tujuan**: Menangani arus balik dari perangkat bertenaga tinggi seperti injector, ignition coil, fuel pump, dan relay
-
-- **Karakteristik**: Arus ini seringkali besar dan dapat berfluktuasi dengan cepat saat perangkat menyala dan mati
-
-- **Dampak Koneksi yang Salah**: Jika arus power ground mengalir melalui rangkaian sensor ground, mereka dapat menimbulkan noise dan fluktuasi voltase
-
-**2. Sensor Ground**
-- **Tujuan**: Menyediakan titik referensi yang stabil dan bebas noise untuk sensor bertenaga rendah seperti TPS, MAP, dan IAT
-
-- **Karakteristik**: Ground ini membawa arus yang sangat kecil, dan gangguan apapun dapat secara signifikan mempengaruhi integritas sinyal
-
-- **Dampak Koneksi yang Salah**: Jika sensor ground tidak diisolasi, noise arus tinggi dari perangkat power dapat menyebabkan pembacaan sensor yang tidak menentu atau bahkan salah interpretasi ECU
-
-### Best Practice untuk Grounding dalam Sistem Otomotif
-
-1. **Gunakan Titik Ground Bersama**:
-   - Hubungkan semua power ground ECU ke satu titik ground yang bersih (misalnya terminal negatif aki)
-   - Pastikan sensor ground kembali langsung ke ECU tanpa melewati chassis
-
-2. **Isolasi Sensor Ground**:
-   - Jangan pernah hubungkan sensor ground langsung ke chassis. Gunakan pin sensor ground khusus ECU untuk semua sensor
-
-3. **Pastikan Koneksi yang Aman**:
-   - Gunakan teknik crimping atau soldering yang tepat dan bersihkan titik kontak untuk meminimalkan resistansi dan mencegah voltage drop
-
-4. **Gunakan Kabel Berpelindung**:
-   - Untuk sinyal sensitif (misalnya sensor crank dan cam), gunakan kabel berpelindung yang di-ground di satu ujung untuk mengurangi interferensi elektromagnetik
-
-5. **Periksa Integritas Grounding**:
-   - Secara berkala periksa koneksi ground untuk korosi, sambungan yang kendor, atau kabel yang rusak
-
-**Pengingat Keselamatan**: Sebelum menginstal atau menangani wiring apapun, putuskan aki kendaraan untuk mencegah hubung singkat atau kerusakan pada komponen.
-
-**Catatan Penting**:
-
-- Pastikan semua koneksi wiring mengikuti spesifikasi yang direkomendasikan untuk performa dan keselamatan terbaik
-- Gunakan hanya konektor berkualitas tinggi dan isolasi yang tepat untuk semua sambungan
-
-## Pengantar TunerStudio
-
-TunerStudio adalah software tuning yang digunakan untuk mengkonfigurasi dan memonitor ECU Mazduino. Software ini memungkinkan Anda untuk mengatur parameter mesin, melihat data sensor real-time, dan melakukan tuning untuk performa optimal.
-
-Dokumentasi ini telah dibagi menjadi bagian-bagian terpisah untuk memudahkan navigasi dan pemahaman. Setiap menu konfigurasi memiliki panduan lengkap dengan contoh praktis dan rekomendasi untuk unit Plug & Play maupun Kit/DIY.
-
-## Daftar Menu Konfigurasi
-
-### [Instalasi TunerStudio](tunerstudio-instalasi.md)
-Panduan lengkap instalasi TunerStudio untuk ECU Mazduino, meliputi:
-
-- Download dan instalasi step-by-step
-- Konfigurasi system requirements
-- Troubleshooting masalah instalasi
-- Setup driver dan koneksi USB
-
-### [Konfigurasi Project TunerStudio](tunerstudio-konfigurasi.md)
-Setup project baru dan konfigurasi ECU connection, mencakup:
-
-- Membuat project baru dari awal
-- Deteksi dan koneksi ECU Mazduino
-- Konfigurasi communication settings
-- Verifikasi koneksi dan troubleshooting
-
-### [Interface dan Menu TunerStudio](tunerstudio-interface.md)
-Panduan navigasi dan penggunaan interface TunerStudio, meliputi:
-
-- Overview interface dan dashboard
-- File menu (project dan tune management)
-- Options menu (pengaturan interface)
-- Data logging, communications, dan tools menu
-
-### [Base Engine Settings](tunerstudio-base-engine.md)
-Konfigurasi dasar engine untuk operasi ECU yang tepat, mencakup:
-
-- Engine configuration (cylinders, displacement, firing order)
-- Fuel strategy selection (Speed Density, MAF, Alpha-N, Lua)
-- Engine metadata dan forced induction settings
-- Layout selection dan best practices
-
-### [Limits and Protection](tunerstudio-limits-protection.md)
-Sistem proteksi untuk melindungi engine dari kerusakan, meliputi:
-
-- Limits and Fallbacks (RPM, boost, injector duty cycle)
-- Oil Pressure Protection
-- Lambda Protection (AFR monitoring)
-- Soft RPM limits dan electronic throttle limiting
-
-### [Fuel System Configuration](tunerstudio-fuel-system.md)
-Konfigurasi komprehensif sistem bahan bakar, mencakup:
-
-- Injection configuration dan hardware settings
-- VE (Volumetric Efficiency) table tuning
-- Target AFR table dan closed loop correction
-- Acceleration enrichment dan fuel cutoff (DFCO)
-
-### [Ignition System Configuration](tunerstudio-ignition.md)
-Setup sistem ignition untuk performance optimal, meliputi:
-
-- Ignition mode selection (single coil, individual coils, wasted spark)
-- Ignition timing table dan dwell configuration
-- CLT/IAT timing corrections
-- Multispark, knock control, dan cylinder trims
-
-### [Sensor Configuration](tunerstudio-sensors.md)
-Konfigurasi lengkap semua jenis sensor untuk monitoring dan kontrol engine, mencakup:
-
-- Setup sensor analog dan digital
-- Kalibrasi TPS, MAP, CLT, IAT dan sensor lainnya
-- Konfigurasi O2 sensor dan wideband controller
-- VR sensor threshold dan speed sensor setup
-
-### [CAN Bus Configuration](tunerstudio-canbus.md)
-Setup komunikasi CAN Bus untuk integrasi dengan perangkat eksternal, meliputi:
-
-- Konfigurasi CAN Bus communication settings
-- Setup CAN O2 sensors dan EGT sensors
-- CAN vehicle speed sensor configuration
-- Integration dengan dashboard dan IO box
-
-### [Controller & Diagnostics](tunerstudio-controller.md)
-Tool diagnostik dan testing untuk troubleshooting sistem, mencakup:
-
-- Bench testing injector dan ignition outputs
-- Fancy Board configuration untuk ECU wire-in
-- Traction control tables dan tuning
-- SD Card logging dan rusEFI console
-
-### [Troubleshooting](tunerstudio-troubleshooting.md)
-Panduan komprehensif untuk mengatasi masalah sistem Mazduino, meliputi:
-
-- Diagnosis masalah umum (no RPM signal, sensor errors)
-- Tool diagnostik dan raw sensor monitoring
-- Error codes dan prosedur reset
-- Best practices untuk maintenance preventif
-
-### [Examples & Map Switching](tunerstudio-examples.md)
-Contoh implementasi praktis dan fitur advanced, mencakup:
-
-- Setup map switching untuk kondisi operasi berbeda
-- Progressive tuning dan automatic switching
-- Integration dengan launch control dan traction control
-- Safety considerations dan best practices
-
-### [Pengaturan Output Controls](tunerstudio-output-controls.md)
-Konfigurasi komprehensif untuk semua kontrol output ECU, meliputi:
-
-- Main Relay dan Fuel Pump Control
-- Tachometer dan Speedometer Output
-- Fan Cooling (Dual Fan Support)
-- Starter Control dan Safety Features
-- Check Engine Light Configuration
-
-### [Pengaturan Air Conditioning](tunerstudio-ac-settings.md)
-Kontrol sistem AC yang terintegrasi dengan ECU, mencakup:
-
-- Input dan Output Controls AC
-- Timing dan Protection Settings
-- Kompensasi Idle Speed
-- Kontrol Tekanan Sistem
-- Status Monitoring dan Indikator
+!!! tip "Mazduino Tuner"
+    Selain TunerStudio, ECU Mazduino juga bisa di-tuning dengan [Mazduino Tuner](mazduino-tuner-manual.md). Menu di aplikasi itu dibaca langsung dari firmware di ECU.
 
 ---
 
-*Manual ini akan terus diperbarui dengan penambahan menu konfigurasi baru. Pastikan Anda menggunakan versi terbaru untuk informasi yang akurat.*
+## File INI dan Project
+
+TunerStudio membaca daftar menu dan setting dari file `.ini`. File ini harus **sama persis** dengan firmware di ECU: board yang sama dan tanggal build yang sama.
+
+1. Download file `.ini` dari bundle firmware yang sama dengan yang di-flash ke ECU. Lihat [File INI per Versi Firmware](downloads.md#file-ini-per-versi-firmware).
+2. Buat project baru dan pilih file `.ini` tersebut. Langkahnya ada di [Konfigurasi Project](tunerstudio-konfigurasi.md).
+3. Setiap kali firmware di-update, ganti juga file `.ini` di project (**File → Project Properties**).
+
+Kalau TunerStudio menampilkan pesan **signature** tidak cocok, berarti file `.ini` berbeda dari firmware. Lihat [Troubleshooting](tunerstudio-troubleshooting.md).
+
+---
+
+## Tampilan Utama
+
+![Tampilan utama TunerStudio](img/tunerstudio/main-window.jpg)
+
+- **Menu bar** (File, Options, Data Logging, Communications, Tools, Help): pengaturan TunerStudio sendiri, misalnya koneksi, log, dan project.
+- **Tombol menu ECU** (Setup, Fuel, Ignition, Cranking, Idle, Advanced, Sensors, CAN-bus, Controller, View): semua setting ECU. Isi setiap tombol dijelaskan di halaman masing-masing (lihat [Daftar Menu](#daftar-menu)).
+- **Tab**: Gauge Cluster untuk dashboard, Tuning & Dyno Views untuk tabel live, Graphing & Logging untuk melihat log, dan Diagnostics & High Speed Loggers untuk tooth logger dan composite logger.
+- **Indikator**: baris kotak di bawah gauge. Indikator menyala saat statusnya aktif, misalnya `Trigger OK`, `Fan off`, atau `No SD card`.
+- **Status bar**: status koneksi ECU di pojok kiri bawah.
+
+---
+
+## Cara Kerja Dialog
+
+- **Edit nilai**: saat ECU terhubung, perubahan langsung dikirim ke RAM ECU dan langsung berpengaruh pada mesin.
+- **Burn**: menyimpan perubahan ke flash. Tanpa Burn, perubahan hilang saat ECU mati. Perubahan juga tersimpan di project (`.msq`) saat project disimpan.
+- **Tombol `?`**: menampilkan penjelasan field dari firmware. Teks yang sama muncul di bagian bawah dialog saat field dipilih.
+- **Field abu-abu**: field ini bergantung pada setting lain. Contohnya, field DFCO baru aktif setelah **Enable Coasting Fuel Cutoff** dinyalakan.
+- **Tuning View**: ada di **Setup → Vehicle Information**. **Full** menampilkan semua menu. **Tuning** menyembunyikan menu hardware dan setting lanjutan, sehingga daftar menu lebih pendek saat tuning.
+- **Undo / Redo**: tombol panah di bagian bawah dialog.
+- Dialog yang sedang dibuka bisa ditutup dengan tombol **Escape**.
+
+!!! warning "Setting yang butuh restart"
+    Beberapa setting hardware (pin, trigger, CAN, idle hardware) baru berlaku setelah ECU di-restart. Dialog seperti itu menampilkan tulisan merah "ECU reboot needed". Burn dulu, lalu matikan dan nyalakan lagi ECU.
+
+---
+
+## Daftar Menu
+
+| Menu | Isi | Halaman |
+|---|---|---|
+| **Setup** | Info mesin, trigger, limiter dan proteksi, output relay, fan, AC, check engine light | [Menu Setup](tunerstudio-setup.md) |
+| **Fuel** | VE, injector, target AFR, warmup, DFCO, closed loop, acceleration enrichment | [Menu Fuel](tunerstudio-fuel-system.md) |
+| **Ignition** | Tabel ignition, koreksi CLT/IAT, dwell, hardware coil, multispark, knock | [Menu Ignition](tunerstudio-ignition.md) |
+| **Cranking** | Bahan bakar dan timing saat starter, priming, after-start enrichment | [Menu Cranking](tunerstudio-cranking.md) |
+| **Idle** | Kontrol idle, target RPM, katup idle, rotational idle | [Menu Idle](tunerstudio-idle.md) |
+| **Advanced** | Launch control, boost, VVT, GPPWM, analog multi-switch, Lua, transmisi | [Menu Advanced](tunerstudio-advanced.md) |
+| **Sensors** | Kalibrasi CLT, IAT, TPS, MAP, O2 dan sensor lain | [Menu Sensors](tunerstudio-sensors.md) |
+| **CAN-bus** | Setting CAN, broadcast ke dash, CAN input dan output | [Menu CAN-bus](tunerstudio-canbus.md) |
+| **Controller** | Bench test, SD card logger, koneksi, pinout, tune lock | [Menu Controller](tunerstudio-controller.md) |
+
+Fitur tambahan Mazduino FW (CAN input/output, rotational idle, analog multi-switch, konsumsi bahan bakar, dan lainnya) dijelaskan lebih detail di [Custom Firmware](firmware/index.md).
+
+---
+
+## Urutan Setting Pertama Kali
+
+Untuk mesin yang baru dipasang ECU, kerjakan urutan ini sebelum mencoba start:
+
+1. **Setup → Vehicle Information**: jumlah silinder, displacement, firing order, dan **Fuel strategy**.
+2. **Setup → Trigger**: tipe trigger wheel, sensor cam kalau ada, lalu cek di gauge RPM saat starter.
+3. **Sensors**: kalibrasi TPS (tutup penuh dan buka penuh), cek CLT dan IAT terbaca wajar, lalu pilih tipe sensor MAP.
+4. **Fuel → Injector Setup**: ukuran injector, mode injeksi, dan dead time.
+5. **Ignition → Ignition hardware**: mode spark (wasted spark atau individual coil) dan output coil.
+6. **Controller → Bench test**: tes setiap injector, coil, fuel pump, dan fan satu per satu.
+7. **Cranking → Cranking settings**: RPM cranking, timing, dan bahan bakar saat starter.
+8. Setelah mesin hidup: cek timing dengan timing light (**Setup → Trigger**, Trigger Angle Advance), atur **Idle**, lalu mulai menyetel **VE**.
+
+Sebelum wiring dan menyalakan ECU pertama kali, ikuti [Persiapan Sensor dan Wiring](persiapan-sensor-wiring.md).
+
+---
+
+## Halaman Lain
+
+- [Instalasi TunerStudio](tunerstudio-instalasi.md): download dan instalasi.
+- [Konfigurasi Project](tunerstudio-konfigurasi.md): membuat project, memilih file `.ini`, dan koneksi.
+- [Troubleshooting](tunerstudio-troubleshooting.md): masalah umum dan cara mengatasinya.
+- [Examples & Map Switching](tunerstudio-examples.md): blend table, second VE table, dan map switching.

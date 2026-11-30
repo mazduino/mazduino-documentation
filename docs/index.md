@@ -252,7 +252,7 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 3. **Install firmware** — Download bundle board target yang sesuai dari [github.com/mazduino/mazduino-fw][mazduino-fw-releases] (lihat [tabel kompatibilitas](downloads.md#tabel-kompatibilitas)), lalu flash sesuai [halaman Downloads](downloads.md)
 4. **Hubungkan software tuning** — [Mazduino Tuner](mazduino-tuner-manual.md), atau TunerStudio dengan file `.ini` dari bundle yang sama
 5. **Cek pin** — Pada revisi lama, ubah pin sesuai [tabel pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama). Pada Mega100, pilih preset board Speeduino
-6. **Mulai tuning** — Atur [Base Engine Settings](tunerstudio-base-engine.md), lalu gunakan base map sebagai titik awal dan sesuaikan untuk aplikasi spesifik Anda
+6. **Mulai tuning** — Atur [Menu Setup](tunerstudio-setup.md), lalu gunakan base map sebagai titik awal dan sesuaikan untuk aplikasi spesifik Anda
 
 ### Kalau Anda memakai Racedash
 

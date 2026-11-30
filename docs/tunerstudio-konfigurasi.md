@@ -223,7 +223,7 @@ Ketika TunerStudio terbuka, Anda akan melihat beberapa opsi untuk memulai atau m
 
 ---
 
-**Selanjutnya**: [Interface dan Menu TunerStudio](tunerstudio-interface.md)
+**Selanjutnya**: [Manual TunerStudio](tunerstudio-manual.md)
 
 <!-- Image References -->
 [image12]: # "TunerStudio Welcome Screen"

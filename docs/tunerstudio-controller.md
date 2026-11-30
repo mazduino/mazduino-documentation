@@ -1,270 +1,233 @@
-# Controller & Diagnostics TunerStudio
+# Menu Controller
 
-## Pengantar
-Menu **Controller** menyediakan akses ke berbagai tool diagnostik dan testing untuk ECU Mazduino. Fitur-fitur ini memungkinkan testing komprehensif, troubleshooting, dan konfigurasi lanjutan untuk memastikan operasi engine management yang optimal.
+Menu **Controller** berisi alat untuk mengetes dan merawat ECU, bukan untuk tuning mesin: bench test output, simulasi trigger, SD card logger, koneksi serial dan Bluetooth, daftar semua pin, serta beberapa fitur khusus (traction control, tune lock, rotary, dan lain-lain).
 
-![Controller Menu](images/controller-menu.png)
+Menu ini ada di tombol **Controller** di bagian atas jendela TunerStudio. Di bagian akhir halaman ini juga dibahas menu **View**.
 
-## Opsi Menu Controller
+!!! note "Nilai di screenshot"
+    Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi.
 
-### 1. ECU Stimulator
-Mensimulasikan berbagai input untuk menguji fungsionalitas ECU tanpa engine yang berjalan.
+## ECU Stimulator
 
-### 2. Bench Test
-Memungkinkan testing output seperti injektor dan ignition coil untuk troubleshooting atau setup.
+**Controller → ECU stimulator**
 
-### 3. Injector Test
-Menyediakan cara terkontrol untuk menguji performa dan flow rate injektor.
+Membuat sinyal trigger palsu, untuk mengetes ECU di meja tanpa mesin.
 
-### 4. Popular Vehicles
-Konfigurasi predefined untuk kendaraan umum, menyederhanakan setup awal.
+- **Trigger Simulator**: RPM yang disimulasikan.
+- **Enable internal trigger simulation**: ECU memproses trigger buatan di dalam firmware, seolah mesin berputar pada RPM di atas.
+- **Enable external trigger simulation**: sinyal trigger dikeluarkan di pin **trigger stimulator output #1/#2** dan **camSimulatorPin**, misalnya untuk mengetes ECU lain atau disambung balik ke input trigger.
+- **Disable trigger simulation**: menghentikan simulasi.
 
-### 5. rusEFI Console
-Interface terminal untuk debugging detail dan konfigurasi lanjutan.
+!!! warning "Output ikut bekerja"
+    Selama simulasi, ECU menganggap mesin hidup: injektor, coil, dan pompa bensin bisa ikut aktif. Lepas konektor injektor dan coil, atau pastikan pompa bensin tidak tersambung, sebelum memakai simulasi di mobil.
 
-### 6. SD Card Logger
-Mengelola pengaturan logging onboard untuk penyimpanan dan pengambilan data.
+Untuk sinyal crank dan cam yang lebih realistis di bench, pakai alat simulator trigger terpisah.
 
-### 7. Connection
-Mengkonfigurasi parameter koneksi antara ECU dan software, seperti baud rate.
+## Bench Test
 
-### 8. Full Pinout (1/3, 2/3, 3/3)
-Menampilkan detail pinout lengkap untuk ECU wire-in sebagai referensi hardware.
+**Controller → Bench test**
 
-### 9. Fancy Board
-Tersedia di ECU wire-in, digunakan untuk mengkonfigurasi pengaturan I/O fleksibel.
+![Bench Test & Commands](img/tunerstudio/controller-bench-test.jpg)
 
-### 10. Traction Control ETB Drop
-Mengurangi posisi throttle untuk mengelola wheel slip selama event traction control.
+Mengetes output satu per satu dengan mesin mati: coil, injektor, solenoid transmisi, output Lua, relay A/C, dan katup idle.
 
-### 11. Traction Control Timing Adjustment
-Menyesuaikan ignition timing secara dinamis untuk kontrol wheel slip.
+- **Count**: jumlah pulsa.
+- **On Time**: lama output menyala per pulsa (ms).
+- **Off Time**: jeda antar pulsa (ms).
 
-### 12. Traction Control Skip Ignition
-Melewati event ignition untuk mengurangi power engine dan mengelola traksi.
+Tombol per kelompok:
 
-### 13. Experimental 1, 2, 3
-Fitur testing lanjutan untuk developer dan setup eksperimental.
+- **Spark #1–#n**: pulsa ke coil. Dengar atau lihat percikan dengan busi di luar mesin dan terhubung ke ground.
+- **Injector #1–#n**: pulsa ke injektor. Dengar bunyi klik injektor.
+- **TCU Solenoid Test**: solenoid transmisi otomatis.
+- **Lua Out Test**: output yang diatur dari script Lua.
+- **Misc**: **A/C Relay**, **Idle Air Valve**, **Idle Second Air Valve**, **Stop Engine**, **Write Config**, **Reboot ECU**, **Reset to DFU**, **Reset to OpenBLT**, **No flash Burn mode**.
+- **Abort test**: menghentikan tes yang sedang berjalan.
 
-### 14. Anti-Lag ALS
-Mengkonfigurasi sistem anti-lag untuk engine turbocharged untuk mempertahankan tekanan boost.
+Jumlah tombol Spark dan Injector mengikuti jumlah silinder di tune.
 
-### 15. Rotary
-Mengaktifkan konfigurasi kontrol engine spesifik rotary.
+Bench test dipakai untuk mengecek wiring sebelum start pertama: tekan **Injector #1** dan pastikan yang berbunyi memang injektor silinder 1, begitu juga coil. Kalau urutan tertukar, perbaiki kabel atau setting output di menu Setup.
 
-### 16. Throttle Effective Area
-Mengkalibrasi area efektif throttle body untuk modeling airflow.
+!!! warning "Reset firmware settings"
+    Tombol **Reset firmware settings** mengembalikan seluruh tune ke default firmware. Simpan tune (File → Save) sebelum menekannya.
 
-## Bench Test & Commands
+**Reset to DFU** membuat ECU masuk mode DFU untuk update firmware lewat USB, lihat [DFU via USB](downloads.md#dfu-via-usb-update-firmware).
 
-![Bench Test Commands](images/bench-test-commands.png)
+## Injector Test
 
-Dialog **Bench Test & Commands** berisi beberapa grup tombol yang memungkinkan testing output spesifik dengan membuat pulsa sesuai pengaturan yang dikonfigurasi:
+**Controller → Injector test**
 
-### Grup Testing
+Dialog ringkas berisi **Iterations**, **On Time**, dan **Off Time**, yaitu nilai yang sama dengan **Count**, **On Time**, dan **Off Time** di Bench test, ditambah gauge tegangan aki dan hitungan pulsa. Pulsanya dijalankan dari tombol **Injector #n** di Bench test.
 
-1. **Spark Test**: Membuat pulsa pada output ignition
-2. **Injector Test**: Membuat pulsa pada output injektor  
-3. **TCU Solenoid Test**: Membuat pulsa pada solenoid kontrol transmisi (jika tersedia)
-4. **Lua Out Test**: Membuat pulsa pada output yang dikonfigurasi Lua
-5. **Miscellaneous Commands**: Mengaktifkan fungsi spesifik seperti testing relay AC, idle air valve, menghentikan engine, reboot ECU, atau reset konfigurasi
+Untuk membandingkan aliran injektor, pakai jumlah pulsa yang sama untuk setiap injektor lalu ukur bensin yang keluar. Tegangan aki memengaruhi aliran, jadi jaga tegangan tetap stabil selama tes.
 
-### Pengaturan Konfigurasi
+## Base Tunes
 
-Pengaturan yang dapat dikonfigurasi memungkinkan kontrol presisi atas testing:
+**Controller → Base Tunes**
 
-- **Count**: Menentukan berapa banyak pulsa yang akan dihasilkan. Misalnya, setting 3 akan menghasilkan 3 pulsa.
+Tombol yang mengisi tune dengan preset. Setelah menekan tombol, sambung ulang TunerStudio ke ECU supaya nilai baru terbaca.
 
-- **On Time (ms)**: Menentukan berapa lama setiap output tetap aktif per pulsa. Misalnya, setting 4 ms akan mengaktifkan output selama 4 milidetik.
+Di Mazduino Mega100 dan Mega100-512, dialog ini berisi tombol **Speeduino pins** untuk memilih pin sesuai board Speeduino yang dipakai, lihat [Preset Pin Board Speeduino](mazduino-mega100.md#preset-pin-board-speeduino). Board lain tidak punya tombol preset di sini.
 
-- **Off Time (ms)**: Menentukan durasi tidak aktif antara pulsa. Misalnya, setting 500 ms akan menciptakan delay 500 milidetik sebelum pulsa berikutnya.
+## SPI Buses dan SPI Devices
 
-Kontrol ini memastikan testing output yang konsisten dan dapat diulang untuk tujuan diagnostik dan validasi.
+**Controller → SPI Buses** dan **SPI Devices**
 
-### Aplikasi Bench Test
-
-1. **Verifikasi Wiring**: Memastikan koneksi yang benar untuk injektor dan coil
-2. **Testing Flow Rate**: Menguji flow rate injektor dengan setting waktu yang presisi
-3. **Troubleshooting**: Mendiagnosis masalah output tanpa menjalankan engine
-4. **Setup Validation**: Memverifikasi konfigurasi sebelum start awal engine
-
-## Fancy Board Configuration
-
-![Fancy Board](images/fancy-board.png)
-
-Fitur **Fancy Board** tersedia di ECU wire-in untuk konfigurasi I/O yang fleksibel:
-
-### Mode Input Configuration
-
-- **With Pull-Up**: Menambah resistor pull-up internal ke sirkuit, menarik line sinyal ke voltase tinggi (biasanya 5V) ketika tidak ada sinyal aktif. Ini cocok untuk sensor atau switch yang menarik sinyal low ketika dipicu.
-
-- **With Pull-Down**: Menambah resistor pull-down internal, menarik line sinyal ke ground ketika tidak ada sinyal aktif. Ini ideal untuk sensor atau switch yang menggerakkan sinyal high ketika diaktifkan.
-
-- **VR**: Memungkinkan switching input antara mode sensor VR (Variable Reluctance) two-wire dan mode input Hall. Sensor VR menghasilkan sinyal AC dan memerlukan pemrosesan khusus, sedangkan sensor Hall menghasilkan sinyal digital on/off. Memilih mode yang benar memastikan input memproses tipe sinyal dengan akurat.
-
-### Keuntungan Konfigurasi Fleksibel
-
-1. **Adaptabilitas**: Satu pin dapat dikonfigurasi untuk berbagai tipe sensor
-2. **Cost Effective**: Mengurangi kebutuhan hardware eksternal
-3. **Easy Reconfiguration**: Perubahan dapat dilakukan melalui software
-4. **Signal Conditioning**: Built-in conditioning untuk berbagai tipe sinyal
-
-## Traction Control Configuration
-
-![Traction Control Tables](images/traction-control-tables.png)
-
-### Overview Tabel Traction Control
-
-1. **Y-Axis (Slip Ratio)**: Merepresentasikan jumlah wheel slip yang terdeteksi. Nilai `1.0` menunjukkan tidak ada slip, sedangkan nilai di atas `1.0` (mis. `1.1`) menunjukkan slip (mis. `1.1` merepresentasikan 10% slip).
-
-2. **X-Axis (Vehicle Speed)**: Merepresentasikan kecepatan kendaraan dalam kilometer per jam.
-
-3. **Timing Drop Table**: Menghilangkan ignition timing sebesar nilai positif yang ditentukan dalam tabel ketika slip terdeteksi. Semakin besar nilai, semakin banyak timing yang dikurangi.
-
-4. **ETB Drop Table**: Memerintahkan pengurangan throttle (ETB = Electronic Throttle Body) sebesar nilai negatif yang ditentukan. Angka negatif yang lebih tinggi berarti pengurangan throttle yang lebih besar.
-
-5. **Ignition Skip Table**: Melewati event ignition sebesar persentase yang ditentukan dalam tabel (mis. `50%` melewati setengah dari event ignition).
-
-6. **Consecutive Ignition Skips (Dropdown)**: Memungkinkan kontrol atas melewati event ignition berturut-turut. Ketika diatur ke `true`, dua atau lebih event ignition dapat dilewati secara berurutan, yang direkomendasikan dalam sebagian besar kasus untuk traction control yang efektif. Ketika diatur ke `false`, skip berturut-turut tidak diizinkan.
-
-### Strategi Traction Control
-
-#### Timing Drop Strategy
-- **Low Speed**: Pengurangan timing yang lebih agresif untuk kontrol slip yang efektif
-
-- **High Speed**: Pengurangan timing yang lebih moderat untuk stabilitas
-
-- **Progressive Control**: Pengurangan bertahap sesuai tingkat slip
-
-#### Throttle Control Strategy
-- **Immediate Response**: Pengurangan throttle cepat untuk kontrol slip instan
-
-- **Smooth Operation**: Transisi throttle yang halus untuk comfort pengemudi
-
-- **Load Dependent**: Pengurangan yang disesuaikan dengan kondisi beban
-
-#### Ignition Skip Strategy
-- **Severe Slip**: Skip ignition untuk pengurangan power dramatis
-
-- **Mild Slip**: Skip minimal untuk kontrol halus
-
-- **Pattern Control**: Skip pattern yang dioptimasi untuk efektivitas
-
-### Tuning Guidelines
-
-1. **Start Conservative**: Mulai dengan nilai rendah dan tingkatkan bertahap
-2. **Test Safely**: Lakukan testing di lingkungan yang aman dan terkontrol
-3. **Monitor Effectiveness**: Gunakan data logging untuk evaluasi performa
-4. **Vehicle Specific**: Sesuaikan dengan karakteristik kendaraan spesifik
-
-## SD Card Logger
-
-![SD Card Logger](images/sd-card-logger.png)
-
-### Konfigurasi Logging
-
-SD Card Logger menyediakan kemampuan logging data onboard untuk analisis performa dan troubleshooting.
-
-#### Pengaturan Logging
-
-1. **Enable SD Logging**: Mengaktifkan/menonaktifkan fungsi logging SD card
-2. **Logging Period**: Interval waktu antara sample data (ms)
-3. **Buffer Size**: Ukuran buffer untuk data sebelum ditulis ke SD card
-4. **Auto Start**: Memulai logging otomatis saat engine start
-
-#### Parameter Logging
-
-- **Engine Parameters**: RPM, Load, TPS, MAP, IAT, CLT
-
-- **Fuel System**: Injector duty cycle, fuel pressure, AFR
-
-- **Ignition System**: Timing advance, dwell time, knock events
-
-- **Sensor Data**: Semua input sensor yang dikonfigurasi
-
-- **Calculated Values**: VE, timing corrections, lambda targets
-
-#### File Management
-
-1. **File Naming**: Format nama file dengan timestamp
-2. **File Rotation**: Otomatis membuat file baru setelah ukuran maksimum
-3. **Storage Management**: Monitoring ruang tersedia di SD card
-4. **Data Format**: Format CSV untuk kompatibilitas analisis
-
-### Keuntungan SD Logging
-
-- **Standalone Operation**: Logging tanpa koneksi laptop
-
-- **High Resolution**: Sample rate tinggi untuk data detail
-
-- **Large Capacity**: Kemampuan storage besar untuk session panjang
-
-- **Portable**: Data dapat dianalisis di berbagai platform
+Pin bus SPI dan perangkat SPI (misalnya akselerometer). Pin SPI sudah diisi sesuai board, termasuk SPI untuk SD card. Jangan diubah. Perubahan baru berlaku setelah ECU di-restart.
 
 ## rusEFI Console
 
-![rusEFI Console](images/rusefi-console.png)
+**Controller → rusEFI console**
 
-### Interface Console
+Hanya berisi **Engine Sniffer Threshold**: engine sniffer (tampilan sinyal trigger dan output di rusEFI console) mati di atas RPM ini. Varian [BIGFUEL](firmware/bigfuel.md) tidak punya engine sniffer.
 
-rusEFI Console menyediakan interface command-line untuk debugging dan konfigurasi lanjutan:
+## SD Card Logger
 
-#### Command Categories
+**Controller → SD Card Logger**
 
-1. **Engine Commands**:
-   - `info`: Informasi status engine
-   - `status`: Status sistem real-time
-   - `sensors`: Pembacaan sensor real-time
-   - `actuators`: Status aktuator
+![SD Card](img/tunerstudio/controller-sd-card.jpg)
 
-2. **Calibration Commands**:
-   - `calibrate_tps`: Kalibrasi TPS otomatis
-   - `calibrate_pedal`: Kalibrasi pedal position
-   - `learn_idle`: Learning mode untuk idle control
+ECU bisa menulis datalog ke microSD tanpa laptop. Tidak semua board punya slot SD, dan Mega100-512 tidak punya SD card logging.
 
-3. **Diagnostic Commands**:
-   - `errors`: Menampilkan error codes aktif
-   - `reset_errors`: Clear error codes
-   - `test_injector`: Test injektor individual
-   - `test_coil`: Test ignition coil individual
+**SD Card Interface:**
 
-4. **Configuration Commands**:
-   - `save_config`: Simpan konfigurasi ke flash
-   - `load_config`: Load konfigurasi dari file
-   - `factory_reset`: Reset ke pengaturan default
+- **SD Card Logging**: enable.
+- **CS Pin** dan **SPI**: sudah diisi sesuai board. Jangan diubah.
 
-### Advanced Features
+Indikator di bawahnya: **SD card present**, aktivitas **SD WR**/**SD RD**.
 
-#### Real-time Monitoring
-- Live data streaming dari semua sensor
-- Calculated parameters dan internal states
-- Error detection dan reporting
-- Performance metrics
+**SD Card Logging:**
 
-#### Tuning Support
-- Live table editing
-- Parameter adjustment tanpa restart
-- Backup dan restore konfigurasi
-- Batch command execution
+- ECU mulai menulis log saat menyala **tanpa** USB, dan USB tidak tersambung selama 15 detik.
+- Saat ECU mendapat daya dari USB, SD card muncul di komputer sebagai drive, dan ECU tidak menulis log.
+- **Always start in Logging mode**: tetap menulis log walaupun USB tersambung.
+- **SD logger mode**: **Full MLG** (log sensor dan fungsi mesin, seperti datalog TunerStudio) atau **Trigger** (log trigger kecepatan tinggi, sangat boros tempat).
+- **MLG logger rate**: baris log per detik (Hz).
+- **Trigger logger foramt**: format log mode Trigger.
 
-#### Development Tools
-- Memory dump dan analysis
-- Register access untuk low-level debugging
-- Timing analysis dan profiling
-- Custom script execution
+### SD Conditional Logging
 
-## Connection Configuration
+Tanpa syarat, ECU menulis log terus selama mesin hidup, termasuk berjam-jam idle dan jalan santai. **Conditional logging** membuat ECU hanya menulis log saat syarat terpenuhi, misalnya saat dyno atau launch.
 
-### Communication Settings
+| Field | Keterangan |
+|---|---|
+| **Conditional logging** | **enabled** untuk memakai syarat. **disabled** = log terus seperti biasa. |
+| **Start RPM** | Log mulai di RPM ini atau lebih. |
+| **Stop RPM** | Batas bawah, harus lebih kecil dari Start RPM. |
+| **Stop delay** | Log berhenti setelah RPM berada di bawah Stop RPM selama waktu ini (detik). |
+| **Also require TPS above** | Syarat tambahan untuk mulai. 0 = diabaikan. |
+| **Also require MAP above** | Syarat tambahan untuk mulai. 0 = diabaikan. |
+| **Also require speed above** | Syarat tambahan untuk mulai. 0 = diabaikan. |
+| **Toggle button pin** | Tombol tekan-nyala tekan-mati. Kalau diisi, tombol yang menentukan, bukan RPM. |
+| **Toggle button mode** | Mode pin tombol. |
 
-1. **Port Selection**: Pilih port komunikasi (USB, Serial)
-2. **Baud Rate**: Kecepatan komunikasi (115200, 256000)
-3. **Protocol**: Format komunikasi (rusEFI, MSCAN)
-4. **Timeout**: Waktu tunggu untuk response
+Syarat TPS, MAP, dan kecepatan hanya dicek saat mulai, bukan untuk berhenti. Setiap sesi logging menjadi file sendiri.
 
-### Connection Troubleshooting
+**Logging state** menampilkan alasan log berjalan atau tidak: 3 = log tanpa syarat, 4 = sedang log, 5 = stop delay, 6 = menunggu RPM, 7 = menunggu syarat tambahan, 8 = tombol OFF.
 
-1. **Driver Issues**: Pastikan driver USB terinstall dengan benar
-2. **Port Conflicts**: Periksa port yang digunakan aplikasi lain
-3. **Cable Quality**: Gunakan kabel USB berkualitas baik
-4. **EMI Interference**: Hindari interferensi elektromagnetik
+Nilai di screenshot (800, 700, 30) adalah nilai awal firmware saat fitur ini belum pernah diisi.
+
+**SD commands:**
+
+- **Mount to PC** / **Mount to ECU** / **Unmount**: memindahkan akses SD card antara komputer dan ECU.
+- **Format**: menghapus semua isi SD card.
+- **Remove all fail reports**: menghapus laporan error yang disimpan ECU di SD card. Hanya berjalan saat SD card ter-mount ke ECU.
+
+Indikator **SD error** dan **FRESULT** menunjukkan error kartu. Kalau error, coba format kartu atau ganti kartu.
+
+## Connection
+
+**Controller → Connection**
+
+![Connection](img/tunerstudio/controller-connection.jpg)
+
+- **uartConsoleSerialSpeed**: baud rate port serial utama (TTL). Di Mazduino Core, port ini dipakai untuk Bluetooth.
+- **enableKline**: lihat [K-Line](#k-line).
+- **Calibration Secondary Serial**: port serial kedua untuk TunerStudio, dipakai untuk modul Bluetooth di board selain Core.
+  - **tunerStudioSerialSpeed**: baud rate, harus sama dengan modul Bluetooth.
+  - **TX pin** / **RX pin**: biarkan sesuai default board. Hanya pin USART tertentu yang bekerja.
+
+Port serial hanya dibuka sekali saat ECU menyala. Setelah mengubah baud rate, burn lalu **restart ECU**.
+
+Pin, wiring, dan cara pairing ada di [TunerStudio lewat Bluetooth](firmware/bluetooth.md).
+
+## Outputs Diagnostic
+
+**Controller → Outputs diagnostic**
+
+Indikator status diagnosa setiap output ignition dan injektor (misalnya open load atau short). Indikator ini hanya berisi informasi kalau driver output di board melaporkan diagnosa.
+
+## Full Pinout
+
+**Controller → Full pinout - Output**, **Full pinout - Input**, **Full pinout - Internal**
+
+![All IO - Outputs](img/tunerstudio/controller-pinout-outputs.jpg)
+
+Daftar semua pin yang dipakai, dikumpulkan di satu tempat: output (coil, injektor, relay, solenoid, GP PWM), input, dan pin internal. Dialog ini untuk melihat pin mana yang sudah terpakai dan mencari pin yang dipakai dua fungsi sekaligus. Pengaturan fiturnya tetap di menu masing-masing.
+
+Pin yang sama tidak boleh dipakai dua fungsi. Kalau bentrok, ECU melaporkan error pin saat menyala.
+
+## Traction Control
+
+**Controller → Traction Control ETB Drop**, **Traction Control Timing Adjustment**, **Traction Control Skip Ignition**
+
+Mengurangi tenaga saat roda penggerak slip. Butuh rasio slip roda, yang dihitung dari dua sensor kecepatan roda: atur di [Aux Sensors](tunerstudio-sensors.md#aux-sensors) (**Use Aux Speed Sensors for slip ratio** atau **Use VSS As Second Wheel Speed**).
+
+Ketiga tabel memakai sumbu yang sama:
+
+- **Sumbu X**: kecepatan kendaraan (km/h).
+- **Sumbu Y**: rasio slip roda. 1.0 = tidak slip, 1.1 = slip 10%.
+
+| Tabel | Isi |
+|---|---|
+| **ETB Drop** | Pengurangan bukaan throttle elektronik dalam %, nilai negatif. Hanya ada di board dengan ETB (Mazduino Core, Mini 6CH, Mega100). |
+| **Timing Adjustment** | Koreksi timing dalam derajat. Nilai negatif mengurangi timing. |
+| **Skip Ignition** | Persentase event ignition yang dilewati, misalnya 50% = setengah percikan dilewati. |
+
+Di dialog Skip Ignition ada **useHardSkipInTraction**, yang memilih limiter skip mana yang dipakai traction control: hard skip limiter (**yes**) atau soft (**no**).
+
+Mulai dengan nilai kecil, tes di tempat yang aman, lalu cek hasilnya di datalog.
+
+## K-Line
+
+**Controller → K-Line**
+
+Komunikasi K-Line untuk beberapa mesin Honda. Tidak dipakai di instalasi Mazduino biasa. Biarkan **enableKline** di dialog Connection pada **disabled**.
+
+## Tune Lock
+
+**Controller → Tune Lock**
+
+Mengunci tune dengan pincode supaya tidak bisa dibaca atau diubah.
+
+- **I understand ECU Locking**: harus **yes** dulu sebelum pincode bisa diisi.
+- **Tune read/write pincode**: pincode.
+
+!!! warning "Pincode hilang"
+    Membuka kunci hanya bisa lewat rusEFI console. Kalau pincode lupa, satu-satunya jalan adalah mengembalikan firmware ke default, dan tune ikut hilang. Simpan tune dan catat pincode sebelum mengaktifkan fitur ini.
+
+## Fitur Khusus Lainnya
+
+Item berikut hanya untuk mesin atau keperluan tertentu. Instalasi biasa tidak perlu mengubahnya.
+
+- **Harley**: Automatic Compression Release untuk mesin Harley-Davidson. Pin ACR, kapan dimatikan, dan tombol tes.
+- **Idle flow estimate** dan **Idle airmass/timing equivalence**: kurva untuk model aliran udara idle. Aktif hanya kalau model idle tersebut dipakai.
+- **Rotary**: **Enable Trailing Sparks** dan pin coil trailing, untuk mesin rotary atau mesin dua busi per silinder.
+- **Torque**: **Throttle effective area**, tabel **Torque**, **Torque Table Generator**, dan **TMF**. Estimasi torsi mesin.
+- **Help → Mazduino Help**: membuka [wiki.mazduino.com](https://wiki.mazduino.com/).
+
+Di Mazduino Mega100, menu ini juga menampilkan item GDI dan HPFP (pompa bensin tekanan tinggi). Item itu untuk mesin injeksi langsung dan tidak dipakai pada mesin injeksi port.
+
+## Menu View
+
+Menu **View** berisi dialog live data yang hanya bisa dibaca: nilai internal firmware per modul, ditampilkan saat ECU terhubung. Nama dialognya mengikuti nama modul di firmware, misalnya:
+
+- **fuel_computer**, **injector_model**, **wall_fuel_state**: perhitungan bahan bakar.
+- **ignition_state**: perhitungan timing.
+- **trigger_central**, **trigger_state_primary**: status trigger, berguna saat sinyal crank atau cam bermasalah.
+- **idle_state**, **closed_loop_idle**: status idle.
+- **short_term_fuel_trim_state**, **long_term_fuel_trim_state**: status fuel trim.
+- **launch_control_state**, **boost_control**, **ac_control**, **fan_control0/1**, **fuel_pump_control**, **main_relay**: status masing-masing fitur.
+- **live_data_rotational_idle**: status [Rotational Idle](firmware/rotational-idle.md).
+
+Dialog ini membantu mencari tahu kenapa sebuah fitur tidak aktif. Tidak ada setting yang bisa diubah di sini.

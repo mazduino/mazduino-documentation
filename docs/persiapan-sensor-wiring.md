@@ -64,6 +64,13 @@ Catatan wiring kabel trigger secara umum:
 - Gunakan kabel **twisted pair** untuk CANH/CANL.
 - Pasang termination resistor 120Ω di kedua ujung jalur CAN bus (biasanya sudah tersedia sebagai jumper di board/device CAN).
 
+### Relay dan Sambungan Kabel
+
+- Output ECU hanya untuk arus kecil. Beban besar seperti fuel pump, fan, AC, dan lampu harus lewat **relay**: ECU cukup mengaktifkan coil relay, dan arus beban mengalir lewat kontak relay.
+- **Crimping** lebih tahan getaran daripada solder. Pakai tang crimp ratchet yang cocok dengan jenis terminal, kupas kabel sekitar 4–6 mm, lalu tarik pelan untuk memastikan crimp kencang.
+- **Solder** boleh dipakai untuk sambungan kabel ke kabel, tapi beri penahan supaya sambungan tidak ikut bergetar. Tutup semua sambungan dengan heat shrink.
+- Beri label pada setiap kabel dan cek dulu sensor bekas (TPS, MAP, IAT) sebelum disambung ke ECU.
+
 ## Contoh Wiring Mesin 4 Silinder
 
 Contoh berikut menggambarkan skema sensor dan aktuator dasar untuk mesin **4 silinder** dengan **individual coil-on-plug (COP)** dan **full sequential injection** — konfigurasi paling umum untuk mesin 4 silinder modern.

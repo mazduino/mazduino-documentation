@@ -20,7 +20,7 @@ The following features have been added in the Mazduino custom firmware:
 - **[Fuel Consumption](#fuel-consumption)** — L/100km and L/hour calculation
 - **[BIGFUEL variant](bigfuel.md)** — 32x32 VE and ignition tables on the same hardware
 - **[TunerStudio over Bluetooth](bluetooth.md)** — HC-05/HC-06 module on all boards
-- **[AC Idle fuel adder](../tunerstudio-ac-settings.md#mesin-alpha-n-tanpa-sensor-map)** — extra fuel when the AC is on, for Alpha-N engines
+- **[AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map)** — extra fuel when the AC is on, for Alpha-N engines
 - **[STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional)** — short term fuel trim can be turned off from a switch
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO can be turned on and off from a switch in the cabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — temporarily shuts off a cylinder to find a weak cylinder (from Mazduino Tuner)
@@ -85,7 +85,7 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 
 | Feature | Use |
 |---|---|
-| [AC Idle fuel adder](../tunerstudio-ac-settings.md#mesin-alpha-n-tanpa-sensor-map) | Extra fuel when the AC is on, for Alpha-N engines with an idle bypass valve |
+| [AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map) | Extra fuel when the AC is on, for Alpha-N engines with an idle bypass valve |
 | [STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional) | Switch to turn short term fuel trim on or off |
 | [DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional) | Switch to turn DFCO on or off from the cabin |
 

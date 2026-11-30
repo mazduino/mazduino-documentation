@@ -1,43 +1,52 @@
-# Konfigurasi CAN Bus TunerStudio
+# Menu CAN-bus
 
-## Pengantar
-Sistem CAN Bus pada Mazduino memungkinkan komunikasi dengan berbagai perangkat eksternal seperti dashboard, sensor, dan kontroler tambahan. Menu CAN Bus menyediakan konfigurasi lengkap untuk komunikasi data engine management.
+Menu **CAN-bus** mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.
 
-![CAN Bus Menu](images/canbus-menu.png)
+Menu ini ada di tombol **CAN-bus** di bagian atas jendela TunerStudio.
 
-## Menu CAN Bus Overview
+!!! note "Nilai di screenshot"
+    Screenshot di halaman ini diambil dari project contoh Mazduino LITE. Angkanya adalah nilai project tersebut, bukan rekomendasi.
 
-- **CAN Bus Settings** - Mengkonfigurasi baud rate jaringan CAN, ID, dan prioritas pesan untuk komunikasi dengan perangkat eksternal
-- **CAN Vehicle Speed Sensor** - Mengatur data kecepatan kendaraan yang diterima melalui sensor kecepatan berbasis CAN
-- **CAN O2 Sensors** - Mengaktifkan dan mengkonfigurasi sensor oksigen wideband yang berkomunikasi melalui jaringan CAN
-- **CAN EGT Sensors** - Menetapkan dan menskala sensor suhu gas buang (EGT) berbasis CAN
-- **CAN MS IO-Box Settings** - Mengkonfigurasi IO box eksternal untuk memperluas input dan output melalui jaringan CAN
+Isi menu:
 
-## Pengaturan Komunikasi CAN Bus
+| Menu | Kegunaan |
+|---|---|
+| **CAN Bus Settings** | Bitrate, pin, baca/tulis CAN, dan broadcast rusEFI |
+| **CAN Vehicle speed sensor** | Kecepatan kendaraan dari CAN mobil |
+| **CAN O2 sensors** | Wideband lewat CAN |
+| **CAN EGT sensors** | EGT lewat CAN |
+| **CAN MS IO-Box Settings** | Modul IO-Box di bus CAN |
+| **CAN Analog inputs** | Nilai dari frame CAN sebagai input analog virtual |
+| **CAN Sensor inputs** | Nilai dari frame CAN langsung ke sensor ECU |
+| **CAN Switch inputs** | Bit dari frame CAN sebagai switch |
+| **CAN Outputs → CAN Output 1–8** | Kirim frame berisi data ECU secara berkala |
+| **Triggered CAN Outputs → Triggered CAN Output 1–8** | Kirim frame saat input berubah |
 
-![CAN Bus Communication Settings](images/canbus-communication.png)
+Lima menu terakhir adalah tambahan firmware Mazduino. Dialognya menampilkan link ke halaman wiki fitur masing-masing.
 
-### Konfigurasi Utama
+## CAN Bus Settings
 
-1. **CAN Dash Type** - Pilih tipe dashboard yang terhubung via CAN. Opsi termasuk None, dashboard custom, atau dashboard predefined seperti yang digunakan dalam motorsports, memungkinkan kompatibilitas dengan display eksternal.
+**CAN-bus → CAN Bus Settings**
 
-2. **Inertia Measurement Unit** - Pilih perangkat IMU eksternal jika digunakan. Pengaturan ini memungkinkan integrasi accelerometer dan gyroscope untuk sensing gerakan kendaraan lanjutan, umumnya digunakan dalam mobil balap.
+![CAN Bus Communication](img/tunerstudio/canbus-settings.jpg)
 
-3. **CAN Read Enabled** - Mengaktifkan ECU untuk menerima dan memproses data dari perangkat di bus CAN, seperti display dashboard atau sensor eksternal.
+### CAN Bus
 
-4. **CAN Write Enabled** - Memungkinkan ECU untuk mentransmisi data, mengaktifkan interaksi dengan dashboard, perangkat logging, atau sistem kontrol lainnya.
+| Field | Keterangan |
+|---|---|
+| **CAN dash type** | Meniru protokol cluster/dash mobil tertentu. Untuk Racedash dan sebagian besar instalasi: **None**. |
+| **Inertia Measurement Unit** | Sensor gerak (IMU) eksternal. Tanpa IMU: **None**. |
+| **CAN read enabled** | ECU membaca frame dari bus. Wajib aktif untuk wideband CAN, CAN VSS, CAN EGT, dan semua CAN input. |
+| **CAN write enabled** | ECU mengirim frame ke bus. Wajib aktif untuk broadcast, CAN Output, dan wideband tools. |
+| **Enable rusEFI CAN broadcast** | Mengirim data mesin dalam format broadcast rusEFI. Ini yang dibaca Racedash. |
+| **Board state broadcast** | Mengirim statistik board. |
+| **rusEFI CAN data bus** | Bus tempat broadcast dikirim: first atau second. |
+| **rusEFI CAN data base address** | ID frame pertama broadcast. Bawaan **512** (`0x200`). |
+| **rusEFI CAN data address type** | **11 bit** (standar) atau **29 bit** (extended). |
+| **rusEFI CAN data period** | Jarak antar kiriman broadcast dalam ms. |
+| **Send cams frame** / **Send EGT frame** / **Send knock frame** | Frame broadcast opsional, lihat di bawah. |
 
-5. **Enable rusEFI CAN Broadcast** - Mengirim data format standar secara berkala melalui bus CAN untuk perangkat yang terhubung.
-
-6. **Enable Extended rusEFI CAN Broadcast** - Menyiarkan data tambahan spesifik rusEFI untuk opsi integrasi yang diperluas, berguna untuk setup lanjutan seperti integrasi CAN custom.
-
-7. **rusEFI CAN Data Bus** - Mendefinisikan apakah broadcast data terjadi di bus CAN pertama atau kedua, mengakomodasi sistem dual-bus.
-
-8. **rusEFI CAN Base Address** - Alamat memori awal untuk data yang ditransmisi di jaringan CAN. Sesuaikan jika terjadi konflik dengan perangkat lain.
-
-9. **rusEFI CAN Data Address Type** - Pilih antara format alamat CAN 11-bit (standar) atau 29-bit (extended) berdasarkan persyaratan jaringan. Extended addressing digunakan dalam sistem dengan lebih banyak perangkat.
-
-10. **rusEFI CAN Data Period (ms)** - Menentukan frekuensi broadcasting data rusEFI. Misalnya, pengaturan 50 ms menghasilkan transmisi data setiap 50 milidetik.
+Field broadcast (data bus sampai Send knock frame) baru aktif setelah **Enable rusEFI CAN broadcast** dinyalakan.
 
 ### Frame Opsional rusEFI CAN Broadcast
 
@@ -52,174 +61,143 @@ Frame lain tetap dikirim seperti biasa, dan ID-nya tidak bergeser walaupun frame
 !!! note "Firmware Nightly 21 November 2026 atau lebih baru"
     Opsi ini ada mulai firmware Nightly 21 November 2026. Pada firmware ini ketiga frame mati, termasuk pada tune lama yang di-load ulang. Jika dash atau logger Anda menampilkan VVT, EGT atau knock per silinder dari broadcast rusEFI, nyalakan lagi opsinya lalu burn.
 
-### Pengaturan Primary CAN
+### Frame Base + 11: Launch dan Boost Target
 
-11. **Primary CAN Verbose** - Mengkonfigurasi level pesan debugging untuk Primary CAN bus. Berguna untuk mendiagnosis masalah komunikasi.
+Frame base + 11 (`0x20B` pada base `0x200`) sekarang panjangnya 8 byte dan membawa status launch control dan target boost:
 
-12. **Primary CAN Bitrate** - Mengatur kecepatan komunikasi Primary CAN bus. Default adalah 500 kbps, tetapi rate yang lebih rendah atau tinggi mungkin diperlukan untuk setup spesifik.
+- **Byte 0**: bit 0 pedal rem (sama seperti sebelumnya), bit 1 launch control sedang membatasi, bit 2 switch launch ON, bit 3 closed-loop boost control berjalan.
+- **Byte 2–3**: target boost closed-loop, little-endian, 0,0333 kPa per bit (absolut, skala sama dengan MAP di base + 3). Bernilai 0 kalau bit 3 mati.
+- Byte 1 dan byte 4–7 dicadangkan dan bernilai 0.
 
-13. **Primary CAN Allow OpenBLT** - Mengaktifkan kompatibilitas dengan bootloader OpenBLT, memungkinkan update firmware melalui Primary CAN bus.
+Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026. Definisi lengkap frame broadcast ada di file `rusEFI_CAN_verbose.dbc` di source firmware.
 
-### Pengaturan Secondary CAN
+### Broadcast Melambat Saat Ada ISO-TP
 
-14. **Secondary CAN Verbose** - Sama dengan Primary CAN Verbose tetapi berlaku untuk Secondary CAN bus.
+Saat ECU menerima frame ISO-TP di bus CAN (misalnya TunerStudio lewat CAN atau alat diagnosa), broadcast rusEFI dikirim 5 kali lebih jarang dari **rusEFI CAN data period**. Mulai firmware Nightly 26 November 2026, broadcast kembali ke kecepatan normal 2 detik setelah frame ISO-TP terakhir. Pada firmware lebih lama, broadcast tetap lambat sampai ECU di-restart. Kalau data di dash terasa lambat setelah memakai alat diagnosa CAN, update firmware atau restart ECU.
 
-15. **Secondary CAN Bitrate** - Menyesuaikan kecepatan Secondary CAN bus, mencocokkannya dengan persyaratan perangkat yang terhubung.
+### Primary CAN dan Secondary CAN
 
-16. **Secondary CAN Allow OpenBLT** - Memungkinkan update firmware melalui Secondary CAN bus menggunakan OpenBLT, berguna untuk setup dengan multiple networks.
+| Field | Keterangan |
+|---|---|
+| **Verbose Can** / **Verbose Can2** | **Print all** menampilkan semua frame masuk dan keluar di rusEFI console. Untuk diagnosa saja, biarkan **Do not print**. |
+| **Bitrate** | Kecepatan bus. Semua perangkat di satu bus harus sama. Racedash dan WBO CAN Controller memakai **500kbps**. |
+| **RX pin** / **TX pin** | Pin CAN bawaan board, misalnya PD0/PD1 di Mazduino Lite. Jangan diubah. Secondary CAN yang tidak ada di board: **NONE**. |
+| **Allow OpenBLT** | Izin update firmware lewat bootloader OpenBLT di bus ini. Biarkan **no** kecuali memang memakai OpenBLT. |
 
-## CAN O2 Sensor Configuration
+### Setting untuk Racedash
 
-![CAN O2 Sensor](images/can-o2-sensor.png)
+Racedash membaca broadcast rusEFI. Yang harus benar:
 
-### Konfigurasi CAN Wideband
+1. **CAN read enabled** dan **CAN write enabled**: enable.
+2. **Enable rusEFI CAN broadcast**: yes.
+3. **rusEFI CAN data base address**: 512 (`0x200`), **address type** 11 bit.
+4. **Bitrate** bus yang dipakai dash: 500kbps.
+5. **Send cams frame**, **Send EGT frame**, **Send knock frame**: yes hanya kalau dash menampilkan data itu.
 
-**Enable CAN Wideband**:
-
-- Bekerja dengan **unit wideband AEM** atau **Mazduino** yang dihubungkan melalui CAN
-- Pilih **channel CAN bus** tempat wideband terhubung
-- Jika channel tertukar, aktifkan **Swap Channels 1 and 2**
-- Opsi **Force O2 sensor heating** dapat mengesampingkan kontrol heating otomatis, meskipun biasanya diatur ke "No"
-
-**CAN Indicators**:
-
-- Menampilkan status operasional sistem wideband
-- Indikator hijau menandakan operasi yang tepat (mis. Heating Allowed, Communication OK)
-- Indikator merah menyoroti masalah seperti kegagalan heating atau sensor underheating/overheating
-
-### Keuntungan CAN Wideband
-
-1. **Komunikasi Digital**: Menghilangkan noise analog dan memberikan akurasi tinggi
-2. **Multiple Sensors**: Mendukung beberapa sensor wideband dalam satu bus CAN
-3. **Diagnostics**: Informasi status real-time untuk troubleshooting
-4. **Kalibrasi Otomatis**: Sensor CAN umumnya sudah dikalibrasi dari pabrik
+Detail per dash, termasuk cek terminasi CAN, ada di [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md).
 
 ## CAN Vehicle Speed Sensor
 
-### Konfigurasi CAN VSS
+**CAN-bus → CAN Vehicle speed sensor**
 
-1. **Enable CAN VSS**: Mengaktifkan penggunaan CAN-based Vehicle Speed Sensor (VSS) alih-alih input speed sensor langsung.
+Membaca kecepatan kendaraan dari bus CAN mobil (misalnya dari modul ABS) tanpa kabel sensor VSS.
 
-2. **CAN VSS Type**: Memilih tipe kendaraan untuk data kecepatan berbasis CAN:
-   - BMW e46
-   - Generic CAN
-   - Custom protocol
+- **Enable CAN VSS**: aktif hanya kalau **CAN read enabled** menyala.
+- **CAN VSS type**: protokol mobil sumber data. Pilih yang sesuai mobil Anda.
+- **CAN VSS scaling**: pengali. Contoh: 1.1 dan CAN mengirim 50 km/h, ECU membaca 55 km/h.
 
-3. **CAN VSS Scaling (ratio)**: Menyesuaikan faktor skala untuk data CAN VSS agar sesuai dengan kecepatan aktual.
+Saat CAN VSS aktif, input VSS fisik di [Sensors → Vehicle speed sensor](tunerstudio-sensors.md#vehicle-speed-sensor) disembunyikan. Deteksi gigi tetap diatur di sana.
 
-### Keuntungan CAN VSS
+## CAN O2 Sensors
 
-- **Akurasi Tinggi**: Data digital memberikan akurasi lebih baik daripada sensor analog
+**CAN-bus → CAN O2 sensors**
 
-- **Integrasi Mudah**: Menggunakan data yang sudah tersedia dari ECU OEM
-
-- **Reduced Wiring**: Mengurangi kebutuhan wiring tambahan untuk sensor kecepatan
+Dialog yang sama dengan **Sensors → CAN O2 sensors**: aktifkan wideband CAN, pilih bus, jenis controller, dan ID. Penjelasan lengkap ada di [Menu Sensors](tunerstudio-sensors.md#can-o2-sensors), dan wiring modul ada di [WBO CAN Controller](wbo-can-controller.md).
 
 ## CAN EGT Sensors
 
-![CAN EGT Sensors](images/can-egt-sensors.png)
+**CAN-bus → CAN EGT sensors**
 
-### Konfigurasi EGT
+**CAN EGT (AEM X series of RusEFI)** membaca EGT1 sampai EGT6 dari kit EGT AEM X-series atau sensor EGT dari controller wideband rusEFI. Aktif hanya kalau **CAN read enabled** menyala.
 
-Sensor EGT (Exhaust Gas Temperature) berbasis CAN memungkinkan monitoring suhu gas buang untuk multiple silinder tanpa kompleksitas wiring analog.
+Untuk mengirim EGT ke dash lewat broadcast, nyalakan **Send EGT frame** di [CAN Bus Settings](#can-bus-settings).
 
-1. **EGT Sensor Assignment**:
-   - Tetapkan setiap sensor EGT ke silinder spesifik
-   - Konfigurasikan CAN ID untuk setiap sensor
-   - Set scaling dan offset untuk kalibrasi yang akurat
+## CAN MS IO-Box Settings
 
-2. **Temperature Limits**:
-   - Warning temperature untuk proteksi engine
-   - Critical temperature untuk engine shutdown
-   - Hysteresis untuk mencegah false triggering
+**CAN-bus → CAN MS IO-Box Settings**
 
-3. **Averaging and Filtering**:
-   - Time constant untuk smoothing pembacaan
-   - Sample rate configuration
-   - Error detection dan fallback values
+Untuk modul ekspansi I/O yang memakai protokol MS IO-Box (base ID `0x200`, `0x220`, atau `0x240`).
 
-### Aplikasi EGT Monitoring
+- **Base CAN identifier**: **Off** atau ID1–ID3.
+- **VSS settings**: input kecepatan modul yang dipakai (VR, Hall, atau semuanya).
 
-- **Tuning Optimization**: Monitoring suhu untuk tuning yang aman
+ID1 (`0x200`) sama dengan base address broadcast rusEFI bawaan. Kalau broadcast dan IO-Box ada di bus yang sama, pilih ID2 atau ID3.
 
-- **Engine Protection**: Deteksi kondisi lean atau overheating
+Untuk membaca frame dari perangkat CAN lain, termasuk [CAN IO Extender](can-io-extender.md) Mazduino, pakai CAN Analog inputs, CAN Sensor inputs, atau CAN Switch inputs di bawah.
 
-- **Performance Analysis**: Analisis distribusi suhu antar silinder
+## CAN Analog Inputs
 
-- **Turbo Protection**: Monitoring suhu untuk proteksi turbocharger
+**CAN-bus → CAN Analog inputs**
 
-## CAN IO Box Configuration
+Delapan slot yang mengubah nilai dari frame CAN menjadi input analog virtual **CAN Analog 1–8**. Input ini muncul di dropdown input sensor (misalnya input sensor tekanan oli), lalu dikalibrasi seperti sensor biasa.
 
-### MS IO-Box Settings
+Nilai mentah 0 dibaca 0 V dan 255 dibaca 5 V (untuk 16-bit, 65535 = 5 V). Pakai multiplier, divider, dan offset bila perlu.
 
-CAN IO Box memungkinkan ekspansi input/output melalui jaringan CAN, ideal untuk aplikasi yang membutuhkan banyak I/O.
+Penjelasan dan contoh: [CAN Analog Input](firmware/can-analog-input.md).
 
-1. **Box Assignment**:
-   - Konfigurasikan alamat CAN untuk setiap IO box
-   - Set communication timeout
-   - Enable/disable individual boxes
+## CAN Sensor Inputs
 
-2. **Input Configuration**:
-   - Analog input scaling
-   - Digital input pull-up/pull-down
-   - Input filtering dan debouncing
+**CAN-bus → CAN Sensor inputs**
 
-3. **Output Configuration**:
-   - PWM output frequency
-   - Digital output current limits
-   - Fault detection dan protection
+![CAN Sensor inputs](img/tunerstudio/canbus-sensor-inputs.jpg)
 
-### Keuntungan IO Box
+Delapan slot yang menulis nilai dari frame CAN langsung ke sensor ECU (MAP, TPS, CLT, IAT, RPM, dan lain-lain). Tiap slot diisi **Sensor** tujuan, **CAN ID** (desimal atau hex dengan `0x`), **Byte**, **Multiplier**, **Divider**, **Offset**, ukuran 8-bit atau 16-bit, urutan byte, dan **Timeout**.
 
-- **Ekspansi I/O**: Menambah kemampuan input/output tanpa ECU yang lebih besar
+**Timeout**: kalau tidak ada frame selama waktu ini, nilai kembali ke default.
 
-- **Distributed Control**: IO dapat ditempatkan dekat dengan sensor/aktuator
+Penjelasan dan contoh: [CAN Sensor Input](firmware/can-sensor-input.md).
 
-- **Modular Design**: Mudah untuk menambah atau mengurangi I/O sesuai kebutuhan
+## CAN Switch Inputs
 
-- **Cost Effective**: Lebih ekonomis daripada upgrade ke ECU yang lebih besar
+**CAN-bus → CAN Switch inputs**
 
-## Troubleshooting CAN Bus
+Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1–8**. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. Tiap slot diisi CAN ID, byte, bit, timeout, dan nilai default saat timeout.
 
-### Common Issues
+Penjelasan dan contoh: [CAN Virtual Input](firmware/can-virtual-input.md).
 
-1. **Communication Timeout**:
-   - Periksa wiring CAN High/Low
-   - Verifikasi termination resistor (120Ω di setiap ujung bus)
-   - Cek baud rate yang konsisten
+## CAN Outputs
 
-2. **Message Conflicts**:
-   - Pastikan CAN ID unik untuk setiap perangkat
-   - Periksa message priority
-   - Verifikasi timing configuration
+**CAN-bus → CAN Outputs → CAN Output 1–8**
 
-3. **Data Corruption**:
-   - Periksa kualitas wiring dan shielding
-   - Verifikasi ground connections
-   - Cek interferensi elektromagnetik
+![CAN Output 1](img/tunerstudio/canbus-output.jpg)
 
-### Diagnostic Tools
+Delapan frame yang dikirim ECU terus-menerus, isinya diatur sendiri per byte. Cocok untuk dash, logger, atau modul yang tidak membaca broadcast rusEFI.
 
-- **CAN Bus Monitor**: Real-time monitoring pesan CAN
+- **Enable mode**: **Enabled** untuk mengirim. **Enabled via Logic output** belum berfungsi, frame tidak dikirim.
+- **CAN ID**, **CAN Bus**, **Byte order**, **DLC** (1–8 byte), **Data rate** (1–200 Hz).
+- Per byte: **Type** (Fixed atau Variable, 8-bit atau 16-bit), **Variable** (channel ECU), **Fixed value**, **Multiplier**, **Divider**, **Offset**.
 
-- **Error Counters**: Tracking error transmit/receive
+Byte yang tidak dipakai abu-abu sesuai DLC.
 
-- **Bus Load Analysis**: Monitoring utilisasi bandwidth CAN
+!!! warning "Firmware sebelum Nightly 20 November 2026"
+    Firmware lama bisa mengirim channel yang berbeda dari yang dipilih di **Variable**. Update ke Nightly 20 November 2026 atau lebih baru. Pilihan di tune tidak perlu diubah.
 
-- **Message Logging**: Recording untuk analisis offline
+Penjelasan lengkap, contoh, dan checklist: [CAN Output](firmware/can-output.md).
 
-## Best Practices
+## Triggered CAN Outputs
 
-### Wiring Guidelines
+**CAN-bus → Triggered CAN Outputs → Triggered CAN Output 1–8**
 
-1. **Twisted Pair Cable**: Gunakan kabel twisted pair untuk CAN High/Low
-2. **Proper Termination**: 120Ω resistor di kedua ujung bus
-3. **Star Topology**: Hindari topologi star, gunakan linear bus
-4. **Cable Length**: Maksimum panjang tergantung baud rate
+Delapan frame yang dikirim sekali setiap input pemicu berubah, misalnya tombol di kabin yang menyalakan output di modul CAN lain. Pengaturannya: CAN ID, CAN Bus, byte order, DLC, isi byte, lalu input pemicu, mode pin, dan edge (rising, falling, atau keduanya). Tombol **Send frame** mengirim frame sekali untuk pengetesan.
 
-### Network Design
+Penjelasan lengkap: [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
 
-1. **Baud Rate Selection**: Pilih rate yang sesuai dengan aplikasi
-2. **Message Priority**: Set prioritas berdasarkan kritikalitas data
-3. **Redundancy**: Pertimbangkan backup communication untuk sistem critical
-4. **Error Handling**: Implement proper error detection dan recovery
+## CAN Tidak Jalan? Cek Ini
+
+1. **Bitrate** sama di semua perangkat pada bus itu.
+2. **CAN read enabled** dan **CAN write enabled** menyala sesuai kebutuhan, lalu burn.
+3. **Bus yang benar**: wideband, broadcast, dan CAN Output masing-masing punya pilihan bus. Pastikan sesuai bus tempat perangkat tersambung.
+4. **Terminasi**: bus butuh resistor 120 Ω di kedua ujung. Antara CAN-H dan CAN-L dengan semua perangkat mati harus terukur sekitar 60 Ω, lihat [Cek terminasi CAN dengan multimeter](setting-ecu-racedash.md#cek-terminasi-can-dengan-multimeter).
+5. **Kabel**: CAN-H ke CAN-H, CAN-L ke CAN-L, kabel dipilin, dan ground bersama.
+6. **ID bentrok**: dua perangkat tidak boleh mengirim ID yang sama. Broadcast rusEFI memakai beberapa ID berurutan mulai dari base address (`0x200` bawaan). Hindari ID itu saat mengisi CAN Output atau IO-Box di bus yang sama.
+7. **Lihat lalu lintas**: set **Verbose Can** ke **Print all** dan buka rusEFI console untuk melihat frame masuk dan keluar. Kembalikan ke **Do not print** setelah selesai.
