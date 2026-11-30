@@ -44,6 +44,8 @@ Dash sudah punya switch bawaan dengan nama di bawah ini. CAN ID, byte dan
 bit-nya sudah benar. Yang perlu diubah hanya **Mode**: semua switch bawaan
 memakai **PUSH**, sedangkan fitur yang harus tetap ON memakai **SWITCH**.
 
+![Halaman Switch Panel dengan 8 switch bawaan](img/dash/switch-panel-list.png)
+
 | Switch | Mode | CAN ID | Byte | Bit | Hold to activate | Stay ON after power-off |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Start Engine | PUSH | `0x100` | 0 | 0 | 1 s | — |
@@ -63,7 +65,17 @@ memakai **PUSH**, sedangkan fitur yang harus tetap ON memakai **SWITCH**.
 ### Mengisi dari layar dash
 
 **Menu → Setting → CAN → Switch Panel**, pilih switch-nya, lalu isi sesuai
-tabel. **Value** diisi 1.
+tabel. **Value** diisi 1. Tekan **SAVE**.
+
+![Setting → CAN](img/dash/switch-panel-can-setting.png)
+
+![Daftar switch di Setting → CAN → Switch Panel](img/dash/switch-panel-buttons.png)
+
+![Mengisi switch Start Engine](img/dash/switch-panel-edit.png)
+
+**Value**, **Hold to activate** dan **Stay ON after power-off** ada
+di bawah, geser layar ke bawah untuk melihatnya. **Label** bisa diganti
+dengan nama lain.
 
 ### Mengisi dari DashTune
 

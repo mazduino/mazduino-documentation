@@ -45,6 +45,8 @@ The dash already has default switches with the names below. Their CAN ID, byte
 and bit are already right. Only the **Mode** needs changing: every default
 switch is **PUSH**, while features that must stay on use **SWITCH**.
 
+![The Switch Panel page with the 8 default switches](img/dash/switch-panel-list.png)
+
 | Switch | Mode | CAN ID | Byte | Bit | Hold to activate | Stay ON after power-off |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Start Engine | PUSH | `0x100` | 0 | 0 | 1 s | — |
@@ -64,7 +66,16 @@ switch is **PUSH**, while features that must stay on use **SWITCH**.
 ### Setting it on the dash screen
 
 **Menu → Setting → CAN → Switch Panel**, pick the switch, then fill it in as
-in the table. Set **Value** to 1.
+in the table. Set **Value** to 1. Tap **SAVE**.
+
+![Setting → CAN](img/dash/switch-panel-can-setting.png)
+
+![The switch list in Setting → CAN → Switch Panel](img/dash/switch-panel-buttons.png)
+
+![Filling in the Start Engine switch](img/dash/switch-panel-edit.png)
+
+**Value**, **Hold to activate** and **Stay ON after power-off** are further
+down; scroll the screen to see them. **Label** can be changed to another name.
 
 ### Setting it in DashTune
 
