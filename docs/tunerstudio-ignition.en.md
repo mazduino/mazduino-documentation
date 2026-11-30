@@ -154,7 +154,7 @@ Four tables that are **added** to the main timing, for map switching (for exampl
 - **Y axis override**: replaces the blend table's Y axis. Set Zero to use the normal load.
 - **Ignition blend table N**: greyed out until a Blend parameter is set.
 
-Switch wiring and how the bias works are in [Examples & Map Switching](tunerstudio-examples.md). For a switch with several positions on one analog input, see [Analog Multi-Switch](firmware/analog-multi-switch.md).
+How the bias works, with examples, is in [Map Switching and Second Table](tunerstudio-examples.md#blend-table). For a switch with several positions on one analog input, see [Analog Multi-Switch](firmware/analog-multi-switch.md).
 
 ---
 

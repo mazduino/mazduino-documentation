@@ -92,4 +92,4 @@ Sebelum wiring dan menyalakan ECU pertama kali, ikuti [Persiapan Sensor dan Wiri
 - [Instalasi TunerStudio](tunerstudio-instalasi.md): download dan instalasi.
 - [Konfigurasi Project](tunerstudio-konfigurasi.md): membuat project, memilih file `.ini`, dan koneksi.
 - [Troubleshooting](tunerstudio-troubleshooting.md): masalah umum dan cara mengatasinya.
-- [Examples & Map Switching](tunerstudio-examples.md): blend table, second VE table, dan map switching.
+- [Map Switching dan Second Table](tunerstudio-examples.md): pindah map dengan switch, second table, dan blend table.

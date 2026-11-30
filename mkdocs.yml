@@ -69,7 +69,7 @@ nav:
     - Menu CAN-bus: tunerstudio-canbus.md
     - Menu Controller: tunerstudio-controller.md
     - Troubleshooting: tunerstudio-troubleshooting.md
-    - Examples & Map Switching: tunerstudio-examples.md
+    - Map Switching dan Second Table: tunerstudio-examples.md
   - Custom Firmware:
     - Overview: firmware/index.md
     - CAN Input:
@@ -138,6 +138,7 @@ plugins:
             Menu Cranking: Cranking Menu
             Menu Idle: Idle Menu
             Menu Advanced: Advanced Menu
+            Map Switching dan Second Table: Map Switching and Second Table
             Menu Sensors: Sensors Menu
             Menu CAN-bus: CAN-bus Menu
             Menu Controller: Controller Menu

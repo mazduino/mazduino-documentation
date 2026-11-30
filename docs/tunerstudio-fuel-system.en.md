@@ -163,7 +163,7 @@ For a second (secondary) set of injectors that join in at high load. Once **Enab
 
 **Fuel → VE blend tables → VE blend 1..4 settings / VE blend table 1..4**
 
-Extra tables that add to or remove from VE as a % of the current value, with a bias from a chosen parameter (for example an analog sensor or a switch). The blend table only shows once **Blend parameter** is set. Examples are in [Map Switching](tunerstudio-examples.md).
+Extra tables that add to or remove from VE as a % of the current value, with a bias from a chosen parameter (a sensor value such as gear, CLT or Ethanol %; a switch cannot be picked here). The blend table only shows once **Blend parameter** is set. Examples are in [Map Switching and Second Table](tunerstudio-examples.md#blend-table).
 
 ## Target AFR
 

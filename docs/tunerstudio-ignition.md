@@ -154,7 +154,7 @@ Empat tabel tambahan yang **ditambahkan** ke timing utama, untuk map switching (
 - **Y axis override**: mengganti sumbu Y tabel blend. Isi Zero untuk memakai load biasa.
 - **Ignition blend table N**: abu-abu sampai Blend parameter diisi.
 
-Contoh wiring switch dan cara kerja bias ada di [Examples & Map Switching](tunerstudio-examples.md). Untuk switch beberapa posisi dari satu input analog, lihat [Analog Multi-Switch](firmware/analog-multi-switch.md).
+Cara kerja bias dan contohnya ada di [Map Switching dan Second Table](tunerstudio-examples.md#blend-table). Untuk switch beberapa posisi dari satu input analog, lihat [Analog Multi-Switch](firmware/analog-multi-switch.md).
 
 ---
 

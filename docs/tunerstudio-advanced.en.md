@@ -162,7 +162,7 @@ Other items in the **Boost Control** group:
 
 **Advanced → Boost blend tables**
 
-Two blend tables for the open loop duty (**Open loop 1/2 bias** and **adder**) and two for the closed loop target (**Closed loop 1/2**). They work like the other blend tables: pick the **Blend parameter**, fill the bias curve, then the adder table. Example from the dialog: +10 in the table with a 50% bias adds 5% duty. Map switching examples are in [Examples & Map Switching](tunerstudio-examples.md).
+Two blend tables for the open loop duty (**Open loop 1/2 bias** and **adder**) and two for the closed loop target (**Closed loop 1/2**). They work like the other blend tables: pick the **Blend parameter**, fill the bias curve, then the adder table. Example from the dialog: +10 in the table with a 50% bias adds 5% duty. Map switching examples are in [Map Switching and Second Table](tunerstudio-examples.md#blend-table).
 
 ---
 

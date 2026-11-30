@@ -163,7 +163,7 @@ Untuk injector kedua (secondary) yang ikut menyemprot di beban tinggi. Setelah *
 
 **Fuel → VE blend tables → VE blend 1..4 settings / VE blend table 1..4**
 
-Tabel tambahan yang menambah atau mengurangi VE dalam % terhadap nilai sekarang, dengan bias dari sebuah parameter (misalnya sensor analog atau switch). Tabel blend baru tampil setelah **Blend parameter** diisi. Contoh pemakaian ada di [Map Switching](tunerstudio-examples.md).
+Tabel tambahan yang menambah atau mengurangi VE dalam % terhadap nilai sekarang, dengan bias dari sebuah parameter (nilai sensor seperti gigi, CLT, atau Ethanol %; switch tidak bisa dipilih di sini). Tabel blend baru tampil setelah **Blend parameter** diisi. Contoh pemakaian ada di [Map Switching dan Second Table](tunerstudio-examples.md#blend-table).
 
 ## Target AFR
 

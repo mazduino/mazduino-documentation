@@ -162,7 +162,7 @@ Item lain di grup **Boost Control**:
 
 **Advanced → Boost blend tables**
 
-Dua tabel blend untuk open loop duty (**Open loop 1/2 bias** dan **adder**) dan dua untuk target closed loop (**Closed loop 1/2**). Cara kerjanya sama dengan blend table lain: pilih **Blend parameter**, isi kurva bias, lalu isi tabel adder. Contoh dari dialog: nilai +10 di tabel dengan bias 50% menambah 5% duty. Contoh map switching ada di [Examples & Map Switching](tunerstudio-examples.md).
+Dua tabel blend untuk open loop duty (**Open loop 1/2 bias** dan **adder**) dan dua untuk target closed loop (**Closed loop 1/2**). Cara kerjanya sama dengan blend table lain: pilih **Blend parameter**, isi kurva bias, lalu isi tabel adder. Contoh dari dialog: nilai +10 di tabel dengan bias 50% menambah 5% duty. Contoh map switching ada di [Map Switching dan Second Table](tunerstudio-examples.md#blend-table).
 
 ---
 

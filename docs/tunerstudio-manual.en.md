@@ -92,4 +92,4 @@ Before wiring up and powering the ECU for the first time, follow [Sensor and Wir
 - [Installing TunerStudio](tunerstudio-instalasi.md): download and installation.
 - [Project Configuration](tunerstudio-konfigurasi.md): creating a project, choosing the `.ini` file and connecting.
 - [Troubleshooting](tunerstudio-troubleshooting.md): common problems and how to fix them.
-- [Examples & Map Switching](tunerstudio-examples.md): blend tables, the second VE table and map switching.
+- [Map Switching and Second Table](tunerstudio-examples.md): switching maps with a switch, second tables and blend tables.
