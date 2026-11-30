@@ -101,7 +101,8 @@ This page uses the Switch Panel's default set: every switch on CAN ID
   and the dash's edit screen then uses that format. On the dash, a `0x`
   prefix always means hex.
 - In TunerStudio, type `0x100` or `256`. Do not type plain `100`: that is 100
-  decimal (`0x64`), not `0x100`.
+  decimal (`0x64`), not `0x100`. Hex always needs the `0x` prefix; details in
+  [CAN Virtual Input](firmware/can-virtual-input.md).
 
 ### IDs already in use
 

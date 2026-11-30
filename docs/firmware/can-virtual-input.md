@@ -46,6 +46,19 @@ Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 | **Timeout (sec)** | Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir). Tune baru mulai dengan 1,0 |
 | **Default value** | Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON |
 
+!!! warning "Cara menulis CAN ID di TunerStudio"
+    Kolom **CAN ID** menerima heksadesimal **dengan awalan `0x`** (`0x100`,
+    huruf besar atau kecil) atau desimal (`256`).
+
+    - Heksadesimal tanpa `0x` dibaca sebagai desimal dan berhenti di huruf
+      pertama: `7E0` terbaca 7, `100` terbaca 100 (`0x64`).
+    - Akhiran `h` tidak dikenali: `100h` terbaca 100.
+    - Isian tanpa angka, atau `0`, berarti slot mati. Tidak ada pesan error,
+      jadi CAN ID yang salah tulis membuat switch diam saja.
+
+    Aturan yang sama berlaku untuk CAN Sensor inputs, CAN Analog inputs dan
+    CAN Outputs.
+
 Lalu di dialog fitur, pilih **CAN Switch N** di field pin-nya dan set mode
 pin ke **DEFAULT**. Slot CAN Switch tidak punya pilihan active-low; untuk
 membalik status, pakai mode pin INVERTED di dialog fitur.

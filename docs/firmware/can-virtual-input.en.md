@@ -46,6 +46,19 @@ Open **CAN-bus → CAN Switch inputs**. One row per slot:
 | **Timeout (sec)** | Time without frames before the switch goes back to its Default value (0–10 seconds, 0 = keep the last state). A new tune starts at 1.0 |
 | **Default value** | Switch state on timeout or before the first frame: 0 = OFF, 1 = ON |
 
+!!! warning "Writing the CAN ID in TunerStudio"
+    The **CAN ID** column takes hex **with a `0x` prefix** (`0x100`, upper or
+    lower case) or decimal (`256`).
+
+    - Hex without `0x` is read as decimal and stops at the first letter: `7E0`
+      reads as 7, `100` reads as 100 (`0x64`).
+    - An `h` suffix is not understood: `100h` reads as 100.
+    - An entry with no digits, or `0`, turns the slot off. There is no error
+      message, so a mistyped CAN ID leaves the switch silent.
+
+    The same rules apply to CAN Sensor inputs, CAN Analog inputs and CAN
+    Outputs.
+
 Then in the feature's dialog, pick **CAN Switch N** in its pin field and set
 the pin mode to **DEFAULT**. The CAN Switch slot has no active-low option; to
 flip the state, use an INVERTED pin mode in the feature's dialog.

@@ -105,7 +105,9 @@ berbeda.
   lalu layar edit dash ikut memakai format itu. Di layar dash, awalan `0x`
   selalu berarti heksadesimal.
 - Di TunerStudio, tulis `0x100` atau `256`. Jangan tulis `100` saja: itu
-  berarti 100 desimal (`0x64`), bukan `0x100`.
+  berarti 100 desimal (`0x64`), bukan `0x100`. Heksadesimal harus selalu
+  memakai awalan `0x`; detailnya di
+  [CAN Virtual Input](firmware/can-virtual-input.md).
 
 ### ID yang sudah dipakai
 
