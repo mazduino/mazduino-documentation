@@ -295,7 +295,7 @@
     <a href="../../racedash-switch-panel-ecu/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 18:14:45 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 19:02:36 UTC">December 1, 2026</span></em></p>
   <h1 id="racedash-pro-switch-panel-for-ecu-features">Racedash Pro Switch Panel for ECU Features<a class="headerlink" href="#racedash-pro-switch-panel-for-ecu-features" title="Permanent link">&para;</a></h1>
 <p>With the Switch Panel on the Racedash Pro touchscreen, you can turn Mazduino
 ECU features on and off from the dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -760,6 +760,12 @@ feature's field with mode <strong>DEFAULT</strong>.</p>
 <td style="text-align: center;">SWITCH</td>
 </tr>
 <tr>
+<td style="text-align: left;">Manual fan (Fan 1, Fan 2)</td>
+<td style="text-align: left;">Setup → Cooling Fans</td>
+<td style="text-align: left;"><strong>Manual switch</strong> in the Fan 1 and/or Fan 2 column</td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
 <td style="text-align: left;">Nitrous</td>
 <td style="text-align: left;">Advanced → Nitrous Control</td>
 <td style="text-align: left;"><strong>Arming Method</strong> = Digital Switch Input, <strong>Nitrous Control Button</strong></td>
@@ -801,6 +807,12 @@ feature's field with mode <strong>DEFAULT</strong>.</p>
 <li><strong>Switch to the second map</strong>: one switch can serve VE and Ignition
   together. Full description in
   <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Map Switching and Second Table</a>.</li>
+<li><strong>Manual fan</strong>: the dash already has a default <strong>FAN</strong> switch (<code>0x100</code>,
+  Byte 1, Bit 0). Change its mode to SWITCH. Switch ON = the fan runs even
+  with a cold engine; switch OFF = the fan goes back to automatic control from
+  temperature. For a separate Fan 2, create a new switch, for example Byte 1
+  Bit 3. The fan stays off while cranking. Needs Mazduino FW firmware from
+  Nightly 2026-12-01. See <a href="../tunerstudio-setup/#kipas-manual">Manual fan</a>.</li>
 <li><strong>Nitrous</strong>: the dash already has a default <strong>NOS</strong> switch (<code>0x100</code>,
   Byte 1, Bit 1). Change its mode to SWITCH. Nitrous still turns on only when
   the RPM, TPS, temperature and other conditions in the Nitrous Control dialog
@@ -834,11 +846,10 @@ and the Antilag switch on the dash for another feature). One row can serve sever
 on together.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Fan, fuel pump and other outputs</p>
-<p>The firmware has no switch option yet to turn the fan, fuel pump or other
-outputs on by hand. The default <strong>FAN</strong> switch on the dash has no match in
-the ECU yet, so it can be replaced for another feature. For now, use a Lua script, or a CAN IO Extender through
-Triggered CAN Output.</p>
+<p class="admonition-title">Fuel pump and other outputs</p>
+<p>The firmware has no switch option yet to turn the fuel pump or other
+outputs on by hand. For now, use a Lua script, or a CAN IO Extender
+through Triggered CAN Output.</p>
 </div>
 <h2 id="check">Check the result<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Open the feature's dialog in TunerStudio while connected to the ECU. The panel

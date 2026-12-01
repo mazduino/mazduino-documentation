@@ -234,6 +234,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#cooling-fans">Cooling Fans</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#kipas-manual">Kipas manual</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#pwm-mode">PWM Mode</a>
     </li>
         </ul>
@@ -360,7 +362,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-setup/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:28:00 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 Desember 2026 19:02:36 UTC">1 Desember 2026</span></em></p>
   <h1 id="menu-setup">Menu Setup<a class="headerlink" href="#menu-setup" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Setup</strong> berisi pengaturan dasar yang diisi sebelum mesin pertama kali dihidupkan: data mesin, trigger, limiter dan proteksi, output relay, kipas radiator, AC, dan lampu check engine. Menu ini ada di tombol <strong>Setup</strong> pada baris menu atas TunerStudio.</p>
 <p>Untuk unit <strong>Plug and Play</strong>, sebagian besar pengaturan ini sudah diisi oleh basemap; biasanya cukup menyesuaikan nilai yang berbeda di mesin Anda. Untuk unit <strong>wire-in</strong> atau kit, periksa setiap dialog di halaman ini sebelum start pertama.</p>
@@ -912,6 +914,10 @@
 <td>Kipas dimatikan di atas kecepatan ini (km/jam), karena aliran udara sudah cukup. 0 = tidak dipakai. Butuh sensor kecepatan (VSS).</td>
 </tr>
 <tr>
+<td><strong>Manual switch</strong> / <strong>Manual switch mode</strong></td>
+<td>Switch untuk menyalakan kipas secara manual, misalnya <strong>CAN Switch N</strong> dari Switch Panel Racedash. Switch ON = kipas menyala berapa pun suhunya. Switch OFF atau NONE = kipas diatur otomatis seperti biasa. Lihat <a href="#kipas-manual">Kipas manual</a>.</td>
+</tr>
+<tr>
 <td><strong>Idle adder</strong></td>
 <td>Tambahan bukaan katup idle (%) saat kipas menyala, supaya RPM tidak turun.</td>
 </tr>
@@ -922,6 +928,21 @@
 </tbody>
 </table>
 <p>Kipas tidak pernah menyala saat cranking, dan menyala kalau sensor CLT error. Kolom <strong>Status</strong> di tengah menunjukkan alasannya: <strong>cranking</strong>, <strong>notRunning</strong>, <strong>brokenClt</strong>, <strong>enabledForAc</strong>, <strong>hot</strong>, <strong>cold</strong>, <strong>disabledBySpeed</strong>, <strong>pwmActive</strong>. Tombol <strong>Test Fan 1</strong> / <strong>Test Fan 2</strong> untuk cek wiring.</p>
+<h3 id="kipas-manual">Kipas manual<a class="headerlink" href="#kipas-manual" title="Permanent link">&para;</a></h3>
+<p>Dengan <strong>Manual switch</strong>, kipas bisa dinyalakan dari switch, terpisah untuk Fan 1 dan Fan 2:</p>
+<ul>
+<li><strong>Switch ON</strong>: kipas menyala walaupun mesin dingin, mesin mati (selama ECU menyala), atau di atas <strong>Disable above vehicle speed</strong>.</li>
+<li><strong>Saat cranking</strong> kipas tetap mati, supaya aki fokus ke starter.</li>
+<li><strong>Switch OFF</strong>: kipas kembali otomatis, jadi tetap menyala sendiri saat mesin panas.</li>
+<li>Dengan PWM mode, switch ON membuat kipas berputar di <strong>Maximum PWM</strong>.</li>
+<li><strong>Idle adder</strong> tetap ikut, sama seperti saat kipas menyala otomatis.</li>
+<li>Fan 1 dan Fan 2 boleh memakai switch yang sama.</li>
+</ul>
+<p>Untuk switch fisik yang menghubungkan pin ke ground, pilih mode <strong>INVERTED PULLUP</strong>. Untuk CAN Switch, pilih <strong>DEFAULT</strong>. Contoh dengan Racedash Pro ada di <a href="../racedash-switch-panel-ecu/#more-features">Switch Panel Racedash Pro</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Versi firmware</p>
+<p><strong>Manual switch</strong> ada mulai firmware Mazduino FW Nightly 2026-12-01.</p>
+</div>
 <h3 id="pwm-mode">PWM Mode<a class="headerlink" href="#pwm-mode" title="Permanent link">&para;</a></h3>
 <p>Dengan <strong>Enable PWM mode</strong> = yes, kecepatan kipas diatur bertahap mengikuti suhu, bukan hanya on/off. Butuh kipas atau modul driver yang menerima sinyal PWM; relay biasa tidak bisa di-PWM.</p>
 <table>

@@ -295,7 +295,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/racedash-switch-panel-ecu/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 18:14:45 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 Desember 2026 19:02:36 UTC">1 Desember 2026</span></em></p>
   <h1 id="switch-panel-racedash-pro-untuk-fitur-ecu">Switch Panel Racedash Pro untuk Fitur ECU<a class="headerlink" href="#switch-panel-racedash-pro-untuk-fitur-ecu" title="Permanent link">&para;</a></h1>
 <p>Dengan Switch Panel di layar sentuh Racedash Pro, fitur ECU Mazduino bisa
 dinyalakan dan dimatikan dari dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -760,6 +760,12 @@ Switch inputs</strong>, lalu pilih <strong>CAN Switch N</strong> di field fitur 
 <td style="text-align: center;">SWITCH</td>
 </tr>
 <tr>
+<td style="text-align: left;">Kipas manual (Fan 1, Fan 2)</td>
+<td style="text-align: left;">Setup → Cooling Fans</td>
+<td style="text-align: left;"><strong>Manual switch</strong> di kolom Fan 1 dan/atau Fan 2</td>
+<td style="text-align: center;">SWITCH</td>
+</tr>
+<tr>
 <td style="text-align: left;">Nitrous</td>
 <td style="text-align: left;">Advanced → Nitrous Control</td>
 <td style="text-align: left;"><strong>Arming Method</strong> = Digital Switch Input, <strong>Nitrous Control Button</strong></td>
@@ -801,6 +807,12 @@ Switch inputs</strong>, lalu pilih <strong>CAN Switch N</strong> di field fitur 
 <li><strong>Pindah ke map kedua</strong>: satu switch boleh dipakai untuk VE dan Ignition
   sekaligus. Penjelasan lengkap di
   <a href="../tunerstudio-examples/#second-ve-table-dan-second-ignition-table">Map Switching dan Second Table</a>.</li>
+<li><strong>Kipas manual</strong>: dash sudah punya switch bawaan <strong>FAN</strong> (<code>0x100</code>, Byte 1,
+  Bit 0). Ubah mode-nya ke SWITCH. Switch ON = kipas menyala walaupun mesin
+  dingin; switch OFF = kipas kembali otomatis dari suhu. Untuk Fan 2 terpisah,
+  buat switch baru, misalnya Byte 1 Bit 3. Saat cranking kipas tetap mati.
+  Butuh firmware Mazduino FW mulai Nightly 2026-12-01. Lihat
+  <a href="../tunerstudio-setup/#kipas-manual">Kipas manual</a>.</li>
 <li><strong>Nitrous</strong>: dash sudah punya switch bawaan <strong>NOS</strong> (<code>0x100</code>, Byte 1,
   Bit 1). Ubah mode-nya ke SWITCH. Nitrous tetap hanya aktif kalau syarat
   RPM, TPS, suhu dan lainnya di dialog Nitrous Control terpenuhi.</li>
@@ -832,10 +844,9 @@ dan switch Antilag di dash dipakai untuk fitur lain). Satu baris boleh dipakai b
 semuanya memang harus menyala bersamaan.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Kipas, fuel pump dan output lain</p>
-<p>Firmware belum punya pilihan switch untuk menyalakan kipas, fuel pump atau
-output lain secara manual. Switch bawaan <strong>FAN</strong> di dash belum punya
-pasangan di ECU, jadi boleh diganti untuk fitur lain. Untuk sekarang, pakai script Lua atau CAN IO Extender
+<p class="admonition-title">Fuel pump dan output lain</p>
+<p>Firmware belum punya pilihan switch untuk menyalakan fuel pump atau output
+lain secara manual. Untuk sekarang, pakai script Lua atau CAN IO Extender
 lewat Triggered CAN Output.</p>
 </div>
 <h2 id="check">Cek hasilnya<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>

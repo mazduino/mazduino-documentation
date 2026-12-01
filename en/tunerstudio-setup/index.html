@@ -234,6 +234,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#cooling-fans">Cooling Fans</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#kipas-manual">Manual fan</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#pwm-mode">PWM Mode</a>
     </li>
         </ul>
@@ -360,7 +362,7 @@
     <a href="../../tunerstudio-setup/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:28:00 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 19:02:36 UTC">December 1, 2026</span></em></p>
   <h1 id="setup-menu">Setup Menu<a class="headerlink" href="#setup-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Setup</strong> menu holds the basic settings to fill in before the first engine start: engine data, trigger, limiters and protection, relay outputs, radiator fans, AC and the check engine light. It is the <strong>Setup</strong> button in the TunerStudio top menu bar.</p>
 <p>On <strong>Plug and Play</strong> units most of these settings come filled in by the basemap; usually you only adjust what differs on your engine. On <strong>wire-in</strong> or kit units, go through every dialog on this page before the first start.</p>
@@ -912,6 +914,10 @@
 <td>The fan is switched off above this speed (km/h), since airflow is enough. 0 = not used. Needs a vehicle speed sensor (VSS).</td>
 </tr>
 <tr>
+<td><strong>Manual switch</strong> / <strong>Manual switch mode</strong></td>
+<td>A switch to turn the fan on by hand, for example <strong>CAN Switch N</strong> from the Racedash Switch Panel. Switch ON = the fan runs whatever the temperature. Switch OFF or NONE = automatic control as usual. See <a href="#kipas-manual">Manual fan</a>.</td>
+</tr>
+<tr>
 <td><strong>Idle adder</strong></td>
 <td>Extra idle valve opening (%) while the fan runs, so RPM does not drop.</td>
 </tr>
@@ -922,6 +928,21 @@
 </tbody>
 </table>
 <p>The fan never runs while cranking, and runs when the CLT sensor fails. The <strong>Status</strong> column in the middle shows why: <strong>cranking</strong>, <strong>notRunning</strong>, <strong>brokenClt</strong>, <strong>enabledForAc</strong>, <strong>hot</strong>, <strong>cold</strong>, <strong>disabledBySpeed</strong>, <strong>pwmActive</strong>. The <strong>Test Fan 1</strong> / <strong>Test Fan 2</strong> buttons check the wiring.</p>
+<h3 id="kipas-manual">Manual fan<a class="headerlink" href="#kipas-manual" title="Permanent link">&para;</a></h3>
+<p>With <strong>Manual switch</strong>, the fan can be turned on from a switch, separately for Fan 1 and Fan 2:</p>
+<ul>
+<li><strong>Switch ON</strong>: the fan runs even with a cold engine, with the engine off (as long as the ECU is powered), or above <strong>Disable above vehicle speed</strong>.</li>
+<li><strong>While cranking</strong> the fan stays off, so the battery goes to the starter.</li>
+<li><strong>Switch OFF</strong>: the fan goes back to automatic, so it still turns on by itself when the engine is hot.</li>
+<li>In PWM mode, switch ON runs the fan at <strong>Maximum PWM</strong>.</li>
+<li><strong>Idle adder</strong> still applies, the same as when the fan runs automatically.</li>
+<li>Fan 1 and Fan 2 can share the same switch.</li>
+</ul>
+<p>For a wired switch that connects the pin to ground, pick mode <strong>INVERTED PULLUP</strong>. For a CAN Switch, pick <strong>DEFAULT</strong>. An example with the Racedash Pro is in <a href="../racedash-switch-panel-ecu/#more-features">Racedash Pro Switch Panel</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware version</p>
+<p><strong>Manual switch</strong> is available from Mazduino FW Nightly 2026-12-01.</p>
+</div>
 <h3 id="pwm-mode">PWM Mode<a class="headerlink" href="#pwm-mode" title="Permanent link">&para;</a></h3>
 <p>With <strong>Enable PWM mode</strong> = yes, fan speed follows temperature gradually instead of only on/off. It needs a fan or driver module that takes a PWM signal; a normal relay cannot be driven with PWM.</p>
 <table>
