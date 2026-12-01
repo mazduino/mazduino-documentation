@@ -295,7 +295,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/racedash-switch-panel-ecu/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:47:59 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 18:14:45 UTC">30 November 2026</span></em></p>
   <h1 id="switch-panel-racedash-pro-untuk-fitur-ecu">Switch Panel Racedash Pro untuk Fitur ECU<a class="headerlink" href="#switch-panel-racedash-pro-untuk-fitur-ecu" title="Permanent link">&para;</a></h1>
 <p>Dengan Switch Panel di layar sentuh Racedash Pro, fitur ECU Mazduino bisa
 dinyalakan dan dimatikan dari dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -326,7 +326,9 @@ apa-apa.</p>
 <h2 id="before-you-start">Sebelum mulai<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Dash dan ECU tersambung di bus CAN yang sama, dan data ECU sudah tampil di
-  dash. Lihat <a href="../setting-ecu-racedash/#rusefi">Konfigurasi ECU untuk Racedash</a>.</li>
+  dash. Di ECU, <strong>Enable rusEFI CAN broadcast</strong> harus menyala (pada tune baru
+  masih mati) dan <strong>CAN read enabled</strong> menyala. Lihat
+  <a href="../setting-ecu-racedash/#rusefi">Menyalakan broadcast di Mazduino FW</a>.</li>
 <li>Protokol dash <strong>bukan OBD-II</strong>, dan <strong>Setting → CAN → Listen only</strong> di dash
   <strong>OFF</strong>. Dalam dua kondisi itu dash tidak mengirim apa pun dari Switch Panel.</li>
 <li>Firmware Mazduino FW versi terbaru (lebih baru dari Nightly 2026-11-29) dan
@@ -334,8 +336,16 @@ apa-apa.</p>
 </ul>
 <h2 id="step-dash">Langkah 1: Switch di dash<a class="headerlink" href="#step-dash" title="Permanent link">&para;</a></h2>
 <p>Dash sudah punya switch bawaan dengan nama di bawah ini. CAN ID, byte dan
-bit-nya sudah benar. Yang perlu diubah hanya <strong>Mode</strong>: semua switch bawaan
-memakai <strong>PUSH</strong>, sedangkan fitur yang harus tetap ON memakai <strong>SWITCH</strong>.</p>
+bit-nya sudah benar. Yang perlu dicek hanya <strong>Mode</strong>: fitur yang harus tetap
+ON memakai <strong>SWITCH</strong>.</p>
+<ul>
+<li>Dash dengan firmware <strong>2026-11-30 atau lebih baru</strong> yang belum pernah
+  menyimpan setting Switch Panel (dash baru atau setelah reset): Rotation
+  Idle, DFCO, STFT, Launch, Antilag dan FAN sudah <strong>SWITCH</strong>.</li>
+<li>Dash yang lebih lama, atau yang setting Switch Panel-nya pernah disimpan:
+  semua switch masih <strong>PUSH</strong>. Ubah Mode-nya sesuai tabel.</li>
+</ul>
+<p><img alt="Halaman Switch Panel dengan 8 switch bawaan" src="../img/dash/switch-panel-list.png" /></p>
 <table>
 <thead>
 <tr>
@@ -415,7 +425,13 @@ memakai <strong>PUSH</strong>, sedangkan fitur yang harus tetap ON memakai <stro
 </ul>
 <h3 id="mengisi-dari-layar-dash">Mengisi dari layar dash<a class="headerlink" href="#mengisi-dari-layar-dash" title="Permanent link">&para;</a></h3>
 <p><strong>Menu → Setting → CAN → Switch Panel</strong>, pilih switch-nya, lalu isi sesuai
-tabel. <strong>Value</strong> diisi 1.</p>
+tabel. <strong>Value</strong> diisi 1. Tekan <strong>SAVE</strong>.</p>
+<p><img alt="Setting → CAN" src="../img/dash/switch-panel-can-setting.png" /></p>
+<p><img alt="Daftar switch di Setting → CAN → Switch Panel" src="../img/dash/switch-panel-buttons.png" /></p>
+<p><img alt="Mengisi switch Start Engine" src="../img/dash/switch-panel-edit.png" /></p>
+<p><strong>Value</strong>, <strong>Hold to activate</strong> dan <strong>Stay ON after power-off</strong> ada
+di bawah, geser layar ke bawah untuk melihatnya. <strong>Label</strong> bisa diganti
+dengan nama lain.</p>
 <h3 id="mengisi-dari-dashtune">Mengisi dari DashTune<a class="headerlink" href="#mengisi-dari-dashtune" title="Permanent link">&para;</a></h3>
 <p>Buka <strong>Switch Panel</strong>, tekan ikon pensil di switch-nya. DashTune tidak punya
 kolom bit; bit dipilih lewat <strong>Nilai saat ON</strong>:</p>
@@ -692,6 +708,36 @@ satu <strong>output low-side</strong> ECU yang belum dipakai untuk menyalakan re
 starter berputar sebentar.</p>
 <p>Cara pakai: mesin mati, tahan <strong>Start Engine</strong> 1 detik, starter jalan sampai
 mesin hidup. Mesin hidup, tahan lagi 1 detik, mesin mati.</p>
+<p>Mulai firmware Racedash Pro 2026-11-30, tulisan di tombol Start Engine
+mengikuti kondisi mesin (protokol rusEFI saja):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tulisan</th>
+<th style="text-align: left;">Kondisi</th>
+<th style="text-align: left;">Kalau ditekan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>START</strong></td>
+<td style="text-align: left;">Mesin mati</td>
+<td style="text-align: left;">Starter berputar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CRANK</strong></td>
+<td style="text-align: left;">Starter berputar, mesin belum hidup</td>
+<td style="text-align: left;">Tidak terjadi apa-apa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>STOP</strong></td>
+<td style="text-align: left;">Mesin hidup</td>
+<td style="text-align: left;">Mesin mati</td>
+</tr>
+</tbody>
+</table>
+<p>Kalau dash tidak menerima data ECU, tombol menampilkan namanya sendiri
+(Start Engine).</p>
 <h2 id="more-features">Fitur lain yang bisa memakai switch<a class="headerlink" href="#more-features" title="Permanent link">&para;</a></h2>
 <p>Selain enam switch di atas, fitur di bawah ini juga bisa dinyalakan dari
 Switch Panel. Caranya sama: buat switch di dash, isi satu baris di <strong>CAN
@@ -845,8 +891,12 @@ kanan dialog menampilkan status switch:</p>
 </table>
 <h2 id="troubleshooting">Kalau tidak bekerja<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Data ECU tidak tampil di dash</strong>: sambungan CAN belum benar. Selesaikan
-   dulu <a href="../setting-ecu-racedash/#rusefi">Konfigurasi ECU untuk Racedash</a>.</li>
+<li><strong>Data ECU tidak tampil di dash</strong>: sambungan CAN belum benar, atau
+   broadcast rusEFI di ECU belum dinyalakan. Selesaikan dulu
+   <a href="../setting-ecu-racedash/#rusefi">Konfigurasi ECU untuk Racedash</a>.</li>
+<li><strong>Muncul pesan "This ECU takes no buttons"</strong> dan tombol redup: protokol
+   dash Speeduino atau OBD-II, atau <strong>Listen only</strong> menyala. Pilih protokol
+   rusEFI dan matikan Listen only.</li>
 <li><strong>CAN ID</strong>: di TunerStudio harus <code>0x100</code> atau <code>256</code>, bukan <code>100</code>.</li>
 <li><strong>Byte dan bit</strong> di dash dan di CAN Switch inputs harus sama. Di
    DashTune, cek <strong>Nilai saat ON</strong> (1, 2, 4, 8, 16, 32).</li>

@@ -295,7 +295,7 @@
     <a href="../../racedash-switch-panel-ecu/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:47:59 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 18:14:45 UTC">November 30, 2026</span></em></p>
   <h1 id="racedash-pro-switch-panel-for-ecu-features">Racedash Pro Switch Panel for ECU Features<a class="headerlink" href="#racedash-pro-switch-panel-for-ecu-features" title="Permanent link">&para;</a></h1>
 <p>With the Switch Panel on the Racedash Pro touchscreen, you can turn Mazduino
 ECU features on and off from the dash: <strong>Start Engine</strong>, <strong>Rotational Idle</strong>,
@@ -326,7 +326,9 @@ nothing.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The dash and the ECU are on the same CAN bus, and ECU data already shows on
-  the dash. See <a href="../setting-ecu-racedash/#rusefi">ECU Configuration for Racedash</a>.</li>
+  the dash. On the ECU, <strong>Enable rusEFI CAN broadcast</strong> must be on (it is off
+  in a new tune) and <strong>CAN read enabled</strong> on. See
+  <a href="../setting-ecu-racedash/#rusefi">Turning on the broadcast in Mazduino FW</a>.</li>
 <li>The dash protocol is <strong>not OBD-II</strong>, and <strong>Setting → CAN → Listen only</strong> on
   the dash is <strong>OFF</strong>. In either case the dash sends nothing from the Switch
   Panel.</li>
@@ -335,8 +337,16 @@ nothing.</p>
 </ul>
 <h2 id="step-dash">Step 1: The switch on the dash<a class="headerlink" href="#step-dash" title="Permanent link">&para;</a></h2>
 <p>The dash already has default switches with the names below. Their CAN ID, byte
-and bit are already right. Only the <strong>Mode</strong> needs changing: every default
-switch is <strong>PUSH</strong>, while features that must stay on use <strong>SWITCH</strong>.</p>
+and bit are already right. Only the <strong>Mode</strong> needs changing: features that
+must stay on use <strong>SWITCH</strong>.</p>
+<ul>
+<li>A dash on firmware <strong>2026-11-30 or newer</strong> that has never saved Switch Panel
+  settings (a new dash or after a reset): Rotation Idle, DFCO, STFT, Launch,
+  Antilag and FAN are already <strong>SWITCH</strong>.</li>
+<li>An older dash, or one whose Switch Panel settings were saved before: every
+  switch is still <strong>PUSH</strong>. Change the Mode as in the table.</li>
+</ul>
+<p><img alt="The Switch Panel page with the 8 default switches" src="../../img/dash/switch-panel-list.png" /></p>
 <table>
 <thead>
 <tr>
@@ -416,7 +426,12 @@ switch is <strong>PUSH</strong>, while features that must stay on use <strong>SW
 </ul>
 <h3 id="setting-it-on-the-dash-screen">Setting it on the dash screen<a class="headerlink" href="#setting-it-on-the-dash-screen" title="Permanent link">&para;</a></h3>
 <p><strong>Menu → Setting → CAN → Switch Panel</strong>, pick the switch, then fill it in as
-in the table. Set <strong>Value</strong> to 1.</p>
+in the table. Set <strong>Value</strong> to 1. Tap <strong>SAVE</strong>.</p>
+<p><img alt="Setting → CAN" src="../../img/dash/switch-panel-can-setting.png" /></p>
+<p><img alt="The switch list in Setting → CAN → Switch Panel" src="../../img/dash/switch-panel-buttons.png" /></p>
+<p><img alt="Filling in the Start Engine switch" src="../../img/dash/switch-panel-edit.png" /></p>
+<p><strong>Value</strong>, <strong>Hold to activate</strong> and <strong>Stay ON after power-off</strong> are further
+down; scroll the screen to see them. <strong>Label</strong> can be changed to another name.</p>
 <h3 id="setting-it-in-dashtune">Setting it in DashTune<a class="headerlink" href="#setting-it-in-dashtune" title="Permanent link">&para;</a></h3>
 <p>Open <strong>Switch Panel</strong> and tap the pencil icon on the switch. DashTune has no
 bit field; the bit is picked through <strong>Value when ON</strong>:</p>
@@ -693,6 +708,36 @@ and the starter must turn briefly.</p>
 <p>To use it: engine stopped, hold <strong>Start Engine</strong> for 1 second, and the starter
 runs until the engine starts. Engine running, hold it again for 1 second, and
 the engine stops.</p>
+<p>From Racedash Pro firmware 2026-11-30, the text on the Start Engine button
+follows the engine state (rusEFI protocol only):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Text</th>
+<th style="text-align: left;">State</th>
+<th style="text-align: left;">When pressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>START</strong></td>
+<td style="text-align: left;">Engine stopped</td>
+<td style="text-align: left;">The starter turns</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CRANK</strong></td>
+<td style="text-align: left;">Starter turning, engine not running yet</td>
+<td style="text-align: left;">Nothing happens</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>STOP</strong></td>
+<td style="text-align: left;">Engine running</td>
+<td style="text-align: left;">The engine stops</td>
+</tr>
+</tbody>
+</table>
+<p>When the dash receives no ECU data, the button shows its own name (Start
+Engine).</p>
 <h2 id="more-features">Other features that can use a switch<a class="headerlink" href="#more-features" title="Permanent link">&para;</a></h2>
 <p>Besides the six switches above, the features below can also be turned on from
 the Switch Panel. The steps are the same: create a switch on the dash, fill in
@@ -849,8 +894,11 @@ on the right of the dialog shows the switch state:</p>
 <h2 id="troubleshooting">If it does not work<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>ECU data does not show on the dash</strong>: the CAN connection is not right
-   yet. Finish <a href="../setting-ecu-racedash/#rusefi">ECU Configuration for Racedash</a>
-   first.</li>
+   yet, or the rusEFI broadcast is not turned on in the ECU. Finish
+   <a href="../setting-ecu-racedash/#rusefi">ECU Configuration for Racedash</a> first.</li>
+<li><strong>The message "This ECU takes no buttons" shows</strong> and the buttons are dim:
+   the dash protocol is Speeduino or OBD-II, or <strong>Listen only</strong> is on. Pick
+   the rusEFI protocol and turn Listen only off.</li>
 <li><strong>CAN ID</strong>: in TunerStudio it must be <code>0x100</code> or <code>256</code>, not <code>100</code>.</li>
 <li><strong>Byte and bit</strong> must match on the dash and in CAN Switch inputs. In
    DashTune, check <strong>Value when ON</strong> (1, 2, 4, 8, 16, 32).</li>

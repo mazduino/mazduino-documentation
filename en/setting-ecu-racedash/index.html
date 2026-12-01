@@ -133,12 +133,18 @@
     <li class="toctree-l3"><a class="reference internal" href="#summary-per-ecu">Summary per ECU</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#rusefi">rusEFI</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#turning-on-the-broadcast-in-mazduino-fw">Turning on the broadcast in Mazduino FW</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#haltech">Haltech</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#maxxecu">MaxxECU</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#aracer">aRacer</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#megasquirt">Megasquirt</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#ecumaster-emu-black">ECUMASTER EMU Black</a>
     </li>
@@ -297,7 +303,7 @@
     <a href="../../setting-ecu-racedash/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 05:55:20 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 18:14:45 UTC">November 30, 2026</span></em></p>
   <h1 id="ecu-configuration-for-racedash">ECU Configuration for Racedash<a class="headerlink" href="#ecu-configuration-for-racedash" title="Permanent link">&para;</a></h1>
 <p>This page covers the <strong>ECU</strong> side: what must be enabled on the ECU so its data
 reaches the dash. For the settings on the dash itself, see
@@ -348,8 +354,14 @@ read with the rusEFI profile will not give correct data.</p>
 <tr>
 <td style="text-align: left;">aRacer</td>
 <td style="text-align: center;">Yes</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">Yes (firmware 2026-11-30 or newer)</td>
 <td style="text-align: left;"><strong>250 kbps</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Megasquirt</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Yes (experimental, firmware 2026-11-30 or newer)</td>
+<td style="text-align: left;">500 kbps</td>
 </tr>
 <tr>
 <td style="text-align: left;">ECUMASTER EMU Black</td>
@@ -385,13 +397,60 @@ which can be done through DashTune.</p>
 <h2 id="rusefi">rusEFI<a class="headerlink" href="#rusefi" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>CAN speed:</strong> 500 kbps</li>
-<li><strong>What must be enabled on the ECU:</strong> CAN bus on, and <strong>broadcast (verbose) CAN</strong>
-  enabled with <strong>base address <code>0x200</code></strong> (512 decimal), which is the rusEFI
-  default</li>
+<li><strong>What must be enabled on the ECU:</strong> the rusEFI broadcast. It is <strong>off</strong> in a
+  new tune, so turn it on first. Without it the dash shows no data at all, and
+  the Start Engine button does not change to START / CRANK / STOP.</li>
 </ul>
-<p>In TunerStudio, the settings are in the CAN bus section. The menu names differ
-between rusEFI versions, but what must be right is always the same: CAN
-enabled, baud 500 kbps, broadcast/verbose on, base address <code>0x200</code>.</p>
+<h3 id="turning-on-the-broadcast-in-mazduino-fw">Turning on the broadcast in Mazduino FW<a class="headerlink" href="#turning-on-the-broadcast-in-mazduino-fw" title="Permanent link">&para;</a></h3>
+<p>In TunerStudio, open <strong>CAN-bus → CAN Bus Settings</strong> and set:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CAN read enabled</strong></td>
+<td style="text-align: left;">true (the Switch Panel needs it to receive buttons from the dash)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CAN write enabled</strong></td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Enable rusEFI CAN broadcast</strong></td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data bus</strong></td>
+<td style="text-align: left;">first (pick second only if the dash is wired to the ECU's second CAN)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data base address</strong></td>
+<td style="text-align: left;">512 (the same as <code>0x200</code>). Do not change it: the dash only reads IDs <code>0x200</code>–<code>0x20B</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data address type</strong></td>
+<td style="text-align: left;">11 bit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data period</strong></td>
+<td style="text-align: left;">leave the default</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CAN dash type</strong></td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p>In the <strong>Primary CAN</strong> panel on the same page, set <strong>Bitrate</strong> to <strong>500kbps</strong>.
+<strong>Burn</strong>, then turn the ECU off and on.</p>
+<p>On the dash, open <strong>Setting → CAN → ECU Protocol</strong> and pick <strong>rusEFI</strong>. In
+DashTune, pick rusEFI as the ECU protocol.</p>
+<p>On other rusEFI versions the menu names can differ a little, but what must be
+right stays the same: CAN on, 500 kbps, broadcast on, base address <code>0x200</code>.</p>
 <p>Racedash 3.5"/4" also reads rusEFI bench test frames, so the bench test feature
 on the dash is only available with rusEFI ECUs.</p>
 <h2 id="haltech">Haltech<a class="headerlink" href="#haltech" title="Permanent link">&para;</a></h2>
@@ -413,12 +472,23 @@ other ECUs these three will not be active; that is not a fault.</p>
 <p>If your ECU uses User Channels for extra sensors, those channels can be shown
 through Custom Channel; see <a href="#ecus-not-on-the-list">the Custom section</a>.</p>
 <h2 id="aracer">aRacer<a class="headerlink" href="#aracer" title="Permanent link">&para;</a></h2>
-<p><strong>Only for Racedash 3.5" and 4".</strong> Racedash Pro has no aRacer profile.</p>
+<p><strong>For Racedash 3.5", 4", and Racedash Pro</strong> (Racedash Pro from firmware
+2026-11-30). On the Racedash Pro, pick the <strong>aRacer</strong> protocol.</p>
 <ul>
 <li><strong>CAN speed:</strong> <strong>250 kbps</strong></li>
 </ul>
 <p>aRacer only sends wheel speed per axle, so the right front and right rear wheel
 channels are not filled.</p>
+<h2 id="megasquirt">Megasquirt<a class="headerlink" href="#megasquirt" title="Permanent link">&para;</a></h2>
+<p><strong>For Racedash Pro, from firmware 2026-11-30. Still experimental</strong>: not yet
+tried with a real Megasquirt ECU.</p>
+<ul>
+<li><strong>CAN speed:</strong> 500 kbps</li>
+<li><strong>What must be enabled on the ECU:</strong> the Megasquirt CAN broadcast at its
+  default base ID: <strong>Simplified Dash Broadcast</strong> at <code>0x5E8</code> (1512) or
+  <strong>Advanced Real-Time Data Broadcast</strong> at <code>0x5F0</code> (1520).</li>
+</ul>
+<p>On the dash, pick the <strong>Megasquirt</strong> protocol.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
 <p><strong>For Racedash Pro and Racedash M2.</strong> On Racedash M2 this profile is tied to
 the ECUMASTER firmware installed through DashTune.</p>

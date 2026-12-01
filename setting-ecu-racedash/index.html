@@ -133,12 +133,18 @@
     <li class="toctree-l3"><a class="reference internal" href="#ringkasan-per-ecu">Ringkasan per ECU</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#rusefi">rusEFI</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#menyalakan-broadcast-di-mazduino-fw">Menyalakan broadcast di Mazduino FW</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#haltech">Haltech</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#maxxecu">MaxxECU</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#aracer">aRacer</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#megasquirt">Megasquirt</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#ecumaster-emu-black">ECUMASTER EMU Black</a>
     </li>
@@ -297,7 +303,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/setting-ecu-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 November 2026 13:24:07 UTC">6 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 18:14:45 UTC">30 November 2026</span></em></p>
   <h1 id="konfigurasi-ecu-untuk-racedash">Konfigurasi ECU untuk Racedash<a class="headerlink" href="#konfigurasi-ecu-untuk-racedash" title="Permanent link">&para;</a></h1>
 <p>Halaman ini membahas sisi <strong>ECU</strong>-nya: apa yang harus diaktifkan di ECU supaya
 datanya sampai ke dash. Untuk pengaturan dash-nya sendiri, lihat
@@ -349,8 +355,14 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 <tr>
 <td style="text-align: left;">aRacer</td>
 <td style="text-align: center;">Ya</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">Ya (firmware 2026-11-30 atau lebih baru)</td>
 <td style="text-align: left;"><strong>250 kbps</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Megasquirt</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Ya (eksperimental, firmware 2026-11-30 atau lebih baru)</td>
+<td style="text-align: left;">500 kbps</td>
 </tr>
 <tr>
 <td style="text-align: left;">ECUMASTER EMU Black</td>
@@ -386,13 +398,61 @@ dilakukan lewat DashTune.</p>
 <h2 id="rusefi">rusEFI<a class="headerlink" href="#rusefi" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Kecepatan CAN:</strong> 500 kbps</li>
-<li><strong>Yang harus aktif di ECU:</strong> CAN bus menyala, dan <strong>broadcast (verbose) CAN</strong>
-  diaktifkan dengan <strong>base address <code>0x200</code></strong> (512 desimal) — itu nilai bawaan
-  rusEFI</li>
+<li><strong>Yang harus aktif di ECU:</strong> broadcast rusEFI. Pada tune baru broadcast ini
+  <strong>mati</strong>, jadi harus dinyalakan dulu. Tanpa broadcast, dash tidak menampilkan
+  data apa pun, dan tombol Start Engine tidak berubah menjadi START / CRANK /
+  STOP.</li>
 </ul>
-<p>Di TunerStudio, pengaturannya ada di bagian CAN bus. Nama menunya berbeda-beda
-antar versi rusEFI, tetapi yang harus benar selalu sama: CAN aktif, baud 500
-kbps, broadcast/verbose menyala, base address <code>0x200</code>.</p>
+<h3 id="menyalakan-broadcast-di-mazduino-fw">Menyalakan broadcast di Mazduino FW<a class="headerlink" href="#menyalakan-broadcast-di-mazduino-fw" title="Permanent link">&para;</a></h3>
+<p>Di TunerStudio, buka <strong>CAN-bus → CAN Bus Settings</strong> lalu isi:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CAN read enabled</strong></td>
+<td style="text-align: left;">true (dibutuhkan Switch Panel untuk menerima tombol dari dash)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CAN write enabled</strong></td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Enable rusEFI CAN broadcast</strong></td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data bus</strong></td>
+<td style="text-align: left;">first (pilih second hanya kalau dash disambung ke CAN kedua ECU)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data base address</strong></td>
+<td style="text-align: left;">512 (sama dengan <code>0x200</code>). Jangan diubah: dash hanya membaca ID <code>0x200</code>–<code>0x20B</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data address type</strong></td>
+<td style="text-align: left;">11 bit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rusEFI CAN data period</strong></td>
+<td style="text-align: left;">biarkan bawaan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CAN dash type</strong></td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p>Di panel <strong>Primary CAN</strong> di halaman yang sama, set <strong>Bitrate</strong> ke <strong>500kbps</strong>.
+<strong>Burn</strong>, lalu matikan dan nyalakan ECU.</p>
+<p>Di dash, buka <strong>Setting → CAN → ECU Protocol</strong> dan pilih <strong>rusEFI</strong>. Di
+DashTune, pilih rusEFI sebagai protokol ECU.</p>
+<p>Pada rusEFI versi lain, nama menunya bisa sedikit berbeda, tetapi yang harus
+benar tetap sama: CAN aktif, 500 kbps, broadcast menyala, base address <code>0x200</code>.</p>
 <p>Racedash 3.5"/4" juga membaca frame bench test rusEFI, sehingga fitur bench
 test di dash hanya tersedia pada ECU rusEFI.</p>
 <h2 id="haltech">Haltech<a class="headerlink" href="#haltech" title="Permanent link">&para;</a></h2>
@@ -413,12 +473,23 @@ menyala. Pada ECU lain ketiganya memang tidak akan aktif — bukan kerusakan.</p
 <p>Kalau ECU Anda memakai User Channel untuk sensor tambahan, channel itu bisa
 ditampilkan lewat Custom Channel — lihat <a href="#ecu-yang-tidak-ada-di-daftar">bagian Custom</a>.</p>
 <h2 id="aracer">aRacer<a class="headerlink" href="#aracer" title="Permanent link">&para;</a></h2>
-<p><strong>Hanya untuk Racedash 3.5" dan 4".</strong> Racedash Pro tidak punya profil aRacer.</p>
+<p><strong>Untuk Racedash 3.5", 4", dan Racedash Pro</strong> (Racedash Pro mulai firmware
+2026-11-30). Di Racedash Pro, pilih protokol <strong>aRacer</strong>.</p>
 <ul>
 <li><strong>Kecepatan CAN:</strong> <strong>250 kbps</strong></li>
 </ul>
 <p>aRacer hanya mengirim kecepatan roda per gardan, sehingga channel roda kanan
 depan dan kanan belakang memang tidak terisi.</p>
+<h2 id="megasquirt">Megasquirt<a class="headerlink" href="#megasquirt" title="Permanent link">&para;</a></h2>
+<p><strong>Untuk Racedash Pro, mulai firmware 2026-11-30. Masih eksperimental</strong>: belum
+dicoba dengan ECU Megasquirt asli.</p>
+<ul>
+<li><strong>Kecepatan CAN:</strong> 500 kbps</li>
+<li><strong>Yang harus aktif di ECU:</strong> CAN broadcast Megasquirt dengan base ID bawaan:
+  <strong>Simplified Dash Broadcast</strong> di <code>0x5E8</code> (1512) atau <strong>Advanced Real-Time
+  Data Broadcast</strong> di <code>0x5F0</code> (1520).</li>
+</ul>
+<p>Di dash, pilih protokol <strong>Megasquirt</strong>.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
 <p><strong>Untuk Racedash Pro dan Racedash M2.</strong> Pada Racedash M2 profil ini melekat pada
 firmware ECUMASTER yang dipasang lewat DashTune.</p>
