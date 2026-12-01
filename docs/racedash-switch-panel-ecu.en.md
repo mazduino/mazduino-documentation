@@ -230,8 +230,8 @@ feature's field with mode **DEFAULT**.
   Byte 1, Bit 0). Change its mode to SWITCH. Switch ON = the fan runs even
   with a cold engine; switch OFF = the fan goes back to automatic control from
   temperature. For a separate Fan 2, create a new switch, for example Byte 1
-  Bit 3. The fan stays off while cranking. Needs Mazduino FW firmware newer
-  than Nightly 2026-11-30. See [Manual fan](tunerstudio-setup.md#kipas-manual).
+  Bit 3. The fan stays off while cranking. Needs Mazduino FW firmware from
+  Nightly 2026-12-01. See [Manual fan](tunerstudio-setup.md#kipas-manual).
 - **Nitrous**: the dash already has a default **NOS** switch (`0x100`,
   Byte 1, Bit 1). Change its mode to SWITCH. Nitrous still turns on only when
   the RPM, TPS, temperature and other conditions in the Nitrous Control dialog

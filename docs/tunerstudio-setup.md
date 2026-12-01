@@ -330,7 +330,7 @@ Dengan **Manual switch**, kipas bisa dinyalakan dari switch, terpisah untuk Fan 
 Untuk switch fisik yang menghubungkan pin ke ground, pilih mode **INVERTED PULLUP**. Untuk CAN Switch, pilih **DEFAULT**. Contoh dengan Racedash Pro ada di [Switch Panel Racedash Pro](racedash-switch-panel-ecu.md#more-features).
 
 !!! note "Versi firmware"
-    **Manual switch** ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-11-30.
+    **Manual switch** ada mulai firmware Mazduino FW Nightly 2026-12-01.
 
 ### PWM Mode
 

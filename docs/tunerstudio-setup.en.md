@@ -330,7 +330,7 @@ With **Manual switch**, the fan can be turned on from a switch, separately for F
 For a wired switch that connects the pin to ground, pick mode **INVERTED PULLUP**. For a CAN Switch, pick **DEFAULT**. An example with the Racedash Pro is in [Racedash Pro Switch Panel](racedash-switch-panel-ecu.md#more-features).
 
 !!! note "Firmware version"
-    **Manual switch** is available from Mazduino FW firmware newer than Nightly 2026-11-30.
+    **Manual switch** is available from Mazduino FW Nightly 2026-12-01.
 
 ### PWM Mode
 

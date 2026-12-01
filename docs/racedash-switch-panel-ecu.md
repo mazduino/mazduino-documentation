@@ -230,7 +230,7 @@ Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
   Bit 0). Ubah mode-nya ke SWITCH. Switch ON = kipas menyala walaupun mesin
   dingin; switch OFF = kipas kembali otomatis dari suhu. Untuk Fan 2 terpisah,
   buat switch baru, misalnya Byte 1 Bit 3. Saat cranking kipas tetap mati.
-  Butuh firmware Mazduino FW yang lebih baru dari Nightly 2026-11-30. Lihat
+  Butuh firmware Mazduino FW mulai Nightly 2026-12-01. Lihat
   [Kipas manual](tunerstudio-setup.md#kipas-manual).
 - **Nitrous**: dash sudah punya switch bawaan **NOS** (`0x100`, Byte 1,
   Bit 1). Ubah mode-nya ke SWITCH. Nitrous tetap hanya aktif kalau syarat
