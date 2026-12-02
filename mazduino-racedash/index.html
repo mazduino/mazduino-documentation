@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/mazduino-racedash/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>3.5" & 4" - Mazduino Documentation</title>
+    <title>Basic / M1, M2, M3, C1 (3.5" & 4") - Mazduino Documentation</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -14,7 +14,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "3.5\" \u0026 4\"";
+        var mkdocs_page_name = "Basic / M1, M2, M3, C1 (3.5\" \u0026 4\")";
         var mkdocs_page_input_path = "mazduino-racedash.md";
         var mkdocs_page_url = "/mazduino-racedash/";
       </script>
@@ -118,7 +118,9 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" >Mazduino Dash</a>
     <ul class="current">
-                <li class="toctree-l2 current"><a class="reference internal current" href="#">3.5" & 4"</a>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
     <ul class="current">
     <li class="toctree-l3"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
     </li>
@@ -142,33 +144,31 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#2-sambungkan-ke-dash">2. Sambungkan ke dash</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#3-kontrol-tampilan">3. Kontrol Tampilan</a>
+    <li class="toctree-l4"><a class="reference internal" href="#3-tema">3. Tema</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#4-sumber-data">4. Sumber Data</a>
+    <li class="toctree-l4"><a class="reference internal" href="#4-tampilan-dan-data">4. Tampilan dan data</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#5-protokol-can">5. Protokol CAN</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#6-splash-screen">6. Splash Screen</a>
+    <li class="toctree-l4"><a class="reference internal" href="#6-splash-dan-latar">6. Splash dan Latar</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#7-update-firmware">7. Update Firmware</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-info-dan-reset-pabrik">8. Info dan Reset pabrik</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#tanya-dina">Tanya Dina</a>
     </li>
         </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#update-firmware">Update Firmware</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#lewat-mazduino-flasher">Lewat Mazduino Flasher</a>
     </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#cara-lama-browser-dan-halaman-19216841">Cara lama: browser dan halaman 192.168.4.1</a>
+    <li class="toctree-l3"><a class="reference internal" href="#firmware-lama-lewat-wifi">Firmware lama lewat WiFi</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#referensi">Referensi</a>
     </li>
     </ul>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
                 </li>
@@ -302,7 +302,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
           <li class="breadcrumb-item">Dash Display</li>
           <li class="breadcrumb-item">Mazduino Dash</li>
-      <li class="breadcrumb-item active">3.5" & 4"</li>
+      <li class="breadcrumb-item active">Basic / M1, M2, M3, C1 (3.5" & 4")</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -315,41 +315,66 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 November 2026 11:09:17 UTC">22 November 2026</span></em></p>
-  <h1 id="mazduino-racedash">Mazduino Racedash<a class="headerlink" href="#mazduino-racedash" title="Permanent link">&para;</a></h1>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 Desember 2026 14:46:15 UTC">2 Desember 2026</span></em></p>
+  <h1 id="mazduino-racedash-basic">Mazduino Racedash Basic<a class="headerlink" href="#mazduino-racedash-basic" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
-<p>Mazduino Racedash adalah dash display digital yang menampilkan data real-time dari ECU, seperti RPM, gear indicator, kecepatan, dan berbagai data sensor lainnya. Halaman ini membahas varian layar <strong>3.5"</strong> dan <strong>4"</strong>. Untuk varian layar lebih besar (4.3", 5", dan 7"), lihat <strong><a href="../mazduino-racedash-pro/">Mazduino Racedash Pro</a></strong>.</p>
+<p>Mazduino Racedash Basic adalah dash display digital ringkas (3.5" dan 4") yang
+menampilkan data real-time dari ECU, seperti RPM, gear indicator, kecepatan,
+dan data sensor lainnya. Semua pengaturan dilakukan dari HP dengan aplikasi
+<strong>DashTune</strong> lewat <strong>Bluetooth</strong>.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Varian</th>
+<th style="text-align: left;">Model</th>
 <th style="text-align: left;">Ukuran Layar</th>
-<th style="text-align: left;">Konektor</th>
+<th style="text-align: left;">Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#racedash-35-konektor-jst-4-pin">Racedash 3.5"</a></td>
-<td style="text-align: left;">3.5 inch</td>
-<td style="text-align: left;">JST 4 Pin</td>
+<td style="text-align: left;">M1</td>
+<td style="text-align: left;">3.5" dan 4"</td>
+<td style="text-align: left;">Tidak diproduksi lagi</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#racedash-4-cabus-konektor-dtm4">Racedash 4" (Cabus)</a></td>
-<td style="text-align: left;">4 inch</td>
-<td style="text-align: left;">DTM4 (Deutsch DTM 4 Pin)</td>
+<td style="text-align: left;">M2</td>
+<td style="text-align: left;">4", dengan LED RPM</td>
+<td style="text-align: left;">Dijual</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3</td>
+<td style="text-align: left;">4"</td>
+<td style="text-align: left;">Tidak diproduksi lagi</td>
+</tr>
+<tr>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">3.5"</td>
+<td style="text-align: left;">Tidak diproduksi lagi</td>
 </tr>
 </tbody>
 </table>
-<p>Kedua varian diatur dari HP dengan aplikasi <strong>DashTune</strong>, lewat WiFi yang
-dipancarkan dash. Langsung ke <a href="#pengaturan-lewat-dashtune">Pengaturan lewat DashTune</a>.</p>
-<p><img alt="Halaman utama DashTune" src="../img/dash/dashtune-home.png" /></p>
-<p><em>Halaman utama DashTune saat tersambung ke dash.</em></p>
+<p>Model yang tidak diproduksi lagi tetap mendapat update firmware dan tema dari
+DashTune. Dash 3.5" memakai <a href="#racedash-35-konektor-jst-4-pin">konektor JST 4 Pin</a>,
+dash 4" memakai <a href="#racedash-4-cabus-konektor-dtm4">konektor DTM4</a>.</p>
+<p>Untuk layar lebih besar dengan layar sentuh (4.3", 5", dan 7"), lihat
+<strong><a href="../mazduino-racedash-pro/">Racedash Pro</a></strong>. Perbedaan kedua lini dirangkum di
+<a href="../racedash-basic-vs-pro/">Racedash Basic vs Racedash Pro</a>.</p>
+<p>Langsung ke <a href="#pengaturan-lewat-dashtune">Pengaturan lewat DashTune</a>.</p>
 <h2 id="fitur-utama">Fitur Utama<a class="headerlink" href="#fitur-utama" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Layar digital menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time</li>
-<li>Diatur dari aplikasi Android <strong>DashTune</strong>: template layar, data tiap panel, lampu indikator, protokol ECU, splash screen, dan update firmware, semuanya dari HP</li>
-<li>Dua template layar: <strong>Klasik</strong> (bar RPM, gear, speed, dan panel kotak) dan <strong>Grid</strong> (satu layar penuh berisi panel data)</li>
-<li>Mendukung komunikasi ke ECU melalui <strong>CAN Bus</strong> atau <strong>Serial</strong>, tergantung permintaan saat order dan ECU yang digunakan. ECU berbasis <strong>Speeduino</strong> wajib menggunakan mode Serial (berlaku untuk varian JST 4 Pin maupun DTM4), sedangkan <strong>rusEFI</strong>, <strong>Haltech</strong>, dan <strong>MaxxECU</strong> menggunakan mode CAN Bus</li>
+<li>Menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time</li>
+<li>Diatur dari aplikasi Android <strong>DashTune</strong> lewat <strong>Bluetooth</strong>: tema, data
+  tiap panel, lampu indikator, LED RPM, protokol ECU, splash, background, dan
+  update firmware. HP tidak perlu tersambung ke WiFi dash</li>
+<li><strong>Tema</strong>: tema Classic bawaan, dan tema lain dari <strong>Galeri tema</strong> di
+  DashTune, lengkap dengan background-nya</li>
+<li><strong>ECU</strong>: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II, dan
+  Speeduino (Serial), plus <strong>Custom</strong> untuk peta data CAN sendiri. Di M2, M3,
+  dan C1 tipe ECU dipilih dari DashTune; M1 memakai firmware untuk ECU sesuai
+  pesanan. Lihat <a href="#5-protokol-can">Protokol CAN</a></li>
+<li><strong>LED RPM</strong> pada dash yang punya strip LED: RPM mulai menyala, Shift RPM,
+  kecerahan, empat pola bar, dan tes LED</li>
+<li><strong>Reset pabrik</strong> dari DashTune</li>
 </ul>
 <blockquote>
 <p><strong>Sisi ECU juga harus diatur.</strong> Dash hanya mendengarkan — ECU yang harus
@@ -358,7 +383,7 @@ menyiarkan datanya, pada kecepatan CAN yang tepat. Lihat
 </blockquote>
 <h2 id="racedash-35-konektor-jst-4-pin">Racedash 3.5" (Konektor JST 4 Pin)<a class="headerlink" href="#racedash-35-konektor-jst-4-pin" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino Racedash 3.5 inch JST 4 Pin" src="../img/dash/racedash-jst4-product.png" /></p>
-<p>Varian ini menggunakan konektor <strong>JST 4 Pin</strong> yang ringkas untuk instalasi cepat. Tidak ada port USB yang terekspos di luar case — update firmware dilakukan lewat WiFi, lihat bagian <a href="#update-firmware">Update Firmware</a>.</p>
+<p>Varian ini menggunakan konektor <strong>JST 4 Pin</strong> yang ringkas untuk instalasi cepat. Tidak ada port USB yang terekspos di luar case — update firmware dilakukan dari DashTune, lihat bagian <a href="#update-firmware">Update Firmware</a>.</p>
 <h3 id="konektor-jst-4-pin-wiring-ke-kendaraan">Konektor JST 4 Pin (Wiring ke Kendaraan)<a class="headerlink" href="#konektor-jst-4-pin-wiring-ke-kendaraan" title="Permanent link">&para;</a></h3>
 <p>Konektor eksternal yang digunakan untuk menghubungkan Racedash ke kendaraan/ECU.</p>
 <p><img alt="Wiring Konektor JST 4 Pin" src="../img/dash/racedash-jst4-wiring.png" /></p>
@@ -430,16 +455,17 @@ peringatan di bawah layar</em></p>
 <li>Khusus untuk ECU <strong>Speeduino</strong>, pin 3 dan 4 berfungsi sebagai <strong>TX/RX Serial</strong> — Speeduino tidak memiliki CAN Bus native, sehingga data diambil melalui <strong>secondary serial (Serial3) Arduino Mega</strong>.</li>
 </ul>
 <h2 id="pengaturan-lewat-dashtune">Pengaturan lewat DashTune<a class="headerlink" href="#pengaturan-lewat-dashtune" title="Permanent link">&para;</a></h2>
-<p><strong>DashTune</strong> adalah aplikasi Android resmi untuk mengatur Racedash. Semua yang
-dulu diatur lewat browser (Display Control) dan Splash Screen Generator
-sekarang ada di satu aplikasi, dan bisa dipakai tanpa koneksi internet selama
-HP tersambung ke WiFi dash.</p>
-<p>Racedash 3.5" dan 4" tersambung ke DashTune lewat <strong>WiFi</strong>. Racedash Pro
-(M4/M5/M7) memakai Bluetooth — panduannya ada di halaman
-<a href="../mazduino-racedash-pro/#panduan-aplikasi-dashtune">Racedash Pro</a>.</p>
+<p><strong>DashTune</strong> adalah aplikasi Android resmi untuk mengatur Racedash. Racedash
+Basic tersambung ke DashTune lewat <strong>Bluetooth</strong>, sama seperti Racedash Pro.
+HP tidak perlu tersambung ke WiFi dash, dan dashboard tetap berjalan selama
+pengaturan dikirim.</p>
+<p>Panduan ini untuk firmware <strong>1.8 ke atas</strong> dan DashTune <strong>1.2.22 ke atas</strong>.
+Dash dengan firmware lama yang masih memakai WiFi dibahas di
+<a href="#firmware-lama-lewat-wifi">Firmware lama lewat WiFi</a>.</p>
 <h3 id="1-pasang-dashtune">1. Pasang DashTune<a class="headerlink" href="#1-pasang-dashtune" title="Permanent link">&para;</a></h3>
 <p>DashTune masih dalam tahap uji, jadi dipasang lewat program tester Google Play.
-Buka <strong><a href="https://www.mazduino.com/dashtune/tester">www.mazduino.com/dashtune/tester</a></strong>
+DashTune hanya tersedia untuk Android. Buka
+<strong><a href="https://www.mazduino.com/dashtune/tester">www.mazduino.com/dashtune/tester</a></strong>
 dari HP Android, lalu ikuti tiga langkah di sana dengan <strong>akun Google yang sama</strong>
 dengan yang aktif di Play Store:</p>
 <ol>
@@ -450,62 +476,84 @@ dengan yang aktif di Play Store:</p>
 <p>Kalau Play Store menampilkan <strong>"Can't download DashTune"</strong>, lihat
 <a href="../mazduino-racedash-pro/#kalau-play-store-menampilkan-cant-download-dashtune">langkah perbaikannya</a>.</p>
 <h3 id="2-sambungkan-ke-dash">2. Sambungkan ke dash<a class="headerlink" href="#2-sambungkan-ke-dash" title="Permanent link">&para;</a></h3>
-<p><img alt="Tambah Dash dan sambungan WiFi di DashTune" src="../img/dash/dashtune-connect.png" /></p>
 <ol>
-<li>Nyalakan dash, lalu sambungkan WiFi HP ke <strong>"MAZDUINO_Display"</strong> dengan
-   password <strong>"12345678"</strong>. Kalau Android bertanya karena WiFi ini tidak punya
-   internet, pilih tetap tersambung.</li>
+<li>Nyalakan dash dan aktifkan Bluetooth di HP.</li>
 <li>Buka DashTune, masuk ke tab <strong>Perangkat</strong>, lalu tekan <strong>Tambah Dash</strong>.</li>
-<li>Tekan <strong>Pindai</strong>. Dash akan ditemukan di jaringan WiFi yang sedang dipakai
-   HP.</li>
-<li>Kalau tidak ditemukan, pilih model Racedash Anda di bagian <strong>Model Dash</strong>,
-   isi <strong>Alamat IP</strong> <code>192.168.4.1</code> (port <code>80</code>), lalu tekan <strong>Sambungkan</strong>.</li>
+<li>Di bagian <strong>Model Dash</strong>, pilih model dash Anda (M1, M2, M3, atau C1).</li>
+<li>Saat ditanya <strong>"Dash ini tersambung lewat apa?"</strong>, pilih <strong>Bluetooth</strong>.</li>
+<li>DashTune mencari dash di sekitar. Dash muncul dengan nama
+   <strong>MazduinoDash-M2</strong> (atau M1, M3, C1). Pilih dash tersebut. Tidak ada PIN
+   atau kode pairing.</li>
 </ol>
 <p>Setelah tersambung, dash muncul di tab <strong>Beranda</strong> dalam bentuk kartu-kartu
-menu: Kontrol Tampilan, Sumber Data, Protokol CAN, Splash, Update Firmware, dan
-Info.</p>
-<h3 id="3-kontrol-tampilan">3. Kontrol Tampilan<a class="headerlink" href="#3-kontrol-tampilan" title="Permanent link">&para;</a></h3>
-<p><img alt="Menu Kontrol Tampilan di DashTune" src="../img/dash/dashtune-display-control.png" /></p>
-<p>Semua yang tampil di layar diatur di sini, dan langsung dikirim ke dash.</p>
+menu: <strong>Tema</strong>, <strong>General Setting</strong>, <strong>Indikator</strong>, <strong>Lampu LED</strong>, <strong>Sumber
+Data</strong>, <strong>Protokol CAN</strong>, <strong>Splash</strong>, <strong>Latar</strong>, <strong>Update Firmware</strong>, dan
+<strong>Info</strong>. Kartu <strong>Lampu LED</strong> hanya muncul pada dash yang punya strip LED, dan
+kartu <strong>Protokol CAN</strong> tidak muncul pada dash Speeduino.</p>
+<h3 id="3-tema">3. Tema<a class="headerlink" href="#3-tema" title="Permanent link">&para;</a></h3>
+<p>Tema menentukan tampilan layar utama dash. Buka kartu <strong>Tema</strong>:</p>
 <ul>
-<li><strong>Kecerahan layar</strong> — 0 = mati, 255 = paling terang.</li>
-<li><strong>Template layar utama</strong> — <strong>Klasik</strong> (bar RPM, gear, speed, panel kotak)
-  atau <strong>Grid</strong> (satu layar penuh, satu sel tiap panel data).</li>
-<li><strong>Baris indikator</strong> (Klasik) — <strong>Selalu tampil</strong>: delapan lampu status selalu
+<li><strong>Di dash</strong> — tema yang sudah terpasang. <strong>Classic</strong> adalah tema bawaan.
+  Tekan <strong>Tampilkan di dash</strong> untuk memakainya, atau <strong>Hapus</strong> untuk
+  menghapus tema yang tidak dipakai (tema bawaan tidak bisa dihapus).</li>
+<li><strong>Galeri tema</strong> — tema siap pakai untuk Racedash Basic. Ketuk tema untuk
+  melihatnya, lalu tekan <strong>Pasang</strong>. Kalau ada versi baru, tombolnya menjadi
+  <strong>Perbarui</strong>. Banyak tema membawa background sendiri; biarkan <strong>Pasang juga
+  background tema ini</strong> tercentang untuk memasangnya sekaligus.</li>
+<li><strong>Pasang dari file</strong> — memasang file tema <code>.rdt</code> yang ada di HP.</li>
+</ul>
+<p>Tema untuk Racedash Pro tidak bisa dipasang di Racedash Basic, dan sebaliknya.</p>
+<h3 id="4-tampilan-dan-data">4. Tampilan dan data<a class="headerlink" href="#4-tampilan-dan-data" title="Permanent link">&para;</a></h3>
+<p><strong>General Setting</strong></p>
+<ul>
+<li><strong>Kecerahan layar</strong></li>
+<li><strong>Skala bar RPM</strong> — RPM maksimum bar di layar</li>
+<li><strong>Perintah serial Speeduino</strong> — hanya pada dash Speeduino</li>
+</ul>
+<p><strong>Indikator</strong></p>
+<ul>
+<li><strong>Baris indikator (Klasik)</strong> — <strong>Selalu tampil</strong>: lampu status selalu
   terlihat. <strong>Notifikasi + fuel bar</strong>: lampu muncul beberapa detik saat
-  berubah, dan separuh baris lainnya menjadi fuel level bar.</li>
+  berubah, dan separuh baris lainnya menjadi fuel level bar. Untuk pilihan ini,
+  isi <strong>Kapasitas tangki (liter)</strong>.</li>
 <li><strong>Indikator</strong> — nyalakan atau matikan tiap lampu: SYNC, FAN, ASE, WUE, REV,
   LCH, AC, DFCO, FPMP, CEL, FAN2, KNOCK, TC, ANTL, SCUT. Mematikan lampu hanya
   menyembunyikannya di layar, terlepas apakah ECU mengirimnya.</li>
-<li><strong>Skala bar RPM</strong> — RPM maksimum bar di layar, 1000–20000.</li>
-<li><strong>RPM shift light</strong> — strip LED di atas layar: RPM mulai menyala,
-  <strong>Kecerahan LED</strong>, pola <strong>Bar RPM</strong> (Mode 1–4), dan tombol <strong>Tes LED</strong> untuk
-  mencobanya tanpa menggeber mesin.</li>
 </ul>
-<p>Pengaturan RPM shift light hanya muncul pada dash yang memang memiliki strip
-LED-nya.</p>
-<h3 id="4-sumber-data">4. Sumber Data<a class="headerlink" href="#4-sumber-data" title="Permanent link">&para;</a></h3>
-<p><img alt="Menu Sumber Data di DashTune" src="../img/dash/dashtune-data-source.png" /></p>
-<p>Racedash punya <strong>8 panel data</strong>. Ketuk panel untuk memilih data yang
-ditampilkan, misalnya AFR, TPS, IAT, MAP, Coolant, Voltage, atau ADV. Pilih
-<strong>Nonaktif</strong> untuk mengosongkan panel.</p>
+<p><strong>Lampu LED</strong> (hanya pada dash yang punya strip LED)</p>
+<ul>
+<li><strong>RPM mulai menyala</strong> dan <strong>Shift RPM</strong></li>
+<li><strong>Kecerahan LED</strong> — 0 berarti mati</li>
+<li><strong>Bar RPM</strong> — empat pola: Kiri ke kanan, Bertemu di tengah, F1, Dari tengah</li>
+<li><strong>Tes LED</strong> — mencoba LED tanpa menggeber mesin</li>
+</ul>
+<p><strong>Sumber Data</strong></p>
+<p>Pilih data yang tampil di tiap panel, misalnya AFR, TPS, IAT, MAP, Coolant,
+Voltage, atau ADV. Pilih <strong>Nonaktif</strong> untuk mengosongkan panel. Daftar panel
+mengikuti tema yang aktif: panel yang tidak dipakai tema itu dikelompokkan di
+<strong>Tidak tampil di tema ini</strong>.</p>
 <h3 id="5-protokol-can">5. Protokol CAN<a class="headerlink" href="#5-protokol-can" title="Permanent link">&para;</a></h3>
-<p>Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya. Firmware
-Racedash 3.5" dan 4" (M1, M2, M3, C1) dibuat untuk satu ECU sesuai pesanan, jadi
-di sini hanya protokol ECU itu dan <strong>Custom</strong> yang bisa dipilih. Ini berbeda
-dengan <a href="../mazduino-racedash-pro/">Racedash Pro</a> (M4, M5, M7, M7 Pro), yang
-protokolnya bisa diganti langsung dari setting. <strong>Custom</strong> dipakai untuk ECU yang tidak
-ada di daftar, dengan peta data CAN yang diatur sendiri.</p>
-<p>Kalau ECU di mobil diganti merek, dash tidak perlu dikirim balik: buka
-<a href="#7-update-firmware">Update Firmware</a> dan pilih <strong>Flash protokol lain</strong>.
-DashTune akan meminta konfirmasi sebelum mem-flash. Pilihan ini hanya ada di
-dash mode CAN Bus; dash mode Serial untuk Speeduino tidak memakai menu ini.</p>
+<p>Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya.</p>
+<ul>
+<li><strong>M2, M3, dan C1</strong> — pilih ECU langsung di sini: Haltech, rusEFI, MaxxECU,
+  OBD-II, aRacer, ECUMASTER, Link, atau <strong>Custom</strong>. Tidak perlu ganti firmware.</li>
+<li><strong>M1</strong> — firmware dibuat untuk satu ECU sesuai pesanan, jadi di sini hanya
+  protokol ECU itu dan <strong>Custom</strong> yang bisa dipilih. Kalau ECU di mobil diganti
+  merek, dash tidak perlu dikirim balik: buka
+  <a href="#7-update-firmware">Update Firmware</a> dan pilih <strong>Flash protokol lain</strong>.
+  DashTune akan meminta konfirmasi sebelum mem-flash.</li>
+</ul>
+<p><strong>Custom</strong> dipakai untuk ECU yang tidak ada di daftar, dengan peta data CAN
+yang diatur sendiri.</p>
+<p>Dash <strong>Speeduino</strong> tersambung lewat serial dan memakai firmware Speeduino
+tersendiri, jadi kartu ini tidak muncul. Pindah dari Speeduino ke ECU CAN (atau
+sebaliknya) berarti mem-flash firmware lain lewat
+<a href="#7-update-firmware">Update Firmware</a>.</p>
 <p>Pastikan juga ECU sudah menyiarkan data CAN-nya — lihat
 <a href="../setting-ecu-racedash/">Konfigurasi ECU untuk Racedash</a>.</p>
-<h3 id="6-splash-screen">6. Splash Screen<a class="headerlink" href="#6-splash-screen" title="Permanent link">&para;</a></h3>
+<h3 id="6-splash-dan-latar">6. Splash dan Latar<a class="headerlink" href="#6-splash-dan-latar" title="Permanent link">&para;</a></h3>
 <p><img alt="Editor Splash di DashTune dan hasilnya di dash" src="../img/dash/dashtune-splash.png" /></p>
-<p>Splash adalah gambar pembuka yang tampil saat dash baru menyala. Splash dibuat
-langsung di DashTune, tidak perlu lagi membuka Splash Screen Generator di web.</p>
+<p>Splash adalah gambar pembuka yang tampil saat dash baru menyala.</p>
 <ol>
 <li>Buka kartu <strong>Splash</strong> di Beranda.</li>
 <li>Tekan <strong>+ Gambar</strong> untuk memasang foto atau logo dari galeri HP, dan
@@ -514,56 +562,61 @@ langsung di DashTune, tidak perlu lagi membuka Splash Screen Generator di web.</
 <li>Ketuk layer untuk memilihnya, geser untuk memindahkan, dan cubit untuk
    memperbesar atau memperkecil. Untuk teks, atur isi, ukuran, dan font-nya.
    Warna background dipilih dari deretan warna di bawah preview.</li>
-<li>Tekan <strong>Kirim ke Dash</strong>.</li>
-<li>Matikan lalu nyalakan lagi dash (cabut daya) untuk melihat splash barunya.</li>
+<li>Tekan <strong>Kirim ke Dash</strong>. Dash langsung menampilkan splash barunya beberapa
+   detik, tanpa perlu dimatikan.</li>
 </ol>
 <p>Untuk kembali ke splash bawaan, tekan <strong>Hapus splash (kembali default)</strong>.</p>
+<p>Kartu <strong>Latar</strong> mengatur gambar di belakang tampilan dashboard: gambar sendiri,
+sama dengan splash, atau tanpa latar. Latar baru langsung tampil.</p>
 <h3 id="7-update-firmware">7. Update Firmware<a class="headerlink" href="#7-update-firmware" title="Permanent link">&para;</a></h3>
 <p>Buka kartu <strong>Update Firmware</strong>. DashTune memeriksa versi terbaru untuk dash
-Anda dan menampilkan versi yang terpasang sekarang.</p>
+Anda dan menampilkan versi yang terpasang sekarang. Firmware dikirim ke dash
+lewat <strong>Bluetooth</strong>.</p>
 <ul>
-<li><strong>Update dari Server</strong> — mengunduh dan memasang versi terbaru. Karena WiFi
-  dash tidak punya internet, DashTune mengunduh lewat <strong>data seluler</strong>, jadi
-  nyalakan data seluler sebelum mulai.</li>
-<li><strong>Pilih File Firmware</strong> — memasang file firmware yang sudah ada di HP,
-  misalnya file yang dikirim tim support.</li>
+<li><strong>Dari server</strong> → <strong>Unduh dan update</strong> — mengunduh versi terbaru lewat
+  internet HP (data seluler atau WiFi), lalu memasangnya.</li>
+<li><strong>Image sudah terunduh</strong> → <strong>Flash</strong> — memasang firmware yang sudah diunduh
+  sebelumnya, tanpa perlu internet.</li>
+<li><strong>Dari file</strong> → <strong>Pilih file</strong> — memasang file firmware yang ada di HP,
+  misalnya file dari tim support.</li>
 <li><strong>Flash protokol lain</strong> — mengganti firmware ke ECU lain (lihat
   <a href="#5-protokol-can">Protokol CAN</a>).</li>
 </ul>
-<p>Kalau data seluler tidak ada, unduh firmware-nya dulu selagi HP punya internet:
-keluar dari WiFi dash, buka tab <strong>Perangkat</strong>, tekan menu <strong>⋮</strong> pada dash, lalu
-<strong>Unduh firmware</strong>. Setelah itu sambungkan lagi ke WiFi dash dan buka <strong>Update
-Firmware</strong> untuk mem-flash file yang sudah tersimpan.</p>
+<p>Update firmware dash harus memakai DashTune versi terbaru. Kalau DashTune
+meminta update aplikasi dulu, perbarui DashTune di semua HP yang dipakai untuk
+dash ini.</p>
+<p>Saat pertama menyala setelah update dari versi sebelum 1.8, M1, M2, dan M3
+menampilkan <strong>"Updating storage"</strong> sekitar 15–20 detik. Jangan matikan dash;
+splash, background, tema, dan pengaturan tetap tersimpan.</p>
 <blockquote>
 <p><strong>Peringatan</strong>: Jangan lakukan update sambil berkendara. Pastikan listrik
 dash tidak terputus dan aplikasi tidak ditutup sampai proses selesai. Update
 yang terputus di tengah jalan bisa membuat dash gagal menyala.</p>
 </blockquote>
+<h3 id="8-info-dan-reset-pabrik">8. Info dan Reset pabrik<a class="headerlink" href="#8-info-dan-reset-pabrik" title="Permanent link">&para;</a></h3>
+<p>Kartu <strong>Info</strong> menampilkan versi firmware dan protokol ECU dash. Di dalamnya
+ada <strong>Reset pabrik</strong>: semua pengaturan kembali ke bawaan, lalu dash menyala
+ulang. Tema yang sudah dipasang, splash, dan background tetap ada.</p>
 <h3 id="tanya-dina">Tanya Dina<a class="headerlink" href="#tanya-dina" title="Permanent link">&para;</a></h3>
 <p>Tombol <strong>Tanya Dina</strong> di Beranda membuka asisten di dalam DashTune. Tanyakan
 apa saja seputar pemasangan dan pengaturan dash, misalnya "kenapa RPM tidak
 muncul?".</p>
 <h2 id="update-firmware">Update Firmware<a class="headerlink" href="#update-firmware" title="Permanent link">&para;</a></h2>
 <p>Cara yang disarankan adalah lewat DashTune, lihat
-<a href="#7-update-firmware">Update Firmware di DashTune</a>. Dua cara lain tetap bisa
-dipakai:</p>
-<ol>
-<li><strong>Mazduino Flasher (laptop, lewat WiFi)</strong> — tanpa perlu membuka case.</li>
-<li><strong>USB</strong> — membuka case Racedash, lalu menghubungkan port/pin USB TTL internal ke komputer secara langsung.</li>
-</ol>
-<h3 id="lewat-mazduino-flasher">Lewat Mazduino Flasher<a class="headerlink" href="#lewat-mazduino-flasher" title="Permanent link">&para;</a></h3>
-<p><img alt="Halaman Mazduino Flasher" src="../img/dash/mazduino-flasher.png" /></p>
-<ol>
-<li>Login terlebih dahulu ke akun Mazduino di <a href="https://www.mazduino.com/">mazduino.com</a>, lalu buka <strong><a href="https://www.mazduino.com/dashboard/flasher">mazduino.com/dashboard/flasher</a></strong>.</li>
-<li>Pilih tab <strong>OTA (WiFi)</strong>.</li>
-<li>Hubungkan laptop ke WiFi <strong>"MAZDUINO_Display"</strong> yang dipancarkan oleh Racedash, atau pastikan Racedash berada di jaringan WiFi yang sama.</li>
-<li>Pilih model Racedash yang sesuai pada <strong>Select Device</strong> — <strong>pastikan device dipilih dengan benar</strong> — lalu klik <strong>Start Flashing</strong>.</li>
-<li>Tunggu proses flashing selesai. Riwayat proses dapat dilihat pada <strong>Flash History</strong>.</li>
-</ol>
-<h2 id="cara-lama-browser-dan-halaman-19216841">Cara lama: browser dan halaman 192.168.4.1<a class="headerlink" href="#cara-lama-browser-dan-halaman-19216841" title="Permanent link">&para;</a></h2>
-<p>Sebelum ada DashTune, Racedash diatur lewat browser. Cara ini masih ada untuk
-yang belum bisa memakai DashTune (misalnya hanya punya iPhone atau laptop),
-tapi fitur barunya hanya ditambahkan di DashTune.</p>
+<a href="#7-update-firmware">Update Firmware di DashTune</a>. Cara lain adalah
+<strong><a href="../mazduino-flasher/#racedash-dan-can-io-extender">Mazduino Flasher</a></strong>,
+aplikasi desktop yang bisa mengupdate dash lewat USB.</p>
+<h2 id="firmware-lama-lewat-wifi">Firmware lama lewat WiFi<a class="headerlink" href="#firmware-lama-lewat-wifi" title="Permanent link">&para;</a></h2>
+<p>Dash dengan firmware sebelum 1.7 belum memakai Bluetooth. Dash seperti ini
+tersambung ke DashTune lewat WiFi yang dipancarkan dash: saat <strong>Tambah Dash</strong>,
+pilih <strong>WiFi</strong> lalu sambungkan HP ke WiFi dash terlebih dahulu
+(<strong>"MAZDUINO_Display"</strong>, password <strong>"12345678"</strong>; kalau Android bertanya karena
+WiFi ini tidak punya internet, pilih tetap tersambung). Karena WiFi dash tidak
+punya internet, firmware diunduh lewat data seluler, atau diunduh dulu dari
+menu <strong>⋮</strong> dash di tab <strong>Perangkat</strong> (<strong>Unduh firmware</strong>) selagi HP punya
+internet. Setelah
+firmware-nya diupdate ke versi terbaru dari DashTune, dash bisa disambungkan
+lagi lewat Bluetooth.</p>
 <details>
 <summary><strong>Display Control di mazduino.com</strong> (klik untuk membuka)</summary>
 <ol>
@@ -608,7 +661,6 @@ firmware terbaru, pakai DashTune dan lewati bagian ini.</p>
 <p><img alt="Pengaturan Display Configuration" src="../img/dash/racedash-jst4-config-display.png" /></p>
 <p><img alt="Pilihan Data Panel" src="../img/dash/racedash-jst4-config-dropdown.png" /></p>
 </details>
-<p>Untuk varian layar lebih besar (4.3", 5", dan 7"), lihat <strong><a href="../mazduino-racedash-pro/">Mazduino Racedash Pro</a></strong>.</p>
 <h2 id="referensi">Referensi<a class="headerlink" href="#referensi" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Website Mazduino - <a href="https://www.mazduino.com/">https://www.mazduino.com/</a></li>
@@ -620,8 +672,8 @@ firmware terbaru, pakai DashTune dan lewati bagian ini.</p>
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
-        <a href="../mazduino-x600/" class="btn btn-neutral float-left" title="X600 (4.3")"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
-        <a href="../mazduino-racedash-pro/" class="btn btn-neutral float-right" title="Pro / M4, M5, M7 (4.3", 5" & 7")">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../racedash-basic-vs-pro/" class="btn btn-neutral float-left" title="Basic vs Pro"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../mazduino-racedash-pro/" class="btn btn-neutral float-right" title="Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -644,7 +696,7 @@ firmware terbaru, pakai DashTune dan lewati bagian ini.</p>
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../mazduino-x600/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+      <span><a href="../racedash-basic-vs-pro/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
     
     
       <span><a href="../mazduino-racedash-pro/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>

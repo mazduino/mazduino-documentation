@@ -118,9 +118,11 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" >Mazduino Dash</a>
     <ul class="current">
-                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">3.5" & 4"</a>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7 (4.3", 5" & 7")</a>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
                 </li>
@@ -303,11 +305,11 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/setting-ecu-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 18:14:45 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 Desember 2026 14:46:15 UTC">2 Desember 2026</span></em></p>
   <h1 id="konfigurasi-ecu-untuk-racedash">Konfigurasi ECU untuk Racedash<a class="headerlink" href="#konfigurasi-ecu-untuk-racedash" title="Permanent link">&para;</a></h1>
 <p>Halaman ini membahas sisi <strong>ECU</strong>-nya: apa yang harus diaktifkan di ECU supaya
 datanya sampai ke dash. Untuk pengaturan dash-nya sendiri, lihat
-<a href="../mazduino-racedash/">Racedash 3.5" &amp; 4"</a> atau
+<a href="../mazduino-racedash/">Racedash Basic</a> atau
 <a href="../mazduino-racedash-pro/">Racedash Pro</a>.</p>
 <h2 id="tiga-hal-yang-menentukan-berhasil-atau-tidak">Tiga hal yang menentukan berhasil atau tidak<a class="headerlink" href="#tiga-hal-yang-menentukan-berhasil-atau-tidak" title="Permanent link">&para;</a></h2>
 <p><strong>1. Dash hanya mendengarkan.</strong> Racedash tidak mengirim apa pun ke bus CAN —
@@ -320,7 +322,7 @@ Begitu tipe ECU dipilih, dash otomatis memakai kecepatan protokol itu dan
 kecepatan tersebut tidak bisa diubah sendiri. Kalau ECU Anda diatur di
 kecepatan yang berbeda, <strong>dash tidak menerima satu frame pun</strong> — layarnya
 kosong, bukan salah nilai. Satu-satunya pengecualian adalah mode <strong>Custom</strong>
-pada Racedash 3.5"/4", di mana kecepatannya memang Anda yang pilih.</p>
+pada Racedash Basic, di mana kecepatannya memang Anda yang pilih.</p>
 <p><strong>3. Tipe ECU di dash harus cocok dengan yang dikirim ECU.</strong> Frame Haltech
 yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 <h2 id="ringkasan-per-ecu">Ringkasan per ECU<a class="headerlink" href="#ringkasan-per-ecu" title="Permanent link">&para;</a></h2>
@@ -328,8 +330,8 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 <thead>
 <tr>
 <th style="text-align: left;">ECU</th>
-<th style="text-align: center;">Racedash 3.5" &amp; 4"</th>
-<th style="text-align: center;">Racedash Pro M4/M5/M7</th>
+<th style="text-align: center;">Racedash Basic</th>
+<th style="text-align: center;">Racedash Pro</th>
 <th style="text-align: left;">Kecepatan</th>
 </tr>
 </thead>
@@ -366,19 +368,19 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 </tr>
 <tr>
 <td style="text-align: left;">ECUMASTER EMU Black</td>
-<td style="text-align: center;">Ya (Racedash M2)</td>
+<td style="text-align: center;">Ya (M2, M3, C1)</td>
 <td style="text-align: center;">Ya</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Link G4+/G4X/G5</td>
-<td style="text-align: center;">Ya (Racedash M2, eksperimental)</td>
-<td style="text-align: center;">Ya (eksperimental)</td>
+<td style="text-align: center;">Ya (M2, M3, C1)</td>
+<td style="text-align: center;">Ya</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">OBD-II (ECU standar)</td>
-<td style="text-align: center;">Tidak di firmware standar</td>
+<td style="text-align: center;">Ya (M2, M3, C1)</td>
 <td style="text-align: center;">Ya</td>
 <td style="text-align: left;">500 kbps</td>
 </tr>
@@ -391,9 +393,11 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 </tbody>
 </table>
 <p>Pada <strong>Racedash Pro</strong>, tipe ECU dipilih dari DashTune atau menu di layar tanpa
-ganti firmware. Pada <strong>Racedash 3.5"/4"</strong>, tipe ECU melekat pada firmware yang
-terpasang — menggantinya berarti mem-flash image protokol lain, yang bisa
-dilakukan lewat DashTune.</p>
+ganti firmware. Pada <strong>Racedash Basic M2, M3, dan C1</strong>, tipe ECU juga dipilih
+dari DashTune (menu <strong>Protokol CAN</strong>) tanpa ganti firmware. Pada <strong>Racedash
+M1</strong>, tipe ECU melekat pada firmware sesuai pesanan; menggantinya berarti
+mem-flash firmware protokol lain lewat DashTune (<strong>Flash protokol lain</strong>).
+Speeduino memakai firmware Speeduino tersendiri, karena sambungannya serial.</p>
 <hr />
 <h2 id="rusefi">rusEFI<a class="headerlink" href="#rusefi" title="Permanent link">&para;</a></h2>
 <ul>
@@ -453,7 +457,7 @@ dilakukan lewat DashTune.</p>
 DashTune, pilih rusEFI sebagai protokol ECU.</p>
 <p>Pada rusEFI versi lain, nama menunya bisa sedikit berbeda, tetapi yang harus
 benar tetap sama: CAN aktif, 500 kbps, broadcast menyala, base address <code>0x200</code>.</p>
-<p>Racedash 3.5"/4" juga membaca frame bench test rusEFI, sehingga fitur bench
+<p>Racedash Basic juga membaca frame bench test rusEFI, sehingga fitur bench
 test di dash hanya tersedia pada ECU rusEFI.</p>
 <h2 id="haltech">Haltech<a class="headerlink" href="#haltech" title="Permanent link">&para;</a></h2>
 <ul>
@@ -473,7 +477,7 @@ menyala. Pada ECU lain ketiganya memang tidak akan aktif — bukan kerusakan.</p
 <p>Kalau ECU Anda memakai User Channel untuk sensor tambahan, channel itu bisa
 ditampilkan lewat Custom Channel — lihat <a href="#ecu-yang-tidak-ada-di-daftar">bagian Custom</a>.</p>
 <h2 id="aracer">aRacer<a class="headerlink" href="#aracer" title="Permanent link">&para;</a></h2>
-<p><strong>Untuk Racedash 3.5", 4", dan Racedash Pro</strong> (Racedash Pro mulai firmware
+<p><strong>Untuk Racedash Basic dan Racedash Pro</strong> (Racedash Pro mulai firmware
 2026-11-30). Di Racedash Pro, pilih protokol <strong>aRacer</strong>.</p>
 <ul>
 <li><strong>Kecepatan CAN:</strong> <strong>250 kbps</strong></li>
@@ -491,8 +495,8 @@ dicoba dengan ECU Megasquirt asli.</p>
 </ul>
 <p>Di dash, pilih protokol <strong>Megasquirt</strong>.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
-<p><strong>Untuk Racedash Pro dan Racedash M2.</strong> Pada Racedash M2 profil ini melekat pada
-firmware ECUMASTER yang dipasang lewat DashTune.</p>
+<p><strong>Untuk Racedash Pro dan Racedash Basic M2, M3, C1.</strong> Di dash, pilih protokol
+<strong>ECUMASTER</strong>.</p>
 <ul>
 <li><strong>Kecepatan CAN:</strong> <strong>1 Mbps</strong> — nilai bawaan EMU Black</li>
 <li><strong>Yang harus aktif di ECU:</strong> "EMU stream" dengan <strong>base ID <code>0x600</code></strong> (bawaan
@@ -501,8 +505,8 @@ firmware ECUMASTER yang dipasang lewat DashTune.</p>
 <p>EMU Black bisa diatur ke 500 kbps, tetapi dash membaca profil ini <strong>hanya pada
 1 Mbps</strong>. Kalau ECU Anda terlanjur diatur 500 kbps, kembalikan ke 1 Mbps.</p>
 <h2 id="link-g4-g4x-g5">Link G4+ / G4X / G5<a class="headerlink" href="#link-g4-g4x-g5" title="Permanent link">&para;</a></h2>
-<p><strong>Untuk Racedash Pro dan Racedash M2; statusnya masih eksperimental.</strong> Pada
-Racedash M2 profil ini melekat pada firmware Link yang dipasang lewat DashTune.</p>
+<p><strong>Untuk Racedash Pro dan Racedash Basic M2, M3, C1.</strong> Di dash, pilih protokol
+<strong>Link</strong>.</p>
 <ul>
 <li><strong>Kecepatan CAN:</strong> <strong>1 Mbps</strong></li>
 <li><strong>Yang harus aktif di ECU:</strong> stream <strong>Generic Dash</strong> di PCLink dengan <strong>CAN ID
@@ -515,8 +519,8 @@ dipastikan justru mobilnya memang mendukung: hanya <strong>OBD-II di atas CAN
 muncul bergantung pada PID yang dijawab mobil Anda.</p>
 <p>Baca <a href="../mazduino-racedash-pro/#batasan-obd-ii">batasan OBD-II</a> sebelum
 mengandalkan mode ini.</p>
-<p>Pada Racedash 3.5"/4", OBD-II tidak ada di firmware standar yang terkunci ke
-satu ECU.</p>
+<p>Pada Racedash Basic, OBD-II bisa dipilih di M2, M3, dan C1, tetapi tidak
+di M1.</p>
 <h2 id="speeduino">Speeduino<a class="headerlink" href="#speeduino" title="Permanent link">&para;</a></h2>
 <p>Speeduino tidak punya CAN, jadi sambungannya lewat <strong>serial</strong>: pin TX/RX dash
 ke secondary serial Speeduino, dengan ground yang sama.</p>
@@ -560,7 +564,7 @@ byte order-nya berbeda.</p>
 daftar di atas, datanya masih bisa ditampilkan dengan memetakan sendiri CAN ID,
 posisi byte, dan skalanya:</p>
 <ul>
-<li><strong>Racedash 3.5"/4"</strong> — pilih protokol <strong>Custom</strong>, lalu susun petanya lewat
+<li><strong>Racedash Basic</strong> — pilih protokol <strong>Custom</strong>, lalu susun petanya lewat
   DashTune. Hanya pada mode inilah kecepatan CAN bisa Anda pilih sendiri
   (125 kbps, 250 kbps, 500 kbps, atau 1 Mbps)</li>
 <li><strong>Racedash Pro</strong> — pakai <strong>Custom Channel</strong> di DashTune. Kanal custom di sini
