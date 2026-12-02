@@ -7,19 +7,50 @@
 *Racedash Pro M4 (4.3") — delapan LED shift light di atas layar, dengan
 Template 1 dan sebuah switch "Start Engine" dari Switch Panel*
 
-Mazduino Racedash Pro adalah varian dash display digital dengan layar berukuran lebih besar, tersedia dalam pilihan **4.3", 5", dan 7"**. Berbeda dengan varian [Mazduino Racedash](mazduino-racedash.md) (3.5" dan 4") yang dikonfigurasi melalui WiFi dan browser, Racedash Pro dapat diatur **langsung dari layar (touchscreen)** tanpa perlu terhubung ke HP/laptop. Tersedia juga aplikasi Android **DashTune** lewat Bluetooth untuk pengaturan yang tidak ada di menu layar.
+Mazduino Racedash Pro adalah lini dash display digital dengan layar **4.3" sampai 7"** dan layar sentuh. Semua pengaturan bisa dilakukan **langsung di layar**, tanpa HP atau laptop. Aplikasi Android **DashTune** tersambung lewat Bluetooth untuk memasang tema, update firmware, dan pengaturan yang tidak ada di menu layar.
 
-| Varian | Ukuran Layar | Konektor |
+Untuk dash yang lebih ringkas (3.5" dan 4"), lihat
+[Racedash Basic](mazduino-racedash.md). Perbedaan kedua lini dirangkum di
+[Racedash Basic vs Racedash Pro](racedash-basic-vs-pro.md).
+
+| Model | Ukuran Layar | Catatan |
 | :---- | :---- | :---- |
-| Racedash Pro 4.3" (M4) | 4.3 inch | DTM4 (Deutsch DTM 4 Pin) |
-| Racedash Pro 5" (M5) | 5 inch | DTM4 (Deutsch DTM 4 Pin) |
-| Racedash Pro 7" (M7) | 7 inch | DTM4 (Deutsch DTM 4 Pin) |
+| M4 | 4.3 inch | LED shift light di atas layar |
+| M5 | 5 inch | LED shift light di atas layar |
+| M7 | 7 inch | LED shift light di atas layar |
+| M7 Pro | 7 inch | Layar paling tajam, speaker, slot microSD, input saklar, strip shift light eksternal |
+
+**M4 / M5 revisi baru** menambahkan buzzer untuk alarm, colokan 8 pin untuk
+input saklar, dan sensor kemiringan (roll dan pitch) sebagai opsi.
 
 ## Fitur Utama
 
-- Layar sentuh (touchscreen) sehingga pengaturan dashboard bisa dilakukan langsung di layar, tanpa aplikasi atau koneksi WiFi tambahan
-- Menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time
-- Mendukung komunikasi ke ECU melalui **CAN Bus** atau **Serial**, tergantung ECU yang digunakan. ECU berbasis **Speeduino** menggunakan mode Serial, sedangkan **rusEFI**, **Haltech**, dan **MaxxECU** menggunakan mode CAN Bus
+- **Layar sentuh dengan menu di layar** — menu bergaya ubin (tile). Pilih ubin
+  mana yang tampil di **Setting > Menu**
+- **Tampilan** — template bawaan dan tema dari **Theme Store** yang dipasang
+  lewat DashTune. Tiap tema dibuat untuk model tertentu
+- **Semua ECU sudah ada di dash** — rusEFI, Haltech, MaxxECU, ECUMASTER, Link,
+  Megasquirt, aRacer, Speeduino, OBD-II, dan M-Link. Ganti ECU cukup dari
+  menu, tanpa ganti firmware. Lihat [ECU yang didukung](#ecu-yang-didukung)
+- **Switch Panel** — tombol di layar yang mengirim perintah CAN ke ECU,
+  misalnya fan atau launch control. Bisa diatur ikon, ukuran, posisi, "tahan
+  untuk aktif", dan tetap ON setelah dash mati. Ada tombol **START** untuk
+  Standalone ECU (START, CRANK, STOP mengikuti kondisi mesin)
+- **Shift light** — bar RPM, sumber dan warna tiap LED, **Shift RPM per gigi**,
+  kedip saat menyentuh limiter, lampu sein di ujung bar, dan tes sweep
+- **Alarm** — peringatan di layar, dengan bunyi pada model yang punya buzzer
+- **Data log** — rekam data ke memori dash, lihat daftar log, dan hapus semua log
+- **Navigasi dan musik dari HP** — petunjuk arah dan lagu yang sedang diputar
+  diteruskan dari HP lewat DashTune
+- **Input saklar** — pada M7 Pro dan M4 / M5 revisi baru. Tiap input bisa
+  diatur pull, invert, lampu indikator, dan level-nya
+- **Sensor kemiringan** (opsional, M4 / M5 revisi baru) — roll dan pitch, untuk
+  tema yang menampilkannya
+- **Lainnya** — preset warna, layar redup saat lampu besar menyala, mode
+  **Listen only** (dash tidak mengirim apa pun ke CAN bus), touch beep,
+  kecerahan layar, dan reset pabrik
+- **Modul GPS** — opsional, dipilih saat order. Lihat
+  [Pengaturan lain yang hanya ada di DashTune](#pengaturan-lain-yang-hanya-ada-di-dashtune)
 - Kendaraan tanpa CAN bus bisa memakai protokol **M-Link** bersama [CAN IO Extender](can-io-extender.md#kendaraan-tanpa-can-bus-protokol-m-link), yang membaca sensor, saklar, dan RPM lalu mengirimnya ke dash
 
 ## Konektor DTM4 / 4 Pin
@@ -65,19 +96,22 @@ beserta dudukannya, dan tampak samping*
 
 | ECU | Cara sambung | Catatan |
 | :---- | :---- | :---- |
-| rusEFI | CAN Bus 500 kbps | Paling lengkap datanya |
-| Haltech | CAN Bus 1 Mbps | Satu-satunya yang mengirim data lampu sein, rem tangan, dan tekanan ban |
+| rusEFI / Mazduino | CAN Bus 500 kbps | Paling lengkap datanya |
+| Haltech Elite / Nexus | CAN Bus 1 Mbps | Satu-satunya yang mengirim data lampu sein, rem tangan, dan tekanan ban |
 | MaxxECU | CAN Bus 500 kbps | |
+| ECUMASTER EMU Black | CAN Bus 1 Mbps | |
+| Link G4+ / G4X / G5 | CAN Bus 1 Mbps | Stream Generic Dash |
+| aRacer Super X | CAN Bus 250 kbps | |
+| Megasquirt 3 / MS2-Extra | CAN Bus 500 kbps | Eksperimental |
 | Speeduino | Serial | Speeduino tidak punya CAN, jadi pin 3 dan 4 dipakai sebagai TX/RX |
 | OBD-II | CAN Bus (ISO 15765-4) | Untuk ECU standar bawaan mobil — [baca batasannya](#batasan-obd-ii) |
+| M-Link | CAN Bus 500 kbps | Untuk mobil tanpa CAN bus, bersama [CAN IO Extender](can-io-extender.md#kendaraan-tanpa-can-bus-protokol-m-link) |
 
 Tipe ECU dipilih dari aplikasi DashTune atau dari menu di layar, dan **tidak
 perlu ganti firmware**. Kecepatan CAN mengikuti ECU yang dipilih secara
 otomatis.
 
-Selain rusEFI, Haltech, MaxxECU, Speeduino, dan OBD-II di tabel ini, Racedash
-Pro juga mendukung **ECUMASTER EMU Black** dan **Link Generic Dash**. Apa yang
-harus diaktifkan di masing-masing ECU dibahas di
+Apa yang harus diaktifkan di masing-masing ECU dibahas di
 [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md).
 
 Data yang tampil di semua ECU: RPM, MAP, TPS, timing pengapian, duty injektor,

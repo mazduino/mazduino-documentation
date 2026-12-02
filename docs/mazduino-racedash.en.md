@@ -1,27 +1,44 @@
-# Mazduino Racedash
+# Mazduino Racedash Basic
 
 ## Overview
 
-Mazduino Racedash is a digital dash display that shows real-time data from the ECU, such as RPM, gear indicator, speed and other sensor data. This page covers the **3.5"** and **4"** screen variants. For the larger screen variants (4.3", 5" and 7"), see **[Mazduino Racedash Pro](mazduino-racedash-pro.md)**.
+Mazduino Racedash Basic is a compact digital dash display (3.5" and 4") that
+shows real-time data from the ECU, such as RPM, gear indicator, speed and other
+sensor data. Every setting is made from a phone with the **DashTune** app over
+**Bluetooth**.
 
-| Variant | Screen Size | Connector |
+| Model | Screen Size | Status |
 | :---- | :---- | :---- |
-| [Racedash 3.5"](#racedash-35-jst-4-pin-connector) | 3.5 inch | JST 4 Pin |
-| [Racedash 4" (Cabus)](#racedash-4-cabus-dtm4-connector) | 4 inch | DTM4 (Deutsch DTM 4 Pin) |
+| M1 | 3.5" and 4" | Discontinued |
+| M2 | 4", with RPM LEDs | On sale |
+| M3 | 4" | Discontinued |
+| C1 | 3.5" | Discontinued |
 
-Both variants are set up from a phone with the **DashTune** app, over the WiFi
-network that the dash broadcasts. Go straight to [Setting Up with DashTune](#setting-up-with-dashtune).
+Discontinued models still get firmware and theme updates from DashTune. The
+3.5" dashes use the [JST 4 Pin connector](#racedash-35-jst-4-pin-connector),
+the 4" dashes the [DTM4 connector](#racedash-4-cabus-dtm4-connector).
 
-![DashTune home page](img/dash/dashtune-home.png)
+For bigger touchscreens (4.3", 5" and 7"), see
+**[Racedash Pro](mazduino-racedash-pro.md)**. The differences between the two
+lines are summed up in [Racedash Basic vs Racedash Pro](racedash-basic-vs-pro.md).
 
-*The DashTune home page while connected to the dash.*
+Go straight to [Setting Up with DashTune](#setting-up-with-dashtune).
 
 ## Key Features
 
-- Digital screen showing RPM, gear indicator, speed and other sensor data in real time
-- Set up from the **DashTune** Android app: screen template, data in each panel, indicator lights, ECU protocol, splash screen and firmware updates, all from your phone
-- Two screen templates: **Classic** (RPM bar, gear, speed and boxed panels) and **Grid** (one full screen of data panels)
-- Communicates with the ECU over **CAN Bus** or **Serial**, depending on what was requested when ordering and on the ECU used. **Speeduino**-based ECUs must use Serial mode (for both the JST 4 Pin and DTM4 variants), while **rusEFI**, **Haltech** and **MaxxECU** use CAN Bus mode
+- Shows RPM, gear indicator, speed and other sensor data in real time
+- Set up from the **DashTune** Android app over **Bluetooth**: themes, data in
+  each panel, indicator lights, RPM LEDs, ECU protocol, splash, background and
+  firmware updates. The phone does not have to join the dash WiFi
+- **Themes**: the built-in Classic theme, plus more from the **theme gallery**
+  in DashTune, with their backgrounds
+- **ECUs**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II and
+  Speeduino (Serial), plus **Custom** for your own CAN data map. On the M2, M3
+  and C1 the ECU type is picked in DashTune; the M1 runs firmware for the ECU
+  you ordered. See [CAN Protocol](#5-can-protocol)
+- **RPM LEDs** on dashes with an LED strip: start RPM, Shift RPM, brightness,
+  four bar patterns, and an LED test
+- **Factory reset** from DashTune
 
 > **The ECU side must be set up too.** The dash only listens: the ECU has to
 > broadcast its data, at the right CAN speed. See
@@ -31,7 +48,7 @@ network that the dash broadcasts. Go straight to [Setting Up with DashTune](#set
 
 ![Mazduino Racedash 3.5 inch JST 4 Pin](img/dash/racedash-jst4-product.png)
 
-This variant uses a compact **JST 4 Pin** connector for quick installation. There is no USB port exposed outside the case: firmware updates are done over WiFi, see [Update Firmware](#update-firmware).
+This variant uses a compact **JST 4 Pin** connector for quick installation. There is no USB port exposed outside the case: firmware updates are done from DashTune, see [Update Firmware](#update-firmware).
 
 ### JST 4 Pin Connector (Wiring to the Vehicle)
 
@@ -79,21 +96,22 @@ This variant uses a **DTM4 (Deutsch DTM 4 Pin)** connector that resists vibratio
 
 ## Setting Up with DashTune
 
-**DashTune** is the official Android app for setting up the Racedash. Everything
-that used to be set up in the browser (Display Control) and in the Splash Screen
-Generator is now in one app, and it works without an internet connection as long
-as the phone is connected to the dash's WiFi.
+**DashTune** is the official Android app for setting up the Racedash. Racedash
+Basic connects to DashTune over **Bluetooth**, just like Racedash Pro. The phone
+does not have to join the dash WiFi, and the dashboard keeps running while
+settings are sent.
 
-The Racedash 3.5" and 4" connect to DashTune over **WiFi**. The Racedash Pro
-(M4/M5/M7) uses Bluetooth; its guide is on the
-[Racedash Pro](mazduino-racedash-pro.md#dashtune-app-guide) page.
+This guide is for firmware **1.8 or later** and DashTune **1.2.22 or later**.
+Dashes on old firmware that still use WiFi are covered in
+[Old firmware over WiFi](#old-firmware-over-wifi).
 
 ### 1. Install DashTune
 
-DashTune is still in testing, so it is installed through the Google Play tester program.
-Open **[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
-on your Android phone, then follow the three steps there with **the same Google account**
-that is active in the Play Store:
+DashTune is still in testing, so it is installed through the Google Play tester
+program. DashTune is Android only. Open
+**[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
+on your Android phone and follow the three steps there with the **same Google
+account** that is active in the Play Store:
 
 1. Join the DashTune tester group.
 2. Tap **Become a tester** on the Google Play tester page.
@@ -104,140 +122,167 @@ If the Play Store shows **"Can't download DashTune"**, see
 
 ### 2. Connect to the dash
 
-![Add Dash and the WiFi connection in DashTune](img/dash/dashtune-connect.png)
+1. Turn the dash on and enable Bluetooth on the phone.
+2. Open DashTune, go to the **Device** tab and tap **Add Dash**.
+3. Under **Dash model**, pick your dash model (M1, M2, M3 or C1).
+4. When asked how the dash is connected, choose **Bluetooth**.
+5. DashTune searches nearby. The dash shows up as **MazduinoDash-M2** (or M1,
+   M3, C1). Pick it. There is no PIN or pairing code.
 
-1. Turn on the dash, then connect the phone's WiFi to **"MAZDUINO_Display"** with
-   the password **"12345678"**. If Android asks because this WiFi network has no
-   internet, choose to stay connected.
-2. Open DashTune, go to the **Device** tab, then tap **Add Dash**.
-3. Tap **Scan**. The dash will be found on the WiFi network the phone is
-   currently using.
-4. If it is not found, choose your Racedash model under **Dash model**,
-   enter **IP address** `192.168.4.1` (port `80`), then tap **Connect**.
+Once connected, the dash appears on the **Home** tab as a set of menu cards:
+**Themes**, **General Setting**, **Indicators**, **LED Lights**, **Data
+Sources**, **CAN Protocol**, **Splash**, **Background**, **Update Firmware**
+and **Info**. The **LED Lights** card only shows on dashes with an LED strip,
+and the **CAN Protocol** card does not show on Speeduino dashes.
 
-Once connected, the dash appears on the **Home** tab as a set of menu
-cards: Display Control, Data Sources, CAN protocol, Splash, Update Firmware and
-Info.
+### 3. Themes
 
-### 3. Display Control
+The theme sets the look of the dash's main screen. Open the **Themes** card:
 
-![Display Control menu in DashTune](img/dash/dashtune-display-control.png)
+- **On the dash**: the installed themes. **Classic** is built in. Tap **Show
+  on dash** to use one, or **Delete** to remove a theme you no longer use
+  (built-in themes cannot be deleted).
+- **Theme gallery**: ready themes for Racedash Basic. Tap a theme to preview
+  it, then tap **Install**. When there is a newer version, the button becomes
+  **Update**. Many themes bring their own background; leave **Also install
+  this theme's background** ticked to install it too.
+- **Install from file**: installs an `.rdt` theme file from the phone.
 
-Everything shown on the screen is set here, and sent to the dash right away.
+Racedash Pro themes cannot be installed on Racedash Basic, and the other way
+round.
 
-- **Backlight brightness**: 0 = off, 255 = brightest.
-- **Main screen template**: **Classic** (RPM bar, gear, speed, boxed panels)
-  or **Grid** (one full screen, one cell per data panel).
-- **Indicator row** (Classic): **Always on**: the eight status lights are always
-  visible. **Notifications + fuel bar**: a light appears for a few seconds when it
-  changes, and the other half of the row becomes a fuel level bar.
-- **Indicators**: turn each light on or off: SYNC, FAN, ASE, WUE, REV,
-  LCH, AC, DFCO, FPMP, CEL, FAN2, KNOCK, TC, ANTL, SCUT. Turning a light off only
+### 4. Display and data
+
+**General Setting**
+
+- **Backlight brightness**
+- **RPM bar scale**: the maximum RPM of the bar on screen
+- **Speeduino serial command**: Speeduino dashes only
+
+**Indicators**
+
+- **Indicator row (Classic)**: **Always on** keeps the status lights in view.
+  **Notifications + fuel bar** shows a light for a few seconds when it changes,
+  and turns the other half of the row into a fuel level bar. For this option,
+  fill in the **tank capacity (litres)**.
+- **Indicators**: switch each light on or off: SYNC, FAN, ASE, WUE, REV, LCH,
+  AC, DFCO, FPMP, CEL, FAN2, KNOCK, TC, ANTL, SCUT. Switching a light off only
   hides it on the screen, whether or not the ECU sends it.
-- **RPM bar scale**: the maximum RPM of the on-screen bar, 1000–20000.
-- **RPM shift light**: the LED strip above the screen: **Light-up RPM**,
-  **LED brightness**, the **RPM bar** pattern (Mode 1–4), and a **Test LEDs** button to
-  try it without revving the engine.
 
-The RPM shift light settings only appear on dashes that actually have the LED
-strip.
+**LED Lights** (only on dashes with an LED strip)
 
-### 4. Data Sources
+- **Start RPM** and **Shift RPM**
+- **LED brightness**: 0 means off
+- **RPM bar**: four patterns: left to right, meet in the middle, F1, from the
+  middle
+- **Test LEDs**: tries the LEDs without revving the engine
 
-![Data Sources menu in DashTune](img/dash/dashtune-data-source.png)
+**Data Sources**
 
-The Racedash has **8 data panels**. Tap a panel to choose the data it
-shows, for example AFR, TPS, IAT, MAP, Coolant, Voltage or ADV. Choose
-**Disabled** to leave the panel empty.
+Pick the data shown in each panel, for example AFR, TPS, IAT, MAP, Coolant,
+Voltage or ADV. Pick **Disabled** to leave a panel empty. The panel list follows the
+active theme: panels the theme does not use are grouped under **Not shown in
+this theme**.
 
 ### 5. CAN Protocol
 
-This menu shows the ECU protocol the dash reads and its CAN bitrate. The firmware of
-the Racedash 3.5" and 4" (M1, M2, M3, C1) is built for one ECU, as ordered, so
-only that ECU's protocol and **Custom** can be selected here. This is different
-from the [Racedash Pro](mazduino-racedash-pro.md) (M4, M5, M7, M7 Pro), whose
-protocol can be changed directly in the settings. **Custom** is used for ECUs that are
-not on the list, with a CAN data map you set up yourself.
+This menu shows the ECU protocol the dash reads and its CAN bitrate.
 
-If the car's ECU is changed to another brand, the dash does not need to be sent back: open
-[Update Firmware](#7-update-firmware) and choose **Flash a different protocol**.
-DashTune asks for confirmation before flashing. This option is only on
-CAN Bus mode dashes; Serial mode dashes for Speeduino do not use this menu.
+- **M2, M3 and C1**: pick the ECU right here: Haltech, rusEFI, MaxxECU,
+  OBD-II, aRacer, ECUMASTER, Link or **Custom**. No firmware change needed.
+- **M1**: the firmware is built for one ECU as ordered, so only that ECU's
+  protocol and **Custom** can be picked here. If the car gets a different ECU,
+  the dash does not need to be sent back: open
+  [Update Firmware](#7-update-firmware) and pick **Flash a different protocol**.
+  DashTune asks for confirmation before flashing.
 
-Also make sure the ECU is already broadcasting its CAN data; see
+**Custom** is for ECUs that are not on the list, with a CAN data map you set up
+yourself.
+
+**Speeduino** dashes connect over serial and use their own Speeduino firmware,
+so this card does not show. Moving from Speeduino to a CAN ECU (or back) means
+flashing other firmware through [Update Firmware](#7-update-firmware).
+
+Make sure the ECU is broadcasting its CAN data too; see
 [ECU Configuration for Racedash](setting-ecu-racedash.md).
 
-### 6. Splash Screen
+### 6. Splash and Background
 
 ![Splash editor in DashTune and the result on the dash](img/dash/dashtune-splash.png)
 
-The splash is the opening image shown when the dash first powers on. The splash is made
-directly in DashTune; there is no need to open the Splash Screen Generator on the web any more.
+The splash is the image shown when the dash first turns on.
 
-1. Open the **Splash** card on the Home tab.
+1. Open the **Splash** card on Home.
 2. Tap **+ Image** to place a photo or logo from the phone's gallery, and
-   **+ Text** to write text. You can use more than one layer, for example a
-   background image with a logo on top.
-3. Tap a layer to select it, drag to move it, and pinch to make it
-   larger or smaller. For text, set its content, size and font.
-   The background color is chosen from the row of colors below the preview.
-4. Tap **Send to Dash**.
-5. Turn the dash off and on again (disconnect power) to see the new splash.
+   **+ Text** to write text. You can stack layers, for example a background
+   image with a logo on top.
+3. Tap a layer to select it, drag to move it, and pinch to resize it. For text,
+   set the content, size and font. The background colour is picked from the row
+   of colours under the preview.
+4. Tap **Send to Dash**. The dash shows the new splash for a few seconds right
+   away, with no restart needed.
 
 To go back to the default splash, tap **Delete splash (revert to default)**.
 
+The **Background** card sets the image behind the dashboard: your own image,
+the same as the splash, or none. A new background shows at once.
+
 ### 7. Update Firmware
 
-Open the **Update Firmware** card. DashTune checks for the latest version for your
-dash and shows the version currently installed.
+Open the **Update Firmware** card. DashTune checks the latest version for your
+dash and shows the version installed now. Firmware is sent to the dash over
+**Bluetooth**.
 
-- **Update from Server**: downloads and installs the latest version. Because the dash's
-  WiFi has no internet, DashTune downloads over **mobile data**, so
-  turn on mobile data before you start.
-- **Pick Firmware File**: installs a firmware file that is already on the phone,
-  for example a file sent by the support team.
-- **Flash a different protocol**: switches the firmware to another ECU (see
+- **From server** → **Download and update**: downloads the latest version over
+  the phone's internet (mobile data or WiFi), then installs it.
+- **Already downloaded** → **Flash**: installs firmware downloaded earlier, with
+  no internet needed.
+- **From file** → **Pick file**: installs a firmware file on the phone, for
+  example one from the support team.
+- **Flash a different protocol**: changes the firmware to another ECU (see
   [CAN Protocol](#5-can-protocol)).
 
-If there is no mobile data, download the firmware first while the phone has internet:
-leave the dash's WiFi, open the **Device** tab, tap the **⋮** menu on the dash, then
-**Download firmware**. After that, reconnect to the dash's WiFi and open **Update
-Firmware** to flash the saved file.
+A dash firmware update needs the latest DashTune. If DashTune asks for an app
+update first, update DashTune on every phone used with this dash.
 
-> **Warning**: Do not update while driving. Make sure the dash's power is
-> not cut and the app is not closed until the process finishes. An update
-> that is interrupted partway can leave the dash unable to start.
+On its first start after an update from a version before 1.8, an M1, M2 or M3
+shows **"Updating storage"** for about 15–20 seconds. Keep the dash on; the
+splash, background, themes and settings are kept.
+
+> **Warning**: Do not update while driving. Make sure the dash power is not cut
+> and the app is not closed until the update finishes. An update cut off
+> halfway can leave the dash unable to start.
+
+### 8. Info and Factory reset
+
+The **Info** card shows the dash's firmware version and ECU protocol. Inside it
+is **Factory reset**: every setting goes back to default and the dash restarts.
+Installed themes, the splash and the background are kept.
 
 ### Ask Dina
 
-The **Ask Dina** button on the Home tab opens the assistant inside DashTune. Ask
-anything about installing and setting up the dash, for example "why doesn't RPM
-show up?".
+The **Ask Dina** button on Home opens the assistant inside DashTune. Ask
+anything about installing and setting up the dash, for example "why is RPM not
+showing?".
 
 ## Update Firmware
 
-The recommended way is through DashTune; see
-[Update Firmware in DashTune](#7-update-firmware). Two other methods still
-work:
+The recommended way is through DashTune, see
+[Update Firmware in DashTune](#7-update-firmware). The other way is
+**[Mazduino Flasher](mazduino-flasher.md#racedash-and-can-io-extender)**, a
+desktop app that can update the dash over USB.
 
-1. **Mazduino Flasher (laptop, over WiFi)**: no need to open the case.
-2. **USB**: open the Racedash case, then connect the internal USB TTL port/pins directly to a computer.
+## Old firmware over WiFi
 
-### With Mazduino Flasher
-
-![Mazduino Flasher page](img/dash/mazduino-flasher.png)
-
-1. First log in to your Mazduino account at [mazduino.com](https://www.mazduino.com/), then open **[mazduino.com/dashboard/flasher](https://www.mazduino.com/dashboard/flasher)**.
-2. Select the **OTA (WiFi)** tab.
-3. Connect the laptop to the **"MAZDUINO_Display"** WiFi network broadcast by the Racedash, or make sure the Racedash is on the same WiFi network.
-4. Select the matching Racedash model under **Select Device** (**make sure the right device is selected**), then click **Start Flashing**.
-5. Wait for flashing to finish. The process history can be seen under **Flash History**.
-
-## Old method: browser and the 192.168.4.1 page
-
-Before DashTune, the Racedash was set up in a browser. This method is still available for
-those who cannot use DashTune yet (for example, if you only have an iPhone or a laptop),
-but new features are only added to DashTune.
+Dashes on firmware older than 1.7 do not use Bluetooth yet. Such a dash connects
+to DashTune over the WiFi network the dash broadcasts: under **Add Dash**, choose
+**WiFi** and join the phone to the dash WiFi first (**"MAZDUINO_Display"**,
+password **"12345678"**; if Android warns that this WiFi has no internet, choose
+to stay connected). Since the dash WiFi has no internet, firmware is downloaded
+over mobile data, or downloaded first from the dash's **⋮** menu on the
+**Device** tab (**Download firmware**) while the phone has internet. Once its
+firmware is updated to the latest version from DashTune, the dash can be added
+again over Bluetooth.
 
 <details markdown="1">
 <summary><strong>Display Control on mazduino.com</strong> (click to open)</summary>
@@ -289,8 +334,6 @@ latest firmware, use DashTune and skip this section.
    ![Panel data options](img/dash/racedash-jst4-config-dropdown.png)
 
 </details>
-
-For the larger screen variants (4.3", 5" and 7"), see **[Mazduino Racedash Pro](mazduino-racedash-pro.md)**.
 
 ## References
 

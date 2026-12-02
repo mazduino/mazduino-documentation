@@ -1,27 +1,44 @@
-# Mazduino Racedash
+# Mazduino Racedash Basic
 
 ## Gambaran Umum
 
-Mazduino Racedash adalah dash display digital yang menampilkan data real-time dari ECU, seperti RPM, gear indicator, kecepatan, dan berbagai data sensor lainnya. Halaman ini membahas varian layar **3.5"** dan **4"**. Untuk varian layar lebih besar (4.3", 5", dan 7"), lihat **[Mazduino Racedash Pro](mazduino-racedash-pro.md)**.
+Mazduino Racedash Basic adalah dash display digital ringkas (3.5" dan 4") yang
+menampilkan data real-time dari ECU, seperti RPM, gear indicator, kecepatan,
+dan data sensor lainnya. Semua pengaturan dilakukan dari HP dengan aplikasi
+**DashTune** lewat **Bluetooth**.
 
-| Varian | Ukuran Layar | Konektor |
+| Model | Ukuran Layar | Status |
 | :---- | :---- | :---- |
-| [Racedash 3.5"](#racedash-35-konektor-jst-4-pin) | 3.5 inch | JST 4 Pin |
-| [Racedash 4" (Cabus)](#racedash-4-cabus-konektor-dtm4) | 4 inch | DTM4 (Deutsch DTM 4 Pin) |
+| M1 | 3.5" dan 4" | Tidak diproduksi lagi |
+| M2 | 4", dengan LED RPM | Dijual |
+| M3 | 4" | Tidak diproduksi lagi |
+| C1 | 3.5" | Tidak diproduksi lagi |
 
-Kedua varian diatur dari HP dengan aplikasi **DashTune**, lewat WiFi yang
-dipancarkan dash. Langsung ke [Pengaturan lewat DashTune](#pengaturan-lewat-dashtune).
+Model yang tidak diproduksi lagi tetap mendapat update firmware dan tema dari
+DashTune. Dash 3.5" memakai [konektor JST 4 Pin](#racedash-35-konektor-jst-4-pin),
+dash 4" memakai [konektor DTM4](#racedash-4-cabus-konektor-dtm4).
 
-![Halaman utama DashTune](img/dash/dashtune-home.png)
+Untuk layar lebih besar dengan layar sentuh (4.3", 5", dan 7"), lihat
+**[Racedash Pro](mazduino-racedash-pro.md)**. Perbedaan kedua lini dirangkum di
+[Racedash Basic vs Racedash Pro](racedash-basic-vs-pro.md).
 
-*Halaman utama DashTune saat tersambung ke dash.*
+Langsung ke [Pengaturan lewat DashTune](#pengaturan-lewat-dashtune).
 
 ## Fitur Utama
 
-- Layar digital menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time
-- Diatur dari aplikasi Android **DashTune**: template layar, data tiap panel, lampu indikator, protokol ECU, splash screen, dan update firmware, semuanya dari HP
-- Dua template layar: **Klasik** (bar RPM, gear, speed, dan panel kotak) dan **Grid** (satu layar penuh berisi panel data)
-- Mendukung komunikasi ke ECU melalui **CAN Bus** atau **Serial**, tergantung permintaan saat order dan ECU yang digunakan. ECU berbasis **Speeduino** wajib menggunakan mode Serial (berlaku untuk varian JST 4 Pin maupun DTM4), sedangkan **rusEFI**, **Haltech**, dan **MaxxECU** menggunakan mode CAN Bus
+- Menampilkan RPM, gear indicator, kecepatan, dan data sensor lain secara real-time
+- Diatur dari aplikasi Android **DashTune** lewat **Bluetooth**: tema, data
+  tiap panel, lampu indikator, LED RPM, protokol ECU, splash, background, dan
+  update firmware. HP tidak perlu tersambung ke WiFi dash
+- **Tema**: tema Classic bawaan, dan tema lain dari **Galeri tema** di
+  DashTune, lengkap dengan background-nya
+- **ECU**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II, dan
+  Speeduino (Serial), plus **Custom** untuk peta data CAN sendiri. Di M2, M3,
+  dan C1 tipe ECU dipilih dari DashTune; M1 memakai firmware untuk ECU sesuai
+  pesanan. Lihat [Protokol CAN](#5-protokol-can)
+- **LED RPM** pada dash yang punya strip LED: RPM mulai menyala, Shift RPM,
+  kecerahan, empat pola bar, dan tes LED
+- **Reset pabrik** dari DashTune
 
 > **Sisi ECU juga harus diatur.** Dash hanya mendengarkan — ECU yang harus
 > menyiarkan datanya, pada kecepatan CAN yang tepat. Lihat
@@ -31,7 +48,7 @@ dipancarkan dash. Langsung ke [Pengaturan lewat DashTune](#pengaturan-lewat-dash
 
 ![Mazduino Racedash 3.5 inch JST 4 Pin](img/dash/racedash-jst4-product.png)
 
-Varian ini menggunakan konektor **JST 4 Pin** yang ringkas untuk instalasi cepat. Tidak ada port USB yang terekspos di luar case — update firmware dilakukan lewat WiFi, lihat bagian [Update Firmware](#update-firmware).
+Varian ini menggunakan konektor **JST 4 Pin** yang ringkas untuk instalasi cepat. Tidak ada port USB yang terekspos di luar case — update firmware dilakukan dari DashTune, lihat bagian [Update Firmware](#update-firmware).
 
 ### Konektor JST 4 Pin (Wiring ke Kendaraan)
 
@@ -79,19 +96,20 @@ Varian ini menggunakan konektor **DTM4 (Deutsch DTM 4 Pin)** yang tahan getaran 
 
 ## Pengaturan lewat DashTune
 
-**DashTune** adalah aplikasi Android resmi untuk mengatur Racedash. Semua yang
-dulu diatur lewat browser (Display Control) dan Splash Screen Generator
-sekarang ada di satu aplikasi, dan bisa dipakai tanpa koneksi internet selama
-HP tersambung ke WiFi dash.
+**DashTune** adalah aplikasi Android resmi untuk mengatur Racedash. Racedash
+Basic tersambung ke DashTune lewat **Bluetooth**, sama seperti Racedash Pro.
+HP tidak perlu tersambung ke WiFi dash, dan dashboard tetap berjalan selama
+pengaturan dikirim.
 
-Racedash 3.5" dan 4" tersambung ke DashTune lewat **WiFi**. Racedash Pro
-(M4/M5/M7) memakai Bluetooth — panduannya ada di halaman
-[Racedash Pro](mazduino-racedash-pro.md#panduan-aplikasi-dashtune).
+Panduan ini untuk firmware **1.8 ke atas** dan DashTune **1.2.22 ke atas**.
+Dash dengan firmware lama yang masih memakai WiFi dibahas di
+[Firmware lama lewat WiFi](#firmware-lama-lewat-wifi).
 
 ### 1. Pasang DashTune
 
 DashTune masih dalam tahap uji, jadi dipasang lewat program tester Google Play.
-Buka **[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
+DashTune hanya tersedia untuk Android. Buka
+**[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
 dari HP Android, lalu ikuti tiga langkah di sana dengan **akun Google yang sama**
 dengan yang aktif di Play Store:
 
@@ -104,75 +122,95 @@ Kalau Play Store menampilkan **"Can't download DashTune"**, lihat
 
 ### 2. Sambungkan ke dash
 
-![Tambah Dash dan sambungan WiFi di DashTune](img/dash/dashtune-connect.png)
-
-1. Nyalakan dash, lalu sambungkan WiFi HP ke **"MAZDUINO_Display"** dengan
-   password **"12345678"**. Kalau Android bertanya karena WiFi ini tidak punya
-   internet, pilih tetap tersambung.
+1. Nyalakan dash dan aktifkan Bluetooth di HP.
 2. Buka DashTune, masuk ke tab **Perangkat**, lalu tekan **Tambah Dash**.
-3. Tekan **Pindai**. Dash akan ditemukan di jaringan WiFi yang sedang dipakai
-   HP.
-4. Kalau tidak ditemukan, pilih model Racedash Anda di bagian **Model Dash**,
-   isi **Alamat IP** `192.168.4.1` (port `80`), lalu tekan **Sambungkan**.
+3. Di bagian **Model Dash**, pilih model dash Anda (M1, M2, M3, atau C1).
+4. Saat ditanya **"Dash ini tersambung lewat apa?"**, pilih **Bluetooth**.
+5. DashTune mencari dash di sekitar. Dash muncul dengan nama
+   **MazduinoDash-M2** (atau M1, M3, C1). Pilih dash tersebut. Tidak ada PIN
+   atau kode pairing.
 
 Setelah tersambung, dash muncul di tab **Beranda** dalam bentuk kartu-kartu
-menu: Kontrol Tampilan, Sumber Data, Protokol CAN, Splash, Update Firmware, dan
-Info.
+menu: **Tema**, **General Setting**, **Indikator**, **Lampu LED**, **Sumber
+Data**, **Protokol CAN**, **Splash**, **Latar**, **Update Firmware**, dan
+**Info**. Kartu **Lampu LED** hanya muncul pada dash yang punya strip LED, dan
+kartu **Protokol CAN** tidak muncul pada dash Speeduino.
 
-### 3. Kontrol Tampilan
+### 3. Tema
 
-![Menu Kontrol Tampilan di DashTune](img/dash/dashtune-display-control.png)
+Tema menentukan tampilan layar utama dash. Buka kartu **Tema**:
 
-Semua yang tampil di layar diatur di sini, dan langsung dikirim ke dash.
+- **Di dash** — tema yang sudah terpasang. **Classic** adalah tema bawaan.
+  Tekan **Tampilkan di dash** untuk memakainya, atau **Hapus** untuk
+  menghapus tema yang tidak dipakai (tema bawaan tidak bisa dihapus).
+- **Galeri tema** — tema siap pakai untuk Racedash Basic. Ketuk tema untuk
+  melihatnya, lalu tekan **Pasang**. Kalau ada versi baru, tombolnya menjadi
+  **Perbarui**. Banyak tema membawa background sendiri; biarkan **Pasang juga
+  background tema ini** tercentang untuk memasangnya sekaligus.
+- **Pasang dari file** — memasang file tema `.rdt` yang ada di HP.
 
-- **Kecerahan layar** — 0 = mati, 255 = paling terang.
-- **Template layar utama** — **Klasik** (bar RPM, gear, speed, panel kotak)
-  atau **Grid** (satu layar penuh, satu sel tiap panel data).
-- **Baris indikator** (Klasik) — **Selalu tampil**: delapan lampu status selalu
+Tema untuk Racedash Pro tidak bisa dipasang di Racedash Basic, dan sebaliknya.
+
+### 4. Tampilan dan data
+
+**General Setting**
+
+- **Kecerahan layar**
+- **Skala bar RPM** — RPM maksimum bar di layar
+- **Perintah serial Speeduino** — hanya pada dash Speeduino
+
+**Indikator**
+
+- **Baris indikator (Klasik)** — **Selalu tampil**: lampu status selalu
   terlihat. **Notifikasi + fuel bar**: lampu muncul beberapa detik saat
-  berubah, dan separuh baris lainnya menjadi fuel level bar.
+  berubah, dan separuh baris lainnya menjadi fuel level bar. Untuk pilihan ini,
+  isi **Kapasitas tangki (liter)**.
 - **Indikator** — nyalakan atau matikan tiap lampu: SYNC, FAN, ASE, WUE, REV,
   LCH, AC, DFCO, FPMP, CEL, FAN2, KNOCK, TC, ANTL, SCUT. Mematikan lampu hanya
   menyembunyikannya di layar, terlepas apakah ECU mengirimnya.
-- **Skala bar RPM** — RPM maksimum bar di layar, 1000–20000.
-- **RPM shift light** — strip LED di atas layar: RPM mulai menyala,
-  **Kecerahan LED**, pola **Bar RPM** (Mode 1–4), dan tombol **Tes LED** untuk
-  mencobanya tanpa menggeber mesin.
 
-Pengaturan RPM shift light hanya muncul pada dash yang memang memiliki strip
-LED-nya.
+**Lampu LED** (hanya pada dash yang punya strip LED)
 
-### 4. Sumber Data
+- **RPM mulai menyala** dan **Shift RPM**
+- **Kecerahan LED** — 0 berarti mati
+- **Bar RPM** — empat pola: Kiri ke kanan, Bertemu di tengah, F1, Dari tengah
+- **Tes LED** — mencoba LED tanpa menggeber mesin
 
-![Menu Sumber Data di DashTune](img/dash/dashtune-data-source.png)
+**Sumber Data**
 
-Racedash punya **8 panel data**. Ketuk panel untuk memilih data yang
-ditampilkan, misalnya AFR, TPS, IAT, MAP, Coolant, Voltage, atau ADV. Pilih
-**Nonaktif** untuk mengosongkan panel.
+Pilih data yang tampil di tiap panel, misalnya AFR, TPS, IAT, MAP, Coolant,
+Voltage, atau ADV. Pilih **Nonaktif** untuk mengosongkan panel. Daftar panel
+mengikuti tema yang aktif: panel yang tidak dipakai tema itu dikelompokkan di
+**Tidak tampil di tema ini**.
 
 ### 5. Protokol CAN
 
-Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya. Firmware
-Racedash 3.5" dan 4" (M1, M2, M3, C1) dibuat untuk satu ECU sesuai pesanan, jadi
-di sini hanya protokol ECU itu dan **Custom** yang bisa dipilih. Ini berbeda
-dengan [Racedash Pro](mazduino-racedash-pro.md) (M4, M5, M7, M7 Pro), yang
-protokolnya bisa diganti langsung dari setting. **Custom** dipakai untuk ECU yang tidak
-ada di daftar, dengan peta data CAN yang diatur sendiri.
+Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya.
 
-Kalau ECU di mobil diganti merek, dash tidak perlu dikirim balik: buka
-[Update Firmware](#7-update-firmware) dan pilih **Flash protokol lain**.
-DashTune akan meminta konfirmasi sebelum mem-flash. Pilihan ini hanya ada di
-dash mode CAN Bus; dash mode Serial untuk Speeduino tidak memakai menu ini.
+- **M2, M3, dan C1** — pilih ECU langsung di sini: Haltech, rusEFI, MaxxECU,
+  OBD-II, aRacer, ECUMASTER, Link, atau **Custom**. Tidak perlu ganti firmware.
+- **M1** — firmware dibuat untuk satu ECU sesuai pesanan, jadi di sini hanya
+  protokol ECU itu dan **Custom** yang bisa dipilih. Kalau ECU di mobil diganti
+  merek, dash tidak perlu dikirim balik: buka
+  [Update Firmware](#7-update-firmware) dan pilih **Flash protokol lain**.
+  DashTune akan meminta konfirmasi sebelum mem-flash.
+
+**Custom** dipakai untuk ECU yang tidak ada di daftar, dengan peta data CAN
+yang diatur sendiri.
+
+Dash **Speeduino** tersambung lewat serial dan memakai firmware Speeduino
+tersendiri, jadi kartu ini tidak muncul. Pindah dari Speeduino ke ECU CAN (atau
+sebaliknya) berarti mem-flash firmware lain lewat
+[Update Firmware](#7-update-firmware).
 
 Pastikan juga ECU sudah menyiarkan data CAN-nya — lihat
 [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md).
 
-### 6. Splash Screen
+### 6. Splash dan Latar
 
 ![Editor Splash di DashTune dan hasilnya di dash](img/dash/dashtune-splash.png)
 
-Splash adalah gambar pembuka yang tampil saat dash baru menyala. Splash dibuat
-langsung di DashTune, tidak perlu lagi membuka Splash Screen Generator di web.
+Splash adalah gambar pembuka yang tampil saat dash baru menyala.
 
 1. Buka kartu **Splash** di Beranda.
 2. Tekan **+ Gambar** untuk memasang foto atau logo dari galeri HP, dan
@@ -181,32 +219,46 @@ langsung di DashTune, tidak perlu lagi membuka Splash Screen Generator di web.
 3. Ketuk layer untuk memilihnya, geser untuk memindahkan, dan cubit untuk
    memperbesar atau memperkecil. Untuk teks, atur isi, ukuran, dan font-nya.
    Warna background dipilih dari deretan warna di bawah preview.
-4. Tekan **Kirim ke Dash**.
-5. Matikan lalu nyalakan lagi dash (cabut daya) untuk melihat splash barunya.
+4. Tekan **Kirim ke Dash**. Dash langsung menampilkan splash barunya beberapa
+   detik, tanpa perlu dimatikan.
 
 Untuk kembali ke splash bawaan, tekan **Hapus splash (kembali default)**.
+
+Kartu **Latar** mengatur gambar di belakang tampilan dashboard: gambar sendiri,
+sama dengan splash, atau tanpa latar. Latar baru langsung tampil.
 
 ### 7. Update Firmware
 
 Buka kartu **Update Firmware**. DashTune memeriksa versi terbaru untuk dash
-Anda dan menampilkan versi yang terpasang sekarang.
+Anda dan menampilkan versi yang terpasang sekarang. Firmware dikirim ke dash
+lewat **Bluetooth**.
 
-- **Update dari Server** — mengunduh dan memasang versi terbaru. Karena WiFi
-  dash tidak punya internet, DashTune mengunduh lewat **data seluler**, jadi
-  nyalakan data seluler sebelum mulai.
-- **Pilih File Firmware** — memasang file firmware yang sudah ada di HP,
-  misalnya file yang dikirim tim support.
+- **Dari server** → **Unduh dan update** — mengunduh versi terbaru lewat
+  internet HP (data seluler atau WiFi), lalu memasangnya.
+- **Image sudah terunduh** → **Flash** — memasang firmware yang sudah diunduh
+  sebelumnya, tanpa perlu internet.
+- **Dari file** → **Pilih file** — memasang file firmware yang ada di HP,
+  misalnya file dari tim support.
 - **Flash protokol lain** — mengganti firmware ke ECU lain (lihat
   [Protokol CAN](#5-protokol-can)).
 
-Kalau data seluler tidak ada, unduh firmware-nya dulu selagi HP punya internet:
-keluar dari WiFi dash, buka tab **Perangkat**, tekan menu **⋮** pada dash, lalu
-**Unduh firmware**. Setelah itu sambungkan lagi ke WiFi dash dan buka **Update
-Firmware** untuk mem-flash file yang sudah tersimpan.
+Update firmware dash harus memakai DashTune versi terbaru. Kalau DashTune
+meminta update aplikasi dulu, perbarui DashTune di semua HP yang dipakai untuk
+dash ini.
+
+Saat pertama menyala setelah update dari versi sebelum 1.8, M1, M2, dan M3
+menampilkan **"Updating storage"** sekitar 15–20 detik. Jangan matikan dash;
+splash, background, tema, dan pengaturan tetap tersimpan.
 
 > **Peringatan**: Jangan lakukan update sambil berkendara. Pastikan listrik
 > dash tidak terputus dan aplikasi tidak ditutup sampai proses selesai. Update
 > yang terputus di tengah jalan bisa membuat dash gagal menyala.
+
+### 8. Info dan Reset pabrik
+
+Kartu **Info** menampilkan versi firmware dan protokol ECU dash. Di dalamnya
+ada **Reset pabrik**: semua pengaturan kembali ke bawaan, lalu dash menyala
+ulang. Tema yang sudah dipasang, splash, dan background tetap ada.
 
 ### Tanya Dina
 
@@ -217,27 +269,22 @@ muncul?".
 ## Update Firmware
 
 Cara yang disarankan adalah lewat DashTune, lihat
-[Update Firmware di DashTune](#7-update-firmware). Dua cara lain tetap bisa
-dipakai:
+[Update Firmware di DashTune](#7-update-firmware). Cara lain adalah
+**[Mazduino Flasher](mazduino-flasher.md#racedash-dan-can-io-extender)**,
+aplikasi desktop yang bisa mengupdate dash lewat USB.
 
-1. **Mazduino Flasher (laptop, lewat WiFi)** — tanpa perlu membuka case.
-2. **USB** — membuka case Racedash, lalu menghubungkan port/pin USB TTL internal ke komputer secara langsung.
+## Firmware lama lewat WiFi
 
-### Lewat Mazduino Flasher
-
-![Halaman Mazduino Flasher](img/dash/mazduino-flasher.png)
-
-1. Login terlebih dahulu ke akun Mazduino di [mazduino.com](https://www.mazduino.com/), lalu buka **[mazduino.com/dashboard/flasher](https://www.mazduino.com/dashboard/flasher)**.
-2. Pilih tab **OTA (WiFi)**.
-3. Hubungkan laptop ke WiFi **"MAZDUINO_Display"** yang dipancarkan oleh Racedash, atau pastikan Racedash berada di jaringan WiFi yang sama.
-4. Pilih model Racedash yang sesuai pada **Select Device** — **pastikan device dipilih dengan benar** — lalu klik **Start Flashing**.
-5. Tunggu proses flashing selesai. Riwayat proses dapat dilihat pada **Flash History**.
-
-## Cara lama: browser dan halaman 192.168.4.1
-
-Sebelum ada DashTune, Racedash diatur lewat browser. Cara ini masih ada untuk
-yang belum bisa memakai DashTune (misalnya hanya punya iPhone atau laptop),
-tapi fitur barunya hanya ditambahkan di DashTune.
+Dash dengan firmware sebelum 1.7 belum memakai Bluetooth. Dash seperti ini
+tersambung ke DashTune lewat WiFi yang dipancarkan dash: saat **Tambah Dash**,
+pilih **WiFi** lalu sambungkan HP ke WiFi dash terlebih dahulu
+(**"MAZDUINO_Display"**, password **"12345678"**; kalau Android bertanya karena
+WiFi ini tidak punya internet, pilih tetap tersambung). Karena WiFi dash tidak
+punya internet, firmware diunduh lewat data seluler, atau diunduh dulu dari
+menu **⋮** dash di tab **Perangkat** (**Unduh firmware**) selagi HP punya
+internet. Setelah
+firmware-nya diupdate ke versi terbaru dari DashTune, dash bisa disambungkan
+lagi lewat Bluetooth.
 
 <details markdown="1">
 <summary><strong>Display Control di mazduino.com</strong> (klik untuk membuka)</summary>
@@ -289,8 +336,6 @@ firmware terbaru, pakai DashTune dan lewati bagian ini.
    ![Pilihan Data Panel](img/dash/racedash-jst4-config-dropdown.png)
 
 </details>
-
-Untuk varian layar lebih besar (4.3", 5", dan 7"), lihat **[Mazduino Racedash Pro](mazduino-racedash-pro.md)**.
 
 ## Referensi
 

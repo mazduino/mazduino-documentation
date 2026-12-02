@@ -34,8 +34,9 @@ nav:
           - X600 (4.3"): mazduino-x600.md
   - Dash Display:
       - Mazduino Dash:
-          - 3.5" & 4": mazduino-racedash.md
-          - Pro / M4, M5, M7 (4.3", 5" & 7"): mazduino-racedash-pro.md
+          - Basic vs Pro: racedash-basic-vs-pro.md
+          - Basic / M1, M2, M3, C1 (3.5" & 4"): mazduino-racedash.md
+          - Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7"): mazduino-racedash-pro.md
           - Dash R4 (4" bulat): mazduino-dash-r4.md
           - Input Tambahan Dash R4: input-tambahan-dash-r4.md
           - Konfigurasi ECU: setting-ecu-racedash.md

@@ -7,19 +7,53 @@
 *Racedash Pro M4 (4.3"): eight shift light LEDs above the screen, with
 Template 1 and a "Start Engine" switch from the Switch Panel*
 
-Mazduino Racedash Pro is the digital dash display variant with a larger screen, available in **4.3", 5" and 7"**. Unlike the [Mazduino Racedash](mazduino-racedash.md) variants (3.5" and 4"), which are configured over WiFi and a browser, the Racedash Pro can be set up **directly on the screen (touchscreen)** without connecting to a phone/laptop. The **DashTune** Android app is also available over Bluetooth for settings that are not in the on-screen menu.
+Mazduino Racedash Pro is the line of digital dash displays with **4.3" to 7"** touchscreens. Every setting can be made **directly on the screen**, with no phone or laptop. The **DashTune** Android app connects over Bluetooth to install themes, update firmware, and reach settings that are not in the on-screen menu.
 
-| Variant | Screen Size | Connector |
+For a more compact dash (3.5" and 4"), see
+[Racedash Basic](mazduino-racedash.md). The differences between the two lines
+are summed up in [Racedash Basic vs Racedash Pro](racedash-basic-vs-pro.md).
+
+| Model | Screen Size | Notes |
 | :---- | :---- | :---- |
-| Racedash Pro 4.3" (M4) | 4.3 inch | DTM4 (Deutsch DTM 4 Pin) |
-| Racedash Pro 5" (M5) | 5 inch | DTM4 (Deutsch DTM 4 Pin) |
-| Racedash Pro 7" (M7) | 7 inch | DTM4 (Deutsch DTM 4 Pin) |
+| M4 | 4.3 inch | LED shift light above the screen |
+| M5 | 5 inch | LED shift light above the screen |
+| M7 | 7 inch | LED shift light above the screen |
+| M7 Pro | 7 inch | The sharpest screen, speaker, microSD slot, switch inputs, external shift light strip |
+
+The **new M4 / M5 revision** adds a buzzer for alarms, an 8-pin plug for
+switch inputs, and a tilt sensor (roll and pitch) as an option.
 
 ## Key Features
 
-- Touchscreen, so the dashboard can be set up directly on the screen, with no extra app or WiFi connection
-- Shows RPM, gear indicator, speed and other sensor data in real time
-- Communicates with the ECU over **CAN Bus** or **Serial**, depending on the ECU used. **Speeduino**-based ECUs use Serial mode, while **rusEFI**, **Haltech** and **MaxxECU** use CAN Bus mode
+- **Touchscreen with an on-screen menu**: a tile-style menu. Choose which
+  tiles show in **Setting > Menu**
+- **Look**: built-in templates and themes from the **Theme Store**, installed
+  through DashTune. Each theme is made for a specific model
+- **Every ECU is on the dash**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link,
+  Megasquirt, aRacer, Speeduino, OBD-II and M-Link. Change ECU from the menu,
+  with no firmware change. See [Supported ECUs](#supported-ecus)
+- **Switch Panel**: on-screen buttons that send CAN commands to the ECU, for
+  example a fan or launch control. Icon, size, position, "hold to activate"
+  and staying ON after the dash powers off can all be set. There is a
+  **START** button for Standalone ECU (START, CRANK, STOP follow the engine
+  state)
+- **Shift light**: RPM bar, source and colour per LED, **Shift RPM per gear**,
+  flash at the rev limiter, turn signals at the ends of the bar, and a sweep
+  test
+- **Alarms**: on-screen warnings, with sound on models that have a buzzer
+- **Data log**: record data to the dash memory, view the log list, and delete
+  all logs
+- **Navigation and music from the phone**: directions and the song playing are
+  relayed from the phone through DashTune
+- **Switch inputs**: on the M7 Pro and the new M4 / M5 revision. Each input can
+  be set for pull, invert, indicator light and level
+- **Tilt sensor** (optional, new M4 / M5 revision): roll and pitch, for themes
+  that show them
+- **More**: colour presets, screen dims when the headlamps are on, **Listen
+  only** mode (the dash sends nothing on the CAN bus), touch beep, screen
+  brightness, and factory reset
+- **GPS module**: optional, chosen when ordering. See
+  [Other settings only in DashTune](#other-settings-only-in-dashtune)
 - Vehicles without a CAN bus can use the **M-Link** protocol together with the [CAN IO Extender](can-io-extender.md#vehicles-without-a-can-bus-m-link-protocol), which reads sensors, switches and RPM and sends them to the dash
 
 ## DTM4 / 4 Pin Connector
@@ -65,19 +99,22 @@ with its mount, and side view*
 
 | ECU | Connection | Notes |
 | :---- | :---- | :---- |
-| rusEFI | CAN Bus 500 kbps | Most complete data |
-| Haltech | CAN Bus 1 Mbps | The only one that sends turn signal, handbrake and tire pressure data |
+| rusEFI / Mazduino | CAN Bus 500 kbps | Most complete data |
+| Haltech Elite / Nexus | CAN Bus 1 Mbps | The only one that sends turn signal, handbrake and tire pressure data |
 | MaxxECU | CAN Bus 500 kbps | |
+| ECUMASTER EMU Black | CAN Bus 1 Mbps | |
+| Link G4+ / G4X / G5 | CAN Bus 1 Mbps | Generic Dash stream |
+| aRacer Super X | CAN Bus 250 kbps | |
+| Megasquirt 3 / MS2-Extra | CAN Bus 500 kbps | Experimental |
 | Speeduino | Serial | Speeduino has no CAN, so pins 3 and 4 are used as TX/RX |
 | OBD-II | CAN Bus (ISO 15765-4) | For the car's stock factory ECU, [read the limitations](#obd-ii-limitations) |
+| M-Link | CAN Bus 500 kbps | For cars without a CAN bus, together with the [CAN IO Extender](can-io-extender.md#vehicles-without-a-can-bus-m-link-protocol) |
 
 The ECU type is selected in the DashTune app or in the on-screen menu, and **no
 firmware change is needed**. The CAN speed follows the selected ECU
 automatically.
 
-Besides rusEFI, Haltech, MaxxECU, Speeduino and OBD-II in this table, the Racedash
-Pro also supports **ECUMASTER EMU Black** and **Link Generic Dash**. What
-has to be enabled on each ECU is covered in
+What has to be enabled on each ECU is covered in
 [ECU Configuration for Racedash](setting-ecu-racedash.md).
 
 Data shown for all ECUs: RPM, MAP, TPS, ignition timing, injector duty,
