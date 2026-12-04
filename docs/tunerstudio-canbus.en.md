@@ -44,17 +44,18 @@ The last five menus are Mazduino firmware additions. Their dialogs show a link t
 | **rusEFI CAN data base address** | ID of the first broadcast frame. Default **512** (`0x200`). |
 | **rusEFI CAN data address type** | **11 bit** (standard) or **29 bit** (extended). |
 | **rusEFI CAN data period** | Time between broadcasts in ms. |
-| **Send cams frame** / **Send EGT frame** / **Send knock frame** | Optional broadcast frames, see below. |
+| **Send cams frame** / **Send EGT frame** / **Send knock frame** / **Send pit limiter frame** | Optional broadcast frames, see below. |
 
-The broadcast fields (data bus through Send knock frame) are enabled once **Enable rusEFI CAN broadcast** is on.
+The broadcast fields (data bus through Send pit limiter frame) are enabled once **Enable rusEFI CAN broadcast** is on.
 
 ### Optional rusEFI CAN Broadcast Frames
 
-Three broadcast frames are rarely used, so they are **off** by default. The options appear once **Enable rusEFI CAN Broadcast** is on. Turn them on only if the receiving device (dash, logger, PDM) actually reads that data:
+The broadcast frames below are rarely used, so they are **off** by default. The options appear once **Enable rusEFI CAN Broadcast** is on. Turn them on only if the receiving device (dash, logger, PDM) actually reads that data:
 
 - **Send cams frame** - Frame base + 8 (`0x208` at base `0x200`): actual and target VVT position.
 - **Send EGT frame** - Frame base + 9 (`0x209`): exhaust gas temperature (EGT).
 - **Send knock frame** - Frame base + 10 (`0x20A`): knock level per cylinder.
+- **Send pit limiter frame** - Frame base + 12 (`0x20C`): [pit limiter](#frame-base-12-pit-limiter) state. From firmware Nightly 5 December 2026.
 
 The other frames are sent as usual, and their IDs do not shift when the optional frames are off. Turning off frames you do not use lightens the CAN bus load.
 
@@ -70,6 +71,24 @@ Frame base + 11 (`0x20B` at base `0x200`) is now 8 bytes long and carries the la
 - Byte 1 and bytes 4–7 are reserved and read 0.
 
 The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026.
+
+### Frame Base + 12: Pit Limiter
+
+Frame base + 12 (`0x20C` at base `0x200`) carries the [Pit Limiter](tunerstudio-advanced.md#pit-limiter) state for a light or display on the dash. It is sent only when **Send pit limiter frame** = yes. 8 bytes, 11-bit ID:
+
+| Byte | Content |
+|---|---|
+| 0 | bit 0 pit limiter requested (button or Lua ON), bit 1 limiting now, bit 2 no speed signal, bit 3 holding RPM because the speed is lost, bit 4 ramping out after release |
+| 1 | Target speed, km/h (0 when the pit limiter is not requested) |
+| 2 | Spark cut, % |
+| 3 | Timing retard, 0.5° per bit |
+| 4–5 | RPM target, little-endian (0 when unknown or not limiting) |
+| 6 | Throttle cap, % (100 = no cap) |
+| 7 | Reserved, reads 0 |
+
+Frames base + 0 through base + 11 do not move. Racedash Basic and Pro do not read this frame yet.
+
+The rusEFI wideband (`0x190`–`0x19F`) and AEM wideband (`0x180`–`0x18F`) do not clash with this frame. Only avoid a CAN Output, CAN input or Lua script that you set to ID `0x20C` yourself on the same bus.
 
 ### Broadcast Slows Down During ISO-TP
 
@@ -92,7 +111,7 @@ Racedash reads the rusEFI broadcast. What must be right:
 2. **Enable rusEFI CAN broadcast**: yes.
 3. **rusEFI CAN data base address**: 512 (`0x200`), **address type** 11 bit.
 4. **Bitrate** of the bus the dash is on: 500kbps.
-5. **Send cams frame**, **Send EGT frame**, **Send knock frame**: yes only if the dash shows that data.
+5. **Send cams frame**, **Send EGT frame**, **Send knock frame**, **Send pit limiter frame**: yes only if the dash shows that data.
 
 Details per dash, including checking the CAN termination, are in [ECU Configuration for Racedash](setting-ecu-racedash.md).
 
@@ -107,6 +126,14 @@ Reads vehicle speed from the car's CAN bus (for example from the ABS module) wit
 - **CAN VSS scaling**: a multiplier. Example: 1.1 with CAN sending 50 km/h makes the ECU read 55 km/h.
 
 With CAN VSS on, the physical VSS input in [Sensors → Vehicle speed sensor](tunerstudio-sensors.md#vehicle-speed-sensor) is hidden. Gear detection is still set there.
+
+### M-Link GPS as the Speed Source
+
+**CAN VSS type** = **M-Link GPS** reads the speed from an M-Link GPS module on the CAN bus (frame `0x681`).
+
+- The module must send fixes at **5 Hz** or faster (the M-Link C6 module sends 10 Hz). A 1 Hz GPS reads as no speed, because its data can be up to 1 second late, too slow for the pit limiter. Available from firmware Nightly 5 December 2026.
+- A frame without a GPS fix makes the speed invalid at once, and the speed drops 300 ms after the last frame.
+- If the speed is lost while the [Pit Limiter](tunerstudio-advanced.md#pit-limiter) is on, the ECU holds the RPM until the signal returns.
 
 ## CAN O2 Sensors
 

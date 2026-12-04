@@ -44,17 +44,18 @@ Lima menu terakhir adalah tambahan firmware Mazduino. Dialognya menampilkan link
 | **rusEFI CAN data base address** | ID frame pertama broadcast. Bawaan **512** (`0x200`). |
 | **rusEFI CAN data address type** | **11 bit** (standar) atau **29 bit** (extended). |
 | **rusEFI CAN data period** | Jarak antar kiriman broadcast dalam ms. |
-| **Send cams frame** / **Send EGT frame** / **Send knock frame** | Frame broadcast opsional, lihat di bawah. |
+| **Send cams frame** / **Send EGT frame** / **Send knock frame** / **Send pit limiter frame** | Frame broadcast opsional, lihat di bawah. |
 
-Field broadcast (data bus sampai Send knock frame) baru aktif setelah **Enable rusEFI CAN broadcast** dinyalakan.
+Field broadcast (data bus sampai Send pit limiter frame) baru aktif setelah **Enable rusEFI CAN broadcast** dinyalakan.
 
 ### Frame Opsional rusEFI CAN Broadcast
 
-Tiga frame broadcast jarang dipakai, sehingga bawaannya **mati**. Opsinya muncul setelah **Enable rusEFI CAN Broadcast** dinyalakan. Nyalakan hanya jika perangkat penerima (dash, logger, PDM) memang membaca datanya:
+Frame broadcast berikut jarang dipakai, sehingga bawaannya **mati**. Opsinya muncul setelah **Enable rusEFI CAN Broadcast** dinyalakan. Nyalakan hanya jika perangkat penerima (dash, logger, PDM) memang membaca datanya:
 
 - **Send cams frame** - Frame base + 8 (`0x208` pada base `0x200`): posisi VVT aktual dan target.
 - **Send EGT frame** - Frame base + 9 (`0x209`): suhu gas buang (EGT).
 - **Send knock frame** - Frame base + 10 (`0x20A`): level knock per silinder.
+- **Send pit limiter frame** - Frame base + 12 (`0x20C`): status [pit limiter](#frame-base-12-pit-limiter). Mulai firmware Nightly 5 Desember 2026.
 
 Frame lain tetap dikirim seperti biasa, dan ID-nya tidak bergeser walaupun frame opsional dimatikan. Mematikan frame yang tidak dipakai mengurangi beban bus CAN.
 
@@ -70,6 +71,24 @@ Frame base + 11 (`0x20B` pada base `0x200`) sekarang panjangnya 8 byte dan memba
 - Byte 1 dan byte 4–7 dicadangkan dan bernilai 0.
 
 Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026.
+
+### Frame Base + 12: Pit Limiter
+
+Frame base + 12 (`0x20C` pada base `0x200`) membawa status [Pit Limiter](tunerstudio-advanced.md#pit-limiter) untuk lampu atau tampilan di dash. Dikirim hanya kalau **Send pit limiter frame** = yes. Panjang 8 byte, ID 11 bit:
+
+| Byte | Isi |
+|---|---|
+| 0 | bit 0 pit limiter diminta (tombol atau Lua ON), bit 1 sedang membatasi, bit 2 tidak ada sinyal kecepatan, bit 3 menahan RPM karena kecepatan hilang, bit 4 ramp-out setelah dilepas |
+| 1 | Kecepatan target, km/h (0 kalau pit limiter tidak diminta) |
+| 2 | Spark cut, % |
+| 3 | Pengurangan timing, 0,5° per bit |
+| 4–5 | RPM target, little-endian (0 kalau belum diketahui atau tidak membatasi) |
+| 6 | Batas throttle, % (100 = tidak dibatasi) |
+| 7 | Dicadangkan, bernilai 0 |
+
+Frame base + 0 sampai base + 11 tidak berpindah. Racedash Basic dan Pro saat ini belum membaca frame ini.
+
+Wideband rusEFI (`0x190`–`0x19F`) dan AEM (`0x180`–`0x18F`) tidak bentrok dengan frame ini. Yang perlu dihindari hanya CAN Output, CAN input, atau script Lua yang Anda atur sendiri ke ID `0x20C` di bus yang sama.
 
 ### Broadcast Melambat Saat Ada ISO-TP
 
@@ -92,7 +111,7 @@ Racedash membaca broadcast rusEFI. Yang harus benar:
 2. **Enable rusEFI CAN broadcast**: yes.
 3. **rusEFI CAN data base address**: 512 (`0x200`), **address type** 11 bit.
 4. **Bitrate** bus yang dipakai dash: 500kbps.
-5. **Send cams frame**, **Send EGT frame**, **Send knock frame**: yes hanya kalau dash menampilkan data itu.
+5. **Send cams frame**, **Send EGT frame**, **Send knock frame**, **Send pit limiter frame**: yes hanya kalau dash menampilkan data itu.
 
 Detail per dash, termasuk cek terminasi CAN, ada di [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md).
 
@@ -107,6 +126,14 @@ Membaca kecepatan kendaraan dari bus CAN mobil (misalnya dari modul ABS) tanpa k
 - **CAN VSS scaling**: pengali. Contoh: 1.1 dan CAN mengirim 50 km/h, ECU membaca 55 km/h.
 
 Saat CAN VSS aktif, input VSS fisik di [Sensors → Vehicle speed sensor](tunerstudio-sensors.md#vehicle-speed-sensor) disembunyikan. Deteksi gigi tetap diatur di sana.
+
+### GPS M-Link sebagai Sumber Kecepatan
+
+**CAN VSS type** = **M-Link GPS** membaca kecepatan dari modul GPS M-Link di bus CAN (frame `0x681`).
+
+- Modul harus mengirim posisi minimal **5 Hz** (modul M-Link C6 mengirim 10 Hz). GPS 1 Hz dibaca sebagai tidak ada kecepatan, karena datanya bisa terlambat sampai 1 detik, terlalu lambat untuk pit limiter. Fitur ini ada mulai firmware Nightly 5 Desember 2026.
+- Frame tanpa fix GPS langsung membuat kecepatan tidak valid, dan kecepatan hilang 300 ms setelah frame terakhir.
+- Kalau kecepatan hilang saat [Pit Limiter](tunerstudio-advanced.md#pit-limiter) aktif, ECU menahan RPM sampai sinyal kembali.
 
 ## CAN O2 Sensors
 
