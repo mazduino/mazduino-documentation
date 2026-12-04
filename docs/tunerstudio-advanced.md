@@ -74,51 +74,9 @@ Panel **launch_control_state** di kanan dialog menunjukkan syarat mana yang belu
 
 **Advanced → Pit Limiter**
 
-Menahan mobil di batas kecepatan pit lane selama tombol pit limiter aktif. Di bawah target timing dikurangi, di atas target spark di-cut. Bahan bakar tidak pernah di-cut. Fitur ini ada mulai firmware Nightly 5 Desember 2026.
+Menahan mobil di batas kecepatan pit lane selama tombol aktif: timing dikurangi di bawah target, spark di-cut di atas target, bahan bakar tidak pernah di-cut. Tombol bisa dari pin fisik, CAN Switch 1–8, atau Lua. Kalau sinyal kecepatan hilang, ECU menahan RPM.
 
-### Aktivasi
-
-| Field | Keterangan |
-|---|---|
-| **Pit Limiter** | enabled untuk menyalakan. |
-| **Button mode** | **Hold**: aktif hanya selama tombol ditekan. **Toggle**: setiap tekan menyalakan atau mematikan. |
-| **Activation switch pin** / **Switch pin mode** | Pin tombol. Untuk tombol ke ground pilih **INVERTED PULLUP**. Biarkan **NONE** kalau tombol dari dash lewat CAN (Lua `setPitLimiterTrigger`). |
-| **Indicator light output** / **Indicator light mode** | Output lampu pit limiter (opsional). |
-
-Tombol fisik dan Lua bisa dipakai bersamaan: pit limiter aktif kalau salah satunya ON.
-
-### Batas Kecepatan
-
-| Field | Keterangan |
-|---|---|
-| **Pit lane speed** | Kecepatan yang ditahan. |
-| **Timing band below target** | Timing mulai dikurangi sejauh ini di bawah target, dan mencapai pengurangan penuh di target. 0 = pengurangan penuh langsung di target. |
-| **Cut window above target** | Spark cut naik dari 0 di target sampai cut penuh sejauh ini di atas target. 0 = semua spark di-cut di target. |
-| **Max timing retard** | Pengurangan timing terbesar, dalam derajat (relatif terhadap tabel, bukan timing mutlak). |
-| **Throttle cap (ETB only, 0 = off)** | Hanya untuk throttle elektronik: bukaan throttle maksimal selama membatasi. 0 = throttle tidak dibatasi. |
-| **Ramp-out time on release** | Waktu pengurangan timing dan batas throttle hilang perlahan setelah tombol dilepas. 0 = langsung hilang. |
-
-Nilai bawaan pada tune baru: Pit lane speed 60 km/h, Timing band 5 km/h, Cut window 3 km/h, Max timing retard 10°. Pada tune lama yang dibuat sebelum fitur ini ada, field ini bernilai 0, jadi isi dulu sebelum dipakai.
-
-### Kalau Sinyal Kecepatan Hilang
-
-Pit limiter butuh sinyal kecepatan: sensor VSS, CAN VSS, atau GPS. Kalau sinyal hilang saat pit limiter aktif (misalnya GPS kehilangan fix di pit lane), mobil tidak dibiarkan lepas. ECU menahan RPM yang tadi sesuai dengan kecepatan target, dihitung dari perbandingan RPM dan kecepatan sekitar 2 detik terakhir. Selama itu lampu pit limiter berkedip. Saat sinyal kembali, ECU pindah lagi ke kecepatan secara halus dalam 1 detik.
-
-Kalau pit limiter dinyalakan tanpa pernah ada sinyal kecepatan, ECU menahan RPM saat tombol ditekan.
-
-### Lampu Indikator
-
-- **Menyala**: pit limiter sedang menahan kecepatan.
-- **Berkedip**: pit limiter aktif tapi tidak ada sinyal kecepatan, ECU menahan RPM.
-- **Mati**: pit limiter tidak aktif.
-
-Status yang sama bisa dikirim ke dash lewat [frame CAN pit limiter](tunerstudio-canbus.md#frame-base-12-pit-limiter).
-
-### Pit Limiter Tidak Bekerja? Cek Ini
-
-1. **Pit Limiter: requested** di live data harus ON saat tombol ditekan. Kalau tidak, cek pin dan pin mode, atau script Lua.
-2. **Pit Limiter: no speed signal** ON terus berarti ECU tidak membaca kecepatan. Cek sensor VSS atau CAN VSS.
-3. Pengurangan timing hanya terasa kalau **Max timing retard** lebih dari 0, dan spark cut hanya terjadi di atas target.
+Pengaturan, tombol lewat CAN, lampu indikator, dan live data dijelaskan di [Pit Limiter](firmware/pit-limiter.md).
 
 ---
 

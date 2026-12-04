@@ -74,7 +74,7 @@ The frame used to be sent with only 1 byte, so dashes that accept only 8-byte fr
 
 ### Frame Base + 12: Pit Limiter
 
-Frame base + 12 (`0x20C` at base `0x200`) carries the [Pit Limiter](tunerstudio-advanced.md#pit-limiter) state for a light or display on the dash. It is sent only when **Send pit limiter frame** = yes. 8 bytes, 11-bit ID:
+Frame base + 12 (`0x20C` at base `0x200`) carries the [Pit Limiter](firmware/pit-limiter.md) state for a light or display on the dash. It is sent only when **Send pit limiter frame** = yes. 8 bytes, 11-bit ID:
 
 | Byte | Content |
 |---|---|
@@ -133,7 +133,7 @@ With CAN VSS on, the physical VSS input in [Sensors → Vehicle speed sensor](tu
 
 - The module must send fixes at **5 Hz** or faster (the M-Link C6 module sends 10 Hz). A 1 Hz GPS reads as no speed, because its data can be up to 1 second late, too slow for the pit limiter. Available from firmware Nightly 5 December 2026.
 - A frame without a GPS fix makes the speed invalid at once, and the speed drops 300 ms after the last frame.
-- If the speed is lost while the [Pit Limiter](tunerstudio-advanced.md#pit-limiter) is on, the ECU holds the RPM until the signal returns.
+- If the speed is lost while the [Pit Limiter](firmware/pit-limiter.md) is on, the ECU holds the RPM until the signal returns.
 
 ## CAN O2 Sensors
 

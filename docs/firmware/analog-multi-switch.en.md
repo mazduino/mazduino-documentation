@@ -65,25 +65,63 @@ With this curve, a voltage below 1.10 V reads as position 1, between 1.10 V and 
 
 ## Using the Switch Position
 
-The position and voltage of each switch are available as live data channels:
+The analog multi-switch only **reads** the switch position. The position does not change anything in the ECU by itself. It is used in one of these ways.
+
+| Way | For |
+|---|---|
+| Gauge and datalog | Seeing the switch position on the TunerStudio or Mazduino Tuner dashboard, and recording it in the log |
+| [CAN Output](can-output.md) | Sending the position to a dash or another module over CAN (channel **Analog multi-switch position 1–4**) |
+| Lua | Changing what the ECU does by position: timing, fuel, pit limiter, launch, and more |
+
+The switch position **cannot** be chosen directly in a switch pin field yet (the way CAN Switch 1–8 can). To turn a feature on from a switch position, use Lua.
+
+### Live Data Channels
 
 | Channel | Content |
 |---|---|
 | `analogMultiSwitchPosition1` – `4` | Switch position number |
 | `analogMultiSwitchVoltage1` – `4` | Input voltage after averaging |
 
-These channels can be shown as a gauge, recorded in a datalog, and read from Lua:
+If **Analog input** is set to NONE, the position and voltage read 0.
+
+### Using It from Lua
+
+Scripts go in **Advanced → Lua**. Lua is not available on the Mega100-512.
+
+**Timing mode selector.** A 4-position rotary switch adds or removes timing, for example for different fuels:
+
+```lua
+-- position 1..4 -> timing added (degrees)
+local timingByPos = { [1] = -4, [2] = 0, [3] = 2, [4] = 4 }
+
+function onTick()
+  local pos = getOutput("analogMultiSwitchPosition1")
+  setTimingAdd(timingByPos[pos] or 0)
+end
+```
+
+**Mixture selector.** The switch position multiplies the fuel:
+
+```lua
+-- position 1..3 -> fuel multiplier
+local fuelByPos = { [1] = 1.00, [2] = 1.05, [3] = 1.10 }
+
+function onTick()
+  local pos = getOutput("analogMultiSwitchPosition1")
+  setFuelMult(fuelByPos[pos] or 1.0)
+end
+```
+
+**Pit limiter from one switch position.** The pit limiter is on while the switch is in position 5. Leave the **Activation switch pin** in [Pit Limiter](pit-limiter.md) at NONE and **Button mode** at Hold:
 
 ```lua
 function onTick()
   local pos = getOutput("analogMultiSwitchPosition1")
-  if pos == 2 then
-    -- action for position 2
-  end
+  setPitLimiterTrigger(pos == 5 and 1 or 0)
 end
 ```
 
-If **Analog input** is set to NONE, the position and voltage read 0.
+Other Lua functions often used: `setLaunchTrigger`, `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (when the board has boost control). Test every position at idle before using it on the road.
 
 ---
 

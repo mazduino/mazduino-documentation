@@ -22,7 +22,7 @@ buttons, the Racedash Pro Switch Panel, or an external module.
   the ECU is turned off.
 
 CAN Switch 1–8 appear in the input pin list, so you can pick them in any
-feature's switch pin field: launch, anti-lag, DFCO, STFT, rotational idle, the
+feature's switch pin field: launch, [pit limiter](pit-limiter.md), anti-lag, DFCO, STFT, rotational idle, the
 start button and others.
 
 !!! note "Firmware version"

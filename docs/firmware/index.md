@@ -25,6 +25,7 @@ Berikut fitur yang ditambahkan pada custom firmware Mazduino:
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO bisa dinyalakan dan dimatikan dari switch di kabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — mematikan silinder sementara untuk mencari silinder yang lemah (dari Mazduino Tuner)
 - **[Analog Multi-Switch](analog-multi-switch.md)** — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah
+- **[Pit Limiter](pit-limiter.md)** — menahan batas kecepatan pit lane dengan timing retard dan spark cut, tombol dari pin, CAN Switch atau Lua, menahan RPM kalau sinyal kecepatan hilang, status dikirim ke dash lewat CAN
 - **[Rotational Idle](rotational-idle.md)** — batas CLT dan TPS yang juga berlaku saat switch ON, stop STFT, tambahan udara idle, dan timing khusus selama aktif
 
 Download firmware ada di **[halaman Downloads](../downloads.md)**.
@@ -68,11 +69,17 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 |---|---|
 | [Konsumsi Bahan Bakar](fuel-consumption.md) | Perhitungan konsumsi real-time dalam L/100km dan L/jam berdasarkan data injeksi dan VSS |
 
+### Kontrol Tenaga
+
+| Fitur | Kegunaan |
+|---|---|
+| [Pit Limiter](pit-limiter.md) | Menahan batas kecepatan pit lane dengan tombol, termasuk tombol dari dash lewat CAN |
+
 ### Input
 
 | Fitur | Kegunaan |
 |---|---|
-| [Analog Multi-Switch](analog-multi-switch.md) | Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan |
+| [Analog Multi-Switch](analog-multi-switch.md) | Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan. Posisinya dipakai lewat Lua atau CAN Output |
 
 ### Board dan Koneksi
 

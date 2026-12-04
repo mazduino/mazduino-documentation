@@ -65,25 +65,63 @@ Dengan curve ini, tegangan di bawah 1.10 V terbaca posisi 1, antara 1.10 V dan 2
 
 ## Memakai Posisi Switch
 
-Posisi dan tegangan setiap switch tersedia sebagai channel live data:
+Analog multi-switch hanya **membaca** posisi switch. Posisinya tidak otomatis mengubah apa pun di ECU. Posisi itu dipakai lewat salah satu cara berikut.
+
+| Cara | Untuk |
+|---|---|
+| Gauge dan datalog | Melihat posisi switch di dashboard TunerStudio atau Mazduino Tuner, dan merekamnya di log |
+| [CAN Output](can-output.md) | Mengirim posisi ke dash atau modul lain lewat CAN (channel **Analog multi-switch position 1–4**) |
+| Lua | Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, pit limiter, launch, dan lainnya |
+
+Posisi switch **belum** bisa dipilih langsung di field pin switch (seperti CAN Switch 1–8). Untuk mengaktifkan fitur dari posisi switch, pakai Lua.
+
+### Channel Live Data
 
 | Channel | Isi |
 |---|---|
 | `analogMultiSwitchPosition1` – `4` | Nomor posisi switch |
 | `analogMultiSwitchVoltage1` – `4` | Tegangan input setelah dirata-rata |
 
-Channel ini bisa ditampilkan sebagai gauge, direkam di datalog, dan dibaca dari Lua:
+Kalau **Analog input** diset NONE, posisi dan tegangan terbaca 0.
+
+### Contoh Pemakaian dengan Lua
+
+Script ditulis di **Advanced → Lua**. Lua tidak tersedia di Mega100-512.
+
+**Pemilih mode timing.** Rotary switch 4 posisi menambah atau mengurangi timing, misalnya untuk bensin berbeda:
+
+```lua
+-- posisi 1..4 -> tambahan timing (derajat)
+local timingByPos = { [1] = -4, [2] = 0, [3] = 2, [4] = 4 }
+
+function onTick()
+  local pos = getOutput("analogMultiSwitchPosition1")
+  setTimingAdd(timingByPos[pos] or 0)
+end
+```
+
+**Pemilih campuran.** Posisi switch mengalikan bahan bakar:
+
+```lua
+-- posisi 1..3 -> pengali bahan bakar
+local fuelByPos = { [1] = 1.00, [2] = 1.05, [3] = 1.10 }
+
+function onTick()
+  local pos = getOutput("analogMultiSwitchPosition1")
+  setFuelMult(fuelByPos[pos] or 1.0)
+end
+```
+
+**Pit limiter dari satu posisi switch.** Pit limiter menyala selama switch di posisi 5. Biarkan **Activation switch pin** di [Pit Limiter](pit-limiter.md) = NONE dan **Button mode** = Hold:
 
 ```lua
 function onTick()
   local pos = getOutput("analogMultiSwitchPosition1")
-  if pos == 2 then
-    -- aksi untuk posisi 2
-  end
+  setPitLimiterTrigger(pos == 5 and 1 or 0)
 end
 ```
 
-Kalau **Analog input** diset NONE, posisi dan tegangan terbaca 0.
+Fungsi Lua lain yang sering dipakai: `setLaunchTrigger`, `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.
 
 ---
 

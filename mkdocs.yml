@@ -83,6 +83,7 @@ nav:
     - Logic Outputs (belum tersedia): firmware/logic-outputs.md
     - Spark Cut & Fuel Cut: firmware/fuel-spark-cut.md
     - Rotational Idle: firmware/rotational-idle.md
+    - Pit Limiter: firmware/pit-limiter.md
     - Analog Multi-Switch: firmware/analog-multi-switch.md
     - TunerStudio lewat Bluetooth: firmware/bluetooth.md
     - Varian BIGFUEL: firmware/bigfuel.md

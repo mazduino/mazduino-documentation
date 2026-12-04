@@ -74,7 +74,7 @@ Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 b
 
 ### Frame Base + 12: Pit Limiter
 
-Frame base + 12 (`0x20C` pada base `0x200`) membawa status [Pit Limiter](tunerstudio-advanced.md#pit-limiter) untuk lampu atau tampilan di dash. Dikirim hanya kalau **Send pit limiter frame** = yes. Panjang 8 byte, ID 11 bit:
+Frame base + 12 (`0x20C` pada base `0x200`) membawa status [Pit Limiter](firmware/pit-limiter.md) untuk lampu atau tampilan di dash. Dikirim hanya kalau **Send pit limiter frame** = yes. Panjang 8 byte, ID 11 bit:
 
 | Byte | Isi |
 |---|---|
@@ -133,7 +133,7 @@ Saat CAN VSS aktif, input VSS fisik di [Sensors → Vehicle speed sensor](tuners
 
 - Modul harus mengirim posisi minimal **5 Hz** (modul M-Link C6 mengirim 10 Hz). GPS 1 Hz dibaca sebagai tidak ada kecepatan, karena datanya bisa terlambat sampai 1 detik, terlalu lambat untuk pit limiter. Fitur ini ada mulai firmware Nightly 5 Desember 2026.
 - Frame tanpa fix GPS langsung membuat kecepatan tidak valid, dan kecepatan hilang 300 ms setelah frame terakhir.
-- Kalau kecepatan hilang saat [Pit Limiter](tunerstudio-advanced.md#pit-limiter) aktif, ECU menahan RPM sampai sinyal kembali.
+- Kalau kecepatan hilang saat [Pit Limiter](firmware/pit-limiter.md) aktif, ECU menahan RPM sampai sinyal kembali.
 
 ## CAN O2 Sensors
 

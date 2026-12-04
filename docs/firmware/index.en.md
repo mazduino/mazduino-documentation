@@ -25,6 +25,7 @@ The following features have been added in the Mazduino custom firmware:
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO can be turned on and off from a switch in the cabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — temporarily shuts off a cylinder to find a weak cylinder (from Mazduino Tuner)
 - **[Analog Multi-Switch](analog-multi-switch.md)** — reads up to 16 rotary switch positions from one analog input, 4 separate switches
+- **[Pit Limiter](pit-limiter.md)** — holds the pit lane speed with timing retard and spark cut, button from a pin, CAN Switch or Lua, holds the RPM when the speed signal is lost, state sent to the dash over CAN
 - **[Rotational Idle](rotational-idle.md)** — CLT and TPS limits that also apply when the switch is ON, STFT stop, extra idle air, and dedicated timing while active
 
 Firmware downloads are on the **[Downloads page](../downloads.md)**.
@@ -68,11 +69,17 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 |---|---|
 | [Fuel Consumption](fuel-consumption.md) | Real-time consumption in L/100km and L/hour, calculated from injection data and VSS |
 
+### Power Control
+
+| Feature | Use |
+|---|---|
+| [Pit Limiter](pit-limiter.md) | Holds the pit lane speed from a button, including a dash button over CAN |
+
 ### Input
 
 | Feature | Use |
 |---|---|
-| [Analog Multi-Switch](analog-multi-switch.md) | Multi-position rotary switch through one analog input, read from a voltage curve |
+| [Analog Multi-Switch](analog-multi-switch.md) | Multi-position rotary switch through one analog input, read from a voltage curve. The position is used from Lua or CAN Output |
 
 ### Boards and Connectivity
 

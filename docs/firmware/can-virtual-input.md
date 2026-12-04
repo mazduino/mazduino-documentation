@@ -22,7 +22,7 @@ setir, Switch Panel di Racedash Pro, atau modul eksternal.
   atau ECU dimatikan.
 
 CAN Switch 1–8 muncul di daftar pin input, sehingga bisa dipilih di field pin
-switch fitur apa pun: launch, anti-lag, DFCO, STFT, rotational idle, tombol
+switch fitur apa pun: launch, [pit limiter](pit-limiter.md), anti-lag, DFCO, STFT, rotational idle, tombol
 start, dan lainnya.
 
 !!! note "Versi firmware"

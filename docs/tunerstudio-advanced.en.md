@@ -74,51 +74,9 @@ The **launch_control_state** panel on the right of the dialog shows which condit
 
 **Advanced → Pit Limiter**
 
-Holds the car at the pit lane speed while the pit limiter button is on. Below the target the timing is retarded, above it sparks are cut. Fuel is never cut. Available from firmware Nightly 5 December 2026.
+Holds the car at the pit lane speed while the button is on: timing is retarded below the target, sparks are cut above it, fuel is never cut. The button can be a physical pin, CAN Switch 1–8, or Lua. If the speed signal is lost, the ECU holds the RPM.
 
-### Activation
-
-| Field | Description |
-|---|---|
-| **Pit Limiter** | enabled to turn it on. |
-| **Button mode** | **Hold**: on only while the button is held. **Toggle**: each press turns it on or off. |
-| **Activation switch pin** / **Switch pin mode** | Button pin. For a button to ground choose **INVERTED PULLUP**. Leave it **NONE** when the button comes from a dash over CAN (Lua `setPitLimiterTrigger`). |
-| **Indicator light output** / **Indicator light mode** | Pit limiter light output (optional). |
-
-The physical button and Lua can be used together: the pit limiter is on when either is ON.
-
-### Speed Limit
-
-| Field | Description |
-|---|---|
-| **Pit lane speed** | The speed it holds. |
-| **Timing band below target** | Timing starts to come out this far below the target and is fully retarded at the target. 0 = full retard only at the target. |
-| **Cut window above target** | Spark cut rises from 0 at the target to a full cut this far above it. 0 = every spark is cut at the target. |
-| **Max timing retard** | The largest timing retard, in degrees (relative to the table, not absolute timing). |
-| **Throttle cap (ETB only, 0 = off)** | Electronic throttle only: largest throttle opening while limiting. 0 = throttle not capped. |
-| **Ramp-out time on release** | Time for the timing retard and throttle cap to fade out after the button is released. 0 = removed at once. |
-
-Defaults on a new tune: Pit lane speed 60 km/h, Timing band 5 km/h, Cut window 3 km/h, Max timing retard 10°. On an older tune made before this feature existed these fields read 0, so fill them in before use.
-
-### If the Speed Signal Is Lost
-
-The pit limiter needs a speed signal: a VSS sensor, CAN VSS, or GPS. If the signal is lost while the pit limiter is on (for example a GPS losing its fix in the pit lane), the car is not let loose. The ECU holds the RPM that matched the target speed, worked out from the RPM to speed ratio over about the last 2 seconds. The pit limiter light blinks meanwhile. When the signal returns, the ECU moves back to the speed smoothly over 1 second.
-
-If the pit limiter is switched on with no speed signal at all, the ECU holds the RPM at the moment the button was pressed.
-
-### Indicator Light
-
-- **On**: the pit limiter is holding the speed.
-- **Blinking**: the pit limiter is on but there is no speed signal, so the ECU holds the RPM.
-- **Off**: the pit limiter is off.
-
-The same state can be sent to a dash in the [pit limiter CAN frame](tunerstudio-canbus.md#frame-base-12-pit-limiter).
-
-### Pit Limiter Not Working? Check This
-
-1. **Pit Limiter: requested** in live data must be ON while the button is pressed. If not, check the pin and pin mode, or the Lua script.
-2. **Pit Limiter: no speed signal** staying ON means the ECU reads no speed. Check the VSS sensor or CAN VSS.
-3. Timing retard only shows when **Max timing retard** is above 0, and spark cut only happens above the target.
+Settings, buttons over CAN, the indicator light and live data are explained in [Pit Limiter](firmware/pit-limiter.md).
 
 ---
 
