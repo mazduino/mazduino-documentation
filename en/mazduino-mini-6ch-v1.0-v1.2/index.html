@@ -299,7 +299,7 @@
     <a href="../../mazduino-mini-6ch-v1.0-v1.2/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 11:25:29 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 19:40:18 UTC">December 4, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v10-v12">Mazduino Mini 6CH (v1.0 - v1.2)<a class="headerlink" href="#mazduino-mini-6ch-v10-v12" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.0-v1.2 is a compact 6-channel Engine Control Unit designed for use with rusEFI and Speeduino firmware. Built around a powerful 32-bit ARM Cortex-M4 processor, it provides comprehensive engine management in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -430,7 +430,7 @@
 <tr>
 <td>18</td>
 <td>Spare Analog 1</td>
-<td>Spare analog input 1</td>
+<td>Spare analog input 1 (not on v1.0)</td>
 </tr>
 <tr>
 <td>19</td>
@@ -440,7 +440,7 @@
 <tr>
 <td>20</td>
 <td>AC Switch</td>
-<td>AC switch input</td>
+<td>AC switch input (PB0 on v1.0)</td>
 </tr>
 <tr>
 <td>21</td>
@@ -505,7 +505,7 @@
 <tr>
 <td>33</td>
 <td>Main Relay</td>
-<td>Main relay control</td>
+<td>Main relay control (v1.2 only; not on v1.0 and v1.1)</td>
 </tr>
 <tr>
 <td>34</td>
@@ -515,7 +515,7 @@
 <tr>
 <td>35</td>
 <td>Spare Analog 2</td>
-<td>Spare analog input 2</td>
+<td>Spare analog input 2 (not on v1.0)</td>
 </tr>
 <tr>
 <td>36</td>
@@ -668,15 +668,15 @@
 </tr>
 <tr>
 <td>Analog Spare Input 1</td>
-<td>PB0</td>
+<td>PB0 (v1.1, v1.2)</td>
 </tr>
 <tr>
 <td>Analog Spare Input 2</td>
-<td>PB1</td>
+<td>PB1 (v1.1, v1.2)</td>
 </tr>
 <tr>
 <td>AC Input</td>
-<td>PB5</td>
+<td>PB5 (v1.0: PB0)</td>
 </tr>
 <tr>
 <td>Launch Control Input</td>
@@ -716,7 +716,7 @@
 </tr>
 <tr>
 <td>Main Relay</td>
-<td>PC6</td>
+<td>PC6 (v1.2 only)</td>
 </tr>
 <tr>
 <td>Idle 1</td>
@@ -780,6 +780,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Battery voltage</p>
+<p>Battery voltage is read on PA2. In TunerStudio, <strong>Battery Settings</strong> dialog: set <strong>vBatt ADC input</strong> to <strong>Spare Analog 3 (PA2)</strong> and <strong>Battery Input Divider Coefficient</strong> to <strong>7.43</strong>. The other pins to change are in the <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">older revisions table</a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Clutch and TXD3</p>
 <p>The Clutch input (pin 36) uses PB10, the same pin as TXD3. So while the Clutch input is in use, the TXD3/RXD3 serial port cannot be used at the same time.</p>

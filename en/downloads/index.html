@@ -323,7 +323,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:16:29 UTC">30 November 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 19:40:18 UTC">4 Desember 2026</span></em></p>
   <h1 id="downloads-firmware-dan-konfigurasi-mazduino">Downloads - Firmware dan Konfigurasi Mazduino<a class="headerlink" href="#downloads-firmware-dan-konfigurasi-mazduino" title="Permanent link">&para;</a></h1>
 <p>Halaman ini menyediakan firmware dan file konfigurasi untuk perangkat Mazduino.</p>
 <ul>
@@ -577,15 +577,22 @@ board yang lebih baru hanya ada di sana.</p>
 </tr>
 <tr>
 <td>Mini 6CH v1.3 (polos)</td>
-<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong></td>
+<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong> dengan rasio <strong>7.43</strong>, launch ke <strong>PE13</strong></td>
 </tr>
 <tr>
-<td>Mini 6CH v1.0-v1.2</td>
-<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong>, main relay ke <strong>PC6</strong>, clutch ke <strong>PB10</strong></td>
+<td>Mini 6CH v1.2</td>
+<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong> dengan rasio <strong>7.43</strong>, launch ke <strong>PE13</strong>, main relay ke <strong>PC6</strong>, clutch ke <strong>PB10</strong></td>
+</tr>
+<tr>
+<td>Mini 6CH v1.0, v1.1</td>
+<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong> dengan rasio <strong>7.43</strong>, launch ke <strong>PE13</strong>, main relay ke <strong>NONE</strong>, clutch ke <strong>PB10</strong>. Khusus v1.0: AC switch ke <strong>PB0</strong></td>
 </tr>
 </tbody>
 </table>
+<p>Tegangan baterai diatur di dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih <strong>Spare Analog 3 (PA2)</strong>, lalu <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.</p>
+<p>Mini 6CH v1.0 dan v1.1 tidak punya output main relay. Relay utama (jika dipakai) dinyalakan langsung dari kunci kontak.</p>
 <p><strong>Tanpa knock:</strong> firmware hanya membaca sensor knock di pin <strong>PA3</strong>. Pada revisi di atas, PA3 dipakai TPS, dan input knock board (jika ada) berada di pin lain, sehingga software knock tidak bisa dipakai. Biarkan knock tetap mati.</p>
+<p>Pada Mini 6CH v1.0-v1.3, launch control ada di pin 40 (PE13). Mulai v1.3B pin 40 menjadi Spare Input 3.</p>
 <p>Pada Mini 6CH v1.0-v1.2, clutch di PB10 memakai pin yang sama dengan port Bluetooth (TX), jadi Bluetooth tidak bisa dipakai bersama input clutch.</p>
 <p>Mini 6CH v1.4 punya banyak pin yang berbeda (MAP, TPS, O2, ETB kedua, VVT, boost dan high side), jadi semua pin perlu disesuaikan manual dengan tabel di halaman <a href="../mazduino-mini-6ch-v1.4/">Mini 6CH v1.4</a>.</p>
 <hr />

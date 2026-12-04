@@ -299,7 +299,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.0-v1.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 11:25:29 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 19:40:18 UTC">4 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v10-v12">Mazduino Mini 6CH (v1.0 - v1.2)<a class="headerlink" href="#mazduino-mini-6ch-v10-v12" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.0-v1.2 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit yang powerful, memberikan manajemen mesin komprehensif dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -430,7 +430,7 @@
 <tr>
 <td>18</td>
 <td>Spare Analog 1</td>
-<td>Input analog cadangan 1</td>
+<td>Input analog cadangan 1 (tidak ada di v1.0)</td>
 </tr>
 <tr>
 <td>19</td>
@@ -440,7 +440,7 @@
 <tr>
 <td>20</td>
 <td>AC Switch</td>
-<td>Input switch AC</td>
+<td>Input switch AC (PB0 di v1.0)</td>
 </tr>
 <tr>
 <td>21</td>
@@ -505,7 +505,7 @@
 <tr>
 <td>33</td>
 <td>Main Relay</td>
-<td>Kontrol relay utama</td>
+<td>Kontrol relay utama (hanya v1.2; tidak ada di v1.0 dan v1.1)</td>
 </tr>
 <tr>
 <td>34</td>
@@ -515,7 +515,7 @@
 <tr>
 <td>35</td>
 <td>Spare Analog 2</td>
-<td>Input analog cadangan 2</td>
+<td>Input analog cadangan 2 (tidak ada di v1.0)</td>
 </tr>
 <tr>
 <td>36</td>
@@ -668,15 +668,15 @@
 </tr>
 <tr>
 <td>Analog Spare Input 1</td>
-<td>PB0</td>
+<td>PB0 (v1.1, v1.2)</td>
 </tr>
 <tr>
 <td>Analog Spare Input 2</td>
-<td>PB1</td>
+<td>PB1 (v1.1, v1.2)</td>
 </tr>
 <tr>
 <td>AC Input</td>
-<td>PB5</td>
+<td>PB5 (v1.0: PB0)</td>
 </tr>
 <tr>
 <td>Launch Control Input</td>
@@ -716,7 +716,7 @@
 </tr>
 <tr>
 <td>Main Relay</td>
-<td>PC6</td>
+<td>PC6 (hanya v1.2)</td>
 </tr>
 <tr>
 <td>Idle 1</td>
@@ -780,6 +780,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Tegangan baterai</p>
+<p>Tegangan baterai dibaca di PA2. Di TunerStudio, dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih <strong>Spare Analog 3 (PA2)</strong> dan <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Pin lain yang perlu diubah ada di <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">tabel revisi lama</a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Clutch dan TXD3</p>
 <p>Input Clutch (pin 36) memakai PB10, pin yang sama dengan TXD3. Karena itu, saat input Clutch dipakai, port serial TXD3/RXD3 tidak bisa dipakai pada saat yang sama.</p>
