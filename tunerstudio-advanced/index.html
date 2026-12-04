@@ -204,6 +204,20 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pit-limiter">Pit Limiter</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#aktivasi_1">Aktivasi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#batas-kecepatan">Batas Kecepatan</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#kalau-sinyal-kecepatan-hilang">Kalau Sinyal Kecepatan Hilang</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lampu-indikator">Lampu Indikator</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pit-limiter-tidak-bekerja-cek-ini">Pit Limiter Tidak Bekerja? Cek Ini</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#anti-lag-als">Anti-Lag ALS</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#torque-control">Torque Control</a>
@@ -328,9 +342,9 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-advanced/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:17:20 UTC">4 Desember 2026</span></em></p>
   <h1 id="menu-advanced">Menu Advanced<a class="headerlink" href="#menu-advanced" title="Permanent link">&para;</a></h1>
-<p>Menu <strong>Advanced</strong> berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, Lua, dan transmisi. Menu ini ada di tombol <strong>Advanced</strong> pada baris menu atas TunerStudio.</p>
+<p>Menu <strong>Advanced</strong> berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, Lua, dan transmisi. Menu ini ada di tombol <strong>Advanced</strong> pada baris menu atas TunerStudio.</p>
 <p>Hampir semua fitur di sini <strong>mati secara default</strong>. Field di dialog abu-abu sampai fitur dinyalakan dengan field pertamanya (misalnya <strong>Launch Control</strong> = enabled). Isi dan tes satu fitur sekaligus.</p>
 <h2 id="isi-menu">Isi Menu<a class="headerlink" href="#isi-menu" title="Permanent link">&para;</a></h2>
 <table>
@@ -343,7 +357,7 @@
 <tbody>
 <tr>
 <td>Kontrol tenaga</td>
-<td><a href="#launch-control">Launch Control</a>, <a href="#anti-lag-als">Anti-Lag ALS</a>, <a href="#torque-control">Torque Control</a>, <a href="#nitrous-control">Nitrous Control</a>, <a href="#vvl-control">VVL Control</a>, <a href="#cylinder-offsets">Cylinder offsets</a></td>
+<td><a href="#launch-control">Launch Control</a>, <a href="#pit-limiter">Pit Limiter</a>, <a href="#anti-lag-als">Anti-Lag ALS</a>, <a href="#torque-control">Torque Control</a>, <a href="#nitrous-control">Nitrous Control</a>, <a href="#vvl-control">VVL Control</a>, <a href="#cylinder-offsets">Cylinder offsets</a></td>
 </tr>
 <tr>
 <td>Boost</td>
@@ -443,6 +457,90 @@
 <li><strong>tpsCondition</strong>: gas dibuka di atas TPS Threshold.</li>
 <li><strong>rpmLaunchCondition</strong>: RPM sudah masuk window.</li>
 <li><strong>isLaunchCondition</strong>: semua syarat terpenuhi, launch aktif.</li>
+</ol>
+<hr />
+<h2 id="pit-limiter">Pit Limiter<a class="headerlink" href="#pit-limiter" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced → Pit Limiter</strong></p>
+<p>Menahan mobil di batas kecepatan pit lane selama tombol pit limiter aktif. Di bawah target timing dikurangi, di atas target spark di-cut. Bahan bakar tidak pernah di-cut. Fitur ini ada mulai firmware Nightly 5 Desember 2026.</p>
+<h3 id="aktivasi_1">Aktivasi<a class="headerlink" href="#aktivasi_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pit Limiter</strong></td>
+<td>enabled untuk menyalakan.</td>
+</tr>
+<tr>
+<td><strong>Button mode</strong></td>
+<td><strong>Hold</strong>: aktif hanya selama tombol ditekan. <strong>Toggle</strong>: setiap tekan menyalakan atau mematikan.</td>
+</tr>
+<tr>
+<td><strong>Activation switch pin</strong> / <strong>Switch pin mode</strong></td>
+<td>Pin tombol. Untuk tombol ke ground pilih <strong>INVERTED PULLUP</strong>. Biarkan <strong>NONE</strong> kalau tombol dari dash lewat CAN (Lua <code>setPitLimiterTrigger</code>).</td>
+</tr>
+<tr>
+<td><strong>Indicator light output</strong> / <strong>Indicator light mode</strong></td>
+<td>Output lampu pit limiter (opsional).</td>
+</tr>
+</tbody>
+</table>
+<p>Tombol fisik dan Lua bisa dipakai bersamaan: pit limiter aktif kalau salah satunya ON.</p>
+<h3 id="batas-kecepatan">Batas Kecepatan<a class="headerlink" href="#batas-kecepatan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pit lane speed</strong></td>
+<td>Kecepatan yang ditahan.</td>
+</tr>
+<tr>
+<td><strong>Timing band below target</strong></td>
+<td>Timing mulai dikurangi sejauh ini di bawah target, dan mencapai pengurangan penuh di target. 0 = pengurangan penuh langsung di target.</td>
+</tr>
+<tr>
+<td><strong>Cut window above target</strong></td>
+<td>Spark cut naik dari 0 di target sampai cut penuh sejauh ini di atas target. 0 = semua spark di-cut di target.</td>
+</tr>
+<tr>
+<td><strong>Max timing retard</strong></td>
+<td>Pengurangan timing terbesar, dalam derajat (relatif terhadap tabel, bukan timing mutlak).</td>
+</tr>
+<tr>
+<td><strong>Throttle cap (ETB only, 0 = off)</strong></td>
+<td>Hanya untuk throttle elektronik: bukaan throttle maksimal selama membatasi. 0 = throttle tidak dibatasi.</td>
+</tr>
+<tr>
+<td><strong>Ramp-out time on release</strong></td>
+<td>Waktu pengurangan timing dan batas throttle hilang perlahan setelah tombol dilepas. 0 = langsung hilang.</td>
+</tr>
+</tbody>
+</table>
+<p>Nilai bawaan pada tune baru: Pit lane speed 60 km/h, Timing band 5 km/h, Cut window 3 km/h, Max timing retard 10°. Pada tune lama yang dibuat sebelum fitur ini ada, field ini bernilai 0, jadi isi dulu sebelum dipakai.</p>
+<h3 id="kalau-sinyal-kecepatan-hilang">Kalau Sinyal Kecepatan Hilang<a class="headerlink" href="#kalau-sinyal-kecepatan-hilang" title="Permanent link">&para;</a></h3>
+<p>Pit limiter butuh sinyal kecepatan: sensor VSS, CAN VSS, atau GPS. Kalau sinyal hilang saat pit limiter aktif (misalnya GPS kehilangan fix di pit lane), mobil tidak dibiarkan lepas. ECU menahan RPM yang tadi sesuai dengan kecepatan target, dihitung dari perbandingan RPM dan kecepatan sekitar 2 detik terakhir. Selama itu lampu pit limiter berkedip. Saat sinyal kembali, ECU pindah lagi ke kecepatan secara halus dalam 1 detik.</p>
+<p>Kalau pit limiter dinyalakan tanpa pernah ada sinyal kecepatan, ECU menahan RPM saat tombol ditekan.</p>
+<h3 id="lampu-indikator">Lampu Indikator<a class="headerlink" href="#lampu-indikator" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Menyala</strong>: pit limiter sedang menahan kecepatan.</li>
+<li><strong>Berkedip</strong>: pit limiter aktif tapi tidak ada sinyal kecepatan, ECU menahan RPM.</li>
+<li><strong>Mati</strong>: pit limiter tidak aktif.</li>
+</ul>
+<p>Status yang sama bisa dikirim ke dash lewat <a href="../tunerstudio-canbus/#frame-base-12-pit-limiter">frame CAN pit limiter</a>.</p>
+<h3 id="pit-limiter-tidak-bekerja-cek-ini">Pit Limiter Tidak Bekerja? Cek Ini<a class="headerlink" href="#pit-limiter-tidak-bekerja-cek-ini" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Pit Limiter: requested</strong> di live data harus ON saat tombol ditekan. Kalau tidak, cek pin dan pin mode, atau script Lua.</li>
+<li><strong>Pit Limiter: no speed signal</strong> ON terus berarti ECU tidak membaca kecepatan. Cek sensor VSS atau CAN VSS.</li>
+<li>Pengurangan timing hanya terasa kalau <strong>Max timing retard</strong> lebih dari 0, dan spark cut hanya terjadi di atas target.</li>
 </ol>
 <hr />
 <h2 id="anti-lag-als">Anti-Lag ALS<a class="headerlink" href="#anti-lag-als" title="Permanent link">&para;</a></h2>

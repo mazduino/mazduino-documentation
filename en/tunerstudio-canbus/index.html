@@ -202,6 +202,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#frame-base-11-launch-and-boost-target">Frame Base + 11: Launch and Boost Target</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#broadcast-slows-down-during-iso-tp">Broadcast Slows Down During ISO-TP</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#primary-can-and-secondary-can">Primary CAN and Secondary CAN</a>
@@ -211,6 +213,10 @@
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-vehicle-speed-sensor">CAN Vehicle Speed Sensor</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#m-link-gps-as-the-speed-source">M-Link GPS as the Speed Source</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
     </li>
@@ -306,7 +312,7 @@
     <a href="../../tunerstudio-canbus/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:03:48 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:17:20 UTC">December 4, 2026</span></em></p>
   <h1 id="can-bus-menu">CAN-bus Menu<a class="headerlink" href="#can-bus-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>CAN-bus</strong> menu sets up the ECU's CAN communication: bus bitrate and pins, the data broadcast for dashes and loggers, sensors that arrive over CAN (wideband, EGT, speed), and the extra CAN features of the Mazduino firmware for reading and sending your own frames.</p>
 <p>The menu is the <strong>CAN-bus</strong> button at the top of the TunerStudio window.</p>
@@ -419,18 +425,19 @@
 <td>Time between broadcasts in ms.</td>
 </tr>
 <tr>
-<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong></td>
+<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong> / <strong>Send pit limiter frame</strong></td>
 <td>Optional broadcast frames, see below.</td>
 </tr>
 </tbody>
 </table>
-<p>The broadcast fields (data bus through Send knock frame) are enabled once <strong>Enable rusEFI CAN broadcast</strong> is on.</p>
+<p>The broadcast fields (data bus through Send pit limiter frame) are enabled once <strong>Enable rusEFI CAN broadcast</strong> is on.</p>
 <h3 id="optional-rusefi-can-broadcast-frames">Optional rusEFI CAN Broadcast Frames<a class="headerlink" href="#optional-rusefi-can-broadcast-frames" title="Permanent link">&para;</a></h3>
-<p>Three broadcast frames are rarely used, so they are <strong>off</strong> by default. The options appear once <strong>Enable rusEFI CAN Broadcast</strong> is on. Turn them on only if the receiving device (dash, logger, PDM) actually reads that data:</p>
+<p>The broadcast frames below are rarely used, so they are <strong>off</strong> by default. The options appear once <strong>Enable rusEFI CAN Broadcast</strong> is on. Turn them on only if the receiving device (dash, logger, PDM) actually reads that data:</p>
 <ul>
 <li><strong>Send cams frame</strong> - Frame base + 8 (<code>0x208</code> at base <code>0x200</code>): actual and target VVT position.</li>
 <li><strong>Send EGT frame</strong> - Frame base + 9 (<code>0x209</code>): exhaust gas temperature (EGT).</li>
 <li><strong>Send knock frame</strong> - Frame base + 10 (<code>0x20A</code>): knock level per cylinder.</li>
+<li><strong>Send pit limiter frame</strong> - Frame base + 12 (<code>0x20C</code>): <a href="#frame-base-12-pit-limiter">pit limiter</a> state. From firmware Nightly 5 December 2026.</li>
 </ul>
 <p>The other frames are sent as usual, and their IDs do not shift when the optional frames are off. Turning off frames you do not use lightens the CAN bus load.</p>
 <div class="admonition note">
@@ -445,6 +452,48 @@
 <li>Byte 1 and bytes 4–7 are reserved and read 0.</li>
 </ul>
 <p>The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026.</p>
+<h3 id="frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter<a class="headerlink" href="#frame-base-12-pit-limiter" title="Permanent link">&para;</a></h3>
+<p>Frame base + 12 (<code>0x20C</code> at base <code>0x200</code>) carries the <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> state for a light or display on the dash. It is sent only when <strong>Send pit limiter frame</strong> = yes. 8 bytes, 11-bit ID:</p>
+<table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>bit 0 pit limiter requested (button or Lua ON), bit 1 limiting now, bit 2 no speed signal, bit 3 holding RPM because the speed is lost, bit 4 ramping out after release</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Target speed, km/h (0 when the pit limiter is not requested)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spark cut, %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Timing retard, 0.5° per bit</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>RPM target, little-endian (0 when unknown or not limiting)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Throttle cap, % (100 = no cap)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reserved, reads 0</td>
+</tr>
+</tbody>
+</table>
+<p>Frames base + 0 through base + 11 do not move. Racedash Basic and Pro do not read this frame yet.</p>
+<p>The rusEFI wideband (<code>0x190</code>–<code>0x19F</code>) and AEM wideband (<code>0x180</code>–<code>0x18F</code>) do not clash with this frame. Only avoid a CAN Output, CAN input or Lua script that you set to ID <code>0x20C</code> yourself on the same bus.</p>
 <h3 id="broadcast-slows-down-during-iso-tp">Broadcast Slows Down During ISO-TP<a class="headerlink" href="#broadcast-slows-down-during-iso-tp" title="Permanent link">&para;</a></h3>
 <p>While the ECU receives ISO-TP frames on the CAN bus (for example TunerStudio over CAN, or a diagnostic tool), the rusEFI broadcast goes out 5 times less often than <strong>rusEFI CAN data period</strong>. From firmware Nightly 26 November 2026, the broadcast returns to full rate 2 seconds after the last ISO-TP frame. On older firmware, it stayed slow until the ECU restarted. If the dash feels slow after using a CAN diagnostic tool, update the firmware or restart the ECU.</p>
 <h3 id="primary-can-and-secondary-can">Primary CAN and Secondary CAN<a class="headerlink" href="#primary-can-and-secondary-can" title="Permanent link">&para;</a></h3>
@@ -481,7 +530,7 @@
 <li><strong>Enable rusEFI CAN broadcast</strong>: yes.</li>
 <li><strong>rusEFI CAN data base address</strong>: 512 (<code>0x200</code>), <strong>address type</strong> 11 bit.</li>
 <li><strong>Bitrate</strong> of the bus the dash is on: 500kbps.</li>
-<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>: yes only if the dash shows that data.</li>
+<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>, <strong>Send pit limiter frame</strong>: yes only if the dash shows that data.</li>
 </ol>
 <p>Details per dash, including checking the CAN termination, are in <a href="../setting-ecu-racedash/">ECU Configuration for Racedash</a>.</p>
 <h2 id="can-vehicle-speed-sensor">CAN Vehicle Speed Sensor<a class="headerlink" href="#can-vehicle-speed-sensor" title="Permanent link">&para;</a></h2>
@@ -493,6 +542,13 @@
 <li><strong>CAN VSS scaling</strong>: a multiplier. Example: 1.1 with CAN sending 50 km/h makes the ECU read 55 km/h.</li>
 </ul>
 <p>With CAN VSS on, the physical VSS input in <a href="../tunerstudio-sensors/#vehicle-speed-sensor">Sensors → Vehicle speed sensor</a> is hidden. Gear detection is still set there.</p>
+<h3 id="m-link-gps-as-the-speed-source">M-Link GPS as the Speed Source<a class="headerlink" href="#m-link-gps-as-the-speed-source" title="Permanent link">&para;</a></h3>
+<p><strong>CAN VSS type</strong> = <strong>M-Link GPS</strong> reads the speed from an M-Link GPS module on the CAN bus (frame <code>0x681</code>).</p>
+<ul>
+<li>The module must send fixes at <strong>5 Hz</strong> or faster (the M-Link C6 module sends 10 Hz). A 1 Hz GPS reads as no speed, because its data can be up to 1 second late, too slow for the pit limiter. Available from firmware Nightly 5 December 2026.</li>
+<li>A frame without a GPS fix makes the speed invalid at once, and the speed drops 300 ms after the last frame.</li>
+<li>If the speed is lost while the <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> is on, the ECU holds the RPM until the signal returns.</li>
+</ul>
 <h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN O2 sensors</strong></p>
 <p>The same dialog as <strong>Sensors → CAN O2 sensors</strong>: turn on the CAN wideband, pick the bus, the controller type and the ID. The full description is in the <a href="../tunerstudio-sensors/#can-o2-sensors">Sensors Menu</a>, and module wiring is in <a href="../wbo-can-controller/">WBO CAN Controller</a>.</p>

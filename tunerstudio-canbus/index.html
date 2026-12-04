@@ -202,6 +202,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#frame-base-11-launch-dan-boost-target">Frame Base + 11: Launch dan Boost Target</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#broadcast-melambat-saat-ada-iso-tp">Broadcast Melambat Saat Ada ISO-TP</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#primary-can-dan-secondary-can">Primary CAN dan Secondary CAN</a>
@@ -211,6 +213,10 @@
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-vehicle-speed-sensor">CAN Vehicle Speed Sensor</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#gps-m-link-sebagai-sumber-kecepatan">GPS M-Link sebagai Sumber Kecepatan</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-o2-sensors">CAN O2 Sensors</a>
     </li>
@@ -306,7 +312,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-canbus/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:03:48 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:17:20 UTC">4 Desember 2026</span></em></p>
   <h1 id="menu-can-bus">Menu CAN-bus<a class="headerlink" href="#menu-can-bus" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>CAN-bus</strong> mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.</p>
 <p>Menu ini ada di tombol <strong>CAN-bus</strong> di bagian atas jendela TunerStudio.</p>
@@ -419,18 +425,19 @@
 <td>Jarak antar kiriman broadcast dalam ms.</td>
 </tr>
 <tr>
-<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong></td>
+<td><strong>Send cams frame</strong> / <strong>Send EGT frame</strong> / <strong>Send knock frame</strong> / <strong>Send pit limiter frame</strong></td>
 <td>Frame broadcast opsional, lihat di bawah.</td>
 </tr>
 </tbody>
 </table>
-<p>Field broadcast (data bus sampai Send knock frame) baru aktif setelah <strong>Enable rusEFI CAN broadcast</strong> dinyalakan.</p>
+<p>Field broadcast (data bus sampai Send pit limiter frame) baru aktif setelah <strong>Enable rusEFI CAN broadcast</strong> dinyalakan.</p>
 <h3 id="frame-opsional-rusefi-can-broadcast">Frame Opsional rusEFI CAN Broadcast<a class="headerlink" href="#frame-opsional-rusefi-can-broadcast" title="Permanent link">&para;</a></h3>
-<p>Tiga frame broadcast jarang dipakai, sehingga bawaannya <strong>mati</strong>. Opsinya muncul setelah <strong>Enable rusEFI CAN Broadcast</strong> dinyalakan. Nyalakan hanya jika perangkat penerima (dash, logger, PDM) memang membaca datanya:</p>
+<p>Frame broadcast berikut jarang dipakai, sehingga bawaannya <strong>mati</strong>. Opsinya muncul setelah <strong>Enable rusEFI CAN Broadcast</strong> dinyalakan. Nyalakan hanya jika perangkat penerima (dash, logger, PDM) memang membaca datanya:</p>
 <ul>
 <li><strong>Send cams frame</strong> - Frame base + 8 (<code>0x208</code> pada base <code>0x200</code>): posisi VVT aktual dan target.</li>
 <li><strong>Send EGT frame</strong> - Frame base + 9 (<code>0x209</code>): suhu gas buang (EGT).</li>
 <li><strong>Send knock frame</strong> - Frame base + 10 (<code>0x20A</code>): level knock per silinder.</li>
+<li><strong>Send pit limiter frame</strong> - Frame base + 12 (<code>0x20C</code>): status <a href="#frame-base-12-pit-limiter">pit limiter</a>. Mulai firmware Nightly 5 Desember 2026.</li>
 </ul>
 <p>Frame lain tetap dikirim seperti biasa, dan ID-nya tidak bergeser walaupun frame opsional dimatikan. Mematikan frame yang tidak dipakai mengurangi beban bus CAN.</p>
 <div class="admonition note">
@@ -445,6 +452,48 @@
 <li>Byte 1 dan byte 4–7 dicadangkan dan bernilai 0.</li>
 </ul>
 <p>Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026.</p>
+<h3 id="frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter<a class="headerlink" href="#frame-base-12-pit-limiter" title="Permanent link">&para;</a></h3>
+<p>Frame base + 12 (<code>0x20C</code> pada base <code>0x200</code>) membawa status <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> untuk lampu atau tampilan di dash. Dikirim hanya kalau <strong>Send pit limiter frame</strong> = yes. Panjang 8 byte, ID 11 bit:</p>
+<table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>bit 0 pit limiter diminta (tombol atau Lua ON), bit 1 sedang membatasi, bit 2 tidak ada sinyal kecepatan, bit 3 menahan RPM karena kecepatan hilang, bit 4 ramp-out setelah dilepas</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kecepatan target, km/h (0 kalau pit limiter tidak diminta)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spark cut, %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pengurangan timing, 0,5° per bit</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>RPM target, little-endian (0 kalau belum diketahui atau tidak membatasi)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Batas throttle, % (100 = tidak dibatasi)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dicadangkan, bernilai 0</td>
+</tr>
+</tbody>
+</table>
+<p>Frame base + 0 sampai base + 11 tidak berpindah. Racedash Basic dan Pro saat ini belum membaca frame ini.</p>
+<p>Wideband rusEFI (<code>0x190</code>–<code>0x19F</code>) dan AEM (<code>0x180</code>–<code>0x18F</code>) tidak bentrok dengan frame ini. Yang perlu dihindari hanya CAN Output, CAN input, atau script Lua yang Anda atur sendiri ke ID <code>0x20C</code> di bus yang sama.</p>
 <h3 id="broadcast-melambat-saat-ada-iso-tp">Broadcast Melambat Saat Ada ISO-TP<a class="headerlink" href="#broadcast-melambat-saat-ada-iso-tp" title="Permanent link">&para;</a></h3>
 <p>Saat ECU menerima frame ISO-TP di bus CAN (misalnya TunerStudio lewat CAN atau alat diagnosa), broadcast rusEFI dikirim 5 kali lebih jarang dari <strong>rusEFI CAN data period</strong>. Mulai firmware Nightly 26 November 2026, broadcast kembali ke kecepatan normal 2 detik setelah frame ISO-TP terakhir. Pada firmware lebih lama, broadcast tetap lambat sampai ECU di-restart. Kalau data di dash terasa lambat setelah memakai alat diagnosa CAN, update firmware atau restart ECU.</p>
 <h3 id="primary-can-dan-secondary-can">Primary CAN dan Secondary CAN<a class="headerlink" href="#primary-can-dan-secondary-can" title="Permanent link">&para;</a></h3>
@@ -481,7 +530,7 @@
 <li><strong>Enable rusEFI CAN broadcast</strong>: yes.</li>
 <li><strong>rusEFI CAN data base address</strong>: 512 (<code>0x200</code>), <strong>address type</strong> 11 bit.</li>
 <li><strong>Bitrate</strong> bus yang dipakai dash: 500kbps.</li>
-<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>: yes hanya kalau dash menampilkan data itu.</li>
+<li><strong>Send cams frame</strong>, <strong>Send EGT frame</strong>, <strong>Send knock frame</strong>, <strong>Send pit limiter frame</strong>: yes hanya kalau dash menampilkan data itu.</li>
 </ol>
 <p>Detail per dash, termasuk cek terminasi CAN, ada di <a href="../setting-ecu-racedash/">Konfigurasi ECU untuk Racedash</a>.</p>
 <h2 id="can-vehicle-speed-sensor">CAN Vehicle Speed Sensor<a class="headerlink" href="#can-vehicle-speed-sensor" title="Permanent link">&para;</a></h2>
@@ -493,6 +542,13 @@
 <li><strong>CAN VSS scaling</strong>: pengali. Contoh: 1.1 dan CAN mengirim 50 km/h, ECU membaca 55 km/h.</li>
 </ul>
 <p>Saat CAN VSS aktif, input VSS fisik di <a href="../tunerstudio-sensors/#vehicle-speed-sensor">Sensors → Vehicle speed sensor</a> disembunyikan. Deteksi gigi tetap diatur di sana.</p>
+<h3 id="gps-m-link-sebagai-sumber-kecepatan">GPS M-Link sebagai Sumber Kecepatan<a class="headerlink" href="#gps-m-link-sebagai-sumber-kecepatan" title="Permanent link">&para;</a></h3>
+<p><strong>CAN VSS type</strong> = <strong>M-Link GPS</strong> membaca kecepatan dari modul GPS M-Link di bus CAN (frame <code>0x681</code>).</p>
+<ul>
+<li>Modul harus mengirim posisi minimal <strong>5 Hz</strong> (modul M-Link C6 mengirim 10 Hz). GPS 1 Hz dibaca sebagai tidak ada kecepatan, karena datanya bisa terlambat sampai 1 detik, terlalu lambat untuk pit limiter. Fitur ini ada mulai firmware Nightly 5 Desember 2026.</li>
+<li>Frame tanpa fix GPS langsung membuat kecepatan tidak valid, dan kecepatan hilang 300 ms setelah frame terakhir.</li>
+<li>Kalau kecepatan hilang saat <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> aktif, ECU menahan RPM sampai sinyal kembali.</li>
+</ul>
 <h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN O2 sensors</strong></p>
 <p>Dialog yang sama dengan <strong>Sensors → CAN O2 sensors</strong>: aktifkan wideband CAN, pilih bus, jenis controller, dan ID. Penjelasan lengkap ada di <a href="../tunerstudio-sensors/#can-o2-sensors">Menu Sensors</a>, dan wiring modul ada di <a href="../wbo-can-controller/">WBO CAN Controller</a>.</p>
