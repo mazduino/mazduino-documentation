@@ -60,9 +60,9 @@ Mazduino Mini 6CH menggunakan konektor ECU Yamaha 48-pin dengan pin assignment s
 | 15 | Injector 5 | Injektor 5 atau output arus tinggi cadangan |
 | 16 | Injector 6 | Injektor 6 atau output arus tinggi cadangan |
 | 17 | GND ECU | Ground ECU |
-| 18 | Spare Analog 1 | Input analog cadangan 1 |
+| 18 | Spare Analog 1 | Input analog cadangan 1 (tidak ada di v1.0) |
 | 19 | VSS | Sensor kecepatan kendaraan |
-| 20 | AC Switch | Input switch AC |
+| 20 | AC Switch | Input switch AC (PB0 di v1.0) |
 | 21 | CANL | CAN bus low |
 | 22 | GND Sensor | Ground sensor |
 | 23 | Fan | Kontrol relay kipas |
@@ -75,9 +75,9 @@ Mazduino Mini 6CH menggunakan konektor ECU Yamaha 48-pin dengan pin assignment s
 | 30 | TPS | Sensor posisi throttle |
 | 31 | MAP | Tekanan absolut manifold |
 | 32 | Injector 4 | Channel injektor 4 |
-| 33 | Main Relay | Kontrol relay utama |
+| 33 | Main Relay | Kontrol relay utama (hanya v1.2; tidak ada di v1.0 dan v1.1) |
 | 34 | GND Sensor | Ground sensor |
-| 35 | Spare Analog 2 | Input analog cadangan 2 |
+| 35 | Spare Analog 2 | Input analog cadangan 2 (tidak ada di v1.0) |
 | 36 | Clutch | Input posisi kopling |
 | 37 | GND Sensor | Ground sensor |
 | 38 | GND Sensor | Ground sensor |
@@ -116,9 +116,9 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | CLT Sensor | PA4 |
 | O2 Sensor | PA1 |
 | Battery/Voltage Ref | PA2 |
-| Analog Spare Input 1 | PB0 |
-| Analog Spare Input 2 | PB1 |
-| AC Input | PB5 |
+| Analog Spare Input 1 | PB0 (v1.1, v1.2) |
+| Analog Spare Input 2 | PB1 (v1.1, v1.2) |
+| AC Input | PB5 (v1.0: PB0) |
 | Launch Control Input | PE13 |
 | Clutch Input | PB10 |
 | VSS | PD7 |
@@ -128,7 +128,7 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | Fuel Pump Relay | PC8 |
 | FAN Relay | PA15 |
 | AC Compressor Relay | PC7 |
-| Main Relay | PC6 |
+| Main Relay | PC6 (hanya v1.2) |
 | Idle 1 | PD10 |
 | Idle 2 | PE9 |
 | Stepper DIR | PD12 |
@@ -144,6 +144,9 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | SPI3 CLK | PC10 |
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
+
+!!! note "Tegangan baterai"
+    Tegangan baterai dibaca di PA2. Di TunerStudio, dialog **Battery Settings**: **vBatt ADC input** pilih **Spare Analog 3 (PA2)** dan **Battery Input Divider Coefficient** isi **7.43**. Pin lain yang perlu diubah ada di [tabel revisi lama](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Clutch dan TXD3"
     Input Clutch (pin 36) memakai PB10, pin yang sama dengan TXD3. Karena itu, saat input Clutch dipakai, port serial TXD3/RXD3 tidak bisa dipakai pada saat yang sama.

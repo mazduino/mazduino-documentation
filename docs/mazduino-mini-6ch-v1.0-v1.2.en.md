@@ -60,9 +60,9 @@ Mazduino Mini 6CH uses a 48-pin Yamaha ECU connector with the following pin assi
 | 15 | Injector 5 | Injector 5 or spare high-current output |
 | 16 | Injector 6 | Injector 6 or spare high-current output |
 | 17 | GND ECU | ECU ground |
-| 18 | Spare Analog 1 | Spare analog input 1 |
+| 18 | Spare Analog 1 | Spare analog input 1 (not on v1.0) |
 | 19 | VSS | Vehicle speed sensor |
-| 20 | AC Switch | AC switch input |
+| 20 | AC Switch | AC switch input (PB0 on v1.0) |
 | 21 | CANL | CAN bus low |
 | 22 | GND Sensor | Sensor ground |
 | 23 | Fan | Fan relay control |
@@ -75,9 +75,9 @@ Mazduino Mini 6CH uses a 48-pin Yamaha ECU connector with the following pin assi
 | 30 | TPS | Throttle position sensor |
 | 31 | MAP | Manifold absolute pressure |
 | 32 | Injector 4 | Injector channel 4 |
-| 33 | Main Relay | Main relay control |
+| 33 | Main Relay | Main relay control (v1.2 only; not on v1.0 and v1.1) |
 | 34 | GND Sensor | Sensor ground |
-| 35 | Spare Analog 2 | Spare analog input 2 |
+| 35 | Spare Analog 2 | Spare analog input 2 (not on v1.0) |
 | 36 | Clutch | Clutch position input |
 | 37 | GND Sensor | Sensor ground |
 | 38 | GND Sensor | Sensor ground |
@@ -116,9 +116,9 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | CLT Sensor | PA4 |
 | O2 Sensor | PA1 |
 | Battery/Voltage Ref | PA2 |
-| Analog Spare Input 1 | PB0 |
-| Analog Spare Input 2 | PB1 |
-| AC Input | PB5 |
+| Analog Spare Input 1 | PB0 (v1.1, v1.2) |
+| Analog Spare Input 2 | PB1 (v1.1, v1.2) |
+| AC Input | PB5 (v1.0: PB0) |
 | Launch Control Input | PE13 |
 | Clutch Input | PB10 |
 | VSS | PD7 |
@@ -128,7 +128,7 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | Fuel Pump Relay | PC8 |
 | FAN Relay | PA15 |
 | AC Compressor Relay | PC7 |
-| Main Relay | PC6 |
+| Main Relay | PC6 (v1.2 only) |
 | Idle 1 | PD10 |
 | Idle 2 | PE9 |
 | Stepper DIR | PD12 |
@@ -144,6 +144,9 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | SPI3 CLK | PC10 |
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
+
+!!! note "Battery voltage"
+    Battery voltage is read on PA2. In TunerStudio, **Battery Settings** dialog: set **vBatt ADC input** to **Spare Analog 3 (PA2)** and **Battery Input Divider Coefficient** to **7.43**. The other pins to change are in the [older revisions table](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Clutch and TXD3"
     The Clutch input (pin 36) uses PB10, the same pin as TXD3. So while the Clutch input is in use, the TXD3/RXD3 serial port cannot be used at the same time.
