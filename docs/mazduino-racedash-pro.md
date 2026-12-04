@@ -5,7 +5,7 @@
 ![Mazduino Racedash Pro M4](img/dash/racedash-pro-m4.jpeg)
 
 *Racedash Pro M4 (4.3") — delapan LED shift light di atas layar, dengan
-Template 1 dan sebuah switch "Start Engine" dari Switch Panel*
+tema Apex dan sebuah switch "Start Engine" dari Switch Panel*
 
 Mazduino Racedash Pro adalah lini dash display digital dengan layar **4.3" sampai 7"** dan layar sentuh. Semua pengaturan bisa dilakukan **langsung di layar**, tanpa HP atau laptop. Aplikasi Android **DashTune** tersambung lewat Bluetooth untuk memasang tema, update firmware, dan pengaturan yang tidak ada di menu layar.
 
@@ -27,7 +27,7 @@ input saklar, dan sensor kemiringan (roll dan pitch) sebagai opsi.
 
 - **Layar sentuh dengan menu di layar** — menu bergaya ubin (tile). Pilih ubin
   mana yang tampil di **Setting > Menu**
-- **Tampilan** — template bawaan dan tema dari **Theme Store** yang dipasang
+- **Tampilan** — tema bawaan Apex dan tema dari **Theme Store** yang dipasang
   lewat DashTune. Tiap tema dibuat untuk model tertentu
 - **Semua ECU sudah ada di dash** — rusEFI, Haltech, MaxxECU, ECUMASTER, Link,
   Megasquirt, aRacer, Speeduino, OBD-II, dan M-Link. Ganti ECU cukup dari
@@ -156,29 +156,25 @@ OBD-II juga lebih lambat dibanding protokol CAN khusus ECU standalone, karena
 dash harus bertanya lalu menunggu jawaban untuk tiap nilai, bukan menerima
 broadcast berkala.
 
-### Mengganti tampilan (template)
+### Tema (tampilan dashboard)
 
-Dash menyediakan beberapa tampilan dashboard. Untuk berpindah, **geser kiri
-atau kanan di bagian atas layar** (di area bar RPM). Bagian bawah layar sengaja
-tidak menerima geseran supaya switch di sana tidak ikut tersentuh.
+Racedash Pro punya satu tema bawaan, **Apex**: bar RPM di bagian atas dan grid
+panel di bawahnya yang isinya bisa diatur. Apex tertanam di firmware, jadi dash
+selalu punya tampilan walaupun semua tema lain dihapus.
 
-Tampilan terakhir yang dipakai akan diingat, jadi saat dinyalakan lagi dash
-langsung membuka tampilan yang sama.
+Tema lain dipasang dari **Theme Store** lewat DashTune (lihat
+[Tema dan Theme Store](#tema-dan-theme-store)). Tiap tema dibuat untuk model
+tertentu, dan dash bisa menyimpan hingga 10 tema. Tema yang tidak dipakai bisa
+dihapus dari DashTune.
 
-Beberapa contoh tampilan pada Racedash Pro M7:
+Untuk berpindah tema, **geser kiri atau kanan di bagian atas layar** (di area
+bar RPM), atau buka tile **THEMES** di menu utama. Bagian bawah layar sengaja
+tidak menerima geseran supaya switch di sana tidak ikut tersentuh. Di
+**THEMES → More themes**, dash menampilkan kode untuk membuka halaman unduh
+DashTune.
 
-<!-- A flex row rather than a table: a two-column table gives each cell a fixed
-     share of the width and the images do not shrink to fit it, so the second
-     column was being cut off. These wrap and scale instead. -->
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0">
-  <img src="../img/dash/racedash-pro-m7-template-1.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../img/dash/racedash-pro-m7-template-2.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../img/dash/racedash-pro-m7-template-3.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../img/dash/racedash-pro-m7-template-4.jpeg" alt="Tampilan dashboard Racedash Pro" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-</div>
-
-Warna gauge dan isi tiap panel dapat diubah, jadi tampilan di dash Anda bisa
-berbeda dari contoh di atas.
+Tema terakhir yang dipakai akan diingat, jadi saat dinyalakan lagi dash
+langsung membuka tema yang sama.
 
 ### Menu di layar (M4 / M5 / M7)
 
@@ -204,31 +200,37 @@ berpindah tampilan.
 
 #### Susunan menu
 
+Menu utama berisi tile seperti **DASHBOARD**, **THEMES**, **SWITCH PANEL** dan
+**SETTING**; tile yang tampil dipilih di **Setting → Menu**. Isi **Setting**,
+berurutan seperti di layar:
+
 ```
-Menu
-├── Dash          → kembali ke dashboard terakhir
-├── Switch Panel  → halaman Switch Panel
-└── Setting
-    ├── Display Setting   → pilih template, lalu atur isi tiap panelnya
-    ├── General Setting   → satuan, RPM maksimum, rentang tiap data
-    └── CAN
-        ├── Protokol      → pilih tipe ECU
-        └── Switch Panel  → buat dan ubah switch
+Setting
+├── General          → satuan, RPM maksimum, navigasi, rentang tiap data
+├── Theme Settings   → atur isi tiap tema
+├── CAN              → tipe ECU dan Switch Panel
+├── Panel Buttons    → hanya M7 Pro
+├── LED              → hanya dash yang punya strip LED
+├── Connectivity     → Bluetooth dan WiFi
+├── Data log
+├── Menu             → tile yang tampil di menu utama
+├── Switch inputs    → dash dengan konektor 8 pin, muncul setelah konektornya terbaca
+├── Tilt sensor      → muncul bila dash punya sensor kemiringan
+├── GPS              → muncul bila GPS terdeteksi
+├── Colors
+├── About
+└── Firmware update
 ```
 
-#### Display Setting — mengatur isi tiap template
+#### Theme Settings — mengatur isi tiap tema
 
-**Menu → Setting → Display Setting**, lalu pilih template yang ingin diubah
-(Template 1 sampai Template 5). Setiap kotak data pada template bisa diganti
-isinya — misalnya dari tekanan oli menjadi suhu gearbox — dengan
-tombol panah kiri/kanan.
+**Menu → Setting → Theme Settings** ("Edit what each theme shows"), lalu pilih
+tema yang ingin diubah. Kotak data pada tema bisa diganti isinya, misalnya dari
+tekanan oli menjadi suhu gearbox. Isi tema juga bisa diatur dari DashTune
+(**Tema**, lalu **Sesuaikan** pada tema).
 
 Tekan **Save** untuk menyimpan, atau **Discard** untuk membatalkan. Pengaturan
 tersimpan di dash dan tidak hilang saat mesin dimatikan.
-
-> **Catatan untuk M7**: **Template 3** pada M7 sudah tetap isinya, jadi
-> memilihnya di Display Setting akan langsung membuka tampilannya, bukan
-> halaman pengaturan.
 
 #### General Setting — satuan dan rentang data
 
@@ -242,7 +244,7 @@ tersimpan di dash dan tidak hilang saat mesin dimatikan.
   **nilai minimum dan maksimum**-nya, yang menentukan rentang gauge dan angka
   min/max yang tercetak di layar
 
-Perubahan satuan dan RPM maksimum langsung terlihat di semua template.
+Perubahan satuan dan RPM maksimum langsung terlihat di semua tema.
 
 #### CAN — tipe ECU dan Switch Panel
 

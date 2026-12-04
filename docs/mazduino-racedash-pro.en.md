@@ -5,7 +5,7 @@
 ![Mazduino Racedash Pro M4](img/dash/racedash-pro-m4.jpeg)
 
 *Racedash Pro M4 (4.3"): eight shift light LEDs above the screen, with
-Template 1 and a "Start Engine" switch from the Switch Panel*
+the Apex theme and a "Start Engine" switch from the Switch Panel*
 
 Mazduino Racedash Pro is the line of digital dash displays with **4.3" to 7"** touchscreens. Every setting can be made **directly on the screen**, with no phone or laptop. The **DashTune** Android app connects over Bluetooth to install themes, update firmware, and reach settings that are not in the on-screen menu.
 
@@ -27,7 +27,7 @@ switch inputs, and a tilt sensor (roll and pitch) as an option.
 
 - **Touchscreen with an on-screen menu**: a tile-style menu. Choose which
   tiles show in **Setting > Menu**
-- **Look**: built-in templates and themes from the **Theme Store**, installed
+- **Look**: the built-in Apex theme and themes from the **Theme Store**, installed
   through DashTune. Each theme is made for a specific model
 - **Every ECU is on the dash**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link,
   Megasquirt, aRacer, Speeduino, OBD-II and M-Link. Change ECU from the menu,
@@ -159,29 +159,25 @@ OBD-II is also slower than the dedicated CAN protocols of standalone ECUs, becau
 the dash has to ask and then wait for an answer for each value, instead of receiving
 periodic broadcasts.
 
-### Changing the display (template)
+### Themes (dashboard displays)
 
-The dash offers several dashboard displays. To switch, **swipe left
-or right on the top part of the screen** (in the RPM bar area). The bottom part of the screen
-deliberately ignores swipes so that the switches there are not touched by accident.
+Racedash Pro has one built-in theme, **Apex**: an RPM bar along the top and a
+grid of panels below whose content can be set. Apex is part of the firmware, so
+the dash always has a display even when every other theme is deleted.
 
-The last display used is remembered, so when powered on again the dash
-opens the same display straight away.
+Other themes are installed from the **Theme Store** through DashTune (see
+[Themes and Theme Store](#themes-and-theme-store)). Each theme is made for a
+specific model, and the dash holds up to 10 themes. Themes you do not use can be
+deleted from DashTune.
 
-Some example displays on the Racedash Pro M7:
+To switch themes, **swipe left or right on the top part of the screen** (in the
+RPM bar area), or open the **THEMES** tile in the main menu. The bottom part of
+the screen deliberately ignores swipes so that the switches there are not
+touched by accident. In **THEMES → More themes**, the dash shows a code that
+opens the DashTune download page.
 
-<!-- A flex row rather than a table: a two-column table gives each cell a fixed
-     share of the width and the images do not shrink to fit it, so the second
-     column was being cut off. These wrap and scale instead. -->
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0">
-  <img src="../../img/dash/racedash-pro-m7-template-1.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-2.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-3.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-4.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-</div>
-
-The gauge colors and the content of each panel can be changed, so the display on your dash may
-differ from the examples above.
+The last theme used is remembered, so when powered on again the dash opens the
+same theme straight away.
 
 ### On-screen menu (M4 / M5 / M7)
 
@@ -207,31 +203,37 @@ changing displays.
 
 #### Menu structure
 
+The main menu holds tiles such as **DASHBOARD**, **THEMES**, **SWITCH PANEL**
+and **SETTING**; choose which tiles show in **Setting → Menu**. The **Setting**
+rows, in on-screen order:
+
 ```
-Menu
-├── Dash          → back to the last dashboard
-├── Switch Panel  → Switch Panel page
-└── Setting
-    ├── Display Setting   → choose a template, then set the content of each panel
-    ├── General Setting   → units, maximum RPM, range of each data item
-    └── CAN
-        ├── Protocol      → choose the ECU type
-        └── Switch Panel  → create and edit switches
+Setting
+├── General          → units, maximum RPM, navigation, range of each data item
+├── Theme Settings   → set what each theme shows
+├── CAN              → ECU type and Switch Panel
+├── Panel Buttons    → M7 Pro only
+├── LED              → only on dashes with an LED strip
+├── Connectivity     → Bluetooth and WiFi
+├── Data log
+├── Menu             → which tiles the main menu shows
+├── Switch inputs    → dashes with the 8-pin plug, shown once the plug is seen
+├── Tilt sensor      → shown when the dash has a tilt sensor
+├── GPS              → shown once a GPS is heard
+├── Colors
+├── About
+└── Firmware update
 ```
 
-#### Display Setting: setting the content of each template
+#### Theme Settings: setting what each theme shows
 
-**Menu → Setting → Display Setting**, then choose the template you want to change
-(Template 1 to Template 5). The content of each data box on the template can be changed,
-for example from oil pressure to gearbox temperature, with the
-left/right arrow buttons.
+**Menu → Setting → Theme Settings** ("Edit what each theme shows"), then choose
+the theme you want to change. The content of each data box can be changed, for
+example from oil pressure to gearbox temperature. What a theme shows can also be
+set from DashTune (**Themes**, then **Customize** on the theme).
 
-Press **Save** to save, or **Discard** to cancel. The settings are
-stored on the dash and are not lost when the engine is switched off.
-
-> **Note for the M7**: **Template 3** on the M7 has fixed content, so
-> choosing it in Display Setting opens its display directly, not the
-> settings page.
+Press **Save** to save, or **Discard** to cancel. The settings are stored on the
+dash and are not lost when the engine is switched off.
 
 #### General Setting: units and data ranges
 
@@ -245,7 +247,7 @@ stored on the dash and are not lost when the engine is switched off.
   **minimum and maximum values**, which set the gauge range and the min/max
   numbers printed on the screen
 
-Changes to the units and maximum RPM show up right away on every template.
+Changes to the units and maximum RPM show up right away on every theme.
 
 #### CAN: ECU type and Switch Panel
 
