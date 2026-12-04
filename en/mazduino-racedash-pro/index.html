@@ -134,7 +134,7 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#supported-ecus">Supported ECUs</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#changing-the-display-template">Changing the display (template)</a>
+    <li class="toctree-l4"><a class="reference internal" href="#themes-dashboard-displays">Themes (dashboard displays)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#on-screen-menu-m4-m5-m7">On-screen menu (M4 / M5 / M7)</a>
     </li>
@@ -309,12 +309,12 @@
     <a href="../../mazduino-racedash-pro/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 14:46:15 UTC">December 2, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:18:49 UTC">December 4, 2026</span></em></p>
   <h1 id="mazduino-racedash-pro">Mazduino Racedash Pro<a class="headerlink" href="#mazduino-racedash-pro" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino Racedash Pro M4" src="../../img/dash/racedash-pro-m4.jpeg" /></p>
 <p><em>Racedash Pro M4 (4.3"): eight shift light LEDs above the screen, with
-Template 1 and a "Start Engine" switch from the Switch Panel</em></p>
+the Apex theme and a "Start Engine" switch from the Switch Panel</em></p>
 <p>Mazduino Racedash Pro is the line of digital dash displays with <strong>4.3" to 7"</strong> touchscreens. Every setting can be made <strong>directly on the screen</strong>, with no phone or laptop. The <strong>DashTune</strong> Android app connects over Bluetooth to install themes, update firmware, and reach settings that are not in the on-screen menu.</p>
 <p>For a more compact dash (3.5" and 4"), see
 <a href="../mazduino-racedash/">Racedash Basic</a>. The differences between the two lines
@@ -356,7 +356,7 @@ switch inputs, and a tilt sensor (roll and pitch) as an option.</p>
 <ul>
 <li><strong>Touchscreen with an on-screen menu</strong>: a tile-style menu. Choose which
   tiles show in <strong>Setting &gt; Menu</strong></li>
-<li><strong>Look</strong>: built-in templates and themes from the <strong>Theme Store</strong>, installed
+<li><strong>Look</strong>: the built-in Apex theme and themes from the <strong>Theme Store</strong>, installed
   through DashTune. Each theme is made for a specific model</li>
 <li><strong>Every ECU is on the dash</strong>: rusEFI, Haltech, MaxxECU, ECUMASTER, Link,
   Megasquirt, aRacer, Speeduino, OBD-II and M-Link. Change ECU from the menu,
@@ -554,25 +554,21 @@ often unavailable.</p>
 <p>OBD-II is also slower than the dedicated CAN protocols of standalone ECUs, because
 the dash has to ask and then wait for an answer for each value, instead of receiving
 periodic broadcasts.</p>
-<h3 id="changing-the-display-template">Changing the display (template)<a class="headerlink" href="#changing-the-display-template" title="Permanent link">&para;</a></h3>
-<p>The dash offers several dashboard displays. To switch, <strong>swipe left
-or right on the top part of the screen</strong> (in the RPM bar area). The bottom part of the screen
-deliberately ignores swipes so that the switches there are not touched by accident.</p>
-<p>The last display used is remembered, so when powered on again the dash
-opens the same display straight away.</p>
-<p>Some example displays on the Racedash Pro M7:</p>
-<!-- A flex row rather than a table: a two-column table gives each cell a fixed
-     share of the width and the images do not shrink to fit it, so the second
-     column was being cut off. These wrap and scale instead. -->
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0">
-  <img src="../../img/dash/racedash-pro-m7-template-1.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-2.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-3.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-  <img src="../../img/dash/racedash-pro-m7-template-4.jpeg" alt="Racedash Pro dashboard display" style="flex:1 1 280px;min-width:0;max-width:100%;height:auto;border-radius:6px">
-</div>
-
-<p>The gauge colors and the content of each panel can be changed, so the display on your dash may
-differ from the examples above.</p>
+<h3 id="themes-dashboard-displays">Themes (dashboard displays)<a class="headerlink" href="#themes-dashboard-displays" title="Permanent link">&para;</a></h3>
+<p>Racedash Pro has one built-in theme, <strong>Apex</strong>: an RPM bar along the top and a
+grid of panels below whose content can be set. Apex is part of the firmware, so
+the dash always has a display even when every other theme is deleted.</p>
+<p>Other themes are installed from the <strong>Theme Store</strong> through DashTune (see
+<a href="#themes-and-theme-store">Themes and Theme Store</a>). Each theme is made for a
+specific model, and the dash holds up to 10 themes. Themes you do not use can be
+deleted from DashTune.</p>
+<p>To switch themes, <strong>swipe left or right on the top part of the screen</strong> (in the
+RPM bar area), or open the <strong>THEMES</strong> tile in the main menu. The bottom part of
+the screen deliberately ignores swipes so that the switches there are not
+touched by accident. In <strong>THEMES → More themes</strong>, the dash shows a code that
+opens the DashTune download page.</p>
+<p>The last theme used is remembered, so when powered on again the dash opens the
+same theme straight away.</p>
 <h3 id="on-screen-menu-m4-m5-m7">On-screen menu (M4 / M5 / M7)<a class="headerlink" href="#on-screen-menu-m4-m5-m7" title="Permanent link">&para;</a></h3>
 <h4 id="screen-gestures">Screen gestures<a class="headerlink" href="#screen-gestures" title="Permanent link">&para;</a></h4>
 <table>
@@ -605,28 +601,32 @@ changing displays.</p>
 <p><img alt="Switch Panel" src="../../img/dash/racedash-pro-m7-can-buttons.jpeg" /></p>
 <p><em>Switch Panel, opened by swiping up</em></p>
 <h4 id="menu-structure">Menu structure<a class="headerlink" href="#menu-structure" title="Permanent link">&para;</a></h4>
-<pre><code>Menu
-├── Dash          → back to the last dashboard
-├── Switch Panel  → Switch Panel page
-└── Setting
-    ├── Display Setting   → choose a template, then set the content of each panel
-    ├── General Setting   → units, maximum RPM, range of each data item
-    └── CAN
-        ├── Protocol      → choose the ECU type
-        └── Switch Panel  → create and edit switches
+<p>The main menu holds tiles such as <strong>DASHBOARD</strong>, <strong>THEMES</strong>, <strong>SWITCH PANEL</strong>
+and <strong>SETTING</strong>; choose which tiles show in <strong>Setting → Menu</strong>. The <strong>Setting</strong>
+rows, in on-screen order:</p>
+<pre><code>Setting
+├── General          → units, maximum RPM, navigation, range of each data item
+├── Theme Settings   → set what each theme shows
+├── CAN              → ECU type and Switch Panel
+├── Panel Buttons    → M7 Pro only
+├── LED              → only on dashes with an LED strip
+├── Connectivity     → Bluetooth and WiFi
+├── Data log
+├── Menu             → which tiles the main menu shows
+├── Switch inputs    → dashes with the 8-pin plug, shown once the plug is seen
+├── Tilt sensor      → shown when the dash has a tilt sensor
+├── GPS              → shown once a GPS is heard
+├── Colors
+├── About
+└── Firmware update
 </code></pre>
-<h4 id="display-setting-setting-the-content-of-each-template">Display Setting: setting the content of each template<a class="headerlink" href="#display-setting-setting-the-content-of-each-template" title="Permanent link">&para;</a></h4>
-<p><strong>Menu → Setting → Display Setting</strong>, then choose the template you want to change
-(Template 1 to Template 5). The content of each data box on the template can be changed,
-for example from oil pressure to gearbox temperature, with the
-left/right arrow buttons.</p>
-<p>Press <strong>Save</strong> to save, or <strong>Discard</strong> to cancel. The settings are
-stored on the dash and are not lost when the engine is switched off.</p>
-<blockquote>
-<p><strong>Note for the M7</strong>: <strong>Template 3</strong> on the M7 has fixed content, so
-choosing it in Display Setting opens its display directly, not the
-settings page.</p>
-</blockquote>
+<h4 id="theme-settings-setting-what-each-theme-shows">Theme Settings: setting what each theme shows<a class="headerlink" href="#theme-settings-setting-what-each-theme-shows" title="Permanent link">&para;</a></h4>
+<p><strong>Menu → Setting → Theme Settings</strong> ("Edit what each theme shows"), then choose
+the theme you want to change. The content of each data box can be changed, for
+example from oil pressure to gearbox temperature. What a theme shows can also be
+set from DashTune (<strong>Themes</strong>, then <strong>Customize</strong> on the theme).</p>
+<p>Press <strong>Save</strong> to save, or <strong>Discard</strong> to cancel. The settings are stored on the
+dash and are not lost when the engine is switched off.</p>
 <h4 id="general-setting-units-and-data-ranges">General Setting: units and data ranges<a class="headerlink" href="#general-setting-units-and-data-ranges" title="Permanent link">&para;</a></h4>
 <p><strong>Menu → Setting → General Setting</strong>:</p>
 <ul>
@@ -638,7 +638,7 @@ settings page.</p>
   <strong>minimum and maximum values</strong>, which set the gauge range and the min/max
   numbers printed on the screen</li>
 </ul>
-<p>Changes to the units and maximum RPM show up right away on every template.</p>
+<p>Changes to the units and maximum RPM show up right away on every theme.</p>
 <h4 id="can-ecu-type-and-switch-panel">CAN: ECU type and Switch Panel<a class="headerlink" href="#can-ecu-type-and-switch-panel" title="Permanent link">&para;</a></h4>
 <p><strong>Menu → Setting → CAN</strong> contains two things:</p>
 <ul>
