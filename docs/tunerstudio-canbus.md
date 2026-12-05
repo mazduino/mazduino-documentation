@@ -188,7 +188,7 @@ Penjelasan dan contoh: [CAN Sensor Input](firmware/can-sensor-input.md).
 
 **CAN-bus → CAN Switch inputs**
 
-Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1–8**. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (`256`) atau heksadesimal dengan awalan `0x` (`0x100`); tanpa `0x` angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, **Timeout**, dan **Default value**. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29.
+Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1–8**. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (`256`) atau heksadesimal dengan awalan `0x` (`0x100`); tanpa `0x` angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, **Timeout**, dan **Default value**. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29. Kolom **Mode** (firmware yang lebih baru dari Nightly 2026-12-05) memilih **Momentary** (ON selama bit 1) atau **Latch** (setiap tekanan menyalakan atau mematikan switch, untuk keypad CAN).
 
 ![CAN Switch inputs](img/tunerstudio/canbus-switch-inputs.jpg)
 
@@ -208,7 +208,7 @@ Penjelasan dan contoh: [CAN Monitor dan CAN Test Sender](firmware/can-tools.md).
 
 Delapan frame yang dikirim ECU terus-menerus, isinya diatur sendiri per byte. Cocok untuk dash, logger, atau modul yang tidak membaca broadcast rusEFI.
 
-- **Enable mode**: **Enabled** untuk mengirim. **Enabled via Logic output** belum berfungsi, frame tidak dikirim.
+- **Enable mode**: **Enabled** untuk mengirim. **Enabled via Logic output** mengirim hanya selama logic output yang dipilih menyala ([Logic Outputs](firmware/logic-outputs.md), firmware yang lebih baru dari Nightly 2026-12-05).
 - **CAN ID**, **CAN Bus**, **Byte order**, **DLC** (1–8 byte), **Data rate** (1–200 Hz).
 - Per byte: **Type** (Fixed atau Variable, 8-bit atau 16-bit), **Variable** (channel ECU), **Fixed value**, **Multiplier**, **Divider**, **Offset**.
 

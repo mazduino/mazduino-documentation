@@ -1,6 +1,6 @@
 # Advanced Menu
 
-The **Advanced** menu holds the extra features beyond basic fuel, ignition and idle: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, general purpose PWM outputs, electronic throttle, VVT, analog multi-switch, Lua and transmission. It is the **Advanced** button in the TunerStudio top menu bar.
+The **Advanced** menu holds the extra features beyond basic fuel, ignition and idle: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, general purpose PWM outputs, electronic throttle, VVT, analog multi-switch, logic outputs, Lua and transmission. It is the **Advanced** button in the TunerStudio top menu bar.
 
 Almost every feature here is **off by default**. Dialog fields stay greyed out until the feature is turned on with its first field (for example **Launch Control** = enabled). Set up and test one feature at a time.
 
@@ -13,7 +13,7 @@ Almost every feature here is **off by default**. Dialog fields stay greyed out u
 | Outputs | [Generic PWM](#generic-pwm) |
 | DC motors | [DC motor actuator(s) function](#dc-motors-and-electronic-throttle), [Electronic Throttle Body](#dc-motors-and-electronic-throttle), [ETB bias curve](#dc-motors-and-electronic-throttle), [ETB pedal target](#dc-motors-and-electronic-throttle), [Electronic Wastegate](#dc-motors-and-electronic-throttle) |
 | Cams | [VVT outputs and PID](#vvt), [VVT intake target](#vvt), [VVT exhaust target](#vvt) |
-| Inputs | [Analog multi-switch 1-4](#analog-multi-switch) |
+| Inputs | [Analog multi-switch 1-4](#analog-multi-switch), [Logic outputs 1-8](#logic-outputs) |
 | Scripts | [Lua](#lua), [Lua Calibrations](#lua) |
 | Transmission | [Transmission Settings](#transmission-alpha) and the other pages marked (alpha) |
 
@@ -292,6 +292,16 @@ The dialog stays greyed out until a VVT cam decoder is set in [Setup → Trigger
 Reads up to 16 rotary switch positions from one analog input. Pick the **Analog input**, then fill the Voltage → Position curve. In the screenshot the curve still has the default 0-15 spread evenly over 0-5 V.
 
 Setup, the default curve and how to use the switch position are explained in [Analog Multi-Switch](firmware/analog-multi-switch.md).
+
+---
+
+## Logic Outputs
+
+**Advanced → Logic outputs → Logic output 1-8**
+
+Eight outputs that turn on from one or two conditions on live values, for example *CLT at or above 98* or *Oil pressure below 100 and RPM above 1500*, with hysteresis, on/off delays and a flashing light option. Each logic output can drive an output pin, be picked as switch input **Logic Output 1-8** in other features, and turn on a CAN Output. It is in firmware newer than Nightly 2026-12-05.
+
+Fields, examples and how they are stored are explained in [Logic Outputs](firmware/logic-outputs.md).
 
 ---
 

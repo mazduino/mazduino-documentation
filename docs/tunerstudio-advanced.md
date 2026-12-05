@@ -1,6 +1,6 @@
 # Menu Advanced
 
-Menu **Advanced** berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, Lua, dan transmisi. Menu ini ada di tombol **Advanced** pada baris menu atas TunerStudio.
+Menu **Advanced** berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, logic output, Lua, dan transmisi. Menu ini ada di tombol **Advanced** pada baris menu atas TunerStudio.
 
 Hampir semua fitur di sini **mati secara default**. Field di dialog abu-abu sampai fitur dinyalakan dengan field pertamanya (misalnya **Launch Control** = enabled). Isi dan tes satu fitur sekaligus.
 
@@ -13,7 +13,7 @@ Hampir semua fitur di sini **mati secara default**. Field di dialog abu-abu samp
 | Output | [Generic PWM](#generic-pwm) |
 | Motor DC | [DC motor actuator(s) function](#dc-motor-dan-throttle-elektronik), [Electronic Throttle Body](#dc-motor-dan-throttle-elektronik), [ETB bias curve](#dc-motor-dan-throttle-elektronik), [ETB pedal target](#dc-motor-dan-throttle-elektronik), [Electronic Wastegate](#dc-motor-dan-throttle-elektronik) |
 | Cam | [VVT outputs and PID](#vvt), [VVT intake target](#vvt), [VVT exhaust target](#vvt) |
-| Input | [Analog multi-switch 1-4](#analog-multi-switch) |
+| Input | [Analog multi-switch 1-4](#analog-multi-switch), [Logic outputs 1-8](#logic-outputs) |
 | Script | [Lua](#lua), [Lua Calibrations](#lua) |
 | Transmisi | [Transmission Settings](#transmission-alpha) dan halaman lain bertanda (alpha) |
 
@@ -292,6 +292,16 @@ Dialog abu-abu sampai decoder cam VVT diisi di [Setup → Trigger](tunerstudio-s
 Membaca sampai 16 posisi rotary switch dari satu input analog. Pilih **Analog input**, lalu isi kurva Voltage → Position. Di screenshot, kurva masih nilai awal 0-15 rata di 0-5 V.
 
 Setup, nilai awal kurva, dan cara memakai posisi switch dijelaskan di [Analog Multi-Switch](firmware/analog-multi-switch.md).
+
+---
+
+## Logic Outputs
+
+**Advanced → Logic outputs → Logic output 1-8**
+
+Delapan output yang menyala dari satu atau dua kondisi pada nilai live, misalnya *CLT at or above 98* atau *Oil pressure below 100 dan RPM above 1500*, dengan hysteresis, on/off delay, dan pilihan lampu berkedip. Tiap logic output bisa menggerakkan pin output, dipilih sebagai switch input **Logic Output 1-8** di fitur lain, dan menyalakan CAN Output. Ada di firmware yang lebih baru dari Nightly 2026-12-05.
+
+Field, contoh, dan cara menyimpannya dijelaskan di [Logic Outputs](firmware/logic-outputs.md).
 
 ---
 

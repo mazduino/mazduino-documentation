@@ -45,6 +45,7 @@ Buka **CAN-bus → CAN Switch inputs**. Satu baris per slot:
 | **Bit** | Posisi bit di byte itu (0–7) |
 | **Timeout (sec)** | Lama tanpa frame sebelum switch kembali ke Default value (0–10 detik, 0 = tahan status terakhir). Tune baru mulai dengan 1,0 |
 | **Default value** | Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON |
+| **Mode** | **Momentary**: switch ON selama bit bernilai 1. **Latch**: setiap tekanan (bit berubah dari 0 ke 1) menyalakan atau mematikan switch. Lihat [Mode Latch](#mode-latch) |
 
 !!! warning "Cara menulis CAN ID di TunerStudio"
     Kolom **CAN ID** menerima heksadesimal **dengan awalan `0x`** (`0x100`,
@@ -79,6 +80,34 @@ membalik status, pakai mode pin INVERTED di dialog fitur.
 Isi dengan status yang aman saat perangkat pengirim mati atau kabel CAN
 lepas. Untuk launch, anti-lag, atau tombol start: 0. Untuk fitur yang
 normalnya boleh bekerja, seperti DFCO dan STFT: 1.
+
+---
+
+## Mode Latch
+
+Mode **Latch** dipakai untuk keypad CAN yang tombolnya hanya mengirim 1 selama
+ditekan. Satu tekanan menyalakan switch, tekanan berikutnya mematikannya,
+seperti saklar on/off.
+
+- Setelah ECU menyala, switch mulai OFF. Frame pertama hanya dipakai sebagai
+  acuan: tombol yang sudah tertahan saat frame pertama datang tidak dihitung
+  sebagai tekanan.
+- Kalau frame berhenti lebih lama dari **Timeout**, switch terbaca **Default
+  value** dan status latch dilupakan. Saat frame datang lagi, switch mulai
+  OFF lagi.
+- Timeout tetap perlu diisi lebih dari dua kali jarak kirim keypad. Kalau
+  keypad hanya mengirim frame saat tombol berubah, isi Timeout 0 supaya status
+  latch tidak hilang di antara tekanan.
+- Kembali ke Momentary melupakan status latch.
+
+!!! note "Versi firmware"
+    Kolom **Mode** ada di firmware Mazduino FW yang lebih baru dari Nightly
+    2026-12-05. Tune lama terbaca dengan Mode Momentary, sama seperti
+    sebelumnya.
+
+Untuk kondisi yang lebih rumit, misalnya tombol yang hanya berlaku di bawah
+kecepatan tertentu, gabungkan CAN Switch dengan
+[Logic Outputs](logic-outputs.md).
 
 ---
 

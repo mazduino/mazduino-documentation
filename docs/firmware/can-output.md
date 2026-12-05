@@ -29,7 +29,7 @@ CAN Output cocok untuk dashboard yang butuh data terus-menerus. Triggered CAN Ou
 
 | Field | Keterangan |
 |---|---|
-| **Enable mode** | **Enabled** untuk mengirim, **Disabled** untuk mematikan slot ini. Pilihan "Enabled via Logic output" belum berfungsi: frame tidak dikirim. |
+| **Enable mode** | **Enabled** untuk mengirim, **Disabled** untuk mematikan slot ini. **Enabled via Logic output**: frame hanya dikirim selama logic output yang dipilih di field **Logic output** menyala (firmware yang lebih baru dari Nightly 2026-12-05, lihat [Logic Outputs](logic-outputs.md)). Di firmware yang lebih lama pilihan ini tidak mengirim frame. |
 | **CAN ID** | ID frame, desimal atau hex dengan awalan `0x`. ID 0 tidak dikirim. ID di atas `0x7FF` dikirim sebagai extended ID (29-bit). |
 | **CAN Bus** | CAN 1 atau CAN 2 |
 | **Byte order** | Urutan byte untuk nilai 16-bit: Little endian (byte rendah dulu) atau Big endian (byte tinggi dulu) |
@@ -104,7 +104,7 @@ Untuk resolusi lebih halus, misalnya AFR dengan satu angka desimal, pakai Multip
 
 ## Tidak Terkirim? Cek Ini
 
-1. **Enable mode** = Enabled, bukan "Enabled via Logic output".
+1. **Enable mode** = Enabled. Kalau memakai "Enabled via Logic output", pastikan logic output yang dipilih sedang menyala (cek **Output now** di dialog logic output) dan firmware lebih baru dari Nightly 2026-12-05.
 2. **CAN ID** tidak 0.
 3. **CAN Bus** sesuai dengan bus yang tersambung ke perangkat penerima, dan bus itu sudah aktif di **CAN Bus Settings**.
 4. Baud rate CAN ECU sama dengan perangkat penerima.

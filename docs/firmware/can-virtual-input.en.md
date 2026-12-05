@@ -45,6 +45,7 @@ Open **CAN-bus → CAN Switch inputs**. One row per slot:
 | **Bit** | Bit position in that byte (0–7) |
 | **Timeout (sec)** | Time without frames before the switch goes back to its Default value (0–10 seconds, 0 = keep the last state). A new tune starts at 1.0 |
 | **Default value** | Switch state on timeout or before the first frame: 0 = OFF, 1 = ON |
+| **Mode** | **Momentary**: the switch is ON while the bit is 1. **Latch**: each press (the bit going from 0 to 1) turns the switch on or off. See [Latch mode](#latch-mode) |
 
 !!! warning "Writing the CAN ID in TunerStudio"
     The **CAN ID** column takes hex **with a `0x` prefix** (`0x100`, upper or
@@ -79,6 +80,32 @@ flip the state, use an INVERTED pin mode in the feature's dialog.
 Use the state that is safe when the sending device is off or the CAN wire
 comes loose. For launch, anti-lag or the start button: 0. For features that
 normally stay allowed, such as DFCO and STFT: 1.
+
+---
+
+## Latch Mode
+
+**Latch** mode is for CAN keypads whose buttons send 1 only while pressed. One
+press turns the switch on and the next press turns it off, like an on/off
+switch.
+
+- After the ECU starts, the switch starts OFF. The first frame only sets the
+  reference: a button already held when the first frame arrives does not
+  count as a press.
+- If frames stop for longer than **Timeout**, the switch reads its **Default
+  value** and the latch state is forgotten. When frames come back, the switch
+  starts OFF again.
+- Timeout still needs to be more than twice the keypad's send interval. If
+  the keypad only sends a frame when a button changes, set Timeout to 0 so the
+  latch state is not lost between presses.
+- Going back to Momentary forgets the latch state.
+
+!!! note "Firmware version"
+    The **Mode** column is in Mazduino FW firmware newer than Nightly
+    2026-12-05. Older tunes read as Mode Momentary, the same as before.
+
+For more involved conditions, for example a button that only works below a
+certain speed, combine a CAN Switch with [Logic Outputs](logic-outputs.md).
 
 ---
 

@@ -81,7 +81,7 @@ nav:
     - CAN Monitor dan Test Sender: firmware/can-tools.md
     - Math Channels (belum tersedia): firmware/math-channels.md
     - User Tables (belum tersedia): firmware/user-tables.md
-    - Logic Outputs (belum tersedia): firmware/logic-outputs.md
+    - Logic Outputs: firmware/logic-outputs.md
     - Spark Cut & Fuel Cut: firmware/fuel-spark-cut.md
     - Rotational Idle: firmware/rotational-idle.md
     - Pit Limiter: firmware/pit-limiter.md
@@ -147,7 +147,6 @@ plugins:
             Menu Controller: Controller Menu
             Math Channels (belum tersedia): Math Channels (not available yet)
             User Tables (belum tersedia): User Tables (not available yet)
-            Logic Outputs (belum tersedia): Logic Outputs (not available yet)
             TunerStudio lewat Bluetooth: TunerStudio over Bluetooth
             Varian BIGFUEL: BIGFUEL Variants
             Konsumsi Bahan Bakar: Fuel Consumption

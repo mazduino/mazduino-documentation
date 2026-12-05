@@ -1,59 +1,108 @@
 # Logic Outputs
 
-!!! warning "Not available yet"
-    This feature is not in the Mazduino firmware yet. This page describes the planned feature, and its settings cannot be used yet.
+A logic output turns on and off by itself from one or two conditions on ECU live values, without Lua. There are 8 logic outputs. Each one can:
 
-Logic Outputs are **digital outputs controlled automatically** based on configurable logic conditions — without needing Lua scripting.
+- drive an **output pin** for a relay or a lamp, with an optional flashing light;
+- act as a **switch input** named **Logic Output 1–8** in every switch pin list, for any feature that has a switch pin (launch, pit limiter, second table, manual fan, and more);
+- be a **live value** that other logic outputs and [CAN Output](can-output.md) can read;
+- turn on a [CAN Output](can-output.md) with Enable mode **Enabled via Logic output**.
 
-Useful for switching relays, indicator lamps, or output signals based on engine conditions such as RPM, temperature, pressure, or a combination of them.
+Menu location: **Advanced → Logic outputs → Logic output 1–8** (below Analog multi-switch).
+
+!!! note "Firmware version"
+    Logic outputs are in Mazduino FW firmware newer than Nightly 2026-12-05.
 
 ---
 
 ## How It Works
 
-Each Logic Output has a condition that is evaluated in real time. If the condition is met, the output pin becomes active (HIGH). If not, the pin becomes inactive (LOW).
+1. Each condition compares one live value with a number, for example *RPM above 3000* or *CLT at or above 95*.
+2. Condition 1 and condition 2 are combined as set in **Use condition 2**.
+3. The result can be flipped with **Inverted**.
+4. **On delay** and **Off delay** wait before the output actually turns on or off.
+5. Logic outputs are evaluated 20 times per second.
+
+A value that is not valid, for example a sensor that is not fitted or has an error, makes its condition **false**.
 
 ---
 
-## Configuration in TunerStudio
+## Settings
 
-Open: **Outputs → Logic Outputs**
-
-For each Logic Output:
-
-| Parameter | Description |
+| Field | Description |
 |---|---|
-| **Output Pin** | ECU pin to be controlled |
-| **Condition** | Logic expression that determines when the output is active |
-| **Active High/Low** | Output pin polarity |
-| **Hysteresis** | Hysteresis range to prevent chatter |
+| **Enabled** | Turns this logic output on. When off, the output and its pin are always off. |
+| **Output pin** | The pin it drives. Leave it at **NONE** if the logic output is only used as a switch input or for a CAN Output. |
+| **Output pin mode** | Pin polarity, the same as other outputs. |
+| **Light** | **Steady**, or **Flash 1 Hz / 2 Hz / 5 Hz** for a warning lamp. Flashing only changes the output pin; the switch input and live data stay on steadily. |
+| **Live value** | The value the condition reads: RPM, CLT, TPS, MAP, speed, gear, AFR, CAN switch 1–8, Analog multi-switch position, another logic output, and more. The list is the same as the value list in CAN Output. |
+| **Is** | How to compare, see the table below. |
+| **Value** | The number to compare with, in the unit of that live value. |
+| **Hysteresis** | See the table below. |
+| **Use condition 2** | **Condition 1**: condition 1 only. **1 and 2**: both must be true. **1 or 2**: either one is enough. **1 turns on, 2 turns off**: turns on when condition 1 is true and stays on until condition 2 is true. If both are true, the output is off. |
+| **Inverted** | On when the condition result is false, off when it is true. |
+| **On delay** | The condition must be true for this long before the output turns on (0–60000 ms). |
+| **Off delay** | The condition must be false for this long before the output turns off (0–60000 ms). |
+| **Output now** | The logic output's current state, 1 = on. |
 
-### Condition Operators
+### Comparisons and Hysteresis
 
-| Symbol | Description |
-|---|---|
-| `>` `<` `>=` `<=` `==` | Value comparison |
-| `&&` | AND (both conditions must be true) |
-| `\|\|` | OR (either condition is enough) |
-| `!` | NOT (inverts the condition) |
+| Is | True when | Hysteresis |
+|---|---|---|
+| **above** | value > Value | Once true, stays true until the value drops to Value − Hysteresis |
+| **below** | value < Value | Once true, stays true until the value rises to Value + Hysteresis |
+| **at or above** | value ≥ Value | Like above |
+| **at or below** | value ≤ Value | Like below |
+| **equal to** | value equals Value | A difference up to Hysteresis counts as equal. Use 0 for whole numbers such as gear, switch position or a 0/1 state |
+| **not equal to** | value differs from Value | The opposite of equal to |
+
+Hysteresis keeps the output from flickering when the value sits right on the limit. Example: CLT **above** 95 with Hysteresis 5 turns on above 95 °C and only turns off at 90 °C.
 
 ---
 
 ## Examples
 
-**Turn on the cooling fan when CLT > 90°C:**
-```
-Condition: clt > 90
-Hysteresis: 5   (turns off when CLT drops to 85°C)
-```
+### Extra fan relay
 
-**Turn on a warning lamp when RPM > 6500 AND MAP > 150 kPa:**
-```
-Condition: rpm > 6500 && map > 150
-```
+| Field | Setting |
+|---|---|
+| Output pin | the fan relay pin |
+| Live value / Is / Value | CLT / at or above / 98 |
+| Hysteresis | 4 |
+| Off delay | 10000 ms |
 
-**Turn on the fuel pump relay when the engine is running:**
-```
-Condition: rpm > 300
-Hysteresis: 50
-```
+The fan turns on at 98 °C, turns off below 94 °C, and keeps running for 10 seconds after that.
+
+### Oil warning lamp
+
+| Field | Setting |
+|---|---|
+| Output pin | the lamp pin |
+| Light | Flash 2 Hz |
+| Condition 1 | Oil pressure / below / 100 |
+| Use condition 2 | 1 and 2 |
+| Condition 2 | RPM / above / 1500 |
+| On delay | 1000 ms |
+
+The lamp flashes when oil pressure stays below 100 kPa with the engine above 1500 RPM for 1 second, so it does not come on at idle or while cranking.
+
+### Launch only while the car is stopped
+
+Set logic output 1: condition 1 **CAN switch 1 / equal to / 1**, **1 and 2**, condition 2 **Vehicle speed / below / 5**. Then in **Launch Control**, pick **Logic Output 1** as the launch switch pin with pin mode DEFAULT. The CAN button only arms launch while the car is below 5 km/h.
+
+### Water spray with set and reset
+
+Condition 1 **MAP / above / 180**, **1 turns on, 2 turns off**, condition 2 **MAP / below / 120**. The pump turns on when boost passes 180 kPa and stays on until MAP drops below 120 kPa.
+
+---
+
+## Storage
+
+Logic outputs are stored in a settings page of their own, separate from the main tune. An older tune still reads intact after a firmware update, and all logic outputs start off. Changes take effect right away; press **Burn** to save them in the ECU. Like the main tune, the flash write waits for the engine to stop. Logic output settings are saved in the TunerStudio project's tune file (.msq) too.
+
+---
+
+## See Also
+
+- [CAN Virtual Input](can-virtual-input.md): CAN buttons as switches, including Latch mode
+- [Analog Multi-Switch](analog-multi-switch.md): rotary switch positions as switch pins
+- [CAN Output](can-output.md): sends values on CAN, and can be turned on by a logic output

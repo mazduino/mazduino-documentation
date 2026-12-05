@@ -16,7 +16,7 @@ The following features have been added in the Mazduino custom firmware:
 - **[CAN Output](#can-output)** — send engine data to the CAN bus for an external dashboard or datalogger
 - **[Math Channels](#computation-tables)** (not available yet) — calculate custom channels from a combination of existing channels
 - **[User Tables](#computation-tables)** (not available yet) — freely configurable lookup tables
-- **[Logic Outputs](#logic-outputs)** (not available yet) — digital outputs that turn on based on configurable conditions
+- **[Logic Outputs](#logic-outputs)** — 8 outputs that turn on from one or two conditions on live values, usable as an output pin, a switch input, or a CAN Output enable
 - **[Fuel Consumption](#fuel-consumption)** — L/100km and L/hour calculation
 - **[BIGFUEL variant](bigfuel.md)** — 32x32 VE and ignition tables on the same hardware
 - **[TunerStudio over Bluetooth](bluetooth.md)** — HC-05/HC-06 module on all boards
@@ -68,7 +68,7 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 
 | Feature | Use |
 |---|---|
-| [Logic Outputs](logic-outputs.md) | **Not available yet.** Digital outputs that turn on based on configurable conditions |
+| [Logic Outputs](logic-outputs.md) | 8 outputs that turn on from one or two conditions on live values (for example CLT above 98 °C), with hysteresis, delays and a flashing light option. They can drive a pin, act as a switch input, or turn on a CAN Output. Firmware newer than Nightly 2026-12-05 |
 
 ### Fuel Consumption
 
