@@ -229,6 +229,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conditions">Conditions</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#comparisons-and-hysteresis">Comparisons and Hysteresis</a>
     </li>
         </ul>
@@ -242,6 +244,8 @@
     <li class="toctree-l3"><a class="reference internal" href="#launch-only-while-the-car-is-stopped">Launch only while the car is stopped</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#water-spray-with-set-and-reset">Water spray with set and reset</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lean-mixture-warning">Lean mixture warning</a>
     </li>
         </ul>
     </li>
@@ -298,9 +302,9 @@
     <a href="../../../firmware/logic-outputs/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 08:15:38 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 10:32:18 UTC">December 5, 2026</span></em></p>
   <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
-<p>A logic output turns on and off by itself from one or two conditions on ECU live values, without Lua. There are 8 logic outputs. Each one can:</p>
+<p>A logic output turns on and off by itself from one to four conditions on ECU live values, without Lua. There are 8 logic outputs. Each one can:</p>
 <ul>
 <li>drive an <strong>output pin</strong> for a relay or a lamp, with an optional flashing light;</li>
 <li>act as a <strong>switch input</strong> named <strong>Logic Output 1–8</strong> in every switch pin list, for any feature that has a switch pin (launch, pit limiter, second table, manual fan, and more);</li>
@@ -315,13 +319,14 @@
 <hr />
 <h2 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Each condition compares one live value with a number, for example <em>RPM above 3000</em> or <em>CLT at or above 95</em>.</li>
-<li>Condition 1 and condition 2 are combined as set in <strong>Use condition 2</strong>.</li>
+<li>Each condition compares one live value with a number (<em>RPM above 3000</em>), or with another live value (<em>AFR above Target AFR + 0.5</em>).</li>
+<li>Conditions 1–4 are combined as set in <strong>Conditions</strong>.</li>
 <li>The result can be flipped with <strong>Inverted</strong>.</li>
 <li><strong>On delay</strong> and <strong>Off delay</strong> wait before the output actually turns on or off.</li>
 <li>Logic outputs are evaluated 20 times per second.</li>
 </ol>
 <p>A value that is not valid, for example a sensor that is not fitted or has an error, makes its condition <strong>false</strong>.</p>
+<p>The dialog shows a <strong>Logic output N ON/OFF</strong> lamp at the bottom, green while on.</p>
 <hr />
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <table>
@@ -349,24 +354,28 @@
 <td><strong>Steady</strong>, or <strong>Flash 1 Hz / 2 Hz / 5 Hz</strong> for a warning lamp. Flashing only changes the output pin; the switch input and live data stay on steadily.</td>
 </tr>
 <tr>
+<td><strong>Conditions</strong></td>
+<td>Which conditions are used and how they combine, see <a href="#conditions">Conditions</a>. Unused conditions are greyed out.</td>
+</tr>
+<tr>
 <td><strong>Live value</strong></td>
 <td>The value the condition reads: RPM, CLT, TPS, MAP, speed, gear, AFR, CAN switch 1–8, Analog multi-switch position, another logic output, and more. The list is the same as the value list in CAN Output.</td>
 </tr>
 <tr>
 <td><strong>Is</strong></td>
-<td>How to compare, see the table below.</td>
+<td>How to compare, see the table below. The choices ending in <strong>live value</strong> compare with another live value.</td>
+</tr>
+<tr>
+<td><strong>Other live value</strong></td>
+<td>The live value to compare with, only for the <strong>live value</strong> choices.</td>
 </tr>
 <tr>
 <td><strong>Value</strong></td>
-<td>The number to compare with, in the unit of that live value.</td>
+<td>The number to compare with, in the unit of that live value. For the <strong>live value</strong> choices, it is added to Other live value (an offset, can be negative; 0 compares directly).</td>
 </tr>
 <tr>
 <td><strong>Hysteresis</strong></td>
 <td>See the table below.</td>
-</tr>
-<tr>
-<td><strong>Use condition 2</strong></td>
-<td><strong>Condition 1</strong>: condition 1 only. <strong>1 and 2</strong>: both must be true. <strong>1 or 2</strong>: either one is enough. <strong>1 turns on, 2 turns off</strong>: turns on when condition 1 is true and stays on until condition 2 is true. If both are true, the output is off.</td>
 </tr>
 <tr>
 <td><strong>Inverted</strong></td>
@@ -380,12 +389,66 @@
 <td><strong>Off delay</strong></td>
 <td>The condition must be false for this long before the output turns off (0–60000 ms).</td>
 </tr>
+</tbody>
+</table>
+<h3 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
 <tr>
-<td><strong>Output now</strong></td>
-<td>The logic output's current state, 1 = on.</td>
+<th>Choice</th>
+<th>Conditions used</th>
+<th>On when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>condition 1 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2</strong>, <strong>1 or 2</strong></td>
+<td>1–2</td>
+<td>both are true / either is true</td>
+</tr>
+<tr>
+<td><strong>1 turns on, 2 turns off</strong></td>
+<td>1–2</td>
+<td>turns on when condition 1 is true, stays on until condition 2 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3</strong>, <strong>1 or 2 or 3</strong></td>
+<td>1–3</td>
+<td>all are true / any is true</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3</strong>, <strong>(1 and 2) or 3</strong></td>
+<td>1–3</td>
+<td>as the brackets say</td>
+</tr>
+<tr>
+<td><strong>1 and 2 turn on, 3 turns off</strong></td>
+<td>1–3</td>
+<td>turns on when conditions 1 and 2 are true, stays on until condition 3 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3 and 4</strong>, <strong>1 or 2 or 3 or 4</strong></td>
+<td>1–4</td>
+<td>all are true / any is true</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and (3 or 4)</strong>, <strong>(1 and 2) or (3 and 4)</strong></td>
+<td>1–4</td>
+<td>as the brackets say</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3 and 4</strong>, <strong>(1 or 2 or 3) and 4</strong></td>
+<td>1–4</td>
+<td>as the brackets say</td>
 </tr>
 </tbody>
 </table>
+<p>With the <em>turns on … turns off</em> choices, if the turn-on and turn-off conditions are true together, the output is off.</p>
 <h3 id="comparisons-and-hysteresis">Comparisons and Hysteresis<a class="headerlink" href="#comparisons-and-hysteresis" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -425,6 +488,11 @@
 <td><strong>not equal to</strong></td>
 <td>value differs from Value</td>
 <td>The opposite of equal to</td>
+</tr>
+<tr>
+<td><strong>… live value</strong></td>
+<td>as above, with Other live value + Value as the limit</td>
+<td>As above</td>
 </tr>
 </tbody>
 </table>
@@ -481,7 +549,7 @@
 <td>Oil pressure / below / 100</td>
 </tr>
 <tr>
-<td>Use condition 2</td>
+<td>Conditions</td>
 <td>1 and 2</td>
 </tr>
 <tr>
@@ -496,12 +564,14 @@
 </table>
 <p>The lamp flashes when oil pressure stays below 100 kPa with the engine above 1500 RPM for 1 second, so it does not come on at idle or while cranking.</p>
 <h3 id="launch-only-while-the-car-is-stopped">Launch only while the car is stopped<a class="headerlink" href="#launch-only-while-the-car-is-stopped" title="Permanent link">&para;</a></h3>
-<p>Set logic output 1: condition 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>1 and 2</strong>, condition 2 <strong>Vehicle speed / below / 5</strong>. Then in <strong>Launch Control</strong>, pick <strong>Logic Output 1</strong> as the launch switch pin with pin mode DEFAULT. The CAN button only arms launch while the car is below 5 km/h.</p>
+<p>Set logic output 1: condition 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>Conditions</strong> = <strong>1 and 2</strong>, condition 2 <strong>Vehicle speed / below / 5</strong>. Then in <strong>Launch Control</strong>, pick <strong>Logic Output 1</strong> as the launch switch pin with pin mode DEFAULT. The CAN button only arms launch while the car is below 5 km/h.</p>
 <h3 id="water-spray-with-set-and-reset">Water spray with set and reset<a class="headerlink" href="#water-spray-with-set-and-reset" title="Permanent link">&para;</a></h3>
 <p>Condition 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, condition 2 <strong>MAP / below / 120</strong>. The pump turns on when boost passes 180 kPa and stays on until MAP drops below 120 kPa.</p>
+<h3 id="lean-mixture-warning">Lean mixture warning<a class="headerlink" href="#lean-mixture-warning" title="Permanent link">&para;</a></h3>
+<p>Condition 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, condition 2 <strong>MAP / above / 150</strong>, condition 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. The lamp flashes when AFR is 0.8 leaner than the target for 0.3 seconds while boost is above 150 kPa and RPM above 3000.</p>
 <hr />
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h2>
-<p>Logic outputs are stored in a settings page of their own, separate from the main tune. An older tune still reads intact after a firmware update, and all logic outputs start off. Changes take effect right away; press <strong>Burn</strong> to save them in the ECU. Like the main tune, the flash write waits for the engine to stop. Logic output settings are saved in the TunerStudio project's tune file (.msq) too.</p>
+<p>Logic outputs are stored in a settings page of their own, separate from the main tune. An older tune still reads intact after a firmware update, and all logic outputs start off. Settings from an earlier build that had only two conditions per logic output do not carry over to the four-condition version: every logic output goes back to off and needs setting again. Changes take effect right away; press <strong>Burn</strong> to save them in the ECU. Like the main tune, the flash write waits for the engine to stop. Logic output settings are saved in the TunerStudio project's tune file (.msq) too.</p>
 <hr />
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>

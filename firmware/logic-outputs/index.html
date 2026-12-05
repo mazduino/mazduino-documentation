@@ -229,6 +229,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#pengaturan">Pengaturan</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conditions">Conditions</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#pembanding-dan-hysteresis">Pembanding dan Hysteresis</a>
     </li>
         </ul>
@@ -242,6 +244,8 @@
     <li class="toctree-l3"><a class="reference internal" href="#launch-hanya-saat-mobil-diam">Launch hanya saat mobil diam</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#water-spray-dengan-set-dan-reset">Water spray dengan set dan reset</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus</a>
     </li>
         </ul>
     </li>
@@ -298,9 +302,9 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/logic-outputs/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 08:15:38 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 10:32:18 UTC">5 Desember 2026</span></em></p>
   <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
-<p>Logic output adalah output yang menyala dan mati sendiri dari satu atau dua kondisi pada nilai live ECU, tanpa Lua. Ada 8 logic output. Masing-masing bisa:</p>
+<p>Logic output adalah output yang menyala dan mati sendiri dari satu sampai empat kondisi pada nilai live ECU, tanpa Lua. Ada 8 logic output. Masing-masing bisa:</p>
 <ul>
 <li>menyalakan <strong>pin output</strong> untuk relay atau lampu, dengan pilihan lampu berkedip;</li>
 <li>menjadi <strong>switch input</strong> bernama <strong>Logic Output 1–8</strong> di semua daftar pin switch, untuk fitur apa pun yang punya pin switch (launch, pit limiter, tabel kedua, fan manual, dan lainnya);</li>
@@ -315,13 +319,14 @@
 <hr />
 <h2 id="cara-kerja">Cara Kerja<a class="headerlink" href="#cara-kerja" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Setiap kondisi membandingkan satu nilai live dengan angka, misalnya <em>RPM di atas 3000</em> atau <em>CLT pada atau di atas 95</em>.</li>
-<li>Kondisi 1 dan kondisi 2 digabung sesuai <strong>Use condition 2</strong>.</li>
+<li>Setiap kondisi membandingkan satu nilai live dengan angka (<em>RPM di atas 3000</em>), atau dengan nilai live lain (<em>AFR di atas Target AFR + 0,5</em>).</li>
+<li>Kondisi 1–4 digabung sesuai <strong>Conditions</strong>.</li>
 <li>Hasilnya bisa dibalik dengan <strong>Inverted</strong>.</li>
 <li><strong>On delay</strong> dan <strong>Off delay</strong> menunggu sebelum output benar-benar menyala atau mati.</li>
 <li>Logic output dievaluasi 20 kali per detik.</li>
 </ol>
 <p>Nilai yang tidak valid, misalnya sensor yang tidak terpasang atau error, membuat kondisinya <strong>salah</strong>.</p>
+<p>Dialognya menampilkan lampu <strong>Logic output N ON/OFF</strong> di bagian bawah, hijau saat menyala.</p>
 <hr />
 <h2 id="pengaturan">Pengaturan<a class="headerlink" href="#pengaturan" title="Permanent link">&para;</a></h2>
 <table>
@@ -349,24 +354,28 @@
 <td><strong>Steady</strong>, atau <strong>Flash 1 Hz / 2 Hz / 5 Hz</strong> untuk lampu peringatan. Kedip hanya mengubah pin output; switch input dan live data tetap menyala terus.</td>
 </tr>
 <tr>
+<td><strong>Conditions</strong></td>
+<td>Kondisi mana yang dipakai dan cara menggabungkannya, lihat <a href="#conditions">Conditions</a>. Kondisi yang tidak dipakai abu-abu.</td>
+</tr>
+<tr>
 <td><strong>Live value</strong></td>
 <td>Nilai yang dibaca kondisi: RPM, CLT, TPS, MAP, kecepatan, gigi, AFR, CAN switch 1–8, posisi Analog multi-switch, logic output lain, dan lainnya. Daftarnya sama dengan daftar nilai di CAN Output.</td>
 </tr>
 <tr>
 <td><strong>Is</strong></td>
-<td>Cara membandingkan, lihat tabel di bawah.</td>
+<td>Cara membandingkan, lihat tabel di bawah. Pilihan yang berakhiran <strong>live value</strong> membandingkan dengan nilai live lain.</td>
+</tr>
+<tr>
+<td><strong>Other live value</strong></td>
+<td>Nilai live pembanding, hanya untuk pilihan <strong>live value</strong>.</td>
 </tr>
 <tr>
 <td><strong>Value</strong></td>
-<td>Angka pembanding, dalam satuan nilai live itu.</td>
+<td>Angka pembanding, dalam satuan nilai live itu. Untuk pilihan <strong>live value</strong>, angka ini ditambahkan ke Other live value (offset, boleh negatif; isi 0 untuk membandingkan langsung).</td>
 </tr>
 <tr>
 <td><strong>Hysteresis</strong></td>
 <td>Lihat tabel di bawah.</td>
-</tr>
-<tr>
-<td><strong>Use condition 2</strong></td>
-<td><strong>Condition 1</strong>: hanya kondisi 1. <strong>1 and 2</strong>: keduanya harus benar. <strong>1 or 2</strong>: salah satu cukup. <strong>1 turns on, 2 turns off</strong>: menyala saat kondisi 1 benar, tetap menyala sampai kondisi 2 benar. Kalau keduanya benar, output mati.</td>
 </tr>
 <tr>
 <td><strong>Inverted</strong></td>
@@ -380,12 +389,66 @@
 <td><strong>Off delay</strong></td>
 <td>Kondisi harus salah selama waktu ini sebelum output mati (0–60000 ms).</td>
 </tr>
+</tbody>
+</table>
+<h3 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
 <tr>
-<td><strong>Output now</strong></td>
-<td>Status logic output saat ini, 1 = menyala.</td>
+<th>Pilihan</th>
+<th>Kondisi yang dipakai</th>
+<th>Menyala saat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>kondisi 1 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2</strong>, <strong>1 or 2</strong></td>
+<td>1–2</td>
+<td>keduanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>1 turns on, 2 turns off</strong></td>
+<td>1–2</td>
+<td>menyala saat kondisi 1 benar, tetap menyala sampai kondisi 2 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3</strong>, <strong>1 or 2 or 3</strong></td>
+<td>1–3</td>
+<td>semuanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3</strong>, <strong>(1 and 2) or 3</strong></td>
+<td>1–3</td>
+<td>sesuai tanda kurung</td>
+</tr>
+<tr>
+<td><strong>1 and 2 turn on, 3 turns off</strong></td>
+<td>1–3</td>
+<td>menyala saat kondisi 1 dan 2 benar, tetap menyala sampai kondisi 3 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3 and 4</strong>, <strong>1 or 2 or 3 or 4</strong></td>
+<td>1–4</td>
+<td>semuanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and (3 or 4)</strong>, <strong>(1 and 2) or (3 and 4)</strong></td>
+<td>1–4</td>
+<td>sesuai tanda kurung</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3 and 4</strong>, <strong>(1 or 2 or 3) and 4</strong></td>
+<td>1–4</td>
+<td>sesuai tanda kurung</td>
 </tr>
 </tbody>
 </table>
+<p>Pada pilihan <em>turns on … turns off</em>, kalau kondisi menyala dan kondisi mati benar bersamaan, output mati.</p>
 <h3 id="pembanding-dan-hysteresis">Pembanding dan Hysteresis<a class="headerlink" href="#pembanding-dan-hysteresis" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -425,6 +488,11 @@
 <td><strong>not equal to</strong></td>
 <td>nilai tidak sama dengan Value</td>
 <td>Kebalikan equal to</td>
+</tr>
+<tr>
+<td><strong>… live value</strong></td>
+<td>sama seperti di atas, dengan Other live value + Value sebagai batas</td>
+<td>Sama seperti di atas</td>
 </tr>
 </tbody>
 </table>
@@ -481,7 +549,7 @@
 <td>Oil pressure / below / 100</td>
 </tr>
 <tr>
-<td>Use condition 2</td>
+<td>Conditions</td>
 <td>1 and 2</td>
 </tr>
 <tr>
@@ -496,12 +564,14 @@
 </table>
 <p>Lampu berkedip kalau tekanan oli di bawah 100 kPa saat mesin di atas 1500 RPM selama 1 detik, jadi tidak menyala saat idle atau starter.</p>
 <h3 id="launch-hanya-saat-mobil-diam">Launch hanya saat mobil diam<a class="headerlink" href="#launch-hanya-saat-mobil-diam" title="Permanent link">&para;</a></h3>
-<p>Isi logic output 1: kondisi 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>1 and 2</strong>, kondisi 2 <strong>Vehicle speed / below / 5</strong>. Lalu di <strong>Launch Control</strong>, pilih <strong>Logic Output 1</strong> sebagai pin switch launch dengan mode pin DEFAULT. Tombol CAN hanya mengaktifkan launch selama mobil di bawah 5 km/jam.</p>
+<p>Isi logic output 1: kondisi 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>Conditions</strong> = <strong>1 and 2</strong>, kondisi 2 <strong>Vehicle speed / below / 5</strong>. Lalu di <strong>Launch Control</strong>, pilih <strong>Logic Output 1</strong> sebagai pin switch launch dengan mode pin DEFAULT. Tombol CAN hanya mengaktifkan launch selama mobil di bawah 5 km/jam.</p>
 <h3 id="water-spray-dengan-set-dan-reset">Water spray dengan set dan reset<a class="headerlink" href="#water-spray-dengan-set-dan-reset" title="Permanent link">&para;</a></h3>
 <p>Kondisi 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, kondisi 2 <strong>MAP / below / 120</strong>. Pompa menyala saat boost melewati 180 kPa dan tetap menyala sampai MAP turun di bawah 120 kPa.</p>
+<h3 id="peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus<a class="headerlink" href="#peringatan-campuran-terlalu-kurus" title="Permanent link">&para;</a></h3>
+<p>Kondisi 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, kondisi 2 <strong>MAP / above / 150</strong>, kondisi 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih kurus 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.</p>
 <hr />
 <h2 id="menyimpan">Menyimpan<a class="headerlink" href="#menyimpan" title="Permanent link">&para;</a></h2>
-<p>Logic output disimpan di halaman pengaturan tersendiri, terpisah dari tune utama. Tune lama tetap terbaca utuh setelah update firmware, dan semua logic output mulai dalam keadaan mati. Perubahan berlaku langsung; tekan <strong>Burn</strong> untuk menyimpannya ke ECU. Seperti tune utama, penulisan ke flash menunggu mesin mati. Pengaturan logic output ikut tersimpan di file tune (.msq) project TunerStudio.</p>
+<p>Logic output disimpan di halaman pengaturan tersendiri, terpisah dari tune utama. Tune lama tetap terbaca utuh setelah update firmware, dan semua logic output mulai dalam keadaan mati. Pengaturan dari build lama yang baru punya dua kondisi per logic output tidak terbawa ke versi empat kondisi: semua logic output kembali mati dan perlu diisi ulang. Perubahan berlaku langsung; tekan <strong>Burn</strong> untuk menyimpannya ke ECU. Seperti tune utama, penulisan ke flash menunggu mesin mati. Pengaturan logic output ikut tersimpan di file tune (.msq) project TunerStudio.</p>
 <hr />
 <h2 id="lihat-juga">Lihat Juga<a class="headerlink" href="#lihat-juga" title="Permanent link">&para;</a></h2>
 <ul>
