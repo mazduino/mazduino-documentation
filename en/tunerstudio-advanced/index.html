@@ -205,18 +205,6 @@
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#pit-limiter">Pit Limiter</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#activation_1">Activation</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#speed-limit">Speed Limit</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#if-the-speed-signal-is-lost">If the Speed Signal Is Lost</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#indicator-light">Indicator Light</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#pit-limiter-not-working-check-this">Pit Limiter Not Working? Check This</a>
-    </li>
-        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#anti-lag-als">Anti-Lag ALS</a>
     </li>
@@ -301,6 +289,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
@@ -342,7 +332,7 @@
     <a href="../../tunerstudio-advanced/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:17:20 UTC">December 4, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
   <h1 id="advanced-menu">Advanced Menu<a class="headerlink" href="#advanced-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Advanced</strong> menu holds the extra features beyond basic fuel, ignition and idle: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, general purpose PWM outputs, electronic throttle, VVT, analog multi-switch, Lua and transmission. It is the <strong>Advanced</strong> button in the TunerStudio top menu bar.</p>
 <p>Almost every feature here is <strong>off by default</strong>. Dialog fields stay greyed out until the feature is turned on with its first field (for example <strong>Launch Control</strong> = enabled). Set up and test one feature at a time.</p>
@@ -461,87 +451,8 @@
 <hr />
 <h2 id="pit-limiter">Pit Limiter<a class="headerlink" href="#pit-limiter" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Pit Limiter</strong></p>
-<p>Holds the car at the pit lane speed while the pit limiter button is on. Below the target the timing is retarded, above it sparks are cut. Fuel is never cut. Available from firmware Nightly 5 December 2026.</p>
-<h3 id="activation_1">Activation<a class="headerlink" href="#activation_1" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Pit Limiter</strong></td>
-<td>enabled to turn it on.</td>
-</tr>
-<tr>
-<td><strong>Button mode</strong></td>
-<td><strong>Hold</strong>: on only while the button is held. <strong>Toggle</strong>: each press turns it on or off.</td>
-</tr>
-<tr>
-<td><strong>Activation switch pin</strong> / <strong>Switch pin mode</strong></td>
-<td>Button pin. For a button to ground choose <strong>INVERTED PULLUP</strong>. Leave it <strong>NONE</strong> when the button comes from a dash over CAN (Lua <code>setPitLimiterTrigger</code>).</td>
-</tr>
-<tr>
-<td><strong>Indicator light output</strong> / <strong>Indicator light mode</strong></td>
-<td>Pit limiter light output (optional).</td>
-</tr>
-</tbody>
-</table>
-<p>The physical button and Lua can be used together: the pit limiter is on when either is ON.</p>
-<h3 id="speed-limit">Speed Limit<a class="headerlink" href="#speed-limit" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Pit lane speed</strong></td>
-<td>The speed it holds.</td>
-</tr>
-<tr>
-<td><strong>Timing band below target</strong></td>
-<td>Timing starts to come out this far below the target and is fully retarded at the target. 0 = full retard only at the target.</td>
-</tr>
-<tr>
-<td><strong>Cut window above target</strong></td>
-<td>Spark cut rises from 0 at the target to a full cut this far above it. 0 = every spark is cut at the target.</td>
-</tr>
-<tr>
-<td><strong>Max timing retard</strong></td>
-<td>The largest timing retard, in degrees (relative to the table, not absolute timing).</td>
-</tr>
-<tr>
-<td><strong>Throttle cap (ETB only, 0 = off)</strong></td>
-<td>Electronic throttle only: largest throttle opening while limiting. 0 = throttle not capped.</td>
-</tr>
-<tr>
-<td><strong>Ramp-out time on release</strong></td>
-<td>Time for the timing retard and throttle cap to fade out after the button is released. 0 = removed at once.</td>
-</tr>
-</tbody>
-</table>
-<p>Defaults on a new tune: Pit lane speed 60 km/h, Timing band 5 km/h, Cut window 3 km/h, Max timing retard 10°. On an older tune made before this feature existed these fields read 0, so fill them in before use.</p>
-<h3 id="if-the-speed-signal-is-lost">If the Speed Signal Is Lost<a class="headerlink" href="#if-the-speed-signal-is-lost" title="Permanent link">&para;</a></h3>
-<p>The pit limiter needs a speed signal: a VSS sensor, CAN VSS, or GPS. If the signal is lost while the pit limiter is on (for example a GPS losing its fix in the pit lane), the car is not let loose. The ECU holds the RPM that matched the target speed, worked out from the RPM to speed ratio over about the last 2 seconds. The pit limiter light blinks meanwhile. When the signal returns, the ECU moves back to the speed smoothly over 1 second.</p>
-<p>If the pit limiter is switched on with no speed signal at all, the ECU holds the RPM at the moment the button was pressed.</p>
-<h3 id="indicator-light">Indicator Light<a class="headerlink" href="#indicator-light" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>On</strong>: the pit limiter is holding the speed.</li>
-<li><strong>Blinking</strong>: the pit limiter is on but there is no speed signal, so the ECU holds the RPM.</li>
-<li><strong>Off</strong>: the pit limiter is off.</li>
-</ul>
-<p>The same state can be sent to a dash in the <a href="../tunerstudio-canbus/#frame-base-12-pit-limiter">pit limiter CAN frame</a>.</p>
-<h3 id="pit-limiter-not-working-check-this">Pit Limiter Not Working? Check This<a class="headerlink" href="#pit-limiter-not-working-check-this" title="Permanent link">&para;</a></h3>
-<ol>
-<li><strong>Pit Limiter: requested</strong> in live data must be ON while the button is pressed. If not, check the pin and pin mode, or the Lua script.</li>
-<li><strong>Pit Limiter: no speed signal</strong> staying ON means the ECU reads no speed. Check the VSS sensor or CAN VSS.</li>
-<li>Timing retard only shows when <strong>Max timing retard</strong> is above 0, and spark cut only happens above the target.</li>
-</ol>
+<p>Holds the car at the pit lane speed while the button is on: timing is retarded below the target, sparks are cut above it, fuel is never cut. The button can be a physical pin, CAN Switch 1–8, or Lua. If the speed signal is lost, the ECU holds the RPM.</p>
+<p>Settings, buttons over CAN, the indicator light and live data are explained in <a href="../firmware/pit-limiter/">Pit Limiter</a>.</p>
 <hr />
 <h2 id="anti-lag-als">Anti-Lag ALS<a class="headerlink" href="#anti-lag-als" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Anti-Lag ALS</strong></p>

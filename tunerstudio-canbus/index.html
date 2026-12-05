@@ -271,6 +271,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
@@ -312,7 +314,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-canbus/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:17:20 UTC">4 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 00:12:43 UTC">5 Desember 2026</span></em></p>
   <h1 id="menu-can-bus">Menu CAN-bus<a class="headerlink" href="#menu-can-bus" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>CAN-bus</strong> mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.</p>
 <p>Menu ini ada di tombol <strong>CAN-bus</strong> di bagian atas jendela TunerStudio.</p>
@@ -453,7 +455,7 @@
 </ul>
 <p>Dulu frame ini dikirim hanya 1 byte, sehingga dash yang hanya menerima frame 8 byte tidak pernah melihat status pedal rem. Field yang sudah ada tidak berpindah. Perubahan ini ada mulai firmware Nightly 12 November 2026.</p>
 <h3 id="frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter<a class="headerlink" href="#frame-base-12-pit-limiter" title="Permanent link">&para;</a></h3>
-<p>Frame base + 12 (<code>0x20C</code> pada base <code>0x200</code>) membawa status <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> untuk lampu atau tampilan di dash. Dikirim hanya kalau <strong>Send pit limiter frame</strong> = yes. Panjang 8 byte, ID 11 bit:</p>
+<p>Frame base + 12 (<code>0x20C</code> pada base <code>0x200</code>) membawa status <a href="../firmware/pit-limiter/">Pit Limiter</a> untuk lampu atau tampilan di dash. Dikirim hanya kalau <strong>Send pit limiter frame</strong> = yes. Panjang 8 byte, ID 11 bit:</p>
 <table>
 <thead>
 <tr>
@@ -492,7 +494,7 @@
 </tr>
 </tbody>
 </table>
-<p>Frame base + 0 sampai base + 11 tidak berpindah. Racedash Basic dan Pro saat ini belum membaca frame ini.</p>
+<p>Frame base + 0 sampai base + 11 tidak berpindah. Racedash Pro membaca frame ini dan menampilkan bar PIT LIMITER kuning dengan target km/h, atau NO SPEED kalau sinyal kecepatan hilang. Racedash Basic belum membacanya.</p>
 <p>Wideband rusEFI (<code>0x190</code>–<code>0x19F</code>) dan AEM (<code>0x180</code>–<code>0x18F</code>) tidak bentrok dengan frame ini. Yang perlu dihindari hanya CAN Output, CAN input, atau script Lua yang Anda atur sendiri ke ID <code>0x20C</code> di bus yang sama.</p>
 <h3 id="broadcast-melambat-saat-ada-iso-tp">Broadcast Melambat Saat Ada ISO-TP<a class="headerlink" href="#broadcast-melambat-saat-ada-iso-tp" title="Permanent link">&para;</a></h3>
 <p>Saat ECU menerima frame ISO-TP di bus CAN (misalnya TunerStudio lewat CAN atau alat diagnosa), broadcast rusEFI dikirim 5 kali lebih jarang dari <strong>rusEFI CAN data period</strong>. Mulai firmware Nightly 26 November 2026, broadcast kembali ke kecepatan normal 2 detik setelah frame ISO-TP terakhir. Pada firmware lebih lama, broadcast tetap lambat sampai ECU di-restart. Kalau data di dash terasa lambat setelah memakai alat diagnosa CAN, update firmware atau restart ECU.</p>
@@ -547,7 +549,7 @@
 <ul>
 <li>Modul harus mengirim posisi minimal <strong>5 Hz</strong> (modul M-Link C6 mengirim 10 Hz). GPS 1 Hz dibaca sebagai tidak ada kecepatan, karena datanya bisa terlambat sampai 1 detik, terlalu lambat untuk pit limiter. Fitur ini ada mulai firmware Nightly 5 Desember 2026.</li>
 <li>Frame tanpa fix GPS langsung membuat kecepatan tidak valid, dan kecepatan hilang 300 ms setelah frame terakhir.</li>
-<li>Kalau kecepatan hilang saat <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> aktif, ECU menahan RPM sampai sinyal kembali.</li>
+<li>Kalau kecepatan hilang saat <a href="../firmware/pit-limiter/">Pit Limiter</a> aktif, ECU menahan RPM sampai sinyal kembali.</li>
 </ul>
 <h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN O2 sensors</strong></p>

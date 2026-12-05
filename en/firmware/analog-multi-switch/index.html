@@ -227,6 +227,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pit-limiter/">Pit Limiter</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Analog Multi-Switch</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How It Works</a>
@@ -240,6 +242,12 @@
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#using-the-switch-position">Using the Switch Position</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#live-data-channels">Live Data Channels</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#using-it-from-lua">Using It from Lua</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#not-reading-check-this">Not Reading? Check This</a>
     </li>
@@ -284,7 +292,7 @@
     <a href="../../../firmware/analog-multi-switch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 05:55:20 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch reads several switch positions from <strong>one analog input</strong>. For example a rotary switch to select a map, launch RPM, or traction control mode. Each switch position produces a different voltage, and the ECU converts that voltage into a position number.</p>
 <p>There are <strong>4 independent analog multi-switches</strong>. Each one uses one analog input and can read up to 16 positions.</p>
@@ -398,7 +406,31 @@
 <p>With this curve, a voltage below 1.10 V reads as position 1, between 1.10 V and 2.30 V as position 2, and so on.</p>
 <hr />
 <h2 id="using-the-switch-position">Using the Switch Position<a class="headerlink" href="#using-the-switch-position" title="Permanent link">&para;</a></h2>
-<p>The position and voltage of each switch are available as live data channels:</p>
+<p>The analog multi-switch only <strong>reads</strong> the switch position. The position does not change anything in the ECU by itself. It is used in one of these ways.</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gauge and datalog</td>
+<td>Seeing the switch position on the TunerStudio or Mazduino Tuner dashboard, and recording it in the log</td>
+</tr>
+<tr>
+<td><a href="../can-output/">CAN Output</a></td>
+<td>Sending the position to a dash or another module over CAN (channel <strong>Analog multi-switch position 1–4</strong>)</td>
+</tr>
+<tr>
+<td>Lua</td>
+<td>Changing what the ECU does by position: timing, fuel, pit limiter, launch, and more</td>
+</tr>
+</tbody>
+</table>
+<p>The switch position <strong>cannot</strong> be chosen directly in a switch pin field yet (the way CAN Switch 1–8 can). To turn a feature on from a switch position, use Lua.</p>
+<h3 id="live-data-channels">Live Data Channels<a class="headerlink" href="#live-data-channels" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -417,15 +449,34 @@
 </tr>
 </tbody>
 </table>
-<p>These channels can be shown as a gauge, recorded in a datalog, and read from Lua:</p>
-<pre><code class="language-lua">function onTick()
+<p>If <strong>Analog input</strong> is set to NONE, the position and voltage read 0.</p>
+<h3 id="using-it-from-lua">Using It from Lua<a class="headerlink" href="#using-it-from-lua" title="Permanent link">&para;</a></h3>
+<p>Scripts go in <strong>Advanced → Lua</strong>. Lua is not available on the Mega100-512.</p>
+<p><strong>Timing mode selector.</strong> A 4-position rotary switch adds or removes timing, for example for different fuels:</p>
+<pre><code class="language-lua">-- position 1..4 -&gt; timing added (degrees)
+local timingByPos = { [1] = -4, [2] = 0, [3] = 2, [4] = 4 }
+
+function onTick()
   local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
-  if pos == 2 then
-    -- action for position 2
-  end
+  setTimingAdd(timingByPos[pos] or 0)
 end
 </code></pre>
-<p>If <strong>Analog input</strong> is set to NONE, the position and voltage read 0.</p>
+<p><strong>Mixture selector.</strong> The switch position multiplies the fuel:</p>
+<pre><code class="language-lua">-- position 1..3 -&gt; fuel multiplier
+local fuelByPos = { [1] = 1.00, [2] = 1.05, [3] = 1.10 }
+
+function onTick()
+  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
+  setFuelMult(fuelByPos[pos] or 1.0)
+end
+</code></pre>
+<p><strong>Pit limiter from one switch position.</strong> The pit limiter is on while the switch is in position 5. Leave the <strong>Activation switch pin</strong> in <a href="../pit-limiter/">Pit Limiter</a> at NONE and <strong>Button mode</strong> at Hold:</p>
+<pre><code class="language-lua">function onTick()
+  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
+  setPitLimiterTrigger(pos == 5 and 1 or 0)
+end
+</code></pre>
+<p>Other Lua functions often used: <code>setLaunchTrigger</code>, <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (when the board has boost control). Test every position at idle before using it on the road.</p>
 <hr />
 <h2 id="not-reading-check-this">Not Reading? Check This<a class="headerlink" href="#not-reading-check-this" title="Permanent link">&para;</a></h2>
 <ol>
@@ -439,7 +490,7 @@ end
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../rotational-idle/" class="btn btn-neutral float-left" title="Rotational Idle"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../pit-limiter/" class="btn btn-neutral float-left" title="Pit Limiter"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../bluetooth/" class="btn btn-neutral float-right" title="TunerStudio over Bluetooth">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -463,7 +514,7 @@ end
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../rotational-idle/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../pit-limiter/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../bluetooth/" style="color: #fcfcfc">Next &raquo;</a></span>

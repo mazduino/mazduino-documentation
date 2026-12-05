@@ -227,6 +227,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pit-limiter/">Pit Limiter</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Analog Multi-Switch</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#cara-kerja">Cara Kerja</a>
@@ -240,6 +242,12 @@
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#memakai-posisi-switch">Memakai Posisi Switch</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#channel-live-data">Channel Live Data</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#contoh-pemakaian-dengan-lua">Contoh Pemakaian dengan Lua</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#tidak-terbaca-cek-ini">Tidak Terbaca? Cek Ini</a>
     </li>
@@ -284,7 +292,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/analog-multi-switch/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 November 2026 03:39:39 UTC">20 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:55:29 UTC">4 Desember 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch membaca beberapa posisi switch dari <strong>satu input analog</strong>. Contohnya rotary switch untuk memilih map, launch RPM, atau mode traction control. Setiap posisi switch menghasilkan tegangan yang berbeda, lalu ECU mengubah tegangan itu menjadi nomor posisi.</p>
 <p>Ada <strong>4 analog multi-switch</strong> yang berdiri sendiri. Masing-masing memakai satu input analog dan bisa membaca sampai 16 posisi.</p>
@@ -398,7 +406,31 @@
 <p>Dengan curve ini, tegangan di bawah 1.10 V terbaca posisi 1, antara 1.10 V dan 2.30 V posisi 2, dan seterusnya.</p>
 <hr />
 <h2 id="memakai-posisi-switch">Memakai Posisi Switch<a class="headerlink" href="#memakai-posisi-switch" title="Permanent link">&para;</a></h2>
-<p>Posisi dan tegangan setiap switch tersedia sebagai channel live data:</p>
+<p>Analog multi-switch hanya <strong>membaca</strong> posisi switch. Posisinya tidak otomatis mengubah apa pun di ECU. Posisi itu dipakai lewat salah satu cara berikut.</p>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gauge dan datalog</td>
+<td>Melihat posisi switch di dashboard TunerStudio atau Mazduino Tuner, dan merekamnya di log</td>
+</tr>
+<tr>
+<td><a href="../can-output/">CAN Output</a></td>
+<td>Mengirim posisi ke dash atau modul lain lewat CAN (channel <strong>Analog multi-switch position 1–4</strong>)</td>
+</tr>
+<tr>
+<td>Lua</td>
+<td>Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, pit limiter, launch, dan lainnya</td>
+</tr>
+</tbody>
+</table>
+<p>Posisi switch <strong>belum</strong> bisa dipilih langsung di field pin switch (seperti CAN Switch 1–8). Untuk mengaktifkan fitur dari posisi switch, pakai Lua.</p>
+<h3 id="channel-live-data">Channel Live Data<a class="headerlink" href="#channel-live-data" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -417,15 +449,34 @@
 </tr>
 </tbody>
 </table>
-<p>Channel ini bisa ditampilkan sebagai gauge, direkam di datalog, dan dibaca dari Lua:</p>
-<pre><code class="language-lua">function onTick()
+<p>Kalau <strong>Analog input</strong> diset NONE, posisi dan tegangan terbaca 0.</p>
+<h3 id="contoh-pemakaian-dengan-lua">Contoh Pemakaian dengan Lua<a class="headerlink" href="#contoh-pemakaian-dengan-lua" title="Permanent link">&para;</a></h3>
+<p>Script ditulis di <strong>Advanced → Lua</strong>. Lua tidak tersedia di Mega100-512.</p>
+<p><strong>Pemilih mode timing.</strong> Rotary switch 4 posisi menambah atau mengurangi timing, misalnya untuk bensin berbeda:</p>
+<pre><code class="language-lua">-- posisi 1..4 -&gt; tambahan timing (derajat)
+local timingByPos = { [1] = -4, [2] = 0, [3] = 2, [4] = 4 }
+
+function onTick()
   local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
-  if pos == 2 then
-    -- aksi untuk posisi 2
-  end
+  setTimingAdd(timingByPos[pos] or 0)
 end
 </code></pre>
-<p>Kalau <strong>Analog input</strong> diset NONE, posisi dan tegangan terbaca 0.</p>
+<p><strong>Pemilih campuran.</strong> Posisi switch mengalikan bahan bakar:</p>
+<pre><code class="language-lua">-- posisi 1..3 -&gt; pengali bahan bakar
+local fuelByPos = { [1] = 1.00, [2] = 1.05, [3] = 1.10 }
+
+function onTick()
+  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
+  setFuelMult(fuelByPos[pos] or 1.0)
+end
+</code></pre>
+<p><strong>Pit limiter dari satu posisi switch.</strong> Pit limiter menyala selama switch di posisi 5. Biarkan <strong>Activation switch pin</strong> di <a href="../pit-limiter/">Pit Limiter</a> = NONE dan <strong>Button mode</strong> = Hold:</p>
+<pre><code class="language-lua">function onTick()
+  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
+  setPitLimiterTrigger(pos == 5 and 1 or 0)
+end
+</code></pre>
+<p>Fungsi Lua lain yang sering dipakai: <code>setLaunchTrigger</code>, <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.</p>
 <hr />
 <h2 id="tidak-terbaca-cek-ini">Tidak Terbaca? Cek Ini<a class="headerlink" href="#tidak-terbaca-cek-ini" title="Permanent link">&para;</a></h2>
 <ol>
@@ -439,7 +490,7 @@ end
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
-        <a href="../rotational-idle/" class="btn btn-neutral float-left" title="Rotational Idle"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../pit-limiter/" class="btn btn-neutral float-left" title="Pit Limiter"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
         <a href="../bluetooth/" class="btn btn-neutral float-right" title="TunerStudio lewat Bluetooth">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -463,7 +514,7 @@ end
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../rotational-idle/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+      <span><a href="../pit-limiter/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
     
     
       <span><a href="../bluetooth/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>

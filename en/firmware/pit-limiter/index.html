@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/firmware/pit-limiter/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Pit Limiter - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/print.css" rel="stylesheet" />
+        <link href="../../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Pit Limiter";
+        var mkdocs_page_input_path = "firmware/pit-limiter.en.md";
+        var mkdocs_page_url = "/en/firmware/pit-limiter/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Pit Limiter</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How It Works</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#activation">Activation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#speed-limit">Speed Limit</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#button-on-a-dash-or-switch-panel-can">Button on a Dash or Switch Panel (CAN)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#option-1-can-switch-no-script">Option 1: CAN Switch (no script)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#option-2-lua">Option 2: Lua</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#if-the-speed-signal-is-lost">If the Speed Signal Is Lost</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#indicator-light">Indicator Light</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#live-data">Live Data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pit-limiter-not-working-check-this">Pit Limiter Not Working? Check This</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Fuel Consumption</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+      <li class="breadcrumb-item active">Pit Limiter</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../../firmware/pit-limiter/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
+  <h1 id="pit-limiter">Pit Limiter<a class="headerlink" href="#pit-limiter" title="Permanent link">&para;</a></h1>
+<p>The pit limiter holds the car at the pit lane speed while its button is on. Below the target the timing is retarded, above it sparks are cut. Fuel is never cut. This is a Mazduino firmware feature, available from firmware Nightly 5 December 2026.</p>
+<p>Menu: <strong>Advanced → Pit Limiter</strong> (below Launch Control).</p>
+<hr />
+<h2 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Below the target</strong>: timing starts to come out <strong>Timing band below target</strong> before the target and reaches <strong>Max timing retard</strong> at the target. The car eases up to the limit without stuttering.</li>
+<li><strong>Above the target</strong>: spark cut rises from 0 at the target to a full cut at target + <strong>Cut window above target</strong>.</li>
+<li><strong>Electronic throttle</strong> (optional): the throttle opening is capped while limiting.</li>
+<li><strong>On release</strong>: the timing retard and throttle cap fade out over <strong>Ramp-out time on release</strong>, so the car does not lurch out of the pit.</li>
+</ul>
+<hr />
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<h3 id="activation">Activation<a class="headerlink" href="#activation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pit Limiter</strong></td>
+<td>enabled to turn it on.</td>
+</tr>
+<tr>
+<td><strong>Button mode</strong></td>
+<td><strong>Hold</strong>: on only while the button is held. <strong>Toggle</strong>: each press turns it on or off.</td>
+</tr>
+<tr>
+<td><strong>Activation switch pin</strong> / <strong>Switch pin mode</strong></td>
+<td>A physical button on the ECU connector, or <strong>CAN Switch 1–8</strong> for a button on a dash or switch panel over CAN. For a physical button to ground choose <strong>INVERTED PULLUP</strong>.</td>
+</tr>
+<tr>
+<td><strong>Indicator light output</strong> / <strong>Indicator light mode</strong></td>
+<td>Pit limiter light output (optional).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speed-limit">Speed Limit<a class="headerlink" href="#speed-limit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pit lane speed</strong></td>
+<td>The speed it holds.</td>
+</tr>
+<tr>
+<td><strong>Timing band below target</strong></td>
+<td>Timing starts to come out this far below the target and is fully retarded at the target. 0 = full retard only at the target.</td>
+</tr>
+<tr>
+<td><strong>Cut window above target</strong></td>
+<td>Spark cut rises from 0 at the target to a full cut this far above it. 0 = every spark is cut at the target.</td>
+</tr>
+<tr>
+<td><strong>Max timing retard</strong></td>
+<td>The largest timing retard, in degrees (relative to the table, not absolute timing).</td>
+</tr>
+<tr>
+<td><strong>Throttle cap (ETB only, 0 = off)</strong></td>
+<td>Electronic throttle only: largest throttle opening while limiting. 0 = throttle not capped.</td>
+</tr>
+<tr>
+<td><strong>Ramp-out time on release</strong></td>
+<td>Time for the timing retard and throttle cap to fade out after the button is released. 0 = removed at once.</td>
+</tr>
+</tbody>
+</table>
+<p>Defaults on a new tune: Pit lane speed 60 km/h, Timing band 5 km/h, Cut window 3 km/h, Max timing retard 10°. On an older tune made before this feature existed these fields read 0, so fill them in before use.</p>
+<hr />
+<h2 id="button-on-a-dash-or-switch-panel-can">Button on a Dash or Switch Panel (CAN)<a class="headerlink" href="#button-on-a-dash-or-switch-panel-can" title="Permanent link">&para;</a></h2>
+<p>There are two ways to use a button that comes over CAN.</p>
+<h3 id="option-1-can-switch-no-script">Option 1: CAN Switch (no script)<a class="headerlink" href="#option-1-can-switch-no-script" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>CAN-bus → CAN Switch inputs</strong>, fill one slot (for example <strong>CAN Switch 1</strong>) with the CAN ID, byte and bit of the dash button. See <a href="../can-virtual-input/">CAN Virtual Input</a>.</li>
+<li>In <strong>Advanced → Pit Limiter</strong>, choose <strong>CAN Switch 1</strong> as the <strong>Activation switch pin</strong>.</li>
+<li>Choose the <strong>Button mode</strong> to match the dash: <strong>Hold</strong> when the dash sends the bit ON while the button is held or while its pit mode is on, <strong>Toggle</strong> when the dash sends the bit ON briefly on each press.</li>
+</ol>
+<p>Set <strong>Timeout</strong> and <strong>Default value</strong> on the CAN Switch so the pit limiter turns off by itself if the dash stops sending (Default value = 0).</p>
+<h3 id="option-2-lua">Option 2: Lua<a class="headerlink" href="#option-2-lua" title="Permanent link">&para;</a></h3>
+<p>A Lua script can turn the pit limiter on with <code>setPitLimiterTrigger(1)</code> and off with <code>setPitLimiterTrigger(0)</code>. Use it when the condition is more than one bit, for example an <a href="../analog-multi-switch/#using-it-from-lua">Analog Multi-Switch</a> position.</p>
+<p>The physical button, CAN Switch and Lua can be used together: the pit limiter is on when any of them is ON.</p>
+<hr />
+<h2 id="if-the-speed-signal-is-lost">If the Speed Signal Is Lost<a class="headerlink" href="#if-the-speed-signal-is-lost" title="Permanent link">&para;</a></h2>
+<p>The pit limiter needs a speed signal: a VSS sensor, CAN VSS, or GPS. If the signal is lost while the pit limiter is on (for example a GPS losing its fix in the pit lane), the car is not let loose. The ECU holds the RPM that matched the target speed, worked out from the RPM to speed ratio over about the last 2 seconds. The pit limiter light blinks meanwhile. When the signal returns, the ECU moves back to the speed smoothly over 1 second.</p>
+<p>If the pit limiter is switched on with no speed signal at all, the ECU holds the RPM at the moment the button was pressed.</p>
+<p>For an M-Link GPS, the module must send at least 5 Hz. See <a href="../../tunerstudio-canbus/#m-link-gps-as-the-speed-source">M-Link GPS as the speed source</a>.</p>
+<hr />
+<h2 id="indicator-light">Indicator Light<a class="headerlink" href="#indicator-light" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>On</strong>: the pit limiter is holding the speed.</li>
+<li><strong>Blinking</strong>: the pit limiter is on but there is no speed signal, so the ECU holds the RPM.</li>
+<li><strong>Off</strong>: the pit limiter is off.</li>
+</ul>
+<p>The same state can be sent to a dash in the <a href="../../tunerstudio-canbus/#frame-base-12-pit-limiter">pit limiter CAN frame</a> (base + 12, <code>0x20C</code>).</p>
+<hr />
+<h2 id="live-data">Live Data<a class="headerlink" href="#live-data" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pit Limiter: requested</strong></td>
+<td>Button, CAN Switch or Lua ON</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: limiting</strong></td>
+<td>Holding the speed now</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: no speed signal</strong></td>
+<td>No speed signal</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: RPM fallback</strong></td>
+<td>Holding RPM because the speed is lost</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: ramp-out active</strong></td>
+<td>Button just released, timing and throttle returning gradually</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: target speed</strong> / <strong>RPM target</strong></td>
+<td>The target in use</td>
+</tr>
+<tr>
+<td><strong>Pit Limiter: spark skip ratio</strong> / <strong>timing retard</strong> / <strong>throttle cap</strong></td>
+<td>Current correction</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pit-limiter-not-working-check-this">Pit Limiter Not Working? Check This<a class="headerlink" href="#pit-limiter-not-working-check-this" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Pit Limiter: requested</strong> must be ON while the button is pressed. If not, check the pin and pin mode, the CAN Switch slot, or the Lua script.</li>
+<li><strong>Pit Limiter: no speed signal</strong> staying ON means the ECU reads no speed. Check the VSS sensor or CAN VSS.</li>
+<li>Timing retard only shows when <strong>Max timing retard</strong> is above 0, and spark cut only happens above the target.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../rotational-idle/" class="btn btn-neutral float-left" title="Rotational Idle"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../analog-multi-switch/" class="btn btn-neutral float-right" title="Analog Multi-Switch">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../rotational-idle/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../analog-multi-switch/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../js/external-links.js"></script>
+      <script src="../../../js/print-details.js"></script>
+      <script src="../../../js/print-source.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

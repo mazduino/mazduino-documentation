@@ -271,6 +271,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
@@ -312,7 +314,7 @@
     <a href="../../tunerstudio-canbus/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:17:20 UTC">December 4, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 00:12:43 UTC">December 5, 2026</span></em></p>
   <h1 id="can-bus-menu">CAN-bus Menu<a class="headerlink" href="#can-bus-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>CAN-bus</strong> menu sets up the ECU's CAN communication: bus bitrate and pins, the data broadcast for dashes and loggers, sensors that arrive over CAN (wideband, EGT, speed), and the extra CAN features of the Mazduino firmware for reading and sending your own frames.</p>
 <p>The menu is the <strong>CAN-bus</strong> button at the top of the TunerStudio window.</p>
@@ -453,7 +455,7 @@
 </ul>
 <p>The frame used to be sent with only 1 byte, so dashes that accept only 8-byte frames never saw the brake pedal state. Existing fields did not move. This change is in firmware from Nightly 12 November 2026.</p>
 <h3 id="frame-base-12-pit-limiter">Frame Base + 12: Pit Limiter<a class="headerlink" href="#frame-base-12-pit-limiter" title="Permanent link">&para;</a></h3>
-<p>Frame base + 12 (<code>0x20C</code> at base <code>0x200</code>) carries the <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> state for a light or display on the dash. It is sent only when <strong>Send pit limiter frame</strong> = yes. 8 bytes, 11-bit ID:</p>
+<p>Frame base + 12 (<code>0x20C</code> at base <code>0x200</code>) carries the <a href="../firmware/pit-limiter/">Pit Limiter</a> state for a light or display on the dash. It is sent only when <strong>Send pit limiter frame</strong> = yes. 8 bytes, 11-bit ID:</p>
 <table>
 <thead>
 <tr>
@@ -492,7 +494,7 @@
 </tr>
 </tbody>
 </table>
-<p>Frames base + 0 through base + 11 do not move. Racedash Basic and Pro do not read this frame yet.</p>
+<p>Frames base + 0 through base + 11 do not move. Racedash Pro reads this frame and shows a yellow PIT LIMITER bar with the target km/h, or NO SPEED when the speed signal is lost. Racedash Basic does not read it yet.</p>
 <p>The rusEFI wideband (<code>0x190</code>–<code>0x19F</code>) and AEM wideband (<code>0x180</code>–<code>0x18F</code>) do not clash with this frame. Only avoid a CAN Output, CAN input or Lua script that you set to ID <code>0x20C</code> yourself on the same bus.</p>
 <h3 id="broadcast-slows-down-during-iso-tp">Broadcast Slows Down During ISO-TP<a class="headerlink" href="#broadcast-slows-down-during-iso-tp" title="Permanent link">&para;</a></h3>
 <p>While the ECU receives ISO-TP frames on the CAN bus (for example TunerStudio over CAN, or a diagnostic tool), the rusEFI broadcast goes out 5 times less often than <strong>rusEFI CAN data period</strong>. From firmware Nightly 26 November 2026, the broadcast returns to full rate 2 seconds after the last ISO-TP frame. On older firmware, it stayed slow until the ECU restarted. If the dash feels slow after using a CAN diagnostic tool, update the firmware or restart the ECU.</p>
@@ -547,7 +549,7 @@
 <ul>
 <li>The module must send fixes at <strong>5 Hz</strong> or faster (the M-Link C6 module sends 10 Hz). A 1 Hz GPS reads as no speed, because its data can be up to 1 second late, too slow for the pit limiter. Available from firmware Nightly 5 December 2026.</li>
 <li>A frame without a GPS fix makes the speed invalid at once, and the speed drops 300 ms after the last frame.</li>
-<li>If the speed is lost while the <a href="../tunerstudio-advanced/#pit-limiter">Pit Limiter</a> is on, the ECU holds the RPM until the signal returns.</li>
+<li>If the speed is lost while the <a href="../firmware/pit-limiter/">Pit Limiter</a> is on, the ECU holds the RPM until the signal returns.</li>
 </ul>
 <h2 id="can-o2-sensors">CAN O2 Sensors<a class="headerlink" href="#can-o2-sensors" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN O2 sensors</strong></p>

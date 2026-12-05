@@ -219,6 +219,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#fuel-consumption">Fuel Consumption</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#power-control">Power Control</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#input">Input</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#boards-and-connectivity">Boards and Connectivity</a>
@@ -254,6 +256,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="pit-limiter/">Pit Limiter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="analog-multi-switch/">Analog Multi-Switch</a>
                   </li>
@@ -296,7 +300,7 @@
     <a href="../../firmware/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 11:54:19 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
   <h1 id="mazduino-custom-firmware">Mazduino Custom Firmware<a class="headerlink" href="#mazduino-custom-firmware" title="Permanent link">&para;</a></h1>
 <p>The Mazduino firmware is a fork of <strong>rusEFI</strong> developed specifically for Mazduino hardware. Although it is based on rusEFI, it has a number of differences and added features that are not in the official rusEFI firmware.</p>
 <hr />
@@ -320,6 +324,7 @@
 <li><strong><a href="../tunerstudio-fuel-system/#enable-switch-opsional">DFCO enable switch</a></strong> — DFCO can be turned on and off from a switch in the cabin</li>
 <li><strong><a href="../mazduino-tuner-diagnostik/#temporary-cylinder-shutoff">Temporary Cylinder Shutoff</a></strong> — temporarily shuts off a cylinder to find a weak cylinder (from Mazduino Tuner)</li>
 <li><strong><a href="analog-multi-switch/">Analog Multi-Switch</a></strong> — reads up to 16 rotary switch positions from one analog input, 4 separate switches</li>
+<li><strong><a href="pit-limiter/">Pit Limiter</a></strong> — holds the pit lane speed with timing retard and spark cut, button from a pin, CAN Switch or Lua, holds the RPM when the speed signal is lost, state sent to the dash over CAN</li>
 <li><strong><a href="rotational-idle/">Rotational Idle</a></strong> — CLT and TPS limits that also apply when the switch is ON, STFT stop, extra idle air, and dedicated timing while active</li>
 </ul>
 <p>Firmware downloads are on the <strong><a href="../downloads/">Downloads page</a></strong>.</p>
@@ -413,6 +418,21 @@
 </tr>
 </tbody>
 </table>
+<h3 id="power-control">Power Control<a class="headerlink" href="#power-control" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pit-limiter/">Pit Limiter</a></td>
+<td>Holds the pit lane speed from a button, including a dash button over CAN</td>
+</tr>
+</tbody>
+</table>
 <h3 id="input">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -424,7 +444,7 @@
 <tbody>
 <tr>
 <td><a href="analog-multi-switch/">Analog Multi-Switch</a></td>
-<td>Multi-position rotary switch through one analog input, read from a voltage curve</td>
+<td>Multi-position rotary switch through one analog input, read from a voltage curve. The position is used from Lua or CAN Output</td>
 </tr>
 </tbody>
 </table>
