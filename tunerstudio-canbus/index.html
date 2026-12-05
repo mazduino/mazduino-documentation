@@ -230,6 +230,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-switch-inputs">CAN Switch Inputs</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-monitor-dan-can-test-sender">CAN Monitor dan CAN Test Sender</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-outputs">CAN Outputs</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#triggered-can-outputs">Triggered CAN Outputs</a>
@@ -260,6 +262,8 @@
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
                   </li>
@@ -314,7 +318,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-canbus/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 00:12:43 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
   <h1 id="menu-can-bus">Menu CAN-bus<a class="headerlink" href="#menu-can-bus" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>CAN-bus</strong> mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.</p>
 <p>Menu ini ada di tombol <strong>CAN-bus</strong> di bagian atas jendela TunerStudio.</p>
@@ -583,6 +587,9 @@
 <p>Delapan slot yang membaca satu bit dari frame CAN sebagai switch <strong>CAN Switch 1–8</strong>. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (<code>256</code>) atau heksadesimal dengan awalan <code>0x</code> (<code>0x100</code>); tanpa <code>0x</code> angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, <strong>Timeout</strong>, dan <strong>Default value</strong>. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29.</p>
 <p><img alt="CAN Switch inputs" src="../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
 <p>Penjelasan dan contoh: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
+<h2 id="can-monitor-dan-can-test-sender">CAN Monitor dan CAN Test Sender<a class="headerlink" href="#can-monitor-dan-can-test-sender" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Monitor</strong> menampilkan frame CAN terakhir yang diterima ECU, dengan filter ID dan bus. <strong>CAN-bus → CAN Test Sender</strong> mengirim frame uji sekali atau berulang. Semua angka desimal, dan setting-nya tidak ikut burn. Ada mulai firmware yang lebih baru dari Nightly 2026-12-05.</p>
+<p>Penjelasan dan contoh: <a href="../firmware/can-tools/">CAN Monitor dan CAN Test Sender</a>.</p>
 <h2 id="can-outputs">CAN Outputs<a class="headerlink" href="#can-outputs" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN Outputs → CAN Output 1–8</strong></p>
 <p><img alt="CAN Output 1" src="../img/tunerstudio/canbus-output.jpg" /></p>

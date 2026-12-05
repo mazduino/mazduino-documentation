@@ -213,6 +213,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#can-output">CAN Output</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#alat-can">Alat CAN</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#komputasi-tabel">Komputasi &amp; Tabel</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#output-logika">Output Logika</a>
@@ -246,6 +248,8 @@
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="can-tools/">CAN Monitor dan Test Sender</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="math-channels/">Math Channels (belum tersedia)</a>
                   </li>
@@ -300,7 +304,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/firmware/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:55:29 UTC">4 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
   <h1 id="custom-firmware-mazduino">Custom Firmware Mazduino<a class="headerlink" href="#custom-firmware-mazduino" title="Permanent link">&para;</a></h1>
 <p>Firmware Mazduino adalah fork dari <strong>rusEFI</strong> yang dikembangkan khusus untuk hardware Mazduino. Meskipun berbasis rusEFI, ada sejumlah perbedaan dan tambahan fitur yang tidak ada di firmware rusEFI resmi.</p>
 <hr />
@@ -323,7 +327,8 @@
 <li><strong><a href="../tunerstudio-fuel-system/#enable-switch-stft-opsional">STFT enable switch</a></strong> — short term fuel trim bisa dimatikan dari switch</li>
 <li><strong><a href="../tunerstudio-fuel-system/#enable-switch-opsional">DFCO enable switch</a></strong> — DFCO bisa dinyalakan dan dimatikan dari switch di kabin</li>
 <li><strong><a href="../mazduino-tuner-diagnostik/#temporary-cylinder-shutoff">Temporary Cylinder Shutoff</a></strong> — mematikan silinder sementara untuk mencari silinder yang lemah (dari Mazduino Tuner)</li>
-<li><strong><a href="analog-multi-switch/">Analog Multi-Switch</a></strong> — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah</li>
+<li><strong><a href="analog-multi-switch/">Analog Multi-Switch</a></strong> — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah; tiap posisi bisa dipilih sebagai pin switch (momentary atau latch)</li>
+<li><strong><a href="can-tools/">CAN Monitor dan CAN Test Sender</a></strong> — melihat frame CAN terakhir yang diterima dan mengirim frame uji langsung dari TunerStudio</li>
 <li><strong><a href="pit-limiter/">Pit Limiter</a></strong> — menahan batas kecepatan pit lane dengan timing retard dan spark cut, tombol dari pin, CAN Switch atau Lua, menahan RPM kalau sinyal kecepatan hilang, status dikirim ke dash lewat CAN</li>
 <li><strong><a href="rotational-idle/">Rotational Idle</a></strong> — batas CLT dan TPS yang juga berlaku saat switch ON, stop STFT, tambahan udara idle, dan timing khusus selama aktif</li>
 </ul>
@@ -366,6 +371,21 @@
 <tr>
 <td><a href="can-output/">CAN Output</a></td>
 <td>ECU mengirim data engine ke bus CAN — untuk dashboard, datalogger, atau perangkat lain</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alat-can">Alat CAN<a class="headerlink" href="#alat-can" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="can-tools/">CAN Monitor dan CAN Test Sender</a></td>
+<td>Melihat frame CAN terakhir yang diterima dan mengirim frame uji, untuk memasang perangkat CAN</td>
 </tr>
 </tbody>
 </table>
@@ -444,7 +464,7 @@
 <tbody>
 <tr>
 <td><a href="analog-multi-switch/">Analog Multi-Switch</a></td>
-<td>Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan. Posisinya dipakai lewat Lua atau CAN Output</td>
+<td>Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan. Tiap posisi bisa dipilih sebagai pin switch, atau dipakai lewat Lua dan CAN Output</td>
 </tr>
 </tbody>
 </table>

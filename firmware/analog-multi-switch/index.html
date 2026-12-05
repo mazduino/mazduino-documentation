@@ -217,6 +217,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (belum tersedia)</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
@@ -243,6 +245,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#memakai-posisi-switch">Memakai Posisi Switch</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pin-posisi">Pin Posisi</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#channel-live-data">Channel Live Data</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#contoh-pemakaian-dengan-lua">Contoh Pemakaian dengan Lua</a>
@@ -292,7 +296,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/analog-multi-switch/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:55:29 UTC">4 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch membaca beberapa posisi switch dari <strong>satu input analog</strong>. Contohnya rotary switch untuk memilih map, launch RPM, atau mode traction control. Setiap posisi switch menghasilkan tegangan yang berbeda, lalu ECU mengubah tegangan itu menjadi nomor posisi.</p>
 <p>Ada <strong>4 analog multi-switch</strong> yang berdiri sendiri. Masing-masing memakai satu input analog dan bisa membaca sampai 16 posisi.</p>
@@ -420,16 +424,56 @@
 <td>Melihat posisi switch di dashboard TunerStudio atau Mazduino Tuner, dan merekamnya di log</td>
 </tr>
 <tr>
+<td><a href="#pin-posisi">Pin posisi</a></td>
+<td>Menyalakan fitur langsung dari satu posisi, tanpa Lua: launch, pit limiter, tabel kedua, dan fitur lain yang punya field pin switch</td>
+</tr>
+<tr>
 <td><a href="../can-output/">CAN Output</a></td>
 <td>Mengirim posisi ke dash atau modul lain lewat CAN (channel <strong>Analog multi-switch position 1–4</strong>)</td>
 </tr>
 <tr>
 <td>Lua</td>
-<td>Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, pit limiter, launch, dan lainnya</td>
+<td>Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, dan lainnya</td>
 </tr>
 </tbody>
 </table>
-<p>Posisi switch <strong>belum</strong> bisa dipilih langsung di field pin switch (seperti CAN Switch 1–8). Untuk mengaktifkan fitur dari posisi switch, pakai Lua.</p>
+<h3 id="pin-posisi">Pin Posisi<a class="headerlink" href="#pin-posisi" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Versi firmware</p>
+<p>Pin posisi dan field <strong>Position pins</strong> ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.</p>
+</div>
+<p>Setiap posisi switch muncul sebagai pin di daftar pin switch input, sama seperti CAN Switch 1–8. Namanya <strong>Multi-Switch N Pos P</strong>: N nomor switch (1–4), P nomor posisi (0–15). Jadi ada 64 pin, 16 untuk setiap switch.</p>
+<p>Contoh: rotary switch di Analog multi-switch 1, posisi 3 dipakai untuk launch. Di field pin launch, pilih <strong>Multi-Switch 1 Pos 3</strong>.</p>
+<p>Cara pin bekerja diatur per switch di field <strong>Position pins</strong> (dialog Analog multi-switch 1–4):</p>
+<table>
+<thead>
+<tr>
+<th>Position pins</th>
+<th>Pin menyala</th>
+<th>Cocok untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Momentary</strong> (default)</td>
+<td>Selama switch berada di posisi itu</td>
+<td>Rotary switch pemilih mode: tiap posisi satu fungsi</td>
+</tr>
+<tr>
+<td><strong>Latch</strong></td>
+<td>Berganti nyala/mati setiap kali switch <strong>masuk</strong> ke posisi itu</td>
+<td>Tombol tekan yang memberi tegangan berbeda per tombol, misalnya tombol di setir</td>
+</tr>
+</tbody>
+</table>
+<p>Catatan untuk Latch:</p>
+<ul>
+<li>Setelah ECU menyala, semua pin posisi mati. Posisi pertama yang terbaca hanya dicatat dan tidak mengubah pin, supaya posisi switch saat kunci kontak dinyalakan tidak langsung menyalakan fitur.</li>
+<li>Pin berganti saat switch berpindah <strong>ke</strong> posisi itu dari posisi lain. Tetap di posisi yang sama tidak mengubah apa pun.</li>
+<li>Status latch tidak disimpan. Setelah ECU mati, semua kembali mati.</li>
+<li>Mengganti <strong>Position pins</strong> ke Momentary, atau <strong>Analog input</strong> ke NONE, juga mengembalikan semua pin posisi switch itu ke mati.</li>
+</ul>
+<p>Kalau fitur punya pilihan Hold/Toggle sendiri (misalnya Pit Limiter), pakai <strong>Momentary</strong> + <strong>Hold</strong> untuk rotary switch, atau <strong>Momentary</strong> + <strong>Toggle</strong> untuk tombol tekan. Latch berguna untuk fitur yang hanya mengenal "pin menyala".</p>
 <h3 id="channel-live-data">Channel Live Data<a class="headerlink" href="#channel-live-data" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -470,13 +514,8 @@ function onTick()
   setFuelMult(fuelByPos[pos] or 1.0)
 end
 </code></pre>
-<p><strong>Pit limiter dari satu posisi switch.</strong> Pit limiter menyala selama switch di posisi 5. Biarkan <strong>Activation switch pin</strong> di <a href="../pit-limiter/">Pit Limiter</a> = NONE dan <strong>Button mode</strong> = Hold:</p>
-<pre><code class="language-lua">function onTick()
-  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
-  setPitLimiterTrigger(pos == 5 and 1 or 0)
-end
-</code></pre>
-<p>Fungsi Lua lain yang sering dipakai: <code>setLaunchTrigger</code>, <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.</p>
+<p>Untuk sekadar menyalakan pit limiter atau launch dari satu posisi, pakai <a href="#pin-posisi">pin posisi</a>, tidak perlu Lua.</p>
+<p>Fungsi Lua lain yang sering dipakai: <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.</p>
 <hr />
 <h2 id="tidak-terbaca-cek-ini">Tidak Terbaca? Cek Ini<a class="headerlink" href="#tidak-terbaca-cek-ini" title="Permanent link">&para;</a></h2>
 <ol>

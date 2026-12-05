@@ -449,6 +449,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/firmware/can-sensor-input/"/>
     </url>
     <url>
+        <loc>https://wiki.mazduino.com/firmware/can-tools/</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/firmware/can-tools/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/firmware/can-tools/"/>
+    </url>
+    <url>
         <loc>https://wiki.mazduino.com/firmware/can-virtual-input/</loc>
         <lastmod>2026-12-05</lastmod>
         <changefreq>daily</changefreq>
@@ -951,6 +958,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/firmware/can-sensor-input/"/>
         <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/firmware/can-sensor-input/"/>
+    </url>
+    <url>
+        <loc>https://wiki.mazduino.com/en/firmware/can-tools/</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/firmware/can-tools/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/firmware/can-tools/"/>
     </url>
     <url>
         <loc>https://wiki.mazduino.com/en/firmware/can-virtual-input/</loc>

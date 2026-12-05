@@ -217,6 +217,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-tools/">CAN Monitor and Test Sender</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (not available yet)</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
@@ -243,6 +245,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#using-the-switch-position">Using the Switch Position</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#position-pins">Position Pins</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#live-data-channels">Live Data Channels</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#using-it-from-lua">Using It from Lua</a>
@@ -292,7 +296,7 @@
     <a href="../../../firmware/analog-multi-switch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 01:11:32 UTC">December 5, 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch reads several switch positions from <strong>one analog input</strong>. For example a rotary switch to select a map, launch RPM, or traction control mode. Each switch position produces a different voltage, and the ECU converts that voltage into a position number.</p>
 <p>There are <strong>4 independent analog multi-switches</strong>. Each one uses one analog input and can read up to 16 positions.</p>
@@ -420,16 +424,56 @@
 <td>Seeing the switch position on the TunerStudio or Mazduino Tuner dashboard, and recording it in the log</td>
 </tr>
 <tr>
+<td><a href="#position-pins">Position pins</a></td>
+<td>Turning a feature on straight from one position, without Lua: launch, pit limiter, second tables, and any other feature with a switch pin field</td>
+</tr>
+<tr>
 <td><a href="../can-output/">CAN Output</a></td>
 <td>Sending the position to a dash or another module over CAN (channel <strong>Analog multi-switch position 1–4</strong>)</td>
 </tr>
 <tr>
 <td>Lua</td>
-<td>Changing what the ECU does by position: timing, fuel, pit limiter, launch, and more</td>
+<td>Changing what the ECU does by position: timing, fuel, and more</td>
 </tr>
 </tbody>
 </table>
-<p>The switch position <strong>cannot</strong> be chosen directly in a switch pin field yet (the way CAN Switch 1–8 can). To turn a feature on from a switch position, use Lua.</p>
+<h3 id="position-pins">Position Pins<a class="headerlink" href="#position-pins" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Firmware version</p>
+<p>Position pins and the <strong>Position pins</strong> field are in Mazduino FW firmware newer than Nightly 2026-12-05.</p>
+</div>
+<p>Every switch position shows up as a pin in the switch input pin list, the same way CAN Switch 1–8 do. The name is <strong>Multi-Switch N Pos P</strong>: N is the switch number (1–4), P the position number (0–15). That makes 64 pins, 16 for each switch.</p>
+<p>Example: a rotary switch on Analog multi-switch 1, with position 3 used for launch. In the launch pin field, choose <strong>Multi-Switch 1 Pos 3</strong>.</p>
+<p>How the pins behave is set per switch in the <strong>Position pins</strong> field (Analog multi-switch 1–4 dialog):</p>
+<table>
+<thead>
+<tr>
+<th>Position pins</th>
+<th>Pin is on</th>
+<th>Suits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Momentary</strong> (default)</td>
+<td>While the switch is in that position</td>
+<td>A rotary mode selector: one function per position</td>
+</tr>
+<tr>
+<td><strong>Latch</strong></td>
+<td>Flips on/off each time the switch <strong>moves into</strong> that position</td>
+<td>Push buttons that each give a different voltage, such as steering wheel buttons</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on Latch:</p>
+<ul>
+<li>After the ECU powers up, every position pin is off. The first position read is only noted and does not change a pin, so the switch position at key-on does not turn a feature on by itself.</li>
+<li>A pin flips when the switch moves <strong>into</strong> its position from another one. Staying in the same position changes nothing.</li>
+<li>Latch states are not saved. After the ECU powers off, they all go back to off.</li>
+<li>Setting <strong>Position pins</strong> to Momentary, or <strong>Analog input</strong> to NONE, also puts every position pin of that switch back to off.</li>
+</ul>
+<p>If a feature has its own Hold/Toggle choice (for example the Pit Limiter), use <strong>Momentary</strong> + <strong>Hold</strong> for a rotary switch, or <strong>Momentary</strong> + <strong>Toggle</strong> for a push button. Latch is useful for features that only know "pin is on".</p>
 <h3 id="live-data-channels">Live Data Channels<a class="headerlink" href="#live-data-channels" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -470,13 +514,8 @@ function onTick()
   setFuelMult(fuelByPos[pos] or 1.0)
 end
 </code></pre>
-<p><strong>Pit limiter from one switch position.</strong> The pit limiter is on while the switch is in position 5. Leave the <strong>Activation switch pin</strong> in <a href="../pit-limiter/">Pit Limiter</a> at NONE and <strong>Button mode</strong> at Hold:</p>
-<pre><code class="language-lua">function onTick()
-  local pos = getOutput(&quot;analogMultiSwitchPosition1&quot;)
-  setPitLimiterTrigger(pos == 5 and 1 or 0)
-end
-</code></pre>
-<p>Other Lua functions often used: <code>setLaunchTrigger</code>, <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (when the board has boost control). Test every position at idle before using it on the road.</p>
+<p>To simply turn the pit limiter or launch on from one position, use the <a href="#position-pins">position pins</a>; Lua is not needed.</p>
+<p>Other Lua functions often used: <code>setIdleRpm</code>, <code>setEtbAdd</code>, <code>setBoostTargetAdd</code> (when the board has boost control). Test every position at idle before using it on the road.</p>
 <hr />
 <h2 id="not-reading-check-this">Not Reading? Check This<a class="headerlink" href="#not-reading-check-this" title="Permanent link">&para;</a></h2>
 <ol>

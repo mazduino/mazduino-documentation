@@ -230,6 +230,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-switch-inputs">CAN Switch Inputs</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#can-monitor-and-can-test-sender">CAN Monitor and CAN Test Sender</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#can-outputs">CAN Outputs</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#triggered-can-outputs">Triggered CAN Outputs</a>
@@ -260,6 +262,8 @@
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor and Test Sender</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
                   </li>
@@ -314,7 +318,7 @@
     <a href="../../tunerstudio-canbus/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 00:12:43 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 01:11:32 UTC">December 5, 2026</span></em></p>
   <h1 id="can-bus-menu">CAN-bus Menu<a class="headerlink" href="#can-bus-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>CAN-bus</strong> menu sets up the ECU's CAN communication: bus bitrate and pins, the data broadcast for dashes and loggers, sensors that arrive over CAN (wideband, EGT, speed), and the extra CAN features of the Mazduino firmware for reading and sending your own frames.</p>
 <p>The menu is the <strong>CAN-bus</strong> button at the top of the TunerStudio window.</p>
@@ -583,6 +587,9 @@
 <p>Eight slots that read one bit of a CAN frame as switch <strong>CAN Switch 1–8</strong>. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (<code>256</code>) or in hex with a <code>0x</code> prefix (<code>0x100</code>); without <code>0x</code> the number is read as decimal. Each slot takes the CAN ID, byte, bit, <strong>Timeout</strong> and <strong>Default value</strong>. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29.</p>
 <p><img alt="CAN Switch inputs" src="../../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
 <p>Description and example: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
+<h2 id="can-monitor-and-can-test-sender">CAN Monitor and CAN Test Sender<a class="headerlink" href="#can-monitor-and-can-test-sender" title="Permanent link">&para;</a></h2>
+<p><strong>CAN-bus → CAN Monitor</strong> shows the last CAN frame the ECU received, with an ID and bus filter. <strong>CAN-bus → CAN Test Sender</strong> sends a test frame once or repeated. All numbers are decimal, and the settings are not burned. Available in firmware newer than Nightly 2026-12-05.</p>
+<p>Details and examples: <a href="../firmware/can-tools/">CAN Monitor and CAN Test Sender</a>.</p>
 <h2 id="can-outputs">CAN Outputs<a class="headerlink" href="#can-outputs" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN Outputs → CAN Output 1–8</strong></p>
 <p><img alt="CAN Output 1" src="../../img/tunerstudio/canbus-output.jpg" /></p>
