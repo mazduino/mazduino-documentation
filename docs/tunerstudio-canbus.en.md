@@ -86,7 +86,7 @@ Frame base + 12 (`0x20C` at base `0x200`) carries the [Pit Limiter](firmware/pit
 | 6 | Throttle cap, % (100 = no cap) |
 | 7 | Reserved, reads 0 |
 
-Frames base + 0 through base + 11 do not move. Racedash Basic and Pro do not read this frame yet.
+Frames base + 0 through base + 11 do not move. Racedash Pro reads this frame and shows a yellow PIT LIMITER bar with the target km/h, or NO SPEED when the speed signal is lost. Racedash Basic does not read it yet.
 
 The rusEFI wideband (`0x190`–`0x19F`) and AEM wideband (`0x180`–`0x18F`) do not clash with this frame. Only avoid a CAN Output, CAN input or Lua script that you set to ID `0x20C` yourself on the same bus.
 

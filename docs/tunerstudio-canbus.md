@@ -86,7 +86,7 @@ Frame base + 12 (`0x20C` pada base `0x200`) membawa status [Pit Limiter](firmwar
 | 6 | Batas throttle, % (100 = tidak dibatasi) |
 | 7 | Dicadangkan, bernilai 0 |
 
-Frame base + 0 sampai base + 11 tidak berpindah. Racedash Basic dan Pro saat ini belum membaca frame ini.
+Frame base + 0 sampai base + 11 tidak berpindah. Racedash Pro membaca frame ini dan menampilkan bar PIT LIMITER kuning dengan target km/h, atau NO SPEED kalau sinyal kecepatan hilang. Racedash Basic belum membacanya.
 
 Wideband rusEFI (`0x190`–`0x19F`) dan AEM (`0x180`–`0x18F`) tidak bentrok dengan frame ini. Yang perlu dihindari hanya CAN Output, CAN input, atau script Lua yang Anda atur sendiri ke ID `0x20C` di bus yang sama.
 
