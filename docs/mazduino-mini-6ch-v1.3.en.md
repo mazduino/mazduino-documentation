@@ -205,6 +205,18 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
 
+!!! warning "Change the analog pins after flashing Mazduino FW"
+    The Mini 6CH firmware defaults are for v1.3C and later. Pins **PA7** (Vbatt sense) and **PA6** (TPS) are only connected from v1.3C; on v1.3 those two pins are not connected. An input that is not connected shows a random number that can move along with other sensors, for example a battery voltage that rises and falls during ETB calibration.
+
+    | TunerStudio setting | Menu | Value for v1.3 |
+    |---|---|---|
+    | **vBatt ADC input** | Setup → Battery and alternator | **Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)** |
+    | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
+    | TPS **Primary sensor input** | Sensors → TPS | **TPS v1.0-v1.3B / Knock (PA3)** |
+    | TPS **Secondary sensor input** (TPS2 for ETB, pin 43) | Sensors → TPS | **AFR / TPS2 v1.3 (PA1)** |
+
+    In Mazduino Tuner the menus are **Inputs → ECU supply → Battery and alternator** and **Inputs → Sensors → TPS sensor**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. Run the ETB calibration after all pins are right. Older firmware shows shorter names without the revision, for example **Spare Analog 3 (PA2)**; what matters is the pin code in brackets. The other pins to change are in the [older revisions table](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
+
 
 ### Wiring Notes
 - **ETB**: Connect the ETB to pins 33 (ETB-) and 34 (ETB+), with dual TPS on pins 30 (TPS) and 43 (TPS2) and dual Pedal Position Sensors on pins 18 (PPS1) and 35 (PPS2)

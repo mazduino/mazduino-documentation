@@ -236,6 +236,16 @@ Revised **STM32F427VGT6** pin assignment for v1.3B:
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
 
+!!! warning "Change the TPS pins after flashing Mazduino FW"
+    The Mini 6CH firmware defaults are for v1.3C and later. Pin **PA6** (TPS) is only connected from v1.3C; on v1.3B that pin is not connected and shows a random number. Battery voltage on v1.3B really is on **PA7** (Vbatt sense), so the default battery settings are right.
+
+    | TunerStudio setting | Menu | Value for v1.3B |
+    |---|---|---|
+    | TPS **Primary sensor input** | Sensors → TPS | **TPS v1.0-v1.3B / Knock (PA3)** |
+    | TPS **Secondary sensor input** (TPS2 for ETB, pin 40) | Sensors → TPS | **Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)** |
+
+    In Mazduino Tuner the menu is **Inputs → Sensors → TPS sensor**. Burn and restart the ECU, then run the ETB calibration. Older firmware shows shorter names without the revision, for example **Spare Analog 3 (PA2)**; what matters is the pin code in brackets.
+
 ### v1.3B Wiring Notes
 - **O2 Sensor**: Pin 43 is dedicated to the O2 sensor, with an optimized analog path (1-5V from a wideband controller)
 

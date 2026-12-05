@@ -146,7 +146,7 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | SPI3 MOSI | PC12 |
 
 !!! note "Tegangan baterai"
-    Tegangan baterai dibaca di PA2. Di TunerStudio, dialog **Battery Settings**: **vBatt ADC input** pilih **Spare Analog 3 (PA2)** dan **Battery Input Divider Coefficient** isi **7.43**. Pin lain yang perlu diubah ada di [tabel revisi lama](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
+    Tegangan baterai dibaca di PA2. Di TunerStudio, dialog **Battery Settings**: **vBatt ADC input** pilih pin **PA2** (**Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)**; di firmware lama **Spare Analog 3 (PA2)**) dan **Battery Input Divider Coefficient** isi **7.43**. Pin **PA7** (Vbatt sense) dan **PA6** (TPS) hanya tersambung mulai v1.3B/v1.3C; di board ini kedua pin itu tidak tersambung dan menunjukkan angka acak. Pin lain yang perlu diubah ada di [tabel revisi lama](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Clutch dan TXD3"
     Input Clutch (pin 36) memakai PB10, pin yang sama dengan TXD3. Karena itu, saat input Clutch dipakai, port serial TXD3/RXD3 tidak bisa dipakai pada saat yang sama.

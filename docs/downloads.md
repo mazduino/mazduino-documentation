@@ -155,12 +155,14 @@ Pada revisi lama, firmware tetap jalan, tetapi beberapa pin harus diubah di Tune
 | Model ECU | Ubah di TunerStudio |
 |-----------|---------------------|
 | Compact v1, v2.1, v2.2 | TPS ke **PA3** |
-| Mini 6CH v1.3B | TPS ke **PA3** |
-| Mini 6CH v1.3 (polos) | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13** |
+| Mini 6CH v1.3B | TPS ke **PA3**; TPS2 untuk ETB (pin 40) ke **PA2** |
+| Mini 6CH v1.3 (polos) | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**; TPS2 untuk ETB (pin 43) ke **PA1** |
 | Mini 6CH v1.2 | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**, main relay ke **PC6**, clutch ke **PB10** |
 | Mini 6CH v1.0, v1.1 | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**, main relay ke **NONE**, clutch ke **PB10**. Khusus v1.0: AC switch ke **PB0** |
 
-Tegangan baterai diatur di dialog **Battery Settings**: **vBatt ADC input** pilih **Spare Analog 3 (PA2)**, lalu **Battery Input Divider Coefficient** isi **7.43**. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.
+Tegangan baterai diatur di dialog **Battery Settings**: **vBatt ADC input** pilih pin **PA2** (**Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)**; di firmware lama **Spare Analog 3 (PA2)**), lalu **Battery Input Divider Coefficient** isi **7.43**. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.
+
+Pin **PA7** (Vbatt sense) hanya tersambung mulai v1.3B dan **PA6** (TPS) mulai v1.3C. Di firmware baru, label pin di TunerStudio menyebut revisinya, misalnya **Vbatt sense v1.3B+ (PA7)**. Di revisi yang lebih lama, pin itu tidak tersambung dan menunjukkan angka acak yang bisa ikut bergerak bersama sensor lain, misalnya tegangan aki yang naik turun saat kalibrasi ETB. Kalau angka seperti itu muncul, cek pinnya dengan tabel di atas.
 
 Mini 6CH v1.0 dan v1.1 tidak punya output main relay. Relay utama (jika dipakai) dinyalakan langsung dari kunci kontak.
 

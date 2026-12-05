@@ -146,7 +146,7 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | SPI3 MOSI | PC12 |
 
 !!! note "Battery voltage"
-    Battery voltage is read on PA2. In TunerStudio, **Battery Settings** dialog: set **vBatt ADC input** to **Spare Analog 3 (PA2)** and **Battery Input Divider Coefficient** to **7.43**. The other pins to change are in the [older revisions table](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
+    Battery voltage is read on PA2. In TunerStudio, **Battery Settings** dialog: set **vBatt ADC input** to pin **PA2** (**Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)**; on older firmware **Spare Analog 3 (PA2)**) and **Battery Input Divider Coefficient** to **7.43**. Pins **PA7** (Vbatt sense) and **PA6** (TPS) are only connected from v1.3B/v1.3C; on this board those two pins are not connected and show a random number. The other pins to change are in the [older revisions table](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 !!! note "Clutch and TXD3"
     The Clutch input (pin 36) uses PB10, the same pin as TXD3. So while the Clutch input is in use, the TXD3/RXD3 serial port cannot be used at the same time.

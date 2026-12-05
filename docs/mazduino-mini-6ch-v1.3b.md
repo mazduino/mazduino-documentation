@@ -236,6 +236,16 @@ Pin assignment **STM32F427VGT6** yang telah diperbaiki untuk v1.3B:
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
 
+!!! warning "Ubah pin TPS setelah flash Mazduino FW"
+    Pin bawaan firmware Mini 6CH dibuat untuk v1.3C ke atas. Pin **PA6** (TPS) hanya tersambung mulai v1.3C; di v1.3B pin itu tidak tersambung dan menunjukkan angka acak. Tegangan aki di v1.3B memang di **PA7** (Vbatt sense), jadi pengaturan aki bawaan sudah benar.
+
+    | Setting di TunerStudio | Menu | Isi untuk v1.3B |
+    |---|---|---|
+    | TPS **Primary sensor input** | Sensors → TPS | **TPS v1.0-v1.3B / Knock (PA3)** |
+    | TPS **Secondary sensor input** (TPS2 untuk ETB, pin 40) | Sensors → TPS | **Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)** |
+
+    Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor**. Burn dan restart ECU, lalu jalankan kalibrasi ETB. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya **Spare Analog 3 (PA2)**; yang penting kode pin di dalam kurung sama.
+
 ### Catatan Wiring v1.3B
 - **O2 Sensor**: Pin 43 khusus untuk O2 sensor dengan path analog yang dioptimalkan (1-5V dari wideband controller)
 
