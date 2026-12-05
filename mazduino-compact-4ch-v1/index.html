@@ -301,7 +301,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-compact-4ch-v1/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Juli 2026 03:04:06 UTC">9 Juli 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 16:53:40 UTC">5 Desember 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v1">ECU Mazduino Compact (v1)<a class="headerlink" href="#ecu-mazduino-compact-v1" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>ECU Mazduino Compact v1 adalah Engine Control Unit standalone 4-channel yang dirancang untuk aplikasi manajemen mesin yang serbaguna. Dibuat khusus untuk firmware rusEFI dan Speeduino, memberikan engine control komprehensif dalam paket kompak yang cocok untuk operasi 4-silinder sequential penuh atau 8-silinder paired.</p>
@@ -649,6 +649,37 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Ubah pin setelah flash Mazduino FW</p>
+<p>Pin bawaan firmware Compact dibuat untuk v2.3 ke atas. Di board ini TPS ada di <strong>PA3</strong>, dan tegangan aki memakai rasio yang berbeda. Pin <strong>PA6</strong> (TPS di v2.3 ke atas) di board ini tidak tersambung, jadi tanpa perubahan ini TPS dan tegangan aki terbaca salah.</p>
+<table>
+<thead>
+<tr>
+<th>Setting di TunerStudio</th>
+<th>Menu</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1-v2.2 / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td><strong>vBatt ADC input</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>Vbatt sense (PA2)</strong> (sudah benar)</td>
+</tr>
+<tr>
+<td><strong>Battery Input Divider Coefficient</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>7.43</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Di Mazduino Tuner, menunya <strong>Inputs → Sensors → TPS sensor</strong> dan <strong>Inputs → ECU supply → Battery and alternator</strong>. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware yang lebih baru dari Nightly 2026-12-05.</p>
+</div>
 <h3 id="solder-jumper">Solder Jumper<a class="headerlink" href="#solder-jumper" title="Permanent link">&para;</a></h3>
 <p>PCB termasuk solder jumper di bagian belakang untuk konfigurasi:</p>
 <ul>

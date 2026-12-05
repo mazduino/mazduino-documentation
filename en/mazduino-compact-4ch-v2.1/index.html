@@ -305,7 +305,7 @@
     <a href="../../mazduino-compact-4ch-v2.1/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 05:55:20 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 16:53:40 UTC">December 5, 2026</span></em></p>
   <h1 id="mazduino-compact-ecu-v21">Mazduino Compact ECU (v2.1)<a class="headerlink" href="#mazduino-compact-ecu-v21" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Compact v2.1 ECU is a 4-channel standalone Engine Control Unit designed for versatile engine management applications. Built specifically for rusEFI and Speeduino firmware, it provides comprehensive engine control in a compact package suited to full sequential 4-cylinder or paired 8-cylinder operation.</p>
@@ -702,6 +702,37 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Change pins after flashing Mazduino FW</p>
+<p>The Compact firmware defaults are for v2.3 and later. On this board TPS is on <strong>PA3</strong>, and the battery voltage uses a different ratio. Pin <strong>PA6</strong> (TPS on v2.3 and later) is a knock input on this board, so without these changes TPS and battery voltage read wrong.</p>
+<table>
+<thead>
+<tr>
+<th>TunerStudio setting</th>
+<th>Menu</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1-v2.2 / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td><strong>vBatt ADC input</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>Vbatt sense (PA2)</strong> (already right)</td>
+</tr>
+<tr>
+<td><strong>Battery Input Divider Coefficient</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>7.43</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In Mazduino Tuner the menus are <strong>Inputs → Sensors → TPS sensor</strong> and <strong>Inputs → ECU supply → Battery and alternator</strong>. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware newer than Nightly 2026-12-05. Software knock cannot be used, because the firmware only reads knock on PA3; leave knock off.</p>
+</div>
 <h3 id="v21-specific-features">v2.1 Specific Features<a class="headerlink" href="#v21-specific-features" title="Permanent link">&para;</a></h3>
 <h4 id="33-pin-yamaha-connector-new-in-v21">33-pin Yamaha Connector (New in v2.1)<a class="headerlink" href="#33-pin-yamaha-connector-new-in-v21" title="Permanent link">&para;</a></h4>
 <ul>
