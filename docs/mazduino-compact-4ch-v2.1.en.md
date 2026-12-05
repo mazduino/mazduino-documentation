@@ -132,6 +132,17 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
 
+!!! warning "Change pins after flashing Mazduino FW"
+    The Compact firmware defaults are for v2.3 and later. On this board TPS is on **PA3**, and the battery voltage uses a different ratio. Pin **PA6** (TPS on v2.3 and later) is a knock input on this board, so without these changes TPS and battery voltage read wrong.
+
+    | TunerStudio setting | Menu | Value |
+    |---|---|---|
+    | TPS **Primary sensor input** | Sensors → TPS | **TPS v1-v2.2 / Knock (PA3)** |
+    | **vBatt ADC input** | Setup → Battery and alternator | **Vbatt sense (PA2)** (already right) |
+    | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
+
+    In Mazduino Tuner the menus are **Inputs → Sensors → TPS sensor** and **Inputs → ECU supply → Battery and alternator**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware newer than Nightly 2026-12-05. Software knock cannot be used, because the firmware only reads knock on PA3; leave knock off.
+
 ### v2.1 Specific Features
 
 #### 33-pin Yamaha Connector (New in v2.1)

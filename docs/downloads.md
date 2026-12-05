@@ -133,8 +133,8 @@ Yang sudah benar-benar diuji jalan dengan Speeduino hanya **Compact v1**, **Mini
 
 | Model ECU | Board target rusEFI Mazduino | rusEFI Mazduino | rusEFI Official | Speeduino Custom |
 |-----------|------------------------------|:---------------:|:---------------:|:----------------:|
-| Compact v1 | `mazduino-compact` | Ubah pin TPS | Manual config | Didukung, teruji |
-| Compact v2.1, v2.2 | `mazduino-compact` | Ubah pin TPS, tanpa knock | Manual config | Belum diuji |
+| Compact v1 | `mazduino-compact` | Ubah pin TPS dan rasio baterai | Manual config | Didukung, teruji |
+| Compact v2.1, v2.2 | `mazduino-compact` | Ubah pin TPS dan rasio baterai, tanpa knock | Manual config | Belum diuji |
 | Compact v2.3, v2.5 | `mazduino-compact` | Siap pakai | Manual config | Belum diuji |
 | Mini 6CH v1.0-v1.2 | `mazduino-mini6ch` | Ubah beberapa pin, tanpa knock | Manual config | Tidak didukung |
 | Mini 6CH v1.3 (polos) | `mazduino-mini6ch` | Ubah pin TPS dan baterai, tanpa knock | Manual config | Didukung, teruji |
@@ -154,13 +154,13 @@ Pada revisi lama, firmware tetap jalan, tetapi beberapa pin harus diubah di Tune
 
 | Model ECU | Ubah di TunerStudio |
 |-----------|---------------------|
-| Compact v1, v2.1, v2.2 | TPS ke **PA3** |
+| Compact v1, v2.1, v2.2 | TPS ke **PA3** (**TPS v1-v2.2 / Knock (PA3)**, ada di firmware yang lebih baru dari Nightly 2026-12-05), rasio baterai **7.43** |
 | Mini 6CH v1.3B | TPS ke **PA3**; TPS2 untuk ETB (pin 40) ke **PA2** |
 | Mini 6CH v1.3 (polos) | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**; TPS2 untuk ETB (pin 43) ke **PA1** |
 | Mini 6CH v1.2 | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**, main relay ke **PC6**, clutch ke **PB10** |
 | Mini 6CH v1.0, v1.1 | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**, main relay ke **NONE**, clutch ke **PB10**. Khusus v1.0: AC switch ke **PB0** |
 
-Tegangan baterai diatur di dialog **Battery Settings**: **vBatt ADC input** pilih pin **PA2** (**Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)**; di firmware lama **Spare Analog 3 (PA2)**), lalu **Battery Input Divider Coefficient** isi **7.43**. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.
+Tegangan baterai diatur di dialog **Battery Settings**. Di Compact, **vBatt ADC input** sudah di **PA2**; cukup ubah coefficient. Di Mini 6CH, **vBatt ADC input** pilih pin **PA2** (**Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)**; di firmware lama **Spare Analog 3 (PA2)**), lalu **Battery Input Divider Coefficient** isi **7.43**. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.
 
 Pin **PA7** (Vbatt sense) hanya tersambung mulai v1.3B dan **PA6** (TPS) mulai v1.3C. Di firmware baru, label pin di TunerStudio menyebut revisinya, misalnya **Vbatt sense v1.3B+ (PA7)**. Di revisi yang lebih lama, pin itu tidak tersambung dan menunjukkan angka acak yang bisa ikut bergerak bersama sensor lain, misalnya tegangan aki yang naik turun saat kalibrasi ETB. Kalau angka seperti itu muncul, cek pinnya dengan tabel di atas.
 

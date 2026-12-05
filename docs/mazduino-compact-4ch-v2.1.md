@@ -132,6 +132,17 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | SPI3 MISO | PC11 |
 | SPI3 MOSI | PC12 |
 
+!!! warning "Ubah pin setelah flash Mazduino FW"
+    Pin bawaan firmware Compact dibuat untuk v2.3 ke atas. Di board ini TPS ada di **PA3**, dan tegangan aki memakai rasio yang berbeda. Pin **PA6** (TPS di v2.3 ke atas) di board ini dipakai input knock, jadi tanpa perubahan ini TPS dan tegangan aki terbaca salah.
+
+    | Setting di TunerStudio | Menu | Isi |
+    |---|---|---|
+    | TPS **Primary sensor input** | Sensors → TPS | **TPS v1-v2.2 / Knock (PA3)** |
+    | **vBatt ADC input** | Setup → Battery and alternator | **Vbatt sense (PA2)** (sudah benar) |
+    | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
+
+    Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware yang lebih baru dari Nightly 2026-12-05. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
+
 ### Fitur Khusus v2.1
 
 #### Konektor Yamaha 33-pin (Baru di v2.1)
