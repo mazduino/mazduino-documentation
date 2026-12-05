@@ -104,7 +104,7 @@ Untuk resolusi lebih halus, misalnya AFR dengan satu angka desimal, pakai Multip
 
 ## Tidak Terkirim? Cek Ini
 
-1. **Enable mode** = Enabled. Kalau memakai "Enabled via Logic output", pastikan logic output yang dipilih sedang menyala (cek **Output now** di dialog logic output) dan firmware lebih baru dari Nightly 2026-12-05.
+1. **Enable mode** = Enabled. Kalau memakai "Enabled via Logic output", pastikan logic output yang dipilih sedang menyala (lampu **Logic output N ON** di dialog logic output) dan firmware lebih baru dari Nightly 2026-12-05.
 2. **CAN ID** tidak 0.
 3. **CAN Bus** sesuai dengan bus yang tersambung ke perangkat penerima, dan bus itu sudah aktif di **CAN Bus Settings**.
 4. Baud rate CAN ECU sama dengan perangkat penerima.

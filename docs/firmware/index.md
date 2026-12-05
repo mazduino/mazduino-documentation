@@ -16,7 +16,7 @@ Berikut fitur yang ditambahkan pada custom firmware Mazduino:
 - **[CAN Output](#can-output)** — kirim data engine ke bus CAN untuk dashboard atau datalogger eksternal
 - **[Math Channels](#komputasi-tabel)** (belum tersedia) — kalkulasi channel kustom dari kombinasi channel yang ada
 - **[User Tables](#komputasi-tabel)** (belum tersedia) — tabel lookup yang dapat dikonfigurasi bebas
-- **[Logic Outputs](#output-logika)** — 8 output yang menyala dari satu atau dua kondisi pada nilai live, bisa dipakai sebagai pin output, switch input, atau enable CAN Output
+- **[Logic Outputs](#output-logika)** — 8 output yang menyala dari satu sampai empat kondisi pada nilai live, bisa dipakai sebagai pin output, switch input, atau enable CAN Output
 - **[Konsumsi Bahan Bakar](#konsumsi-bahan-bakar)** — perhitungan L/100km dan L/jam
 - **[Varian BIGFUEL](bigfuel.md)** — tabel VE dan ignition 32x32 dengan hardware yang sama
 - **[TunerStudio lewat Bluetooth](bluetooth.md)** — modul HC-05/HC-06 di semua board
@@ -68,7 +68,7 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 
 | Fitur | Kegunaan |
 |---|---|
-| [Logic Outputs](logic-outputs.md) | 8 output yang menyala dari satu atau dua kondisi pada nilai live (misalnya CLT di atas 98 °C), dengan hysteresis, delay, dan lampu berkedip. Bisa menggerakkan pin, menjadi switch input, atau menyalakan CAN Output. Firmware yang lebih baru dari Nightly 2026-12-05 |
+| [Logic Outputs](logic-outputs.md) | 8 output yang menyala dari satu sampai empat kondisi pada nilai live (misalnya CLT di atas 98 °C), dengan hysteresis, delay, dan lampu berkedip. Bisa menggerakkan pin, menjadi switch input, atau menyalakan CAN Output. Firmware yang lebih baru dari Nightly 2026-12-05 |
 
 ### Konsumsi Bahan Bakar
 

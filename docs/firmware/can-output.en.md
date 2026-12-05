@@ -104,7 +104,7 @@ For finer resolution, for example AFR with one decimal place, use Multiplier 10 
 
 ## Not Being Sent? Check This
 
-1. **Enable mode** = Enabled. With "Enabled via Logic output", check that the chosen logic output is on (**Output now** in the logic output dialog) and that the firmware is newer than Nightly 2026-12-05.
+1. **Enable mode** = Enabled. With "Enabled via Logic output", check that the chosen logic output is on (the **Logic output N ON** lamp in the logic output dialog) and that the firmware is newer than Nightly 2026-12-05.
 2. **CAN ID** is not 0.
 3. **CAN Bus** matches the bus connected to the receiving device, and that bus is enabled in **CAN Bus Settings**.
 4. The ECU CAN baud rate is the same as the receiving device.

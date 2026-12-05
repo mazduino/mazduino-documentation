@@ -299,7 +299,7 @@ Setup, nilai awal kurva, dan cara memakai posisi switch dijelaskan di [Analog Mu
 
 **Advanced → Logic outputs → Logic output 1-8**
 
-Delapan output yang menyala dari satu atau dua kondisi pada nilai live, misalnya *CLT at or above 98* atau *Oil pressure below 100 dan RPM above 1500*, dengan hysteresis, on/off delay, dan pilihan lampu berkedip. Tiap logic output bisa menggerakkan pin output, dipilih sebagai switch input **Logic Output 1-8** di fitur lain, dan menyalakan CAN Output. Ada di firmware yang lebih baru dari Nightly 2026-12-05.
+Delapan output yang menyala dari satu sampai empat kondisi pada nilai live, misalnya *CLT at or above 98* atau *Oil pressure below 100 dan RPM above 1500*, dengan hysteresis, on/off delay, dan pilihan lampu berkedip. Tiap logic output bisa menggerakkan pin output, dipilih sebagai switch input **Logic Output 1-8** di fitur lain, dan menyalakan CAN Output. Ada di firmware yang lebih baru dari Nightly 2026-12-05.
 
 Field, contoh, dan cara menyimpannya dijelaskan di [Logic Outputs](firmware/logic-outputs.md).
 
