@@ -70,10 +70,34 @@ The analog multi-switch only **reads** the switch position. The position does no
 | Way | For |
 |---|---|
 | Gauge and datalog | Seeing the switch position on the TunerStudio or Mazduino Tuner dashboard, and recording it in the log |
+| [Position pins](#position-pins) | Turning a feature on straight from one position, without Lua: launch, pit limiter, second tables, and any other feature with a switch pin field |
 | [CAN Output](can-output.md) | Sending the position to a dash or another module over CAN (channel **Analog multi-switch position 1–4**) |
-| Lua | Changing what the ECU does by position: timing, fuel, pit limiter, launch, and more |
+| Lua | Changing what the ECU does by position: timing, fuel, and more |
 
-The switch position **cannot** be chosen directly in a switch pin field yet (the way CAN Switch 1–8 can). To turn a feature on from a switch position, use Lua.
+### Position Pins
+
+!!! note "Firmware version"
+    Position pins and the **Position pins** field are in Mazduino FW firmware newer than Nightly 2026-12-05.
+
+Every switch position shows up as a pin in the switch input pin list, the same way CAN Switch 1–8 do. The name is **Multi-Switch N Pos P**: N is the switch number (1–4), P the position number (0–15). That makes 64 pins, 16 for each switch.
+
+Example: a rotary switch on Analog multi-switch 1, with position 3 used for launch. In the launch pin field, choose **Multi-Switch 1 Pos 3**.
+
+How the pins behave is set per switch in the **Position pins** field (Analog multi-switch 1–4 dialog):
+
+| Position pins | Pin is on | Suits |
+|---|---|---|
+| **Momentary** (default) | While the switch is in that position | A rotary mode selector: one function per position |
+| **Latch** | Flips on/off each time the switch **moves into** that position | Push buttons that each give a different voltage, such as steering wheel buttons |
+
+Notes on Latch:
+
+- After the ECU powers up, every position pin is off. The first position read is only noted and does not change a pin, so the switch position at key-on does not turn a feature on by itself.
+- A pin flips when the switch moves **into** its position from another one. Staying in the same position changes nothing.
+- Latch states are not saved. After the ECU powers off, they all go back to off.
+- Setting **Position pins** to Momentary, or **Analog input** to NONE, also puts every position pin of that switch back to off.
+
+If a feature has its own Hold/Toggle choice (for example the Pit Limiter), use **Momentary** + **Hold** for a rotary switch, or **Momentary** + **Toggle** for a push button. Latch is useful for features that only know "pin is on".
 
 ### Live Data Channels
 
@@ -112,16 +136,9 @@ function onTick()
 end
 ```
 
-**Pit limiter from one switch position.** The pit limiter is on while the switch is in position 5. Leave the **Activation switch pin** in [Pit Limiter](pit-limiter.md) at NONE and **Button mode** at Hold:
+To simply turn the pit limiter or launch on from one position, use the [position pins](#position-pins); Lua is not needed.
 
-```lua
-function onTick()
-  local pos = getOutput("analogMultiSwitchPosition1")
-  setPitLimiterTrigger(pos == 5 and 1 or 0)
-end
-```
-
-Other Lua functions often used: `setLaunchTrigger`, `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (when the board has boost control). Test every position at idle before using it on the road.
+Other Lua functions often used: `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (when the board has boost control). Test every position at idle before using it on the road.
 
 ---
 

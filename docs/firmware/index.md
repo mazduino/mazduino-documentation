@@ -24,7 +24,8 @@ Berikut fitur yang ditambahkan pada custom firmware Mazduino:
 - **[STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional)** — short term fuel trim bisa dimatikan dari switch
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO bisa dinyalakan dan dimatikan dari switch di kabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — mematikan silinder sementara untuk mencari silinder yang lemah (dari Mazduino Tuner)
-- **[Analog Multi-Switch](analog-multi-switch.md)** — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah
+- **[Analog Multi-Switch](analog-multi-switch.md)** — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah; tiap posisi bisa dipilih sebagai pin switch (momentary atau latch)
+- **[CAN Monitor dan CAN Test Sender](can-tools.md)** — melihat frame CAN terakhir yang diterima dan mengirim frame uji langsung dari TunerStudio
 - **[Pit Limiter](pit-limiter.md)** — menahan batas kecepatan pit lane dengan timing retard dan spark cut, tombol dari pin, CAN Switch atau Lua, menahan RPM kalau sinyal kecepatan hilang, status dikirim ke dash lewat CAN
 - **[Rotational Idle](rotational-idle.md)** — batas CLT dan TPS yang juga berlaku saat switch ON, stop STFT, tambahan udara idle, dan timing khusus selama aktif
 
@@ -49,6 +50,12 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 | Fitur | Kegunaan |
 |---|---|
 | [CAN Output](can-output.md) | ECU mengirim data engine ke bus CAN — untuk dashboard, datalogger, atau perangkat lain |
+
+### Alat CAN
+
+| Fitur | Kegunaan |
+|---|---|
+| [CAN Monitor dan CAN Test Sender](can-tools.md) | Melihat frame CAN terakhir yang diterima dan mengirim frame uji, untuk memasang perangkat CAN |
 
 ### Komputasi & Tabel
 
@@ -79,7 +86,7 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 
 | Fitur | Kegunaan |
 |---|---|
-| [Analog Multi-Switch](analog-multi-switch.md) | Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan. Posisinya dipakai lewat Lua atau CAN Output |
+| [Analog Multi-Switch](analog-multi-switch.md) | Rotary switch banyak posisi lewat satu input analog, dibaca dari curve tegangan. Tiap posisi bisa dipilih sebagai pin switch, atau dipakai lewat Lua dan CAN Output |
 
 ### Board dan Koneksi
 

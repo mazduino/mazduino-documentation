@@ -24,7 +24,8 @@ The following features have been added in the Mazduino custom firmware:
 - **[STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional)** — short term fuel trim can be turned off from a switch
 - **[DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional)** — DFCO can be turned on and off from a switch in the cabin
 - **[Temporary Cylinder Shutoff](../mazduino-tuner-diagnostik.md#temporary-cylinder-shutoff)** — temporarily shuts off a cylinder to find a weak cylinder (from Mazduino Tuner)
-- **[Analog Multi-Switch](analog-multi-switch.md)** — reads up to 16 rotary switch positions from one analog input, 4 separate switches
+- **[Analog Multi-Switch](analog-multi-switch.md)** — reads up to 16 rotary switch positions from one analog input, 4 separate switches; each position can be picked as a switch pin (momentary or latch)
+- **[CAN Monitor and CAN Test Sender](can-tools.md)** — see the last CAN frame received and send a test frame straight from TunerStudio
 - **[Pit Limiter](pit-limiter.md)** — holds the pit lane speed with timing retard and spark cut, button from a pin, CAN Switch or Lua, holds the RPM when the speed signal is lost, state sent to the dash over CAN
 - **[Rotational Idle](rotational-idle.md)** — CLT and TPS limits that also apply when the switch is ON, STFT stop, extra idle air, and dedicated timing while active
 
@@ -49,6 +50,12 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 | Feature | Use |
 |---|---|
 | [CAN Output](can-output.md) | The ECU sends engine data to the CAN bus — for a dashboard, datalogger or other devices |
+
+### CAN Tools
+
+| Feature | Use |
+|---|---|
+| [CAN Monitor and CAN Test Sender](can-tools.md) | See the last CAN frame received and send test frames, to set up CAN devices |
 
 ### Computation & Tables
 
@@ -79,7 +86,7 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 
 | Feature | Use |
 |---|---|
-| [Analog Multi-Switch](analog-multi-switch.md) | Multi-position rotary switch through one analog input, read from a voltage curve. The position is used from Lua or CAN Output |
+| [Analog Multi-Switch](analog-multi-switch.md) | Multi-position rotary switch through one analog input, read from a voltage curve. Each position can be picked as a switch pin, or used from Lua and CAN Output |
 
 ### Boards and Connectivity
 

@@ -78,6 +78,7 @@ nav:
       - CAN Analog Input: firmware/can-analog-input.md
       - CAN Virtual Input (Digital): firmware/can-virtual-input.md
     - CAN Output: firmware/can-output.md
+    - CAN Monitor dan Test Sender: firmware/can-tools.md
     - Math Channels (belum tersedia): firmware/math-channels.md
     - User Tables (belum tersedia): firmware/user-tables.md
     - Logic Outputs (belum tersedia): firmware/logic-outputs.md
@@ -150,6 +151,7 @@ plugins:
             TunerStudio lewat Bluetooth: TunerStudio over Bluetooth
             Varian BIGFUEL: BIGFUEL Variants
             Konsumsi Bahan Bakar: Fuel Consumption
+            CAN Monitor dan Test Sender: CAN Monitor and Test Sender
             Tentang: About
   # No fixed locale: it follows the theme locale, so English pages get English dates.
   - git-revision-date-localized:

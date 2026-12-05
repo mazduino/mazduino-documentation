@@ -194,6 +194,12 @@ Delapan slot yang membaca satu bit dari frame CAN sebagai switch **CAN Switch 1�
 
 Penjelasan dan contoh: [CAN Virtual Input](firmware/can-virtual-input.md).
 
+## CAN Monitor dan CAN Test Sender
+
+**CAN-bus → CAN Monitor** menampilkan frame CAN terakhir yang diterima ECU, dengan filter ID dan bus. **CAN-bus → CAN Test Sender** mengirim frame uji sekali atau berulang. Semua angka desimal, dan setting-nya tidak ikut burn. Ada mulai firmware yang lebih baru dari Nightly 2026-12-05.
+
+Penjelasan dan contoh: [CAN Monitor dan CAN Test Sender](firmware/can-tools.md).
+
 ## CAN Outputs
 
 **CAN-bus → CAN Outputs → CAN Output 1–8**

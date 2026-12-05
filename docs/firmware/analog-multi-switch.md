@@ -70,10 +70,34 @@ Analog multi-switch hanya **membaca** posisi switch. Posisinya tidak otomatis me
 | Cara | Untuk |
 |---|---|
 | Gauge dan datalog | Melihat posisi switch di dashboard TunerStudio atau Mazduino Tuner, dan merekamnya di log |
+| [Pin posisi](#pin-posisi) | Menyalakan fitur langsung dari satu posisi, tanpa Lua: launch, pit limiter, tabel kedua, dan fitur lain yang punya field pin switch |
 | [CAN Output](can-output.md) | Mengirim posisi ke dash atau modul lain lewat CAN (channel **Analog multi-switch position 1–4**) |
-| Lua | Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, pit limiter, launch, dan lainnya |
+| Lua | Mengubah perilaku ECU sesuai posisi: timing, bahan bakar, dan lainnya |
 
-Posisi switch **belum** bisa dipilih langsung di field pin switch (seperti CAN Switch 1–8). Untuk mengaktifkan fitur dari posisi switch, pakai Lua.
+### Pin Posisi
+
+!!! note "Versi firmware"
+    Pin posisi dan field **Position pins** ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.
+
+Setiap posisi switch muncul sebagai pin di daftar pin switch input, sama seperti CAN Switch 1–8. Namanya **Multi-Switch N Pos P**: N nomor switch (1–4), P nomor posisi (0–15). Jadi ada 64 pin, 16 untuk setiap switch.
+
+Contoh: rotary switch di Analog multi-switch 1, posisi 3 dipakai untuk launch. Di field pin launch, pilih **Multi-Switch 1 Pos 3**.
+
+Cara pin bekerja diatur per switch di field **Position pins** (dialog Analog multi-switch 1–4):
+
+| Position pins | Pin menyala | Cocok untuk |
+|---|---|---|
+| **Momentary** (default) | Selama switch berada di posisi itu | Rotary switch pemilih mode: tiap posisi satu fungsi |
+| **Latch** | Berganti nyala/mati setiap kali switch **masuk** ke posisi itu | Tombol tekan yang memberi tegangan berbeda per tombol, misalnya tombol di setir |
+
+Catatan untuk Latch:
+
+- Setelah ECU menyala, semua pin posisi mati. Posisi pertama yang terbaca hanya dicatat dan tidak mengubah pin, supaya posisi switch saat kunci kontak dinyalakan tidak langsung menyalakan fitur.
+- Pin berganti saat switch berpindah **ke** posisi itu dari posisi lain. Tetap di posisi yang sama tidak mengubah apa pun.
+- Status latch tidak disimpan. Setelah ECU mati, semua kembali mati.
+- Mengganti **Position pins** ke Momentary, atau **Analog input** ke NONE, juga mengembalikan semua pin posisi switch itu ke mati.
+
+Kalau fitur punya pilihan Hold/Toggle sendiri (misalnya Pit Limiter), pakai **Momentary** + **Hold** untuk rotary switch, atau **Momentary** + **Toggle** untuk tombol tekan. Latch berguna untuk fitur yang hanya mengenal "pin menyala".
 
 ### Channel Live Data
 
@@ -112,16 +136,9 @@ function onTick()
 end
 ```
 
-**Pit limiter dari satu posisi switch.** Pit limiter menyala selama switch di posisi 5. Biarkan **Activation switch pin** di [Pit Limiter](pit-limiter.md) = NONE dan **Button mode** = Hold:
+Untuk sekadar menyalakan pit limiter atau launch dari satu posisi, pakai [pin posisi](#pin-posisi), tidak perlu Lua.
 
-```lua
-function onTick()
-  local pos = getOutput("analogMultiSwitchPosition1")
-  setPitLimiterTrigger(pos == 5 and 1 or 0)
-end
-```
-
-Fungsi Lua lain yang sering dipakai: `setLaunchTrigger`, `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.
+Fungsi Lua lain yang sering dipakai: `setIdleRpm`, `setEtbAdd`, `setBoostTargetAdd` (kalau board punya boost control). Uji setiap posisi saat mesin idle sebelum dipakai di jalan.
 
 ---
 

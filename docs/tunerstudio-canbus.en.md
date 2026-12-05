@@ -194,6 +194,12 @@ Eight slots that read one bit of a CAN frame as switch **CAN Switch 1–8**. The
 
 Description and example: [CAN Virtual Input](firmware/can-virtual-input.md).
 
+## CAN Monitor and CAN Test Sender
+
+**CAN-bus → CAN Monitor** shows the last CAN frame the ECU received, with an ID and bus filter. **CAN-bus → CAN Test Sender** sends a test frame once or repeated. All numbers are decimal, and the settings are not burned. Available in firmware newer than Nightly 2026-12-05.
+
+Details and examples: [CAN Monitor and CAN Test Sender](firmware/can-tools.md).
+
 ## CAN Outputs
 
 **CAN-bus → CAN Outputs → CAN Output 1–8**
