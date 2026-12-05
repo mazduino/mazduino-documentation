@@ -245,7 +245,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -294,7 +294,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/can-output/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 November 2026 04:03:50 UTC">20 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 08:15:38 UTC">5 Desember 2026</span></em></p>
   <h1 id="can-output">CAN Output<a class="headerlink" href="#can-output" title="Permanent link">&para;</a></h1>
 <p>CAN Output membuat ECU mengirim data engine ke bus CAN secara otomatis, untuk dashboard, datalogger, atau perangkat lain yang terhubung. Isi setiap byte frame bisa diatur sendiri.</p>
 <p>Lokasi menu:</p>
@@ -343,7 +343,7 @@
 <tbody>
 <tr>
 <td><strong>Enable mode</strong></td>
-<td><strong>Enabled</strong> untuk mengirim, <strong>Disabled</strong> untuk mematikan slot ini. Pilihan "Enabled via Logic output" belum berfungsi: frame tidak dikirim.</td>
+<td><strong>Enabled</strong> untuk mengirim, <strong>Disabled</strong> untuk mematikan slot ini. <strong>Enabled via Logic output</strong>: frame hanya dikirim selama logic output yang dipilih di field <strong>Logic output</strong> menyala (firmware yang lebih baru dari Nightly 2026-12-05, lihat <a href="../logic-outputs/">Logic Outputs</a>). Di firmware yang lebih lama pilihan ini tidak mengirim frame.</td>
 </tr>
 <tr>
 <td><strong>CAN ID</strong></td>
@@ -492,7 +492,7 @@
 <hr />
 <h2 id="tidak-terkirim-cek-ini">Tidak Terkirim? Cek Ini<a class="headerlink" href="#tidak-terkirim-cek-ini" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Enable mode</strong> = Enabled, bukan "Enabled via Logic output".</li>
+<li><strong>Enable mode</strong> = Enabled. Kalau memakai "Enabled via Logic output", pastikan logic output yang dipilih sedang menyala (cek <strong>Output now</strong> di dialog logic output) dan firmware lebih baru dari Nightly 2026-12-05.</li>
 <li><strong>CAN ID</strong> tidak 0.</li>
 <li><strong>CAN Bus</strong> sesuai dengan bus yang tersambung ke perangkat penerima, dan bus itu sudah aktif di <strong>CAN Bus Settings</strong>.</li>
 <li>Baud rate CAN ECU sama dengan perangkat penerima.</li>

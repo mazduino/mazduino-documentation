@@ -269,7 +269,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (not available yet)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -318,7 +318,7 @@
     <a href="../../tunerstudio-canbus/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 01:11:32 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 08:15:38 UTC">December 5, 2026</span></em></p>
   <h1 id="can-bus-menu">CAN-bus Menu<a class="headerlink" href="#can-bus-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>CAN-bus</strong> menu sets up the ECU's CAN communication: bus bitrate and pins, the data broadcast for dashes and loggers, sensors that arrive over CAN (wideband, EGT, speed), and the extra CAN features of the Mazduino firmware for reading and sending your own frames.</p>
 <p>The menu is the <strong>CAN-bus</strong> button at the top of the TunerStudio window.</p>
@@ -584,7 +584,7 @@
 <p>Description and example: <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>.</p>
 <h2 id="can-switch-inputs">CAN Switch Inputs<a class="headerlink" href="#can-switch-inputs" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN Switch inputs</strong></p>
-<p>Eight slots that read one bit of a CAN frame as switch <strong>CAN Switch 1–8</strong>. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (<code>256</code>) or in hex with a <code>0x</code> prefix (<code>0x100</code>); without <code>0x</code> the number is read as decimal. Each slot takes the CAN ID, byte, bit, <strong>Timeout</strong> and <strong>Default value</strong>. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29.</p>
+<p>Eight slots that read one bit of a CAN frame as switch <strong>CAN Switch 1–8</strong>. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (<code>256</code>) or in hex with a <code>0x</code> prefix (<code>0x100</code>); without <code>0x</code> the number is read as decimal. Each slot takes the CAN ID, byte, bit, <strong>Timeout</strong> and <strong>Default value</strong>. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29. The <strong>Mode</strong> column (firmware newer than Nightly 2026-12-05) picks <strong>Momentary</strong> (ON while the bit is 1) or <strong>Latch</strong> (each press turns the switch on or off, for CAN keypads).</p>
 <p><img alt="CAN Switch inputs" src="../../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
 <p>Description and example: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
 <h2 id="can-monitor-and-can-test-sender">CAN Monitor and CAN Test Sender<a class="headerlink" href="#can-monitor-and-can-test-sender" title="Permanent link">&para;</a></h2>
@@ -595,7 +595,7 @@
 <p><img alt="CAN Output 1" src="../../img/tunerstudio/canbus-output.jpg" /></p>
 <p>Eight frames the ECU sends continuously, with the content of each byte set by you. Suited to a dash, logger or module that does not read the rusEFI broadcast.</p>
 <ul>
-<li><strong>Enable mode</strong>: <strong>Enabled</strong> to send. <strong>Enabled via Logic output</strong> does not work yet; the frame is not sent.</li>
+<li><strong>Enable mode</strong>: <strong>Enabled</strong> to send. <strong>Enabled via Logic output</strong> sends only while the chosen logic output is on (<a href="../firmware/logic-outputs/">Logic Outputs</a>, firmware newer than Nightly 2026-12-05).</li>
 <li><strong>CAN ID</strong>, <strong>CAN Bus</strong>, <strong>Byte order</strong>, <strong>DLC</strong> (1–8 bytes), <strong>Data rate</strong> (1–200 Hz).</li>
 <li>Per byte: <strong>Type</strong> (Fixed or Variable, 8-bit or 16-bit), <strong>Variable</strong> (ECU channel), <strong>Fixed value</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>.</li>
 </ul>

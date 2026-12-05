@@ -269,7 +269,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -318,7 +318,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-canbus/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 08:15:38 UTC">5 Desember 2026</span></em></p>
   <h1 id="menu-can-bus">Menu CAN-bus<a class="headerlink" href="#menu-can-bus" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>CAN-bus</strong> mengatur komunikasi ECU lewat CAN: bitrate dan pin bus, broadcast data untuk dash dan logger, sensor yang datang lewat CAN (wideband, EGT, kecepatan), serta fitur CAN tambahan firmware Mazduino untuk membaca dan mengirim frame sendiri.</p>
 <p>Menu ini ada di tombol <strong>CAN-bus</strong> di bagian atas jendela TunerStudio.</p>
@@ -584,7 +584,7 @@
 <p>Penjelasan dan contoh: <a href="../firmware/can-sensor-input/">CAN Sensor Input</a>.</p>
 <h2 id="can-switch-inputs">CAN Switch Inputs<a class="headerlink" href="#can-switch-inputs" title="Permanent link">&para;</a></h2>
 <p><strong>CAN-bus → CAN Switch inputs</strong></p>
-<p>Delapan slot yang membaca satu bit dari frame CAN sebagai switch <strong>CAN Switch 1–8</strong>. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (<code>256</code>) atau heksadesimal dengan awalan <code>0x</code> (<code>0x100</code>); tanpa <code>0x</code> angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, <strong>Timeout</strong>, dan <strong>Default value</strong>. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29.</p>
+<p>Delapan slot yang membaca satu bit dari frame CAN sebagai switch <strong>CAN Switch 1–8</strong>. Switch ini muncul di dropdown pin input, sehingga bisa dipakai oleh fitur yang memakai pin switch, misalnya tombol launch. CAN ID ditulis desimal (<code>256</code>) atau heksadesimal dengan awalan <code>0x</code> (<code>0x100</code>); tanpa <code>0x</code> angka dibaca desimal. Tiap slot diisi CAN ID, byte, bit, <strong>Timeout</strong>, dan <strong>Default value</strong>. Kalau tidak ada frame selama Timeout, switch terbaca sesuai Default value; Timeout 0 menahan status terakhir. Timeout dan Default value bekerja mulai firmware yang lebih baru dari Nightly 2026-11-29. Kolom <strong>Mode</strong> (firmware yang lebih baru dari Nightly 2026-12-05) memilih <strong>Momentary</strong> (ON selama bit 1) atau <strong>Latch</strong> (setiap tekanan menyalakan atau mematikan switch, untuk keypad CAN).</p>
 <p><img alt="CAN Switch inputs" src="../img/tunerstudio/canbus-switch-inputs.jpg" /></p>
 <p>Penjelasan dan contoh: <a href="../firmware/can-virtual-input/">CAN Virtual Input</a>.</p>
 <h2 id="can-monitor-dan-can-test-sender">CAN Monitor dan CAN Test Sender<a class="headerlink" href="#can-monitor-dan-can-test-sender" title="Permanent link">&para;</a></h2>
@@ -595,7 +595,7 @@
 <p><img alt="CAN Output 1" src="../img/tunerstudio/canbus-output.jpg" /></p>
 <p>Delapan frame yang dikirim ECU terus-menerus, isinya diatur sendiri per byte. Cocok untuk dash, logger, atau modul yang tidak membaca broadcast rusEFI.</p>
 <ul>
-<li><strong>Enable mode</strong>: <strong>Enabled</strong> untuk mengirim. <strong>Enabled via Logic output</strong> belum berfungsi, frame tidak dikirim.</li>
+<li><strong>Enable mode</strong>: <strong>Enabled</strong> untuk mengirim. <strong>Enabled via Logic output</strong> mengirim hanya selama logic output yang dipilih menyala (<a href="../firmware/logic-outputs/">Logic Outputs</a>, firmware yang lebih baru dari Nightly 2026-12-05).</li>
 <li><strong>CAN ID</strong>, <strong>CAN Bus</strong>, <strong>Byte order</strong>, <strong>DLC</strong> (1–8 byte), <strong>Data rate</strong> (1–200 Hz).</li>
 <li>Per byte: <strong>Type</strong> (Fixed atau Variable, 8-bit atau 16-bit), <strong>Variable</strong> (channel ECU), <strong>Fixed value</strong>, <strong>Multiplier</strong>, <strong>Divider</strong>, <strong>Offset</strong>.</li>
 </ul>

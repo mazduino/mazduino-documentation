@@ -223,6 +223,8 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#mode-latch">Mode Latch</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#contoh-tombol-launch-control-via-can">Contoh: Tombol Launch Control via CAN</a>
     </li>
     </ul>
@@ -237,7 +239,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -287,7 +289,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/can-virtual-input/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 23:55:29 UTC">4 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 08:15:38 UTC">5 Desember 2026</span></em></p>
   <h1 id="can-virtual-input-digital">CAN Virtual Input (Digital)<a class="headerlink" href="#can-virtual-input-digital" title="Permanent link">&para;</a></h1>
 <p>CAN Virtual Input membuat satu bit dalam frame CAN dibaca sebagai <strong>switch
 digital</strong> di ECU, sama seperti switch fisik yang tersambung ke konektor ECU.</p>
@@ -348,6 +350,10 @@ keduanya dan selalu menahan status terakhir.</p>
 <td style="text-align: left;"><strong>Default value</strong></td>
 <td style="text-align: left;">Status switch saat timeout atau sebelum frame pertama: 0 = OFF, 1 = ON</td>
 </tr>
+<tr>
+<td style="text-align: left;"><strong>Mode</strong></td>
+<td style="text-align: left;"><strong>Momentary</strong>: switch ON selama bit bernilai 1. <strong>Latch</strong>: setiap tekanan (bit berubah dari 0 ke 1) menyalakan atau mematikan switch. Lihat <a href="#mode-latch">Mode Latch</a></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
@@ -382,6 +388,32 @@ membalik status, pakai mode pin INVERTED di dialog fitur.</p>
 <p>Isi dengan status yang aman saat perangkat pengirim mati atau kabel CAN
 lepas. Untuk launch, anti-lag, atau tombol start: 0. Untuk fitur yang
 normalnya boleh bekerja, seperti DFCO dan STFT: 1.</p>
+<hr />
+<h2 id="mode-latch">Mode Latch<a class="headerlink" href="#mode-latch" title="Permanent link">&para;</a></h2>
+<p>Mode <strong>Latch</strong> dipakai untuk keypad CAN yang tombolnya hanya mengirim 1 selama
+ditekan. Satu tekanan menyalakan switch, tekanan berikutnya mematikannya,
+seperti saklar on/off.</p>
+<ul>
+<li>Setelah ECU menyala, switch mulai OFF. Frame pertama hanya dipakai sebagai
+  acuan: tombol yang sudah tertahan saat frame pertama datang tidak dihitung
+  sebagai tekanan.</li>
+<li>Kalau frame berhenti lebih lama dari <strong>Timeout</strong>, switch terbaca <strong>Default
+  value</strong> dan status latch dilupakan. Saat frame datang lagi, switch mulai
+  OFF lagi.</li>
+<li>Timeout tetap perlu diisi lebih dari dua kali jarak kirim keypad. Kalau
+  keypad hanya mengirim frame saat tombol berubah, isi Timeout 0 supaya status
+  latch tidak hilang di antara tekanan.</li>
+<li>Kembali ke Momentary melupakan status latch.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Versi firmware</p>
+<p>Kolom <strong>Mode</strong> ada di firmware Mazduino FW yang lebih baru dari Nightly
+2026-12-05. Tune lama terbaca dengan Mode Momentary, sama seperti
+sebelumnya.</p>
+</div>
+<p>Untuk kondisi yang lebih rumit, misalnya tombol yang hanya berlaku di bawah
+kecepatan tertentu, gabungkan CAN Switch dengan
+<a href="../logic-outputs/">Logic Outputs</a>.</p>
 <hr />
 <h2 id="contoh-tombol-launch-control-via-can">Contoh: Tombol Launch Control via CAN<a class="headerlink" href="#contoh-tombol-launch-control-via-can" title="Permanent link">&para;</a></h2>
 <p>Tombol launch di setir mengirim status di CAN ID <code>0x101</code>, byte 0, bit 3,

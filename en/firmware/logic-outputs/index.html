@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/firmware/logic-outputs/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>Logic Outputs (not available yet) - Mazduino Documentation</title>
+    <title>Logic Outputs - Mazduino Documentation</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -14,7 +14,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Logic Outputs (not available yet)";
+        var mkdocs_page_name = "Logic Outputs";
         var mkdocs_page_input_path = "firmware/logic-outputs.en.md";
         var mkdocs_page_url = "/en/firmware/logic-outputs/";
       </script>
@@ -223,17 +223,31 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Logic Outputs (not available yet)</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Logic Outputs</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How It Works</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#configuration-in-tunerstudio">Configuration in TunerStudio</a>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#condition-operators">Condition Operators</a>
+    <li class="toctree-l3"><a class="reference internal" href="#comparisons-and-hysteresis">Comparisons and Hysteresis</a>
     </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#extra-fan-relay">Extra fan relay</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#oil-warning-lamp">Oil warning lamp</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#launch-only-while-the-car-is-stopped">Launch only while the car is stopped</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#water-spray-with-set-and-reset">Water spray with set and reset</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#storage">Storage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a>
     </li>
     </ul>
                   </li>
@@ -271,7 +285,7 @@
   <ul class="wy-breadcrumbs">
     <li><a href="../../" class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">Custom Firmware</li>
-      <li class="breadcrumb-item active">Logic Outputs (not available yet)</li>
+      <li class="breadcrumb-item active">Logic Outputs</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -284,87 +298,217 @@
     <a href="../../../firmware/logic-outputs/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 05:55:20 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 08:15:38 UTC">December 5, 2026</span></em></p>
   <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Not available yet</p>
-<p>This feature is not in the Mazduino firmware yet. This page describes the planned feature, and its settings cannot be used yet.</p>
+<p>A logic output turns on and off by itself from one or two conditions on ECU live values, without Lua. There are 8 logic outputs. Each one can:</p>
+<ul>
+<li>drive an <strong>output pin</strong> for a relay or a lamp, with an optional flashing light;</li>
+<li>act as a <strong>switch input</strong> named <strong>Logic Output 1–8</strong> in every switch pin list, for any feature that has a switch pin (launch, pit limiter, second table, manual fan, and more);</li>
+<li>be a <strong>live value</strong> that other logic outputs and <a href="../can-output/">CAN Output</a> can read;</li>
+<li>turn on a <a href="../can-output/">CAN Output</a> with Enable mode <strong>Enabled via Logic output</strong>.</li>
+</ul>
+<p>Menu location: <strong>Advanced → Logic outputs → Logic output 1–8</strong> (below Analog multi-switch).</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware version</p>
+<p>Logic outputs are in Mazduino FW firmware newer than Nightly 2026-12-05.</p>
 </div>
-<p>Logic Outputs are <strong>digital outputs controlled automatically</strong> based on configurable logic conditions — without needing Lua scripting.</p>
-<p>Useful for switching relays, indicator lamps, or output signals based on engine conditions such as RPM, temperature, pressure, or a combination of them.</p>
 <hr />
 <h2 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p>Each Logic Output has a condition that is evaluated in real time. If the condition is met, the output pin becomes active (HIGH). If not, the pin becomes inactive (LOW).</p>
+<ol>
+<li>Each condition compares one live value with a number, for example <em>RPM above 3000</em> or <em>CLT at or above 95</em>.</li>
+<li>Condition 1 and condition 2 are combined as set in <strong>Use condition 2</strong>.</li>
+<li>The result can be flipped with <strong>Inverted</strong>.</li>
+<li><strong>On delay</strong> and <strong>Off delay</strong> wait before the output actually turns on or off.</li>
+<li>Logic outputs are evaluated 20 times per second.</li>
+</ol>
+<p>A value that is not valid, for example a sensor that is not fitted or has an error, makes its condition <strong>false</strong>.</p>
 <hr />
-<h2 id="configuration-in-tunerstudio">Configuration in TunerStudio<a class="headerlink" href="#configuration-in-tunerstudio" title="Permanent link">&para;</a></h2>
-<p>Open: <strong>Outputs → Logic Outputs</strong></p>
-<p>For each Logic Output:</p>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Parameter</th>
+<th>Field</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Output Pin</strong></td>
-<td>ECU pin to be controlled</td>
+<td><strong>Enabled</strong></td>
+<td>Turns this logic output on. When off, the output and its pin are always off.</td>
 </tr>
 <tr>
-<td><strong>Condition</strong></td>
-<td>Logic expression that determines when the output is active</td>
+<td><strong>Output pin</strong></td>
+<td>The pin it drives. Leave it at <strong>NONE</strong> if the logic output is only used as a switch input or for a CAN Output.</td>
 </tr>
 <tr>
-<td><strong>Active High/Low</strong></td>
-<td>Output pin polarity</td>
+<td><strong>Output pin mode</strong></td>
+<td>Pin polarity, the same as other outputs.</td>
+</tr>
+<tr>
+<td><strong>Light</strong></td>
+<td><strong>Steady</strong>, or <strong>Flash 1 Hz / 2 Hz / 5 Hz</strong> for a warning lamp. Flashing only changes the output pin; the switch input and live data stay on steadily.</td>
+</tr>
+<tr>
+<td><strong>Live value</strong></td>
+<td>The value the condition reads: RPM, CLT, TPS, MAP, speed, gear, AFR, CAN switch 1–8, Analog multi-switch position, another logic output, and more. The list is the same as the value list in CAN Output.</td>
+</tr>
+<tr>
+<td><strong>Is</strong></td>
+<td>How to compare, see the table below.</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>The number to compare with, in the unit of that live value.</td>
 </tr>
 <tr>
 <td><strong>Hysteresis</strong></td>
-<td>Hysteresis range to prevent chatter</td>
+<td>See the table below.</td>
+</tr>
+<tr>
+<td><strong>Use condition 2</strong></td>
+<td><strong>Condition 1</strong>: condition 1 only. <strong>1 and 2</strong>: both must be true. <strong>1 or 2</strong>: either one is enough. <strong>1 turns on, 2 turns off</strong>: turns on when condition 1 is true and stays on until condition 2 is true. If both are true, the output is off.</td>
+</tr>
+<tr>
+<td><strong>Inverted</strong></td>
+<td>On when the condition result is false, off when it is true.</td>
+</tr>
+<tr>
+<td><strong>On delay</strong></td>
+<td>The condition must be true for this long before the output turns on (0–60000 ms).</td>
+</tr>
+<tr>
+<td><strong>Off delay</strong></td>
+<td>The condition must be false for this long before the output turns off (0–60000 ms).</td>
+</tr>
+<tr>
+<td><strong>Output now</strong></td>
+<td>The logic output's current state, 1 = on.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="condition-operators">Condition Operators<a class="headerlink" href="#condition-operators" title="Permanent link">&para;</a></h3>
+<h3 id="comparisons-and-hysteresis">Comparisons and Hysteresis<a class="headerlink" href="#comparisons-and-hysteresis" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
-<th>Symbol</th>
-<th>Description</th>
+<th>Is</th>
+<th>True when</th>
+<th>Hysteresis</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>==</code></td>
-<td>Value comparison</td>
+<td><strong>above</strong></td>
+<td>value &gt; Value</td>
+<td>Once true, stays true until the value drops to Value − Hysteresis</td>
 </tr>
 <tr>
-<td><code>&amp;&amp;</code></td>
-<td>AND (both conditions must be true)</td>
+<td><strong>below</strong></td>
+<td>value &lt; Value</td>
+<td>Once true, stays true until the value rises to Value + Hysteresis</td>
 </tr>
 <tr>
-<td><code>\|\|</code></td>
-<td>OR (either condition is enough)</td>
+<td><strong>at or above</strong></td>
+<td>value ≥ Value</td>
+<td>Like above</td>
 </tr>
 <tr>
-<td><code>!</code></td>
-<td>NOT (inverts the condition)</td>
+<td><strong>at or below</strong></td>
+<td>value ≤ Value</td>
+<td>Like below</td>
+</tr>
+<tr>
+<td><strong>equal to</strong></td>
+<td>value equals Value</td>
+<td>A difference up to Hysteresis counts as equal. Use 0 for whole numbers such as gear, switch position or a 0/1 state</td>
+</tr>
+<tr>
+<td><strong>not equal to</strong></td>
+<td>value differs from Value</td>
+<td>The opposite of equal to</td>
 </tr>
 </tbody>
 </table>
+<p>Hysteresis keeps the output from flickering when the value sits right on the limit. Example: CLT <strong>above</strong> 95 with Hysteresis 5 turns on above 95 °C and only turns off at 90 °C.</p>
 <hr />
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
-<p><strong>Turn on the cooling fan when CLT &gt; 90°C:</strong></p>
-<pre><code>Condition: clt &gt; 90
-Hysteresis: 5   (turns off when CLT drops to 85°C)
-</code></pre>
-<p><strong>Turn on a warning lamp when RPM &gt; 6500 AND MAP &gt; 150 kPa:</strong></p>
-<pre><code>Condition: rpm &gt; 6500 &amp;&amp; map &gt; 150
-</code></pre>
-<p><strong>Turn on the fuel pump relay when the engine is running:</strong></p>
-<pre><code>Condition: rpm &gt; 300
-Hysteresis: 50
-</code></pre>
+<h3 id="extra-fan-relay">Extra fan relay<a class="headerlink" href="#extra-fan-relay" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>the fan relay pin</td>
+</tr>
+<tr>
+<td>Live value / Is / Value</td>
+<td>CLT / at or above / 98</td>
+</tr>
+<tr>
+<td>Hysteresis</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Off delay</td>
+<td>10000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The fan turns on at 98 °C, turns off below 94 °C, and keeps running for 10 seconds after that.</p>
+<h3 id="oil-warning-lamp">Oil warning lamp<a class="headerlink" href="#oil-warning-lamp" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>the lamp pin</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Flash 2 Hz</td>
+</tr>
+<tr>
+<td>Condition 1</td>
+<td>Oil pressure / below / 100</td>
+</tr>
+<tr>
+<td>Use condition 2</td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td>Condition 2</td>
+<td>RPM / above / 1500</td>
+</tr>
+<tr>
+<td>On delay</td>
+<td>1000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The lamp flashes when oil pressure stays below 100 kPa with the engine above 1500 RPM for 1 second, so it does not come on at idle or while cranking.</p>
+<h3 id="launch-only-while-the-car-is-stopped">Launch only while the car is stopped<a class="headerlink" href="#launch-only-while-the-car-is-stopped" title="Permanent link">&para;</a></h3>
+<p>Set logic output 1: condition 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>1 and 2</strong>, condition 2 <strong>Vehicle speed / below / 5</strong>. Then in <strong>Launch Control</strong>, pick <strong>Logic Output 1</strong> as the launch switch pin with pin mode DEFAULT. The CAN button only arms launch while the car is below 5 km/h.</p>
+<h3 id="water-spray-with-set-and-reset">Water spray with set and reset<a class="headerlink" href="#water-spray-with-set-and-reset" title="Permanent link">&para;</a></h3>
+<p>Condition 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, condition 2 <strong>MAP / below / 120</strong>. The pump turns on when boost passes 180 kPa and stays on until MAP drops below 120 kPa.</p>
+<hr />
+<h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h2>
+<p>Logic outputs are stored in a settings page of their own, separate from the main tune. An older tune still reads intact after a firmware update, and all logic outputs start off. Changes take effect right away; press <strong>Burn</strong> to save them in the ECU. Like the main tune, the flash write waits for the engine to stop. Logic output settings are saved in the TunerStudio project's tune file (.msq) too.</p>
+<hr />
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../can-virtual-input/">CAN Virtual Input</a>: CAN buttons as switches, including Latch mode</li>
+<li><a href="../analog-multi-switch/">Analog Multi-Switch</a>: rotary switch positions as switch pins</li>
+<li><a href="../can-output/">CAN Output</a>: sends values on CAN, and can be turned on by a logic output</li>
+</ul>
 
             </div>
           </div><footer>

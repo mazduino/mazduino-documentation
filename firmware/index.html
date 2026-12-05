@@ -255,7 +255,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="user-tables/">User Tables (belum tersedia)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="logic-outputs/">Logic Outputs (belum tersedia)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -304,7 +304,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/firmware/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 08:15:38 UTC">5 Desember 2026</span></em></p>
   <h1 id="custom-firmware-mazduino">Custom Firmware Mazduino<a class="headerlink" href="#custom-firmware-mazduino" title="Permanent link">&para;</a></h1>
 <p>Firmware Mazduino adalah fork dari <strong>rusEFI</strong> yang dikembangkan khusus untuk hardware Mazduino. Meskipun berbasis rusEFI, ada sejumlah perbedaan dan tambahan fitur yang tidak ada di firmware rusEFI resmi.</p>
 <hr />
@@ -319,7 +319,7 @@
 <li><strong><a href="#can-output">CAN Output</a></strong> — kirim data engine ke bus CAN untuk dashboard atau datalogger eksternal</li>
 <li><strong><a href="#komputasi-tabel">Math Channels</a></strong> (belum tersedia) — kalkulasi channel kustom dari kombinasi channel yang ada</li>
 <li><strong><a href="#komputasi-tabel">User Tables</a></strong> (belum tersedia) — tabel lookup yang dapat dikonfigurasi bebas</li>
-<li><strong><a href="#output-logika">Logic Outputs</a></strong> (belum tersedia) — output digital yang aktif berdasarkan kondisi yang dapat dikonfigurasi</li>
+<li><strong><a href="#output-logika">Logic Outputs</a></strong> — 8 output yang menyala dari satu atau dua kondisi pada nilai live, bisa dipakai sebagai pin output, switch input, atau enable CAN Output</li>
 <li><strong><a href="#konsumsi-bahan-bakar">Konsumsi Bahan Bakar</a></strong> — perhitungan L/100km dan L/jam</li>
 <li><strong><a href="bigfuel/">Varian BIGFUEL</a></strong> — tabel VE dan ignition 32x32 dengan hardware yang sama</li>
 <li><strong><a href="bluetooth/">TunerStudio lewat Bluetooth</a></strong> — modul HC-05/HC-06 di semua board</li>
@@ -419,7 +419,7 @@
 <tbody>
 <tr>
 <td><a href="logic-outputs/">Logic Outputs</a></td>
-<td><strong>Belum tersedia.</strong> Output digital yang aktif berdasarkan kondisi yang dapat dikonfigurasi</td>
+<td>8 output yang menyala dari satu atau dua kondisi pada nilai live (misalnya CLT di atas 98 °C), dengan hysteresis, delay, dan lampu berkedip. Bisa menggerakkan pin, menjadi switch input, atau menyalakan CAN Output. Firmware yang lebih baru dari Nightly 2026-12-05</td>
 </tr>
 </tbody>
 </table>

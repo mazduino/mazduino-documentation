@@ -223,6 +223,8 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#latch-mode">Latch Mode</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#example-launch-control-button-over-can">Example: Launch Control Button over CAN</a>
     </li>
     </ul>
@@ -237,7 +239,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs (not available yet)</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
                   </li>
@@ -287,7 +289,7 @@
     <a href="../../../firmware/can-virtual-input/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 23:55:29 UTC">December 4, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 08:15:38 UTC">December 5, 2026</span></em></p>
   <h1 id="can-virtual-input-digital">CAN Virtual Input (Digital)<a class="headerlink" href="#can-virtual-input-digital" title="Permanent link">&para;</a></h1>
 <p>CAN Virtual Input makes one bit of a CAN frame read as a <strong>digital switch</strong> in
 the ECU, like a physical switch wired to the ECU connector.</p>
@@ -348,6 +350,10 @@ state.</p>
 <td style="text-align: left;"><strong>Default value</strong></td>
 <td style="text-align: left;">Switch state on timeout or before the first frame: 0 = OFF, 1 = ON</td>
 </tr>
+<tr>
+<td style="text-align: left;"><strong>Mode</strong></td>
+<td style="text-align: left;"><strong>Momentary</strong>: the switch is ON while the bit is 1. <strong>Latch</strong>: each press (the bit going from 0 to 1) turns the switch on or off. See <a href="#latch-mode">Latch mode</a></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
@@ -382,6 +388,30 @@ flip the state, use an INVERTED pin mode in the feature's dialog.</p>
 <p>Use the state that is safe when the sending device is off or the CAN wire
 comes loose. For launch, anti-lag or the start button: 0. For features that
 normally stay allowed, such as DFCO and STFT: 1.</p>
+<hr />
+<h2 id="latch-mode">Latch Mode<a class="headerlink" href="#latch-mode" title="Permanent link">&para;</a></h2>
+<p><strong>Latch</strong> mode is for CAN keypads whose buttons send 1 only while pressed. One
+press turns the switch on and the next press turns it off, like an on/off
+switch.</p>
+<ul>
+<li>After the ECU starts, the switch starts OFF. The first frame only sets the
+  reference: a button already held when the first frame arrives does not
+  count as a press.</li>
+<li>If frames stop for longer than <strong>Timeout</strong>, the switch reads its <strong>Default
+  value</strong> and the latch state is forgotten. When frames come back, the switch
+  starts OFF again.</li>
+<li>Timeout still needs to be more than twice the keypad's send interval. If
+  the keypad only sends a frame when a button changes, set Timeout to 0 so the
+  latch state is not lost between presses.</li>
+<li>Going back to Momentary forgets the latch state.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Firmware version</p>
+<p>The <strong>Mode</strong> column is in Mazduino FW firmware newer than Nightly
+2026-12-05. Older tunes read as Mode Momentary, the same as before.</p>
+</div>
+<p>For more involved conditions, for example a button that only works below a
+certain speed, combine a CAN Switch with <a href="../logic-outputs/">Logic Outputs</a>.</p>
 <hr />
 <h2 id="example-launch-control-button-over-can">Example: Launch Control Button over CAN<a class="headerlink" href="#example-launch-control-button-over-can" title="Permanent link">&para;</a></h2>
 <p>A launch button on the steering wheel sends its state on CAN ID <code>0x101</code>,
