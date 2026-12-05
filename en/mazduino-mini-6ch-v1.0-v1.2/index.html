@@ -303,7 +303,7 @@
     <a href="../../mazduino-mini-6ch-v1.0-v1.2/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 19:40:18 UTC">December 4, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:41:51 UTC">December 5, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v10-v12">Mazduino Mini 6CH (v1.0 - v1.2)<a class="headerlink" href="#mazduino-mini-6ch-v10-v12" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.0-v1.2 is a compact 6-channel Engine Control Unit designed for use with rusEFI and Speeduino firmware. Built around a powerful 32-bit ARM Cortex-M4 processor, it provides comprehensive engine management in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -786,7 +786,7 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Battery voltage</p>
-<p>Battery voltage is read on PA2. In TunerStudio, <strong>Battery Settings</strong> dialog: set <strong>vBatt ADC input</strong> to <strong>Spare Analog 3 (PA2)</strong> and <strong>Battery Input Divider Coefficient</strong> to <strong>7.43</strong>. The other pins to change are in the <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">older revisions table</a>.</p>
+<p>Battery voltage is read on PA2. In TunerStudio, <strong>Battery Settings</strong> dialog: set <strong>vBatt ADC input</strong> to pin <strong>PA2</strong> (<strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong>; on older firmware <strong>Spare Analog 3 (PA2)</strong>) and <strong>Battery Input Divider Coefficient</strong> to <strong>7.43</strong>. Pins <strong>PA7</strong> (Vbatt sense) and <strong>PA6</strong> (TPS) are only connected from v1.3B/v1.3C; on this board those two pins are not connected and show a random number. The other pins to change are in the <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">older revisions table</a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Clutch and TXD3</p>

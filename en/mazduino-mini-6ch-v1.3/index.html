@@ -315,7 +315,7 @@
     <a href="../../mazduino-mini-6ch-v1.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 13:56:53 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:41:51 UTC">December 5, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 is a compact 6-channel Engine Control Unit designed for use with rusEFI and Speeduino firmware. Built around a 32-bit ARM Cortex-M4 processor, it comes in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -867,6 +867,42 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Change the analog pins after flashing Mazduino FW</p>
+<p>The Mini 6CH firmware defaults are for v1.3C and later. Pins <strong>PA7</strong> (Vbatt sense) and <strong>PA6</strong> (TPS) are only connected from v1.3C; on v1.3 those two pins are not connected. An input that is not connected shows a random number that can move along with other sensors, for example a battery voltage that rises and falls during ETB calibration.</p>
+<table>
+<thead>
+<tr>
+<th>TunerStudio setting</th>
+<th>Menu</th>
+<th>Value for v1.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vBatt ADC input</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong></td>
+</tr>
+<tr>
+<td><strong>Battery Input Divider Coefficient</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>7.43</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1.0-v1.3B / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Secondary sensor input</strong> (TPS2 for ETB, pin 43)</td>
+<td>Sensors → TPS</td>
+<td><strong>AFR / TPS2 v1.3 (PA1)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In Mazduino Tuner the menus are <strong>Inputs → ECU supply → Battery and alternator</strong> and <strong>Inputs → Sensors → TPS sensor</strong>. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. Run the ETB calibration after all pins are right. Older firmware shows shorter names without the revision, for example <strong>Spare Analog 3 (PA2)</strong>; what matters is the pin code in brackets. The other pins to change are in the <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">older revisions table</a>.</p>
+</div>
 <h3 id="wiring-notes">Wiring Notes<a class="headerlink" href="#wiring-notes" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>ETB</strong>: Connect the ETB to pins 33 (ETB-) and 34 (ETB+), with dual TPS on pins 30 (TPS) and 43 (TPS2) and dual Pedal Position Sensors on pins 18 (PPS1) and 35 (PPS2)</li>

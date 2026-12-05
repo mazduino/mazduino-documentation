@@ -303,7 +303,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.0-v1.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 19:40:18 UTC">4 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v10-v12">Mazduino Mini 6CH (v1.0 - v1.2)<a class="headerlink" href="#mazduino-mini-6ch-v10-v12" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.0-v1.2 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit yang powerful, memberikan manajemen mesin komprehensif dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -786,7 +786,7 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Tegangan baterai</p>
-<p>Tegangan baterai dibaca di PA2. Di TunerStudio, dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih <strong>Spare Analog 3 (PA2)</strong> dan <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Pin lain yang perlu diubah ada di <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">tabel revisi lama</a>.</p>
+<p>Tegangan baterai dibaca di PA2. Di TunerStudio, dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih pin <strong>PA2</strong> (<strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong>; di firmware lama <strong>Spare Analog 3 (PA2)</strong>) dan <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Pin <strong>PA7</strong> (Vbatt sense) dan <strong>PA6</strong> (TPS) hanya tersambung mulai v1.3B/v1.3C; di board ini kedua pin itu tidak tersambung dan menunjukkan angka acak. Pin lain yang perlu diubah ada di <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">tabel revisi lama</a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Clutch dan TXD3</p>

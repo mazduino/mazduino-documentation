@@ -315,7 +315,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 13:56:53 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -867,6 +867,42 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Ubah pin analog setelah flash Mazduino FW</p>
+<p>Pin bawaan firmware Mini 6CH dibuat untuk v1.3C ke atas. Pin <strong>PA7</strong> (Vbatt sense) dan <strong>PA6</strong> (TPS) hanya tersambung mulai v1.3C; di v1.3 kedua pin itu tidak tersambung. Input yang tidak tersambung menunjukkan angka acak yang bisa ikut bergerak bersama sensor lain, misalnya tegangan aki yang ikut naik turun saat kalibrasi ETB.</p>
+<table>
+<thead>
+<tr>
+<th>Setting di TunerStudio</th>
+<th>Menu</th>
+<th>Isi untuk v1.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vBatt ADC input</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong></td>
+</tr>
+<tr>
+<td><strong>Battery Input Divider Coefficient</strong></td>
+<td>Setup → Battery and alternator</td>
+<td><strong>7.43</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1.0-v1.3B / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Secondary sensor input</strong> (TPS2 untuk ETB, pin 43)</td>
+<td>Sensors → TPS</td>
+<td><strong>AFR / TPS2 v1.3 (PA1)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Di Mazduino Tuner, menunya <strong>Inputs → ECU supply → Battery and alternator</strong> dan <strong>Inputs → Sensors → TPS sensor</strong>. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Jalankan kalibrasi ETB setelah semua pin benar. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya <strong>Spare Analog 3 (PA2)</strong>; yang penting kode pin di dalam kurung sama. Pin lain yang perlu diubah ada di <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">tabel revisi lama</a>.</p>
+</div>
 <h3 id="catatan-wiring">Catatan Wiring<a class="headerlink" href="#catatan-wiring" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>ETB</strong>: ETB dihubungkan ke pin 33 (ETB-) dan 34 (ETB+), dengan dual TPS di pin 30 (TPS) dan 43 (TPS2) serta dual Pedal Position Sensor di pin 18 (PPS1) dan 35 (PPS2)</li>

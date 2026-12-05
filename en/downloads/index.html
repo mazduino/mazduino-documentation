@@ -327,7 +327,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 Desember 2026 19:40:18 UTC">4 Desember 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
   <h1 id="downloads-firmware-dan-konfigurasi-mazduino">Downloads - Firmware dan Konfigurasi Mazduino<a class="headerlink" href="#downloads-firmware-dan-konfigurasi-mazduino" title="Permanent link">&para;</a></h1>
 <p>Halaman ini menyediakan firmware dan file konfigurasi untuk perangkat Mazduino.</p>
 <ul>
@@ -577,11 +577,11 @@ board yang lebih baru hanya ada di sana.</p>
 </tr>
 <tr>
 <td>Mini 6CH v1.3B</td>
-<td>TPS ke <strong>PA3</strong></td>
+<td>TPS ke <strong>PA3</strong>; TPS2 untuk ETB (pin 40) ke <strong>PA2</strong></td>
 </tr>
 <tr>
 <td>Mini 6CH v1.3 (polos)</td>
-<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong> dengan rasio <strong>7.43</strong>, launch ke <strong>PE13</strong></td>
+<td>TPS ke <strong>PA3</strong>, tegangan baterai ke <strong>PA2</strong> dengan rasio <strong>7.43</strong>, launch ke <strong>PE13</strong>; TPS2 untuk ETB (pin 43) ke <strong>PA1</strong></td>
 </tr>
 <tr>
 <td>Mini 6CH v1.2</td>
@@ -593,7 +593,8 @@ board yang lebih baru hanya ada di sana.</p>
 </tr>
 </tbody>
 </table>
-<p>Tegangan baterai diatur di dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih <strong>Spare Analog 3 (PA2)</strong>, lalu <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.</p>
+<p>Tegangan baterai diatur di dialog <strong>Battery Settings</strong>: <strong>vBatt ADC input</strong> pilih pin <strong>PA2</strong> (<strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong>; di firmware lama <strong>Spare Analog 3 (PA2)</strong>), lalu <strong>Battery Input Divider Coefficient</strong> isi <strong>7.43</strong>. Tanpa rasio ini, tegangan aki terbaca sekitar 24% terlalu tinggi. Setelah itu bandingkan dengan multimeter dan koreksi sedikit bila perlu.</p>
+<p>Pin <strong>PA7</strong> (Vbatt sense) hanya tersambung mulai v1.3B dan <strong>PA6</strong> (TPS) mulai v1.3C. Di firmware baru, label pin di TunerStudio menyebut revisinya, misalnya <strong>Vbatt sense v1.3B+ (PA7)</strong>. Di revisi yang lebih lama, pin itu tidak tersambung dan menunjukkan angka acak yang bisa ikut bergerak bersama sensor lain, misalnya tegangan aki yang naik turun saat kalibrasi ETB. Kalau angka seperti itu muncul, cek pinnya dengan tabel di atas.</p>
 <p>Mini 6CH v1.0 dan v1.1 tidak punya output main relay. Relay utama (jika dipakai) dinyalakan langsung dari kunci kontak.</p>
 <p><strong>Tanpa knock:</strong> firmware hanya membaca sensor knock di pin <strong>PA3</strong>. Pada revisi di atas, PA3 dipakai TPS, dan input knock board (jika ada) berada di pin lain, sehingga software knock tidak bisa dipakai. Biarkan knock tetap mati.</p>
 <p>Pada Mini 6CH v1.0-v1.3, launch control ada di pin 40 (PE13). Mulai v1.3B pin 40 menjadi Spare Input 3.</p>

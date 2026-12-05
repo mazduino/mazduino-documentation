@@ -329,7 +329,7 @@
     <a href="../../mazduino-mini-6ch-v1.3b/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 13:56:53 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:41:51 UTC">December 5, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B is a revised version of v1.3: a 6-channel Engine Control Unit with a 32-bit <strong>180 MHz ARM Cortex-M4</strong> processor, in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -940,6 +940,32 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Change the TPS pins after flashing Mazduino FW</p>
+<p>The Mini 6CH firmware defaults are for v1.3C and later. Pin <strong>PA6</strong> (TPS) is only connected from v1.3C; on v1.3B that pin is not connected and shows a random number. Battery voltage on v1.3B really is on <strong>PA7</strong> (Vbatt sense), so the default battery settings are right.</p>
+<table>
+<thead>
+<tr>
+<th>TunerStudio setting</th>
+<th>Menu</th>
+<th>Value for v1.3B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1.0-v1.3B / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Secondary sensor input</strong> (TPS2 for ETB, pin 40)</td>
+<td>Sensors → TPS</td>
+<td><strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In Mazduino Tuner the menu is <strong>Inputs → Sensors → TPS sensor</strong>. Burn and restart the ECU, then run the ETB calibration. Older firmware shows shorter names without the revision, for example <strong>Spare Analog 3 (PA2)</strong>; what matters is the pin code in brackets.</p>
+</div>
 <h3 id="v13b-wiring-notes">v1.3B Wiring Notes<a class="headerlink" href="#v13b-wiring-notes" title="Permanent link">&para;</a></h3>
 <ul>
 <li>

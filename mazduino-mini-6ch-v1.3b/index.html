@@ -329,7 +329,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3b/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 13:56:53 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B adalah perbaikan dari v1.3: Engine Control Unit 6-channel dengan prosesor <strong>ARM Cortex-M4 180 MHz</strong> 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -940,6 +940,32 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Ubah pin TPS setelah flash Mazduino FW</p>
+<p>Pin bawaan firmware Mini 6CH dibuat untuk v1.3C ke atas. Pin <strong>PA6</strong> (TPS) hanya tersambung mulai v1.3C; di v1.3B pin itu tidak tersambung dan menunjukkan angka acak. Tegangan aki di v1.3B memang di <strong>PA7</strong> (Vbatt sense), jadi pengaturan aki bawaan sudah benar.</p>
+<table>
+<thead>
+<tr>
+<th>Setting di TunerStudio</th>
+<th>Menu</th>
+<th>Isi untuk v1.3B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPS <strong>Primary sensor input</strong></td>
+<td>Sensors → TPS</td>
+<td><strong>TPS v1.0-v1.3B / Knock (PA3)</strong></td>
+</tr>
+<tr>
+<td>TPS <strong>Secondary sensor input</strong> (TPS2 untuk ETB, pin 40)</td>
+<td>Sensors → TPS</td>
+<td><strong>Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Di Mazduino Tuner, menunya <strong>Inputs → Sensors → TPS sensor</strong>. Burn dan restart ECU, lalu jalankan kalibrasi ETB. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya <strong>Spare Analog 3 (PA2)</strong>; yang penting kode pin di dalam kurung sama.</p>
+</div>
 <h3 id="catatan-wiring-v13b">Catatan Wiring v1.3B<a class="headerlink" href="#catatan-wiring-v13b" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
