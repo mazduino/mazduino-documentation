@@ -29,7 +29,7 @@ CAN Output suits a dashboard that needs continuous data. Triggered CAN Output su
 
 | Field | Description |
 |---|---|
-| **Enable mode** | **Enabled** to send, **Disabled** to turn this slot off. **Enabled via Logic output**: the frame is sent only while the logic output picked in the **Logic output** field is on (firmware newer than Nightly 2026-12-05, see [Logic Outputs](logic-outputs.md)). Older firmware sends no frame with this option. |
+| **Enable mode** | **Enabled** to send, **Disabled** to turn this slot off. **Enabled via Logic output**: the frame is sent only while the logic output picked in the **Logic output** field is on (firmware Nightly 2026-12-06 or newer, see [Logic Outputs](logic-outputs.md)). Older firmware sends no frame with this option. |
 | **CAN ID** | Frame ID, decimal or hex with the `0x` prefix. ID 0 is not sent. IDs above `0x7FF` are sent as an extended ID (29-bit). |
 | **CAN Bus** | CAN 1 or CAN 2 |
 | **Byte order** | Byte order for 16-bit values: Little endian (low byte first) or Big endian (high byte first) |
@@ -104,7 +104,7 @@ For finer resolution, for example AFR with one decimal place, use Multiplier 10 
 
 ## Not Being Sent? Check This
 
-1. **Enable mode** = Enabled. With "Enabled via Logic output", check that the chosen logic output is on (the **Logic output N ON** lamp in the logic output dialog) and that the firmware is newer than Nightly 2026-12-05.
+1. **Enable mode** = Enabled. With "Enabled via Logic output", check that the chosen logic output is on (the **Logic output N ON** lamp in the logic output dialog) and that the firmware is Nightly 2026-12-06 or newer.
 2. **CAN ID** is not 0.
 3. **CAN Bus** matches the bus connected to the receiving device, and that bus is enabled in **CAN Bus Settings**.
 4. The ECU CAN baud rate is the same as the receiving device.

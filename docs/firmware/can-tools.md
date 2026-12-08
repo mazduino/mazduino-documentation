@@ -10,7 +10,7 @@ Berguna saat memasang dash, tombol CAN, atau modul lain: cek apakah frame dari p
 Lokasi menu di TunerStudio: **CAN-bus → CAN Monitor** dan **CAN-bus → CAN Test Sender**.
 
 !!! note "Versi firmware"
-    CAN Monitor dan CAN Test Sender ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.
+    CAN Monitor dan CAN Test Sender ada mulai firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru.
 
 !!! info "Angka desimal"
     Semua isian dan tampilan di kedua dialog memakai angka **desimal**. Ubah ID dan byte heksadesimal ke desimal lebih dulu, misalnya dengan kalkulator mode Programmer.

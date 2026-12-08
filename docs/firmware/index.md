@@ -68,7 +68,7 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 
 | Fitur | Kegunaan |
 |---|---|
-| [Logic Outputs](logic-outputs.md) | 8 output yang menyala dari satu sampai empat kondisi pada nilai live (misalnya CLT di atas 98 °C), dengan hysteresis, delay, dan lampu berkedip. Bisa menggerakkan pin, menjadi switch input, atau menyalakan CAN Output. Firmware yang lebih baru dari Nightly 2026-12-05 |
+| [Logic Outputs](logic-outputs.md) | 8 output yang menyala dari satu sampai empat kondisi pada nilai live (misalnya CLT di atas 98 °C), dengan hysteresis, delay, dan lampu berkedip. Bisa menggerakkan pin, menjadi switch input, atau menyalakan CAN Output. Firmware Nightly 2026-12-06 atau yang lebih baru |
 
 ### Konsumsi Bahan Bakar
 

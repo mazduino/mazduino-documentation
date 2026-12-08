@@ -10,7 +10,7 @@ Useful when fitting a dash, CAN buttons or another module: check that the device
 Menu location in TunerStudio: **CAN-bus → CAN Monitor** and **CAN-bus → CAN Test Sender**.
 
 !!! note "Firmware version"
-    CAN Monitor and CAN Test Sender are in Mazduino FW firmware newer than Nightly 2026-12-05.
+    CAN Monitor and CAN Test Sender are in Mazduino FW firmware Nightly 2026-12-06 or newer.
 
 !!! info "Decimal numbers"
     Every field and value in both dialogs is **decimal**. Convert hexadecimal IDs and bytes to decimal first, for example with a calculator in Programmer mode.

@@ -123,7 +123,7 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
     | **vBatt ADC input** | Setup → Battery and alternator | **Vbatt sense (PA2)** (already right) |
     | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
 
-    In Mazduino Tuner the menus are **Inputs → Sensors → TPS sensor** and **Inputs → ECU supply → Battery and alternator**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware newer than Nightly 2026-12-05.
+    In Mazduino Tuner the menus are **Inputs → Sensors → TPS sensor** and **Inputs → ECU supply → Battery and alternator**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware Nightly 2026-12-06 or newer.
 
 ### Solder Jumper
 

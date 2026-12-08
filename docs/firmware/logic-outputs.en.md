@@ -10,7 +10,7 @@ A logic output turns on and off by itself from one to four conditions on ECU liv
 Menu location: **Advanced → Logic outputs → Logic output 1–8** (below Analog multi-switch).
 
 !!! note "Firmware version"
-    Logic outputs are in Mazduino FW firmware newer than Nightly 2026-12-05.
+    Logic outputs are in Mazduino FW firmware Nightly 2026-12-06 or newer.
 
 ---
 

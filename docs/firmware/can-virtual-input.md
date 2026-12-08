@@ -101,8 +101,7 @@ seperti saklar on/off.
 - Kembali ke Momentary melupakan status latch.
 
 !!! note "Versi firmware"
-    Kolom **Mode** ada di firmware Mazduino FW yang lebih baru dari Nightly
-    2026-12-05. Tune lama terbaca dengan Mode Momentary, sama seperti
+    Kolom **Mode** ada di firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru. Tune lama terbaca dengan Mode Momentary, sama seperti
     sebelumnya.
 
 Untuk kondisi yang lebih rumit, misalnya tombol yang hanya berlaku di bawah

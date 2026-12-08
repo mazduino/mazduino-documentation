@@ -154,7 +154,7 @@ Pada revisi lama, firmware tetap jalan, tetapi beberapa pin harus diubah di Tune
 
 | Model ECU | Ubah di TunerStudio |
 |-----------|---------------------|
-| Compact v1, v2.1, v2.2 | TPS ke **PA3** (**TPS v1-v2.2 / Knock (PA3)**, ada di firmware yang lebih baru dari Nightly 2026-12-05), rasio baterai **7.43** |
+| Compact v1, v2.1, v2.2 | TPS ke **PA3** (**TPS v1-v2.2 / Knock (PA3)**, ada di firmware Nightly 2026-12-06 atau yang lebih baru), rasio baterai **7.43** |
 | Mini 6CH v1.3B | TPS ke **PA3**; TPS2 untuk ETB (pin 40) ke **PA2** |
 | Mini 6CH v1.3 (polos) | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**; TPS2 untuk ETB (pin 43) ke **PA1** |
 | Mini 6CH v1.2 | TPS ke **PA3**, tegangan baterai ke **PA2** dengan rasio **7.43**, launch ke **PE13**, main relay ke **PC6**, clutch ke **PB10** |

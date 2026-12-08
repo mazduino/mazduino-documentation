@@ -77,7 +77,7 @@ Analog multi-switch hanya **membaca** posisi switch. Posisinya tidak otomatis me
 ### Pin Posisi
 
 !!! note "Versi firmware"
-    Pin posisi dan field **Position pins** ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.
+    Pin posisi dan field **Position pins** ada mulai firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru.
 
 Setiap posisi switch muncul sebagai pin di daftar pin switch input, sama seperti CAN Switch 1–8. Namanya **Multi-Switch N Pos P**: N nomor switch (1–4), P nomor posisi (0–15). Jadi ada 64 pin, 16 untuk setiap switch.
 

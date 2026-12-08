@@ -77,7 +77,7 @@ The analog multi-switch only **reads** the switch position. The position does no
 ### Position Pins
 
 !!! note "Firmware version"
-    Position pins and the **Position pins** field are in Mazduino FW firmware newer than Nightly 2026-12-05.
+    Position pins and the **Position pins** field are in Mazduino FW firmware Nightly 2026-12-06 or newer.
 
 Every switch position shows up as a pin in the switch input pin list, the same way CAN Switch 1–8 do. The name is **Multi-Switch N Pos P**: N is the switch number (1–4), P the position number (0–15). That makes 64 pins, 16 for each switch.
 

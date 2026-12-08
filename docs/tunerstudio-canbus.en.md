@@ -188,7 +188,7 @@ Description and example: [CAN Sensor Input](firmware/can-sensor-input.md).
 
 **CAN-bus → CAN Switch inputs**
 
-Eight slots that read one bit of a CAN frame as switch **CAN Switch 1–8**. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (`256`) or in hex with a `0x` prefix (`0x100`); without `0x` the number is read as decimal. Each slot takes the CAN ID, byte, bit, **Timeout** and **Default value**. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29. The **Mode** column (firmware newer than Nightly 2026-12-05) picks **Momentary** (ON while the bit is 1) or **Latch** (each press turns the switch on or off, for CAN keypads).
+Eight slots that read one bit of a CAN frame as switch **CAN Switch 1–8**. These switches appear in the input pin dropdowns, so features that use a switch pin can use them, for example a launch button. Write the CAN ID in decimal (`256`) or in hex with a `0x` prefix (`0x100`); without `0x` the number is read as decimal. Each slot takes the CAN ID, byte, bit, **Timeout** and **Default value**. If no frame arrives within the Timeout, the switch reads its Default value; Timeout 0 keeps the last state. Timeout and Default value work from firmware newer than Nightly 2026-11-29. The **Mode** column (firmware Nightly 2026-12-06 or newer) picks **Momentary** (ON while the bit is 1) or **Latch** (each press turns the switch on or off, for CAN keypads).
 
 ![CAN Switch inputs](img/tunerstudio/canbus-switch-inputs.jpg)
 
@@ -196,7 +196,7 @@ Description and example: [CAN Virtual Input](firmware/can-virtual-input.md).
 
 ## CAN Monitor and CAN Test Sender
 
-**CAN-bus → CAN Monitor** shows the last CAN frame the ECU received, with an ID and bus filter. **CAN-bus → CAN Test Sender** sends a test frame once or repeated. All numbers are decimal, and the settings are not burned. Available in firmware newer than Nightly 2026-12-05.
+**CAN-bus → CAN Monitor** shows the last CAN frame the ECU received, with an ID and bus filter. **CAN-bus → CAN Test Sender** sends a test frame once or repeated. All numbers are decimal, and the settings are not burned. Available in firmware Nightly 2026-12-06 or newer.
 
 Details and examples: [CAN Monitor and CAN Test Sender](firmware/can-tools.md).
 
@@ -208,7 +208,7 @@ Details and examples: [CAN Monitor and CAN Test Sender](firmware/can-tools.md).
 
 Eight frames the ECU sends continuously, with the content of each byte set by you. Suited to a dash, logger or module that does not read the rusEFI broadcast.
 
-- **Enable mode**: **Enabled** to send. **Enabled via Logic output** sends only while the chosen logic output is on ([Logic Outputs](firmware/logic-outputs.md), firmware newer than Nightly 2026-12-05).
+- **Enable mode**: **Enabled** to send. **Enabled via Logic output** sends only while the chosen logic output is on ([Logic Outputs](firmware/logic-outputs.md), firmware Nightly 2026-12-06 or newer).
 - **CAN ID**, **CAN Bus**, **Byte order**, **DLC** (1–8 bytes), **Data rate** (1–200 Hz).
 - Per byte: **Type** (Fixed or Variable, 8-bit or 16-bit), **Variable** (ECU channel), **Fixed value**, **Multiplier**, **Divider**, **Offset**.
 

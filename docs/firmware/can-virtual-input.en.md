@@ -101,8 +101,7 @@ switch.
 - Going back to Momentary forgets the latch state.
 
 !!! note "Firmware version"
-    The **Mode** column is in Mazduino FW firmware newer than Nightly
-    2026-12-05. Older tunes read as Mode Momentary, the same as before.
+    The **Mode** column is in Mazduino FW firmware Nightly 2026-12-06 or newer. Older tunes read as Mode Momentary, the same as before.
 
 For more involved conditions, for example a button that only works below a
 certain speed, combine a CAN Switch with [Logic Outputs](logic-outputs.md).

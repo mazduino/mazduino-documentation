@@ -10,7 +10,7 @@ Logic output adalah output yang menyala dan mati sendiri dari satu sampai empat 
 Lokasi menu: **Advanced → Logic outputs → Logic output 1–8** (di bawah Analog multi-switch).
 
 !!! note "Versi firmware"
-    Logic output ada di firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.
+    Logic output ada di firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru.
 
 ---
 

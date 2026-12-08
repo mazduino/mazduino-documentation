@@ -68,7 +68,7 @@ The ECU can receive data from the CAN bus and use it as a sensor input or digita
 
 | Feature | Use |
 |---|---|
-| [Logic Outputs](logic-outputs.md) | 8 outputs that turn on from one to four conditions on live values (for example CLT above 98 °C), with hysteresis, delays and a flashing light option. They can drive a pin, act as a switch input, or turn on a CAN Output. Firmware newer than Nightly 2026-12-05 |
+| [Logic Outputs](logic-outputs.md) | 8 outputs that turn on from one to four conditions on live values (for example CLT above 98 °C), with hysteresis, delays and a flashing light option. They can drive a pin, act as a switch input, or turn on a CAN Output. Firmware Nightly 2026-12-06 or newer |
 
 ### Fuel Consumption
 

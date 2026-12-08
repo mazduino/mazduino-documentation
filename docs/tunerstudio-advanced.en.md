@@ -299,7 +299,7 @@ Setup, the default curve and how to use the switch position are explained in [An
 
 **Advanced → Logic outputs → Logic output 1-8**
 
-Eight outputs that turn on from one to four conditions on live values, for example *CLT at or above 98* or *Oil pressure below 100 and RPM above 1500*, with hysteresis, on/off delays and a flashing light option. Each logic output can drive an output pin, be picked as switch input **Logic Output 1-8** in other features, and turn on a CAN Output. It is in firmware newer than Nightly 2026-12-05.
+Eight outputs that turn on from one to four conditions on live values, for example *CLT at or above 98* or *Oil pressure below 100 and RPM above 1500*, with hysteresis, on/off delays and a flashing light option. Each logic output can drive an output pin, be picked as switch input **Logic Output 1-8** in other features, and turn on a CAN Output. It is in firmware Nightly 2026-12-06 or newer.
 
 Fields, examples and how they are stored are explained in [Logic Outputs](firmware/logic-outputs.md).
 

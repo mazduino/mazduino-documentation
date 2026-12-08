@@ -160,7 +160,7 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
     | **vBatt ADC input** | Setup → Battery and alternator | **Vbatt sense (PA2)** (sudah benar) |
     | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
 
-    Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware yang lebih baru dari Nightly 2026-12-05. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
+    Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
 
 ## High Side Switching
 
