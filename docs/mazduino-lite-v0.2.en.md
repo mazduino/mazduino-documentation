@@ -111,6 +111,14 @@ Mazduino LITE v0.2 is the improved and recommended version of the Mazduino LITE 
 
 **Important v0.2 Difference**: Pins 7 and 9 are **swapped** - Pin 7 is **Ground Coil**, Pin 9 is **Ignition 2**
 
+!!! warning "Ground Coil (pin 7) is required on the IGBT variant"
+    On the **IGBT** variant, pin 7 **Ground Coil** must be connected. Without the coil ground the coil (dump) signal does not come out and there is no spark.
+
+    The coil ground is a **dirty ground** (high coil current). **Do not** join it with the ECU ground:
+
+    - **Ground Coil (pin 7)**: straight to the engine block.
+    - **Ground ECU (pin 22)**: straight to the battery negative.
+
 ### CAN Bus Connector (4-Pin)
 
 | Pin | Function |

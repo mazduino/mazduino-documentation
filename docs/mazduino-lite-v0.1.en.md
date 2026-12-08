@@ -106,6 +106,14 @@ Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designe
 
 **Important**: On v0.1, pins 7 and 9 are **Ignition 2** and **Ground Coil**
 
+!!! warning "Ground Coil (pin 9) is required on the IGBT variant"
+    On the **IGBT** variant, pin 9 **Ground Coil** must be connected. Without the coil ground the coil (dump) signal does not come out and there is no spark.
+
+    The coil ground is a **dirty ground** (high coil current). **Do not** join it with the ECU ground:
+
+    - **Ground Coil (pin 9)**: straight to the engine block.
+    - **Ground ECU (pin 22)**: straight to the battery negative.
+
 ### CAN Bus Connector (4-Pin)
 
 | Pin | Function |
