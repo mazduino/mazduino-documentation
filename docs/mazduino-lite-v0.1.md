@@ -78,7 +78,7 @@ Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang di
 | 6 | Main Relay | Kontrol relay utama |
 | 7 | **Ignition 2** | **Channel pengapian 2** |
 | 8 | Tacho/RPM | Output tachometer |
-| 9 | **Ground Coil** | **Ground untuk coil** |
+| 9 | **Ground Coil** | **Tidak dipakai di v0.1** (IGBT tidak bisa dipakai) |
 | 10 | +5V | Output referensi 5V |
 | 11 | +12V | Catu daya utama |
 | 12 | Injector 3 | Channel injektor 3 |
@@ -105,14 +105,6 @@ Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang di
 | 33 | O2 Sensor | Sensor oksigen |
 
 **Penting**: Pin 7 dan 9 pada v0.1 adalah **Ignition 2** dan **Ground Coil**
-
-!!! warning "Ground Coil (pin 9) wajib dipasang pada varian IGBT"
-    Pada varian **IGBT**, pin 9 **Ground Coil** wajib disambung. Tanpa ground coil, sinyal coil (dump) tidak keluar dan pengapian tidak bekerja.
-
-    Ground coil adalah **ground kotor** (arus besar dari coil). **Jangan** satukan dengan Ground ECU:
-
-    - **Ground Coil (pin 9)**: langsung ke blok mesin (engine).
-    - **Ground ECU (pin 22)**: langsung ke negatif aki.
 
 ### CAN Bus Konektor (4-Pin)
 

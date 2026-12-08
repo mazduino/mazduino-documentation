@@ -78,7 +78,7 @@ Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designe
 | 6 | Main Relay | Main relay control |
 | 7 | **Ignition 2** | **Ignition channel 2** |
 | 8 | Tacho/RPM | Tachometer output |
-| 9 | **Ground Coil** | **Ground for the coil** |
+| 9 | **Ground Coil** | **Not used on v0.1** (the IGBT cannot be used) |
 | 10 | +5V | 5V reference output |
 | 11 | +12V | Main power supply |
 | 12 | Injector 3 | Injector channel 3 |
@@ -105,14 +105,6 @@ Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designe
 | 33 | O2 Sensor | Oxygen sensor |
 
 **Important**: On v0.1, pins 7 and 9 are **Ignition 2** and **Ground Coil**
-
-!!! warning "Ground Coil (pin 9) is required on the IGBT variant"
-    On the **IGBT** variant, pin 9 **Ground Coil** must be connected. Without the coil ground the coil (dump) signal does not come out and there is no spark.
-
-    The coil ground is a **dirty ground** (high coil current). **Do not** join it with the ECU ground:
-
-    - **Ground Coil (pin 9)**: straight to the engine block.
-    - **Ground ECU (pin 22)**: straight to the battery negative.
 
 ### CAN Bus Connector (4-Pin)
 
