@@ -184,6 +184,35 @@ For advanced users and firmware development:
 
 - **CAN Power**: 12V/5V on the CAN connector
 
+### Solder Jumpers on the Bottom of the Board
+
+#### VR/HALL and PULLUP Jumpers (trigger inputs 1 and 2)
+
+![VR/HALL and PULLUP solder jumpers](img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg)
+
+Each trigger input (VR1 and VR2) has two solder jumpers:
+
+- **VR/HALL** (3 pads): the middle pad is joined to the **HALL** side or the **VR** side.
+- **PULLUP** (2 pads): joined to enable the pullup to 5V.
+
+| Sensor type | VR/HALL jumper | PULLUP jumper |
+|---|---|---|
+| Hall / optical | Middle joined to **HALL** | **Joined** |
+| VR (needs the VR conditioner module) | Middle joined to **VR** | **Open** (not joined): the VR module has its own pullup |
+
+The photo above shows both inputs set for a **Hall** sensor with **PULLUP** joined. The VR variant ships with PULLUP open. Do not join it when using a VR sensor, and never join the middle pad to both VR and HALL.
+
+#### Tach Signal 12V/5V Jumper
+
+![Tach Signal 12V/5V solder jumper](img/lite/mazduino-lite-jumper-tach-signal.jpg)
+
+The **Tach Signal** jumper sets the high level of the tachometer output (pin 8, Tacho/RPM):
+
+- **12V** (default, as in the photo): for a stock tachometer or instrument cluster.
+- **5V**: for a tachometer or dash that only accepts a 5V signal.
+
+Join the middle pad to one side only, 12V or 5V.
+
 ### Safety Warnings
 
 **WARNING**:

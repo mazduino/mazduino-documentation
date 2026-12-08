@@ -200,6 +200,35 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 
 - **CAN Power**: 12V/5V pada CAN connector
 
+### Solder Jumper di Bagian Bawah Board
+
+#### Jumper VR/HALL dan PULLUP (input trigger 1 dan 2)
+
+![Solder jumper VR/HALL dan PULLUP](img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg)
+
+Setiap input trigger (VR1 dan VR2) punya dua solder jumper:
+
+- **VR/HALL** (3 pad): pad tengah disambung ke sisi **HALL** atau sisi **VR**.
+- **PULLUP** (2 pad): disambung untuk mengaktifkan pullup ke 5V.
+
+| Jenis sensor | Jumper VR/HALL | Jumper PULLUP |
+|---|---|---|
+| Hall / optical | Tengah disambung ke **HALL** | **Disambung** |
+| VR (perlu modul VR conditioner) | Tengah disambung ke **VR** | **Dibuka** (tidak disambung): modul VR sudah punya pullup sendiri |
+
+Foto di atas menunjukkan kedua input diatur untuk sensor **Hall** dengan **PULLUP** tersambung. Pada varian VR, PULLUP sudah dalam keadaan terbuka. Jangan sambungkan PULLUP saat memakai sensor VR, dan jangan sambungkan pad tengah ke VR dan HALL sekaligus.
+
+#### Jumper Tach Sinyal 12V/5V
+
+![Solder jumper Tach Sinyal 12V/5V](img/lite/mazduino-lite-jumper-tach-signal.jpg)
+
+Jumper **Tach Sinyal** menentukan tegangan tinggi sinyal output tachometer (pin 8, Tacho/RPM):
+
+- **12V** (default, seperti di foto): untuk tachometer atau panel instrumen standar kendaraan.
+- **5V**: untuk tachometer atau dashboard yang hanya menerima sinyal 5V.
+
+Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.
+
 ### Perbaikan pada v0.2
 
 **Perbaikan Utama:**
