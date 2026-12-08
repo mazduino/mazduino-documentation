@@ -151,6 +151,8 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#setelan-di-ecu">Setelan di ECU</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wideband-tools-di-tunerstudio">Wideband Tools di TunerStudio</a>
+    </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband</a>
@@ -292,7 +294,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/wbo-can-controller/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="7 September 2026 16:14:39 UTC">7 September 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 09:16:11 UTC">8 Desember 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../img/wbo/wbo-can-controller.png" /></p>
@@ -476,6 +478,21 @@ yang terbaca.</p>
 </ul>
 <p>Dua modul dalam satu bus wajib memakai index yang berbeda. Kalau index-nya sama,
 keduanya saling menimpa dan pembacaannya kacau.</p>
+<h3 id="wideband-tools-di-tunerstudio">Wideband Tools di TunerStudio<a class="headerlink" href="#wideband-tools-di-tunerstudio" title="Permanent link">&para;</a></h3>
+<p>Menu <strong>Sensors → rusEFI Wideband Tools</strong> dipakai untuk mengecek modul, membaca
+versi firmware-nya, dan mengatur index serta tipe sensor.</p>
+<ul>
+<li><strong>Target device HW ID</strong>: pilih <strong>Idx 4</strong>. Modul ini menjawab di HW ID 4.
+  Dengan pilihan bawaan <em>Idx 0</em>, tombol <em>Ping/Get FW version</em>, <em>Set Index</em>, dan
+  <em>Set sensor type</em> tidak sampai ke modul.</li>
+<li><strong>Ping/Get FW version</strong>: kalau komunikasinya benar, versi dan tanggal
+  firmware modul muncul di bawahnya.</li>
+<li>Kalau memakai dua modul, sambungkan <strong>satu per satu</strong> saat mengatur index,
+  karena keduanya menjawab di HW ID yang sama.</li>
+</ul>
+<p>Tombol update firmware WBO tidak ditampilkan di firmware Mazduino (Nightly
+2026-12-09 atau yang lebih baru). Firmware WBO standar tidak cocok untuk modul
+ini, jadi jangan meng-update modul dari TunerStudio.</p>
 <hr />
 <h2 id="catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband<a class="headerlink" href="#catatan-penting-sensor-wideband" title="Permanent link">&para;</a></h2>
 <p>Sensor LSU 4.9 adalah komponen habis pakai, dan sebagian besar kerusakannya

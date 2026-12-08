@@ -151,6 +151,8 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#ecu-settings">ECU settings</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wideband-tools-in-tunerstudio">Wideband Tools in TunerStudio</a>
+    </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#wideband-sensor-important-notes">Wideband Sensor Important Notes</a>
@@ -292,7 +294,7 @@
     <a href="../../wbo-can-controller/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 05:55:20 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 09:16:11 UTC">December 8, 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../../img/wbo/wbo-can-controller.png" /></p>
@@ -478,6 +480,21 @@ all is read.</p>
 </ul>
 <p>Two modules on one bus must use different indexes. If the index is the same,
 they overwrite each other and the reading is garbage.</p>
+<h3 id="wideband-tools-in-tunerstudio">Wideband Tools in TunerStudio<a class="headerlink" href="#wideband-tools-in-tunerstudio" title="Permanent link">&para;</a></h3>
+<p>The <strong>Sensors → rusEFI Wideband Tools</strong> menu checks the module, reads its
+firmware version, and sets the index and sensor type.</p>
+<ul>
+<li><strong>Target device HW ID</strong>: choose <strong>Idx 4</strong>. This module answers on HW ID 4.
+  With the default <em>Idx 0</em>, the <em>Ping/Get FW version</em>, <em>Set Index</em> and
+  <em>Set sensor type</em> buttons do not reach the module.</li>
+<li><strong>Ping/Get FW version</strong>: when communication works, the module's firmware
+  version and date appear below it.</li>
+<li>With two modules, connect them <strong>one at a time</strong> while setting the index,
+  because both answer on the same HW ID.</li>
+</ul>
+<p>The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
+2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
+update the module from TunerStudio.</p>
 <hr />
 <h2 id="wideband-sensor-important-notes">Wideband Sensor Important Notes<a class="headerlink" href="#wideband-sensor-important-notes" title="Permanent link">&para;</a></h2>
 <p>The LSU 4.9 sensor is a consumable part, and most failures come from the
