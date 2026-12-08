@@ -309,7 +309,7 @@
     <a href="../../mazduino-lite-v0.1/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 14:03:43 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 18:37:41 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-lite-v01">Mazduino LITE v0.1<a class="headerlink" href="#mazduino-lite-v01" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. This version is ideal for a <strong>Coil On Plug</strong> setup or for applications with an <strong>External IGBT</strong>.</p>
@@ -779,10 +779,10 @@ build. Both have been tested running. See the
 <p><strong>Tacho Signal</strong>: 5V/12V output selection (default 12V)</p>
 </li>
 <li>
-<p><strong>IGN1/IGN2 Mode</strong>: Smart Coil selection (JP3/JP4)</p>
+<p><strong>IGN1/IGN2 Mode</strong>: Smart Coil / IGBT bypass solder jumpers (<strong>JP10</strong> for IGN1, <strong>JP3</strong> for IGN2)</p>
 </li>
 <li>
-<p><strong>v0.1</strong>: <strong>Use Smart Coil only</strong> - the IGBT footprint is uncommon</p>
+<p><strong>v0.1</strong>: <strong>Use Smart Coil only</strong> - the IGBT cannot be used on v0.1, so both jumpers must be joined</p>
 </li>
 <li>
 <p><strong>VR1/Hall, VR2/Hall</strong>: Input type selection</p>
@@ -799,7 +799,7 @@ build. Both have been tested running. See the
 <p><img alt="VR/HALL and PULLUP solder jumpers" src="../../img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg" /></p>
 <p>Each trigger input (VR1 and VR2) has two solder jumpers:</p>
 <ul>
-<li><strong>VR/HALL</strong> (3 pads): the middle pad is joined to the <strong>HALL</strong> side or the <strong>VR</strong> side.</li>
+<li><strong>VR/HALL</strong> (3 pads): the middle pad is joined to the <strong>HALL</strong> side or the <strong>VR</strong> side. The side marked with a triangle on the silkscreen is the <strong>VR</strong> side.</li>
 <li><strong>PULLUP</strong> (2 pads): joined to enable the pullup to 5V.</li>
 </ul>
 <table>
@@ -831,7 +831,7 @@ build. Both have been tested running. See the
 <li><strong>12V</strong> (default, as in the photo): for a stock tachometer or instrument cluster.</li>
 <li><strong>5V</strong>: for a tachometer or dash that only accepts a 5V signal.</li>
 </ul>
-<p>Join the middle pad to one side only, 12V or 5V.</p>
+<p>The side marked with a triangle on the silkscreen is the <strong>12V</strong> side. Join the middle pad to one side only, 12V or 5V.</p>
 <h3 id="safety-warnings">Safety Warnings<a class="headerlink" href="#safety-warnings" title="Permanent link">&para;</a></h3>
 <p><strong>WARNING</strong>:</p>
 <ul>

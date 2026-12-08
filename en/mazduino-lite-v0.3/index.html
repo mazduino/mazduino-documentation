@@ -321,7 +321,7 @@
     <a href="../../mazduino-lite-v0.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 13:58:27 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 18:37:41 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.</p>
@@ -823,6 +823,13 @@ build. Both have been tested running. See the
 <p><strong>Coil Voltage</strong>: 12V/5V selection (default depends on coil type)</p>
 </li>
 <li>
+<p><strong>IGN1/IGN2 Mode</strong>: 2-pin Smart Coil / IGBT bypass header (<strong>JP10</strong> for IGN1, <strong>JP3</strong> for IGN2)</p>
+</li>
+<li><strong>Jumper fitted</strong>: the coil output bypasses the IGBT, for smart coils (<strong>COP only</strong> variant)</li>
+<li>
+<p><strong>Jumper removed</strong>: the coil is driven by the internal IGBT (<strong>IGBT</strong> variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant</p>
+</li>
+<li>
 <p><strong>CAN Terminator</strong>: Enable/disable the terminator resistor</p>
 </li>
 <li>
@@ -833,13 +840,6 @@ build. Both have been tested running. See the
 <ul>
 <li>
 <p><strong>Tacho Signal</strong>: 5V/12V output selection (default 12V)</p>
-</li>
-<li>
-<p><strong>IGN1/IGN2 Mode</strong>: Smart Coil/IGBT selection (JP3/JP4)</p>
-</li>
-<li>Internal IGBT with a <strong>D2Pak to 263</strong> footprint (common &amp; easy to find)</li>
-<li>
-<p>IGBT mode only applies to the <strong>IGBT</strong> variant; the <strong>COP only</strong> variant is used with smart coils</p>
 </li>
 <li>
 <p><strong>VR1/Hall, VR2/Hall</strong>: Input type selection</p>
@@ -856,7 +856,7 @@ build. Both have been tested running. See the
 <p><img alt="VR/HALL and PULLUP solder jumpers" src="../../img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg" /></p>
 <p>Each trigger input (VR1 and VR2) has two solder jumpers:</p>
 <ul>
-<li><strong>VR/HALL</strong> (3 pads): the middle pad is joined to the <strong>HALL</strong> side or the <strong>VR</strong> side.</li>
+<li><strong>VR/HALL</strong> (3 pads): the middle pad is joined to the <strong>HALL</strong> side or the <strong>VR</strong> side. The side marked with a triangle on the silkscreen is the <strong>VR</strong> side.</li>
 <li><strong>PULLUP</strong> (2 pads): joined to enable the pullup to 5V.</li>
 </ul>
 <table>
@@ -888,7 +888,7 @@ build. Both have been tested running. See the
 <li><strong>12V</strong> (default, as in the photo): for a stock tachometer or instrument cluster.</li>
 <li><strong>5V</strong>: for a tachometer or dash that only accepts a 5V signal.</li>
 </ul>
-<p>Join the middle pad to one side only, 12V or 5V.</p>
+<p>The side marked with a triangle on the silkscreen is the <strong>12V</strong> side. Join the middle pad to one side only, 12V or 5V.</p>
 <h3 id="improvements-carried-over-from-v02">Improvements Carried Over from v0.2<a class="headerlink" href="#improvements-carried-over-from-v02" title="Permanent link">&para;</a></h3>
 <p><strong>Main Improvements:</strong></p>
 <ul>

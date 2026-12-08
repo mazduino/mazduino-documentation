@@ -321,7 +321,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 13:58:27 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 18:37:41 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Dibanding v0.2, board ini praktis sama — yang ditambahkan adalah header I2C untuk perangkat tambahan.</p>
@@ -823,6 +823,13 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <p><strong>Coil Voltage</strong>: 12V/5V selection (default berdasarkan coil type)</p>
 </li>
 <li>
+<p><strong>IGN1/IGN2 Mode</strong>: header 2-pin Smart Coil / bypass IGBT (<strong>JP10</strong> untuk IGN1, <strong>JP3</strong> untuk IGN2)</p>
+</li>
+<li><strong>Jumper dipasang</strong>: output coil melewati (bypass) IGBT, untuk smart coil (varian <strong>COP only</strong>)</li>
+<li>
+<p><strong>Jumper dilepas</strong>: coil digerakkan IGBT internal (varian <strong>IGBT</strong>, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT</p>
+</li>
+<li>
 <p><strong>CAN Terminator</strong>: Enable/disable resistor terminator</p>
 </li>
 <li>
@@ -833,13 +840,6 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <ul>
 <li>
 <p><strong>Tacho Signal</strong>: 5V/12V output selection (default 12V)</p>
-</li>
-<li>
-<p><strong>IGN1/IGN2 Mode</strong>: Smart Coil/IGBT selection (JP3/JP4)</p>
-</li>
-<li>IGBT internal dengan footprint <strong>D2Pak to 263</strong> (umum &amp; mudah ditemukan)</li>
-<li>
-<p>Mode IGBT hanya bisa dipakai pada varian <strong>IGBT</strong>; varian <strong>COP only</strong> dipakai dengan smart coil</p>
 </li>
 <li>
 <p><strong>VR1/Hall, VR2/Hall</strong>: Input type selection</p>
@@ -856,7 +856,7 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <p><img alt="Solder jumper VR/HALL dan PULLUP" src="../img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg" /></p>
 <p>Setiap input trigger (VR1 dan VR2) punya dua solder jumper:</p>
 <ul>
-<li><strong>VR/HALL</strong> (3 pad): pad tengah disambung ke sisi <strong>HALL</strong> atau sisi <strong>VR</strong>.</li>
+<li><strong>VR/HALL</strong> (3 pad): pad tengah disambung ke sisi <strong>HALL</strong> atau sisi <strong>VR</strong>. Sisi yang bertanda segitiga di silkscreen adalah sisi <strong>VR</strong>.</li>
 <li><strong>PULLUP</strong> (2 pad): disambung untuk mengaktifkan pullup ke 5V.</li>
 </ul>
 <table>
@@ -888,7 +888,7 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <li><strong>12V</strong> (default, seperti di foto): untuk tachometer atau panel instrumen standar kendaraan.</li>
 <li><strong>5V</strong>: untuk tachometer atau dashboard yang hanya menerima sinyal 5V.</li>
 </ul>
-<p>Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.</p>
+<p>Sisi yang bertanda segitiga di silkscreen adalah sisi <strong>12V</strong>. Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.</p>
 <h3 id="perbaikan-yang-dibawa-dari-v02">Perbaikan yang Dibawa dari v0.2<a class="headerlink" href="#perbaikan-yang-dibawa-dari-v02" title="Permanent link">&para;</a></h3>
 <p><strong>Perbaikan Utama:</strong></p>
 <ul>

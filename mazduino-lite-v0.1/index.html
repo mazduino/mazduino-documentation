@@ -309,7 +309,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.1/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 14:03:43 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 18:37:41 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v01">Mazduino LITE v0.1<a class="headerlink" href="#mazduino-lite-v01" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang dirancang khusus untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Versi ini ideal untuk setup <strong>Coil On Plug</strong> atau aplikasi dengan <strong>IGBT Eksternal</strong>.</p>
@@ -779,10 +779,10 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <p><strong>Tacho Signal</strong>: 5V/12V output selection (default 12V)</p>
 </li>
 <li>
-<p><strong>IGN1/IGN2 Mode</strong>: Smart Coil selection (JP3/JP4)</p>
+<p><strong>IGN1/IGN2 Mode</strong>: solder jumper Smart Coil / bypass IGBT (<strong>JP10</strong> untuk IGN1, <strong>JP3</strong> untuk IGN2)</p>
 </li>
 <li>
-<p><strong>v0.1</strong>: <strong>Hanya gunakan Smart Coil</strong> - IGBT footprint tidak umum</p>
+<p><strong>v0.1</strong>: <strong>Hanya gunakan Smart Coil</strong> - IGBT tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung</p>
 </li>
 <li>
 <p><strong>VR1/Hall, VR2/Hall</strong>: Input type selection</p>
@@ -799,7 +799,7 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <p><img alt="Solder jumper VR/HALL dan PULLUP" src="../img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg" /></p>
 <p>Setiap input trigger (VR1 dan VR2) punya dua solder jumper:</p>
 <ul>
-<li><strong>VR/HALL</strong> (3 pad): pad tengah disambung ke sisi <strong>HALL</strong> atau sisi <strong>VR</strong>.</li>
+<li><strong>VR/HALL</strong> (3 pad): pad tengah disambung ke sisi <strong>HALL</strong> atau sisi <strong>VR</strong>. Sisi yang bertanda segitiga di silkscreen adalah sisi <strong>VR</strong>.</li>
 <li><strong>PULLUP</strong> (2 pad): disambung untuk mengaktifkan pullup ke 5V.</li>
 </ul>
 <table>
@@ -831,7 +831,7 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <li><strong>12V</strong> (default, seperti di foto): untuk tachometer atau panel instrumen standar kendaraan.</li>
 <li><strong>5V</strong>: untuk tachometer atau dashboard yang hanya menerima sinyal 5V.</li>
 </ul>
-<p>Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.</p>
+<p>Sisi yang bertanda segitiga di silkscreen adalah sisi <strong>12V</strong>. Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.</p>
 <h3 id="peringatan-keselamatan">Peringatan Keselamatan<a class="headerlink" href="#peringatan-keselamatan" title="Permanent link">&para;</a></h3>
 <p><strong>PERINGATAN</strong>:</p>
 <ul>
