@@ -200,16 +200,16 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 #### Top Side Board
 - **Coil Voltage**: 12V/5V selection (default berdasarkan coil type)
 
+- **IGN1/IGN2 Mode**: header 2-pin Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
+  - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil (varian **COP only**)
+  - **Jumper dilepas**: coil digerakkan IGBT internal (varian **IGBT**, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT
+
 - **CAN Terminator**: Enable/disable resistor terminator
 
 - **VR Conditioner**: 8-pin connector untuk VR module (opsional, terpasang hanya jika dipilih saat pembelian)
 
 #### Bottom Side Board
 - **Tacho Signal**: 5V/12V output selection (default 12V)
-
-- **IGN1/IGN2 Mode**: Smart Coil/IGBT selection (JP3/JP4)
-  - IGBT internal dengan footprint **D2Pak to 263** (umum & mudah ditemukan)
-  - Mode IGBT hanya bisa dipakai pada varian **IGBT**; varian **COP only** dipakai dengan smart coil
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 
@@ -225,7 +225,7 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 
 Setiap input trigger (VR1 dan VR2) punya dua solder jumper:
 
-- **VR/HALL** (3 pad): pad tengah disambung ke sisi **HALL** atau sisi **VR**.
+- **VR/HALL** (3 pad): pad tengah disambung ke sisi **HALL** atau sisi **VR**. Sisi yang bertanda segitiga di silkscreen adalah sisi **VR**.
 - **PULLUP** (2 pad): disambung untuk mengaktifkan pullup ke 5V.
 
 | Jenis sensor | Jumper VR/HALL | Jumper PULLUP |
@@ -244,7 +244,7 @@ Jumper **Tach Sinyal** menentukan tegangan tinggi sinyal output tachometer (pin 
 - **12V** (default, seperti di foto): untuk tachometer atau panel instrumen standar kendaraan.
 - **5V**: untuk tachometer atau dashboard yang hanya menerima sinyal 5V.
 
-Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.
+Sisi yang bertanda segitiga di silkscreen adalah sisi **12V**. Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.
 
 ### Perbaikan yang Dibawa dari v0.2
 

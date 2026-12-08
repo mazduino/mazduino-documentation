@@ -191,16 +191,16 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 #### Top Side Board
 - **Coil Voltage**: 12V/5V selection (default depends on coil type)
 
+- **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
+  - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils (**COP only** variant)
+  - **Jumper removed**: the coil is driven by the internal IGBT (**IGBT** variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant
+
 - **CAN Terminator**: Enable/disable the terminator resistor
 
 - **VR Conditioner**: 8-pin connector for the VR module (optional, fitted only when chosen at purchase)
 
 #### Bottom Side Board
 - **Tacho Signal**: 5V/12V output selection (default 12V)
-
-- **IGN1/IGN2 Mode**: Smart Coil/IGBT selection (JP3/JP4)
-  - **v0.2**: Internal IGBT with a **D2Pak to 263** footprint (common & easy to find)
-  - IGBT mode only applies to the **IGBT** variant; the **COP only** variant is used with smart coils
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 
@@ -216,7 +216,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 
 Each trigger input (VR1 and VR2) has two solder jumpers:
 
-- **VR/HALL** (3 pads): the middle pad is joined to the **HALL** side or the **VR** side.
+- **VR/HALL** (3 pads): the middle pad is joined to the **HALL** side or the **VR** side. The side marked with a triangle on the silkscreen is the **VR** side.
 - **PULLUP** (2 pads): joined to enable the pullup to 5V.
 
 | Sensor type | VR/HALL jumper | PULLUP jumper |
@@ -235,7 +235,7 @@ The **Tach Signal** jumper sets the high level of the tachometer output (pin 8, 
 - **12V** (default, as in the photo): for a stock tachometer or instrument cluster.
 - **5V**: for a tachometer or dash that only accepts a 5V signal.
 
-Join the middle pad to one side only, 12V or 5V.
+The side marked with a triangle on the silkscreen is the **12V** side. Join the middle pad to one side only, 12V or 5V.
 
 ### Improvements in v0.2
 

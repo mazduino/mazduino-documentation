@@ -175,8 +175,8 @@ For advanced users and firmware development:
 #### Bottom Side Board
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
-- **IGN1/IGN2 Mode**: Smart Coil selection (JP3/JP4)
-  - **v0.1**: **Use Smart Coil only** - the IGBT footprint is uncommon
+- **IGN1/IGN2 Mode**: Smart Coil / IGBT bypass solder jumpers (**JP10** for IGN1, **JP3** for IGN2)
+  - **v0.1**: **Use Smart Coil only** - the IGBT cannot be used on v0.1, so both jumpers must be joined
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 
@@ -192,7 +192,7 @@ For advanced users and firmware development:
 
 Each trigger input (VR1 and VR2) has two solder jumpers:
 
-- **VR/HALL** (3 pads): the middle pad is joined to the **HALL** side or the **VR** side.
+- **VR/HALL** (3 pads): the middle pad is joined to the **HALL** side or the **VR** side. The side marked with a triangle on the silkscreen is the **VR** side.
 - **PULLUP** (2 pads): joined to enable the pullup to 5V.
 
 | Sensor type | VR/HALL jumper | PULLUP jumper |
@@ -211,7 +211,7 @@ The **Tach Signal** jumper sets the high level of the tachometer output (pin 8, 
 - **12V** (default, as in the photo): for a stock tachometer or instrument cluster.
 - **5V**: for a tachometer or dash that only accepts a 5V signal.
 
-Join the middle pad to one side only, 12V or 5V.
+The side marked with a triangle on the silkscreen is the **12V** side. Join the middle pad to one side only, 12V or 5V.
 
 ### Safety Warnings
 

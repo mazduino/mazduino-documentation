@@ -175,8 +175,8 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 #### Bottom Side Board
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
-- **IGN1/IGN2 Mode**: Smart Coil selection (JP3/JP4)
-  - **v0.1**: **Hanya gunakan Smart Coil** - IGBT footprint tidak umum
+- **IGN1/IGN2 Mode**: solder jumper Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
+  - **v0.1**: **Hanya gunakan Smart Coil** - IGBT tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 
@@ -192,7 +192,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 
 Setiap input trigger (VR1 dan VR2) punya dua solder jumper:
 
-- **VR/HALL** (3 pad): pad tengah disambung ke sisi **HALL** atau sisi **VR**.
+- **VR/HALL** (3 pad): pad tengah disambung ke sisi **HALL** atau sisi **VR**. Sisi yang bertanda segitiga di silkscreen adalah sisi **VR**.
 - **PULLUP** (2 pad): disambung untuk mengaktifkan pullup ke 5V.
 
 | Jenis sensor | Jumper VR/HALL | Jumper PULLUP |
@@ -211,7 +211,7 @@ Jumper **Tach Sinyal** menentukan tegangan tinggi sinyal output tachometer (pin 
 - **12V** (default, seperti di foto): untuk tachometer atau panel instrumen standar kendaraan.
 - **5V**: untuk tachometer atau dashboard yang hanya menerima sinyal 5V.
 
-Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.
+Sisi yang bertanda segitiga di silkscreen adalah sisi **12V**. Pad tengah hanya boleh disambung ke salah satu sisi, 12V atau 5V.
 
 ### Peringatan Keselamatan
 
