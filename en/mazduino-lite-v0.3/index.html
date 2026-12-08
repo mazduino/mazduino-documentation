@@ -87,6 +87,8 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#critical-jumper-settings">Critical Jumper Settings</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#solder-jumpers-on-the-bottom-of-the-board">Solder Jumpers on the Bottom of the Board</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#improvements-carried-over-from-v02">Improvements Carried Over from v0.2</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#i2c-header-new-in-v03">I2C Header (New in v0.3)</a>
@@ -319,7 +321,7 @@
     <a href="../../mazduino-lite-v0.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 08:46:00 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 13:50:19 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.</p>
@@ -840,6 +842,44 @@ build. Both have been tested running. See the
 <p><strong>CAN Power</strong>: 12V/5V on the CAN connector</p>
 </li>
 </ul>
+<h3 id="solder-jumpers-on-the-bottom-of-the-board">Solder Jumpers on the Bottom of the Board<a class="headerlink" href="#solder-jumpers-on-the-bottom-of-the-board" title="Permanent link">&para;</a></h3>
+<h4 id="vrhall-and-pullup-jumpers-trigger-inputs-1-and-2">VR/HALL and PULLUP Jumpers (trigger inputs 1 and 2)<a class="headerlink" href="#vrhall-and-pullup-jumpers-trigger-inputs-1-and-2" title="Permanent link">&para;</a></h4>
+<p><img alt="VR/HALL and PULLUP solder jumpers" src="../../img/lite/mazduino-lite-jumper-vr-hall-pullup.jpg" /></p>
+<p>Each trigger input (VR1 and VR2) has two solder jumpers:</p>
+<ul>
+<li><strong>VR/HALL</strong> (3 pads): the middle pad is joined to the <strong>HALL</strong> side or the <strong>VR</strong> side.</li>
+<li><strong>PULLUP</strong> (2 pads): joined to enable the pullup to 5V.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Sensor type</th>
+<th>VR/HALL jumper</th>
+<th>PULLUP jumper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hall / optical</td>
+<td>Middle joined to <strong>HALL</strong></td>
+<td><strong>Joined</strong></td>
+</tr>
+<tr>
+<td>VR (needs the VR conditioner module)</td>
+<td>Middle joined to <strong>VR</strong></td>
+<td><strong>Open</strong> (not joined): the VR module has its own pullup</td>
+</tr>
+</tbody>
+</table>
+<p>The photo above shows both inputs set for a <strong>Hall</strong> sensor with <strong>PULLUP</strong> joined. The VR variant ships with PULLUP open. Do not join it when using a VR sensor, and never join the middle pad to both VR and HALL.</p>
+<h4 id="tach-signal-12v5v-jumper">Tach Signal 12V/5V Jumper<a class="headerlink" href="#tach-signal-12v5v-jumper" title="Permanent link">&para;</a></h4>
+<p><img alt="Tach Signal 12V/5V solder jumper" src="../../img/lite/mazduino-lite-jumper-tach-signal.jpg" /></p>
+<p>The <strong>Tach Signal</strong> jumper sets the high level of the tachometer output (pin 8, Tacho/RPM):</p>
+<ul>
+<li><strong>12V</strong> (default, as in the photo): for a stock tachometer or instrument cluster.</li>
+<li><strong>5V</strong>: for a tachometer or dash that only accepts a 5V signal.</li>
+</ul>
+<p>Join the middle pad to one side only, 12V or 5V.</p>
 <h3 id="improvements-carried-over-from-v02">Improvements Carried Over from v0.2<a class="headerlink" href="#improvements-carried-over-from-v02" title="Permanent link">&para;</a></h3>
 <p><strong>Main Improvements:</strong></p>
 <ul>
