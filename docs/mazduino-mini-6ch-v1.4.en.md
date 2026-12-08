@@ -13,7 +13,7 @@ The Mazduino Mini 6CH v1.4 is a 6-channel Engine Control Unit for rusEFI firmwar
 - **Dual ETB IC**: Dual Electronic Throttle Body support with integrated driver ICs
 - **Idle Stepper via Dual H-Bridge**: The idle stepper motor is driven by the two ETB driver ICs, with no add-on stepper module — see [Idle Stepper via Dual H-Bridge](#idle-stepper-via-dual-h-bridge)
 
-![Mazduino Mini 6ch](img/mazduino-mini-6ch-v1.4.jpeg)
+![Mazduino Mini 6ch](img/mazduino-mini-6ch.jpg)
 
 ## Key Features
 - Primary trigger input for VR, hall or optical CKP sensors
