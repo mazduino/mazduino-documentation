@@ -351,7 +351,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3e/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 08:14:04 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E adalah <strong>versi produksi terbaru</strong> dari lini Mini 6CH. Pinout konektor dan pemetaan pin MCU sama dengan v1.3D; yang berubah adalah setelan input analog dan sensor suhu, serta soket driver stepper. Board kompak ini memakai prosesor 32-bit <strong>ARM Cortex-M4 180 MHz</strong> dan cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -1160,6 +1160,8 @@
 <li><strong>Speeduino</strong>: Tidak didukung pada v1.3E — gunakan rusEFI</li>
 <li><strong>Analog divider ratio</strong> (Analog Input Settings): atur ke <strong>1.56</strong>. Tune dari board v1.3D atau lebih lama memakai 1.516; dengan nilai itu semua sensor analog terbaca sekitar 3% terlalu rendah</li>
 <li><strong>Pullup resistor</strong> (CLT sensor dan IAT sensor): <strong>2700</strong> Ω</li>
+<li><strong>LED status</strong>: Tiga LED di board dikendalikan firmware: PB7 sebagai <strong>Community Comms LED</strong>, PB6 sebagai <strong>Trigger error LED</strong>, dan PB4 sebagai <strong>Critical error LED</strong>. Semuanya ada di menu <strong>Status LEDs</strong>. Tune baru sudah memakai pin ini. Pada tune lama, pilih <strong>LED 2 v1.3C+ / VVT v1.4 (PB6)</strong> di <strong>Trigger error LED</strong>. Ada di firmware Nightly 2026-12-09 atau yang lebih baru</li>
+<li><strong>Trigger Oscilloscope</strong>: v1.3E membawa sinyal crank dari input VR1 ke MCU, sehingga bentuk sinyalnya bisa dilihat di logger <strong>Trigger Oscilloscope</strong> (tab Diagnostics &amp; High Speed Loggers di TunerStudio). Knock sensing dan trigger scope memakai ADC yang sama, jadi matikan dulu <strong>Knock sensing</strong> di <strong>Knock Control</strong>, Burn, lalu restart ECU. Nyalakan lagi setelah selesai. Ada di firmware Nightly 2026-12-09 atau yang lebih baru</li>
 <li><strong>Download</strong>: Firmware dan file konfigurasi tersedia di <a href="../downloads/">halaman download</a></li>
 </ul>
 <h2 id="wiring-diagram">Wiring Diagram<a class="headerlink" href="#wiring-diagram" title="Permanent link">&para;</a></h2>

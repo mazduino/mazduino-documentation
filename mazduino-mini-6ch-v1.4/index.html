@@ -303,7 +303,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.4/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 08:14:04 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Catatan</strong>: v1.4 sempat diproduksi. Setelah itu lini Mini 6CH kembali ke seri v1.3, karena seri tersebut mendukung modul stepper DRV8825, dan revisinya berlanjut hingga <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, versi produksi terbaru.</p>
@@ -972,6 +972,10 @@
 <ul>
 <li>Pin 6 (BOOST), MCU PB4: output PWM low-side untuk solenoid boost control; sisi lain solenoid dihubungkan ke 12V</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">PB4 dan PB6 juga dipakai LED status</p>
+<p>Firmware <code>mazduino-mini6ch</code> dipakai bersama v1.3C dan yang lebih baru, yang memakai PB4 dan PB6 untuk LED. Di v1.4, buka <strong>Status LEDs</strong>: atur <strong>Critical error LED</strong> ke <strong>Off</strong> dan <strong>Trigger error LED</strong> ke <strong>NONE</strong>, Burn, lalu restart ECU. Setelah itu PB4 bisa dipakai untuk Boost dan PB6 untuk VVT. Pilihan Critical error LED ada di firmware Nightly 2026-12-09 atau yang lebih baru</p>
+</div>
 <h4 id="dual-electronic-throttle-body-etb">Dual Electronic Throttle Body (ETB)<a class="headerlink" href="#dual-electronic-throttle-body-etb" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>ETB1</strong>: Pin 33/34 (ETB-/ETB+) dengan kontrol PB8, PB9, PA8; TPS1 di pin 30 dan TPS2 di pin 43</li>
