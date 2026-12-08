@@ -8,7 +8,7 @@ Mazduino Mini 6CH v1.3C is the Mini 6CH version that improves on v1.3B. Built ar
 
 - **MCU Pin Optimization**: TPS moved from PA3 to PA6; Battery/Voltage Reference stays on PA7
 - **Knock Pin**: Knock input moved from PC0 to PA3
-- **Separate Ignition VDrive**: Two separate VDrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6, so the two groups can be set to different voltages
+- **Separate Ignition Vdrive**: Two separate Vdrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6, so the two groups can be set to different voltages
 - **Channel Flexibility**: 6 ignition channels and 6 injection channels, all configurable to suit the application
 
 ![Mazduino Mini 6ch](img/mazduino-mini-6ch-v1.3B.jpeg)
@@ -21,7 +21,7 @@ Mazduino Mini 6CH v1.3C is the Mini 6CH version that improves on v1.3B. Built ar
 - 3 pullup digital inputs for AC Switch, VSS and Clutch; a launch control button uses Spare Input 3 (pin 40) with the launch pullup
 - 8x 3A high-current low-side drivers for high-impedance injectors, idle PWM (ISC), Boost, VVT and more
 - 5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan, and tachometer control
-- **6x ignition outputs** with separate VDrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)
+- **6x ignition outputs** with separate Vdrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)
 - One knock sensor input (PA3)
 - **ETB Support**: Electronic Throttle Body control with TPS1 and TPS2
 - Support for an add-on VR Conditioner Module
@@ -44,7 +44,7 @@ Mazduino Mini 6CH v1.3C is the Mini 6CH version that improves on v1.3B. Built ar
 | Ignition 1-4 | Ignition channels for cylinders 1-4 | — |
 | Ignition 5-6 | Ignition channels for cylinders 5-6 | 5V or 12V switching control (on/off or PWM) |
 
-On 4-cylinder engines, **ignition channels 5 and 6 (pins 25, 24) can be used as switching control outputs** at 5V or 12V, depending on the VDrive 5-6 jumper, for controlling solenoids, relays, or other loads.
+On 4-cylinder engines, **ignition channels 5 and 6 (pins 25, 24) can be used as switching control outputs** at 5V or 12V, depending on the Vdrive 5-6 jumper, for controlling solenoids, relays, or other loads.
 
 ### Injection Channel (6x)
 
@@ -63,18 +63,22 @@ Several input and output functions are set with solder jumpers on the back of th
 
 ### Top Configuration Zone (Right)
 
-#### JP11 - Tachometer Pullup
-- **Function**: Sets the voltage of the tachometer output signal
-- **Options**: 12V or 5V, matched to what your vehicle's dashboard accepts
+#### JP11 - Tach Pullup
+- **Function**: Sets the pull-up voltage of the tachometer output signal. The PCB is marked **JP11** and **Tach Pullup**
+- **Options**: 12V or 5V
+- **Factory default**: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal
 
-#### Ignition VDrive 1-4 Jumper
-- **Function**: Sets the ignition signal voltage for channels **Ignition 1, 2, 3, 4** — only for smart coils with a built-in driver
-- **Options**: 12V or 5V signal, to match the coil specification
+#### Ignition Vdrive 1-2-3-4
+- **Function**: Sets the ignition signal voltage for channels **Ignition 1, 2, 3, 4**. The PCB is marked **Ignition Vdrive** and **1-2-3-4**, with the options **5V** and **12V**
+- **Factory default**: 5V, for smart coils (coils with a built-in driver)
+- **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
-#### Ignition VDrive 5-6 Jumper *(New in v1.3C)*
-- **Function**: Sets the signal voltage for channels **Ignition 5 and 6** **separately** from channels 1-4, so it can differ from channels 1-4
-- **Options**: 12V or 5V signal, to match the coil specification; when used as switching control, match the voltage to the load
-- **Location**: VDrive 1-4 and VDrive 5-6 are **different** jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation
+#### Ignition Vdrive 5-6 *(New in v1.3C)*
+- **Function**: Sets the signal voltage for channels **Ignition 5 and 6**, separately from channels 1-4. The PCB is marked **5-6**
+- **Factory default**: 5V, the same as Vdrive 1-2-3-4
+- **6-cylinder engines**: Set both Vdrive jumpers for your coils; the same rule applies to both (5V for smart coils, 12V if the IGBT/igniter does not trigger)
+- **Alternative Use**: When channels 5-6 are used as switching control, match the voltage (5V or 12V) to the load
+- **Location**: Vdrive 1-2-3-4 and Vdrive 5-6 are two **different** jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)
@@ -156,8 +160,8 @@ Mazduino Mini 6CH v1.3C uses a 48-pin Yamaha ECU connector with the following pi
 | 21 | CANL | CAN bus low |
 | 22 | **GND** | ECU ground |
 | 23 | FAN | Fan relay control |
-| 24 | **Ignition 6** | Ignition channel 6 or switching control (5V/12V per VDrive 5-6) |
-| 25 | **Ignition 5** | Ignition channel 5 or switching control (5V/12V per VDrive 5-6) |
+| 24 | **Ignition 6** | Ignition channel 6 or switching control (5V/12V per Vdrive 5-6) |
+| 25 | **Ignition 5** | Ignition channel 5 or switching control (5V/12V per Vdrive 5-6) |
 | 26 | Ignition 1 | Ignition channel 1 |
 | 27 | Ignition 2 | Ignition channel 2 |
 | 28 | Ignition 3 | Ignition channel 3 |
@@ -289,13 +293,13 @@ Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
 ![Ignition Wiring](img/ignition-wiring.png)
 
 ## Ignition System Requirements
-- **Smart coils**: can be connected directly — VDrive 1-4 and VDrive 5-6 can be set to different voltages (5V or 12V per group)
-- **Dumb coils / conventional coils**: need an external IGBT; the VDrive jumpers are **not** used for dumb coils
+- **Smart coils**: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)
+- **Dumb coils**: need an external IGBT/igniter; start with Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger. Vdrive 1-2-3-4 and 5-6 are set separately
 
 ## Migrating from v1.3B
 - **TPS**: Update to **PA6** (from PA3) — must be changed in the firmware configuration
 - **Knock**: Update to **PA3** (from PC0)
-- **VDrive**: Reconfigure the VDrive 1-4 and VDrive 5-6 jumpers separately on the bottom of the PCB
+- **Vdrive**: Reconfigure the Vdrive 1-2-3-4 and Vdrive 5-6 jumpers separately on the bottom of the PCB
 
 ## Wiring Harness
 

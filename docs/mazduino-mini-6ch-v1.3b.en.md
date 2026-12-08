@@ -37,27 +37,25 @@ Mazduino Mini 6CH v1.3B is a revised version of v1.3: a 6-channel Engine Control
 
 ## Jumper Configuration
 
-Mazduino Mini 6CH v1.3B uses solder jumpers to set hardware functions without changing the firmware. The Tach Pullup, Ignition VDrive and Knock/PC13 solder jumpers are on the back of the board.
+Mazduino Mini 6CH v1.3B uses solder jumpers to set hardware functions without changing the firmware. The Tach Pullup, Ignition Vdrive and Knock/PC13 solder jumpers are on the back of the board.
 
 ![Mazduino Mini 6ch](img/mini6ch/IMG_6232.jpeg)
 
 ### Top Configuration Zone (Right)
 
-#### JP11 - Tachometer Pullup
-- **Function**: Sets the voltage of the tachometer output signal
+#### JP11 - Tach Pullup
+- **Function**: Sets the pull-up voltage of the tachometer output signal. The PCB is marked **JP11** and **Tach Pullup**
 
 - **Options**: 12V or 5V
 
-- **Application**: Match it to what your vehicle's dashboard accepts
+- **Factory default**: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal
 
-#### Ignition VDrive Jumper
-- **Function**: Sets the ignition signal voltage for **Smart Coil Only**
+#### Ignition Vdrive
+- **Function**: Sets the ignition signal voltage for all ignition channels. The PCB is marked **Ignition Vdrive** with the options **5V** and **12V**
 
-- **Options**: 12V or 5V signal. Use 5V for coils with a 5V signal and 12V for coils with a 12V signal
+- **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Smart Coil Only**: This jumper is only for smart coils with a built-in driver; smart coils can be connected directly
-
-- **IMPORTANT**: Dumb coils need an external IGBT; the VDrive jumper is **not** used for dumb coils
+- **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)

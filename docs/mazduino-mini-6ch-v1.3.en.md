@@ -34,13 +34,15 @@ Several functions of the Mazduino Mini 6CH v1.3 are selected with solder jumpers
 
 ### Top Configuration Zone (Right)
 
-#### JP11 - Tachometer Pullup
-- **Function**: Sets the voltage of the tachometer output signal
-- **Options**: 12V or 5V, matched to what your vehicle's dashboard accepts
+#### JP11 - Tach Pullup
+- **Function**: Sets the pull-up voltage of the tachometer output signal. The PCB is marked **JP11** and **Tach Pullup**
+- **Options**: 12V or 5V
+- **Factory default**: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal
 
-#### Ignition VDrive Jumper
-- **Function**: Sets the ignition signal voltage, **smart coils only** (coils with a built-in driver)
-- **Options**: 5V for coils with a 5V signal, 12V for coils with a 12V signal
+#### Ignition Vdrive
+- **Function**: Sets the ignition signal voltage for all ignition channels. The PCB is marked **Ignition Vdrive** with the options **5V** and **12V**
+- **Factory default**: 5V, for smart coils (coils with a built-in driver)
+- **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)
@@ -237,8 +239,8 @@ DRV8825 stepper driver module for idle air control. Phase outputs A1/A2 and B1/B
 On 4-cylinder engines, Injectors 5 and 6 can be used as spare high-current outputs for boost control, VVT control, water/methanol injection, etc.
 
 ## Ignition System Requirements
-- **Smart coil**: can be connected directly; select VDrive 5V or 12V to match the coil specification
-- **Dumb coil**: needs an external IGBT; the VDrive jumper is **not** used for dumb coils
+- **Smart coils**: can be connected directly; Ignition Vdrive at 5V (factory default)
+- **Dumb coils**: need an external IGBT/igniter; start with Ignition Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger
 
 ## Firmware & Configuration Files
 **[Download firmware and configuration files](downloads.md)**

@@ -37,27 +37,25 @@ Mazduino Mini 6CH v1.3B adalah perbaikan dari v1.3: Engine Control Unit 6-channe
 
 ## Konfigurasi Jumper
 
-Mazduino Mini 6CH v1.3B memakai solder jumper untuk mengatur fungsi hardware tanpa mengubah firmware. Solder jumper Tach Pullup, Ignition VDrive dan Knock/PC13 ada di bagian belakang board.
+Mazduino Mini 6CH v1.3B memakai solder jumper untuk mengatur fungsi hardware tanpa mengubah firmware. Solder jumper Tach Pullup, Ignition Vdrive dan Knock/PC13 ada di bagian belakang board.
 
 ![Mazduino Mini 6ch](img/mini6ch/IMG_6232.jpeg)
 
 ### Zona Konfigurasi Atas (Kanan)
 
-#### JP11 - Tachometer Pullup
-- **Fungsi**: Menentukan tegangan sinyal output tachometer
+#### JP11 - Tach Pullup
+- **Fungsi**: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis **JP11** dan **Tach Pullup**
 
 - **Pilihan**: 12V atau 5V
 
-- **Aplikasi**: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda
+- **Default pabrik**: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V
 
-#### Ignition VDrive Jumper
-- **Fungsi**: Mengatur tegangan sinyal pengapian untuk **Smart Coil Only**
+#### Ignition Vdrive
+- **Fungsi**: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis **Ignition Vdrive** dengan pilihan **5V** dan **12V**
 
-- **Pilihan**: Sinyal 12V atau 5V. Gunakan 5V untuk coil dengan sinyal 5V dan 12V untuk coil dengan sinyal 12V
+- **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
 
-- **Khusus Smart Coil**: Jumper ini hanya untuk smart coil dengan driver internal; smart coil dapat dihubungkan langsung
-
-- **PENTING**: Dumb coil memerlukan IGBT eksternal; jumper VDrive **tidak** digunakan untuk dumb coil
+- **Dumb coil lewat IGBT/igniter**: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V
 
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)

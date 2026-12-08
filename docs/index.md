@@ -133,7 +133,7 @@ revisi sebelumnya, beberapa pin perlu diubah — lihat
 - **[v1.0-v1.2](mazduino-mini-6ch-v1.0-v1.2.md)** - Versi standar dengan fitur dasar
 - **[v1.3](mazduino-mini-6ch-v1.3.md)** - Dengan Knock Input dan Electronic Throttle Body (ETB)
 - **[v1.3B](mazduino-mini-6ch-v1.3b.md)** - MCU lebih cepat, input analog TPS2 tambahan, dan optimisasi hardware
-- **[v1.3C](mazduino-mini-6ch-v1.3c.md)** - Optimisasi pin MCU, knock input tunggal, dan VDrive ignition terpisah untuk channel 1-4 dan 5-6
+- **[v1.3C](mazduino-mini-6ch-v1.3c.md)** - Optimisasi pin MCU, knock input tunggal, dan Vdrive ignition terpisah untuk channel 1-4 dan 5-6
 - **[v1.3D](mazduino-mini-6ch-v1.3d.md)** - Pembacaan sensor analog lebih stabil dan terminasi CAN onboard; pinout sama dengan v1.3C
 - **[v1.3E](mazduino-mini-6ch-v1.3e.md)** - Pinout sama dengan v1.3D; setelan Analog divider ratio 1.56 dan dukungan driver stepper A4988 atau DRV8825 - **versi produksi terbaru**
 - **[v1.4](mazduino-mini-6ch-v1.4.md)** - Sempat diproduksi; idle stepper lewat dual H-bridge. Lini Mini 6CH kemudian kembali ke seri v1.3; versi produksi terbaru adalah v1.3E
@@ -284,7 +284,7 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 - **[Mini 6CH v1.0-v1.2](mazduino-mini-6ch-v1.0-v1.2.md)** - Versi standar dengan fitur dasar
 - **[Mini 6CH v1.3](mazduino-mini-6ch-v1.3.md)** - Dengan knock input dan ETB support
 - **[Mini 6CH v1.3B](mazduino-mini-6ch-v1.3b.md)** - MCU upgrade, optimisasi hardware dan input analog tambahan
-- **[Mini 6CH v1.3C](mazduino-mini-6ch-v1.3c.md)** - Optimisasi pin MCU, knock input tunggal, dan VDrive ignition terpisah
+- **[Mini 6CH v1.3C](mazduino-mini-6ch-v1.3c.md)** - Optimisasi pin MCU, knock input tunggal, dan Vdrive ignition terpisah
 - **[Mini 6CH v1.3D](mazduino-mini-6ch-v1.3d.md)** - Pembacaan sensor analog lebih stabil dan terminasi CAN onboard
 - **[Mini 6CH v1.3E](mazduino-mini-6ch-v1.3e.md)** - Pinout sama dengan v1.3D, setelan Analog divider ratio 1.56 - **versi produksi terbaru**
 - **[Mini 6CH v1.4](mazduino-mini-6ch-v1.4.md)** - Sempat diproduksi; versi produksi terbaru adalah v1.3E

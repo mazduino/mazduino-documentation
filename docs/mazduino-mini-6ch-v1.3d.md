@@ -10,7 +10,7 @@ Mazduino Mini 6CH v1.3D adalah versi Mini 6CH sebelum [v1.3E](mazduino-mini-6ch-
 
 - **Terminasi CAN Onboard**: Resistor **120 Ω terpasang tetap** antara CANH dan CANL (pin 4 dan 21). Lihat [catatan penting soal terminasi](#terminasi-can-onboard-baru-di-v13d) sebelum menyambung ke bus yang sudah punya terminator
 
-- **JP9 Tanpa Bridge Pabrik**: Jumper Knock/PC13 datang **terbuka** — pada v1.3C sisi Knock sudah tersambung dari pabrik, di v1.3D Anda yang menentukan
+- **JP9 Cukup Pindah Solder**: Jumper Knock/PC13 tetap dikirim dengan sisi **Knock** terhubung. Bedanya dengan v1.3C, sambungan itu kini berupa solder, sehingga pindah ke PC13 cukup dengan memindahkan solder
 
 !!! info "Pinout tidak berubah"
     Pinout konektor 48-pin dan pemetaan pin MCU **identik dengan v1.3C**. Tune dan konfigurasi firmware v1.3C dapat dipakai langsung tanpa perubahan.
@@ -21,7 +21,7 @@ Mazduino Mini 6CH v1.3D adalah versi Mini 6CH sebelum [v1.3E](mazduino-mini-6ch-
 
 - **Pin Knock**: Input knock dipindah dari PC0 ke PA3
 
-- **VDrive Ignition Terpisah**: Dua jumper VDrive terpisah — satu untuk channel ignition 1-4 dan satu untuk channel ignition 5-6
+- **Vdrive Ignition Terpisah**: Dua jumper Vdrive terpisah — satu untuk channel ignition 1-4 dan satu untuk channel ignition 5-6
 
 - **Fleksibilitas Channel**: 6 channel ignition dan 6 channel injection yang semuanya dapat dikonfigurasi sesuai kebutuhan aplikasi
 
@@ -35,7 +35,7 @@ Mazduino Mini 6CH v1.3D adalah versi Mini 6CH sebelum [v1.3E](mazduino-mini-6ch-
 - 3 input digital pullup untuk AC Switch, VSS dan Clutch; tombol launch control memakai Spare Input 3 (pin 40) dengan Pullup Launch
 - 8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
-- **6x output ignition** dengan VDrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)
+- **6x output ignition** dengan Vdrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)
 - **Knock Input**: Satu input sensor knock (PA3)
 - **ETB Support**: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2
 - Dukungan untuk Modul VR Conditioner tambahan
@@ -58,7 +58,7 @@ Mazduino Mini 6CH v1.3D adalah versi Mini 6CH sebelum [v1.3E](mazduino-mini-6ch-
 | Ignition 1-4 | Channel pengapian silinder 1-4 | — |
 | Ignition 5-6 | Channel pengapian silinder 5-6 | Switching control 5V atau 12V (on/off atau PWM) |
 
-Untuk mesin 4-silinder, **channel ignition 5 dan 6 (pin 25 dan 24) dapat digunakan sebagai output switching control** (5V atau 12V) sesuai konfigurasi jumper VDrive 5-6 di bagian bawah PCB, misalnya untuk selenoid, relay, atau beban lainnya.
+Untuk mesin 4-silinder, **channel ignition 5 dan 6 (pin 25 dan 24) dapat digunakan sebagai output switching control** (5V atau 12V) sesuai konfigurasi jumper Vdrive 5-6 di bagian bawah PCB, misalnya untuk selenoid, relay, atau beban lainnya.
 
 ### Injection Channel (6x)
 
@@ -77,37 +77,39 @@ Solder jumper di bagian belakang PCB menentukan fungsi beberapa input dan output
 
 ### Zona Konfigurasi Atas (Kanan)
 
-#### JP11 - Tachometer Pullup
-- **Fungsi**: Menentukan tegangan sinyal output tachometer
+#### JP11 - Tach Pullup
+- **Fungsi**: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis **JP11** dan **Tach Pullup**
 
 - **Pilihan**: 12V atau 5V
 
-- **Aplikasi**: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda
+- **Default pabrik**: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V
 
-#### Ignition VDrive 1-4 Jumper
-- **Fungsi**: Mengatur tegangan sinyal pengapian untuk channel **Ignition 1, 2, 3, 4** — hanya untuk smart coil dengan driver internal; untuk dumb coil lihat [Persyaratan Sistem Pengapian](#persyaratan-sistem-pengapian)
+#### Ignition Vdrive 1-2-3-4
+- **Fungsi**: Mengatur tegangan sinyal pengapian untuk channel **Ignition 1, 2, 3, 4**. Di PCB tertulis **Ignition Vdrive** dan **1-2-3-4**, dengan pilihan **5V** dan **12V**
 
-- **Pilihan**: Sinyal 12V atau 5V
+- **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
 
-#### Ignition VDrive 5-6 Jumper *(sejak v1.3C)*
-- **Fungsi**: Mengatur tegangan sinyal untuk channel **Ignition 5 dan 6** secara **terpisah** dari channel 1-4
+- **Dumb coil lewat IGBT/igniter**: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V
 
-- **Pilihan**: Sinyal 12V atau 5V
+#### Ignition Vdrive 5-6 *(sejak v1.3C)*
+- **Fungsi**: Mengatur tegangan sinyal untuk channel **Ignition 5 dan 6**, terpisah dari channel 1-4. Di PCB tertulis **5-6**
 
-- **Fleksibilitas**: Channel 5-6 dapat dikonfigurasi tegangan berbeda dari channel 1-4
+- **Default pabrik**: 5V, sama seperti Vdrive 1-2-3-4
 
-- **Penggunaan Alternatif**: Saat digunakan sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban
+- **Mesin 6 silinder**: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti aturan yang sama (5V untuk smart coil, 12V jika IGBT/igniter tidak terpicu)
 
-- **Lokasi**: Bagian bawah PCB (lihat foto jumper)
+- **Penggunaan Alternatif**: Saat channel 5-6 dipakai sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban
+
+- **Lokasi**: Vdrive 1-2-3-4 dan Vdrive 5-6 adalah dua jumper yang **berbeda**, keduanya di bagian bawah PCB (lihat foto jumper). Atur sebelum instalasi final
 
 #### Knock/PC13 Input Selection
-- **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin
+- **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default pabrik)
 
 - **Mode PC13**: Akses langsung ke pin MCU untuk fungsi custom
 
 - **Pin MCU**: Input knock pada PA3
 
-- **Berubah di v1.3D**: JP9 datang **terbuka**. Pada v1.3C sisi Knock sudah terhubung dari pabrik; di v1.3D pin 8 tidak tersambung ke mana pun sampai Anda menjembatani salah satu sisi JP9. **Jika sensor knock tidak terbaca sama sekali pada board baru, periksa JP9 lebih dulu.**
+- **Default pabrik**: Sisi **Knock** sudah dijembatani saat board dikirim. Di PCB tertulis **JP9**, **Knock** dan **PC13**. Untuk memakai PC13, lepas solder di sisi Knock lalu jembatani sisi PC13
 
 ![Mazduino Mini 6ch](img/mini6ch/mazduino-mini-6ch-v1.3B-jumper.jpeg)
 
@@ -176,7 +178,7 @@ Mazduino Mini 6CH v1.3D menggunakan konektor ECU Yamaha 48-pin dengan pin assign
 | 5 | 5V | Output referensi 5V |
 | 6 | AC-OUT / AC COMPRESOR | Kontrol kompresor AC |
 | 7 | FUEL PUMP | Kontrol relay pompa bahan bakar |
-| 8 | **Knock/PC13** | Input sensor knock atau akses pin MCU langsung — pilih lewat JP9, yang di v1.3D datang terbuka |
+| 8 | **Knock/PC13** | Input sensor knock atau akses pin MCU langsung — pilih lewat JP9 (default pabrik: Knock) |
 | 9 | VR1- | Input VR conditioner 1 negatif |
 | 10 | VR2- | Input VR conditioner 2 negatif |
 | 11 | Stepper B2 | Motor stepper fase B2 |
@@ -192,8 +194,8 @@ Mazduino Mini 6CH v1.3D menggunakan konektor ECU Yamaha 48-pin dengan pin assign
 | 21 | CANL | CAN bus low |
 | 22 | **GND** | Ground ECU |
 | 23 | FAN | Kontrol relay kipas |
-| 24 | **Ignition 6** | Channel pengapian 6 atau switching control (5V/12V sesuai VDrive 5-6) |
-| 25 | **Ignition 5** | Channel pengapian 5 atau switching control (5V/12V sesuai VDrive 5-6) |
+| 24 | **Ignition 6** | Channel pengapian 6 atau switching control (5V/12V sesuai Vdrive 5-6) |
+| 25 | **Ignition 5** | Channel pengapian 5 atau switching control (5V/12V sesuai Vdrive 5-6) |
 | 26 | Ignition 1 | Channel pengapian 1 |
 | 27 | Ignition 2 | Channel pengapian 2 |
 | 28 | Ignition 3 | Channel pengapian 3 |
@@ -341,14 +343,14 @@ Download software TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
 ## Catatan Penting v1.3D
 
 ### Persyaratan Sistem Pengapian
-- **Smart Coils**: Koneksi langsung didukung — VDrive 1-4 dan VDrive 5-6 dapat dikonfigurasi tegangan berbeda (5V atau 12V per grup)
+- **Smart coil**: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)
 
-- **Dumb Coils**: IGBT eksternal diperlukan; VDrive jumper **tidak** digunakan untuk dumb coil
+- **Dumb coil**: memerlukan IGBT/igniter eksternal; mulai dengan Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
 
 ### Migrasi dari v1.3C
 - **Firmware/Tune**: Tidak ada yang perlu diubah — pinout konektor dan pemetaan pin MCU identik
 
-- **JP9**: Jembatani sisi Knock jika Anda memakai sensor knock; board tidak lagi datang dengan sisi itu tersambung
+- **JP9**: Tidak ada yang perlu diubah — sisi Knock tetap terhubung saat board dikirim
 
 - **CAN**: Periksa jumlah terminator di jaringan sebelum menyambung — board ini membawa 120 Ω sendiri
 
@@ -359,7 +361,7 @@ Download software TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
 
 - **Knock**: Update ke **PA3** (dari PC0)
 
-- **VDrive**: Konfigurasi ulang jumper VDrive 1-4 dan VDrive 5-6 di bagian bawah PCB secara terpisah
+- **Vdrive**: Konfigurasi ulang jumper Vdrive 1-2-3-4 dan Vdrive 5-6 di bagian bawah PCB secara terpisah
 
 ## Wiring Harness
 

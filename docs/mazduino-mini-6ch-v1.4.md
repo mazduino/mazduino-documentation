@@ -41,19 +41,19 @@ Fungsi board disesuaikan dengan jumper solder, tanpa mengubah firmware.
 
 ### Zona Konfigurasi Atas (Kanan)
 
-#### JP11 - Tachometer Pullup
-- **Fungsi**: Menentukan tegangan sinyal output tachometer
+#### JP11 - Tach Pullup
+- **Fungsi**: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis **JP11** dan **Tach Pullup**
 
 - **Pilihan**: 12V atau 5V
 
-- **Aplikasi**: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda
+- **Default pabrik**: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V
 
-#### Ignition VDrive Jumper
-- **Fungsi**: Mengatur tegangan sinyal pengapian untuk **Smart Coil Only** (smart coil dengan driver internal, dapat dihubungkan langsung)
+#### Ignition Vdrive
+- **Fungsi**: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis **Ignition Vdrive** dengan pilihan **5V** dan **12V**
 
-- **Pilihan**: Sinyal 12V atau 5V. Gunakan 5V untuk coil dengan sinyal 5V dan 12V untuk coil dengan sinyal 12V
+- **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
 
-- **PENTING**: Dumb coil (coil konvensional) memerlukan IGBT eksternal
+- **Dumb coil lewat IGBT/igniter**: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V
 
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)

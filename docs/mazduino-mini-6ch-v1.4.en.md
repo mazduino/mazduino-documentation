@@ -41,19 +41,19 @@ Board functions are set with solder jumpers, without changing the firmware.
 
 ### Top Configuration Zone (Right)
 
-#### JP11 - Tachometer Pullup
-- **Function**: Sets the voltage of the tachometer output signal
+#### JP11 - Tach Pullup
+- **Function**: Sets the pull-up voltage of the tachometer output signal. The PCB is marked **JP11** and **Tach Pullup**
 
 - **Options**: 12V or 5V
 
-- **Application**: Match it to your vehicle's dashboard
+- **Factory default**: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal
 
-#### Ignition VDrive Jumper
-- **Function**: Sets the ignition signal voltage for **Smart Coil Only** (smart coils with an internal driver, which connect directly)
+#### Ignition Vdrive
+- **Function**: Sets the ignition signal voltage for all ignition channels. The PCB is marked **Ignition Vdrive** with the options **5V** and **12V**
 
-- **Options**: 12V or 5V signal. Use 5V for coils with a 5V signal and 12V for coils with a 12V signal
+- **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **IMPORTANT**: Dumb coils (conventional coils) require an external IGBT
+- **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)

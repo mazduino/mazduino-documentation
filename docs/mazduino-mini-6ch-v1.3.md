@@ -34,13 +34,15 @@ Beberapa fungsi Mazduino Mini 6CH v1.3 dipilih dengan jumper solder, tanpa mengu
 
 ### Zona Konfigurasi Atas (Kanan)
 
-#### JP11 - Tachometer Pullup
-- **Fungsi**: Menentukan tegangan sinyal output tachometer
-- **Pilihan**: 12V atau 5V, sesuaikan dengan dashboard kendaraan Anda
+#### JP11 - Tach Pullup
+- **Fungsi**: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis **JP11** dan **Tach Pullup**
+- **Pilihan**: 12V atau 5V
+- **Default pabrik**: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V
 
-#### Ignition VDrive Jumper
-- **Fungsi**: Mengatur tegangan sinyal pengapian, **khusus smart coil** (coil dengan driver internal)
-- **Pilihan**: 5V untuk coil dengan sinyal 5V, 12V untuk coil dengan sinyal 12V
+#### Ignition Vdrive
+- **Fungsi**: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis **Ignition Vdrive** dengan pilihan **5V** dan **12V**
+- **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
+- **Dumb coil lewat IGBT/igniter**: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V
 
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)
@@ -237,8 +239,8 @@ Modul driver stepper DRV8825 untuk idle air control. Output fase A1/A2 dan B1/B2
 Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi cadangan untuk kontrol boost, kontrol VVT, injeksi air/methanol, dll.
 
 ## Persyaratan Sistem Pengapian
-- **Smart coil**: dapat dihubungkan langsung; pilih VDrive 5V atau 12V sesuai spesifikasi coil
-- **Dumb coil**: memerlukan IGBT eksternal; jumper VDrive **tidak** digunakan untuk dumb coil
+- **Smart coil**: dapat dihubungkan langsung; Ignition Vdrive di 5V (default pabrik)
+- **Dumb coil**: memerlukan IGBT/igniter eksternal; mulai dengan Ignition Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu
 
 ## File Firmware & Konfigurasi
 **[Download firmware dan file konfigurasi](downloads.md)**
