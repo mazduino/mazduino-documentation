@@ -155,6 +155,16 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#update-firmware-modul">Update Firmware Modul</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#yang-dibutuhkan">Yang dibutuhkan</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#langkah-update">Langkah update</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#setelah-update">Setelah update</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
@@ -294,7 +304,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/wbo-can-controller/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 09:16:11 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 10:59:22 UTC">8 Desember 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../img/wbo/wbo-can-controller.png" /></p>
@@ -492,7 +502,91 @@ versi firmware-nya, dan mengatur index serta tipe sensor.</p>
 </ul>
 <p>Tombol update firmware WBO tidak ditampilkan di firmware Mazduino (Nightly
 2026-12-09 atau yang lebih baru). Firmware WBO standar tidak cocok untuk modul
-ini, jadi jangan meng-update modul dari TunerStudio.</p>
+ini, jadi jangan meng-update modul dari TunerStudio. Cara update yang benar ada
+di bagian <a href="#update-firmware-modul">Update Firmware Modul</a>.</p>
+<hr />
+<h2 id="update-firmware-modul">Update Firmware Modul<a class="headerlink" href="#update-firmware-modul" title="Permanent link">&para;</a></h2>
+<p>Firmware terbaru: <strong><a href="https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08">f0-module-v2-2026-12-08</a></strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>wideband_f0_module_v2_with_bl.bin</code></td>
+<td style="text-align: left;"><strong>File yang dipakai.</strong> Bootloader dan firmware sekaligus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wideband_f0_module_v2_app.bin</code></td>
+<td style="text-align: left;">Firmware saja, tanpa bootloader. Tidak dipakai untuk update biasa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SHA256SUMS.txt</code></td>
+<td style="text-align: left;">Checksum untuk mengecek file hasil download</td>
+</tr>
+</tbody>
+</table>
+<p>Perubahan dibanding firmware modul sebelumnya:</p>
+<ul>
+<li>ECU tidak lagi menampilkan status <em>Preheat</em> untuk modul yang sehat</li>
+<li>Tombol <em>Ping/Get FW version</em> di TunerStudio menampilkan versi dan tanggal
+  firmware modul</li>
+<li>Tidak ada lagi timeout atau modul macet</li>
+<li>Kalau terjadi error, modul me-restart sendiri lalu kembali normal, tidak
+  berhenti di tempat</li>
+<li>Mendukung sensor Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2, dan LSU ADV</li>
+</ul>
+<h3 id="yang-dibutuhkan">Yang dibutuhkan<a class="headerlink" href="#yang-dibutuhkan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ST-Link</strong> (ST-Link V2 atau yang lebih baru) dan empat kabel jumper</li>
+<li><strong>STM32CubeProgrammer</strong> dari situs ST, atau versi command line-nya
+  (<code>STM32_Programmer_CLI</code>)</li>
+</ul>
+<p>Update <strong>hanya bisa lewat ST-Link</strong>, tidak lewat bus CAN.</p>
+<h3 id="langkah-update">Langkah update<a class="headerlink" href="#langkah-update" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download <code>wideband_f0_module_v2_with_bl.bin</code> dari halaman release di atas.
+   Kalau ingin memastikan file tidak rusak, bandingkan checksum-nya dengan isi
+   <code>SHA256SUMS.txt</code>:<ul>
+<li>macOS/Linux: <code>shasum -a 256 wideband_f0_module_v2_with_bl.bin</code></li>
+<li>Windows: <code>certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256</code></li>
+</ul>
+</li>
+<li>Sambungkan ST-Link ke header SWD di modul, sesuai label yang tercetak di
+   board: <strong>GND</strong>, <strong>3.3V</strong>, <strong>SWDIO</strong>, dan <strong>SWCLK</strong>.<ul>
+<li>ST-Link V2 model dongle memberi daya modul lewat pin 3.3V, jadi modul
+  tidak perlu disambung ke 12V.</li>
+<li>ST-Link yang pin 3.3V-nya hanya membaca tegangan (misalnya ST-Link
+  original di board Nucleo/Discovery) tidak memberi daya, jadi nyalakan
+  modul dari 12V seperti biasa.</li>
+</ul>
+</li>
+<li>Buka STM32CubeProgrammer, pilih <strong>ST-LINK</strong>, port <strong>SWD</strong>, mode
+   <strong>Under reset</strong>, lalu <strong>Connect</strong>.</li>
+<li>Buka tab <strong>Erasing &amp; Programming</strong>, pilih file
+   <code>wideband_f0_module_v2_with_bl.bin</code>, isi <strong>Start address</strong> <code>0x08000000</code>,
+   centang <strong>Verify programming</strong> dan <strong>Run after programming</strong>, lalu
+   <strong>Start Programming</strong>.</li>
+</ol>
+<p>Dengan command line, langkah 3 dan 4 cukup satu perintah:</p>
+<pre><code>STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x08000000 -v -rst
+</code></pre>
+<h3 id="setelah-update">Setelah update<a class="headerlink" href="#setelah-update" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Lepas ST-Link, sambungkan modul ke bus CAN dan 12V seperti biasa.</li>
+<li>Di <strong>Sensors → rusEFI Wideband Tools</strong>, pilih <strong>Idx 4</strong> lalu tekan
+   <em>Ping/Get FW version</em>. Versi dan tanggal firmware modul harus muncul.</li>
+<li>Pilih <strong>Sensor type</strong> sesuai sensor yang terpasang (untuk sensor bawaan
+   pilih <em>Bosch LSU4.9</em>), lalu tekan <em>Set sensor type</em>.</li>
+<li><strong>Matikan dan nyalakan lagi modul.</strong> Tipe sensor langsung berlaku, tetapi
+   setelan pemanasnya baru berganti setelah modul di-restart.</li>
+</ol>
+<p>Kalau LED hijau di modul <strong>berkedip sangat lambat</strong>, artinya pemanas belum
+diizinkan oleh ECU, misalnya karena mesin belum hidup. Ini normal: pemanas baru
+menyala setelah mesin hidup.</p>
 <hr />
 <h2 id="catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband<a class="headerlink" href="#catatan-penting-sensor-wideband" title="Permanent link">&para;</a></h2>
 <p>Sensor LSU 4.9 adalah komponen habis pakai, dan sebagian besar kerusakannya

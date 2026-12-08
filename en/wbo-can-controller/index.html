@@ -155,6 +155,16 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#updating-the-module-firmware">Updating the Module Firmware</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#what-you-need">What you need</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#update-steps">Update steps</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#after-the-update">After the update</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#wideband-sensor-important-notes">Wideband Sensor Important Notes</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
@@ -294,7 +304,7 @@
     <a href="../../wbo-can-controller/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 09:16:11 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:59:22 UTC">December 8, 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../../img/wbo/wbo-can-controller.png" /></p>
@@ -494,7 +504,91 @@ firmware version, and sets the index and sensor type.</p>
 </ul>
 <p>The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
 2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
-update the module from TunerStudio.</p>
+update the module from TunerStudio. The right way to update is in
+<a href="#updating-the-module-firmware">Updating the Module Firmware</a>.</p>
+<hr />
+<h2 id="updating-the-module-firmware">Updating the Module Firmware<a class="headerlink" href="#updating-the-module-firmware" title="Permanent link">&para;</a></h2>
+<p>Latest firmware: <strong><a href="https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08">f0-module-v2-2026-12-08</a></strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>wideband_f0_module_v2_with_bl.bin</code></td>
+<td style="text-align: left;"><strong>The file to use.</strong> Bootloader and firmware together</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wideband_f0_module_v2_app.bin</code></td>
+<td style="text-align: left;">Firmware only, without bootloader. Not used for a normal update</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SHA256SUMS.txt</code></td>
+<td style="text-align: left;">Checksums to check the downloaded files</td>
+</tr>
+</tbody>
+</table>
+<p>Changes compared with the previous module firmware:</p>
+<ul>
+<li>The ECU no longer shows <em>Preheat</em> for a healthy module</li>
+<li>The <em>Ping/Get FW version</em> button in TunerStudio shows the module's firmware
+  version and date</li>
+<li>No more timeouts or module lockups</li>
+<li>After an error the module restarts by itself and recovers, instead of hanging</li>
+<li>Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors</li>
+</ul>
+<h3 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An <strong>ST-Link</strong> (ST-Link V2 or newer) and four jumper wires</li>
+<li><strong>STM32CubeProgrammer</strong> from ST's website, or its command-line version
+  (<code>STM32_Programmer_CLI</code>)</li>
+</ul>
+<p>The update works <strong>only through the ST-Link</strong>, not over the CAN bus.</p>
+<h3 id="update-steps">Update steps<a class="headerlink" href="#update-steps" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download <code>wideband_f0_module_v2_with_bl.bin</code> from the release page above.
+   To make sure the file is not damaged, compare its checksum with
+   <code>SHA256SUMS.txt</code>:<ul>
+<li>macOS/Linux: <code>shasum -a 256 wideband_f0_module_v2_with_bl.bin</code></li>
+<li>Windows: <code>certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256</code></li>
+</ul>
+</li>
+<li>Connect the ST-Link to the SWD header on the module, following the labels
+   printed on the board: <strong>GND</strong>, <strong>3.3V</strong>, <strong>SWDIO</strong> and <strong>SWCLK</strong>.<ul>
+<li>The dongle-type ST-Link V2 powers the module through its 3.3V pin, so the
+  module does not need 12V.</li>
+<li>An ST-Link whose 3.3V pin only senses voltage (for example the original
+  ST-Link on Nucleo/Discovery boards) does not power it, so power the module
+  from 12V as usual.</li>
+</ul>
+</li>
+<li>Open STM32CubeProgrammer, choose <strong>ST-LINK</strong>, port <strong>SWD</strong>, mode
+   <strong>Under reset</strong>, then <strong>Connect</strong>.</li>
+<li>Open the <strong>Erasing &amp; Programming</strong> tab, choose
+   <code>wideband_f0_module_v2_with_bl.bin</code>, set <strong>Start address</strong> to <code>0x08000000</code>,
+   tick <strong>Verify programming</strong> and <strong>Run after programming</strong>, then
+   <strong>Start Programming</strong>.</li>
+</ol>
+<p>From the command line, steps 3 and 4 are one command:</p>
+<pre><code>STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x08000000 -v -rst
+</code></pre>
+<h3 id="after-the-update">After the update<a class="headerlink" href="#after-the-update" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Disconnect the ST-Link and connect the module to the CAN bus and 12V as
+   usual.</li>
+<li>In <strong>Sensors → rusEFI Wideband Tools</strong>, choose <strong>Idx 4</strong> and press
+   <em>Ping/Get FW version</em>. The module's firmware version and date must appear.</li>
+<li>Choose the <strong>Sensor type</strong> that matches the fitted sensor (<em>Bosch LSU4.9</em>
+   for the supplied sensor), then press <em>Set sensor type</em>.</li>
+<li><strong>Power the module off and on again.</strong> The sensor type applies at once, but
+   its heater settings change only after the module restarts.</li>
+</ol>
+<p>If the green LED on the module <strong>blinks very slowly</strong>, the ECU has not allowed
+the heater yet, for example because the engine is not running. This is normal:
+the heater starts once the engine runs.</p>
 <hr />
 <h2 id="wideband-sensor-important-notes">Wideband Sensor Important Notes<a class="headerlink" href="#wideband-sensor-important-notes" title="Permanent link">&para;</a></h2>
 <p>The LSU 4.9 sensor is a consumable part, and most failures come from the
