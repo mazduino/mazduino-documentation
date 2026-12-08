@@ -57,6 +57,8 @@ Mazduino Mini 6CH v1.3B uses solder jumpers to set hardware functions without ch
 
 - **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
+- **Units produced in 2026**: Some v1.3B boards produced from 2026 have **two** Ignition Vdrive jumpers, marked **1-2-3-4** (ignition channels 1-4) and **5-6** (ignition channels 5-6), the same as [v1.3C](mazduino-mini-6ch-v1.3c.md#ignition-vdrive-1-2-3-4). Check the bottom of the PCB. If there are two jumpers, set both by the rules above; on a 6-cylinder engine the 5-6 jumper must be set too
+
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)
 

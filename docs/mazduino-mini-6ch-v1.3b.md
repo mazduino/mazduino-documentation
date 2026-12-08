@@ -57,6 +57,8 @@ Mazduino Mini 6CH v1.3B memakai solder jumper untuk mengatur fungsi hardware tan
 
 - **Dumb coil lewat IGBT/igniter**: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V
 
+- **Unit produksi 2026**: Sebagian board v1.3B yang diproduksi mulai 2026 punya **dua** jumper Ignition Vdrive, bertanda **1-2-3-4** (channel ignition 1-4) dan **5-6** (channel ignition 5-6), sama seperti [v1.3C](mazduino-mini-6ch-v1.3c.md#ignition-vdrive-1-2-3-4). Periksa bagian bawah PCB. Jika ada dua jumper, atur keduanya dengan aturan di atas; untuk mesin 6 silinder, jumper 5-6 juga harus diatur
+
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)
 
