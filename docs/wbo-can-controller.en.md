@@ -127,6 +127,23 @@ Then in the lambda sensor configuration section:
 Two modules on one bus must use different indexes. If the index is the same,
 they overwrite each other and the reading is garbage.
 
+### Wideband Tools in TunerStudio
+
+The **Sensors → rusEFI Wideband Tools** menu checks the module, reads its
+firmware version, and sets the index and sensor type.
+
+- **Target device HW ID**: choose **Idx 4**. This module answers on HW ID 4.
+  With the default *Idx 0*, the *Ping/Get FW version*, *Set Index* and
+  *Set sensor type* buttons do not reach the module.
+- **Ping/Get FW version**: when communication works, the module's firmware
+  version and date appear below it.
+- With two modules, connect them **one at a time** while setting the index,
+  because both answer on the same HW ID.
+
+The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
+2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
+update the module from TunerStudio.
+
 ---
 
 ## Wideband Sensor Important Notes
