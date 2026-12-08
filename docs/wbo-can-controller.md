@@ -140,7 +140,79 @@ versi firmware-nya, dan mengatur index serta tipe sensor.
 
 Tombol update firmware WBO tidak ditampilkan di firmware Mazduino (Nightly
 2026-12-09 atau yang lebih baru). Firmware WBO standar tidak cocok untuk modul
-ini, jadi jangan meng-update modul dari TunerStudio.
+ini, jadi jangan meng-update modul dari TunerStudio. Cara update yang benar ada
+di bagian [Update Firmware Modul](#update-firmware-modul).
+
+---
+
+## Update Firmware Modul
+
+Firmware terbaru: **[f0-module-v2-2026-12-08](https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08)**
+
+| File | Kegunaan |
+| :---- | :---- |
+| `wideband_f0_module_v2_with_bl.bin` | **File yang dipakai.** Bootloader dan firmware sekaligus |
+| `wideband_f0_module_v2_app.bin` | Firmware saja, tanpa bootloader. Tidak dipakai untuk update biasa |
+| `SHA256SUMS.txt` | Checksum untuk mengecek file hasil download |
+
+Perubahan dibanding firmware modul sebelumnya:
+
+- ECU tidak lagi menampilkan status *Preheat* untuk modul yang sehat
+- Tombol *Ping/Get FW version* di TunerStudio menampilkan versi dan tanggal
+  firmware modul
+- Tidak ada lagi timeout atau modul macet
+- Kalau terjadi error, modul me-restart sendiri lalu kembali normal, tidak
+  berhenti di tempat
+- Mendukung sensor Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2, dan LSU ADV
+
+### Yang dibutuhkan
+
+- **ST-Link** (ST-Link V2 atau yang lebih baru) dan empat kabel jumper
+- **STM32CubeProgrammer** dari situs ST, atau versi command line-nya
+  (`STM32_Programmer_CLI`)
+
+Update **hanya bisa lewat ST-Link**, tidak lewat bus CAN.
+
+### Langkah update
+
+1. Download `wideband_f0_module_v2_with_bl.bin` dari halaman release di atas.
+   Kalau ingin memastikan file tidak rusak, bandingkan checksum-nya dengan isi
+   `SHA256SUMS.txt`:
+    - macOS/Linux: `shasum -a 256 wideband_f0_module_v2_with_bl.bin`
+    - Windows: `certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256`
+2. Sambungkan ST-Link ke header SWD di modul, sesuai label yang tercetak di
+   board: **GND**, **3.3V**, **SWDIO**, dan **SWCLK**.
+    - ST-Link V2 model dongle memberi daya modul lewat pin 3.3V, jadi modul
+      tidak perlu disambung ke 12V.
+    - ST-Link yang pin 3.3V-nya hanya membaca tegangan (misalnya ST-Link
+      original di board Nucleo/Discovery) tidak memberi daya, jadi nyalakan
+      modul dari 12V seperti biasa.
+3. Buka STM32CubeProgrammer, pilih **ST-LINK**, port **SWD**, mode
+   **Under reset**, lalu **Connect**.
+4. Buka tab **Erasing & Programming**, pilih file
+   `wideband_f0_module_v2_with_bl.bin`, isi **Start address** `0x08000000`,
+   centang **Verify programming** dan **Run after programming**, lalu
+   **Start Programming**.
+
+Dengan command line, langkah 3 dan 4 cukup satu perintah:
+
+```
+STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x08000000 -v -rst
+```
+
+### Setelah update
+
+1. Lepas ST-Link, sambungkan modul ke bus CAN dan 12V seperti biasa.
+2. Di **Sensors → rusEFI Wideband Tools**, pilih **Idx 4** lalu tekan
+   *Ping/Get FW version*. Versi dan tanggal firmware modul harus muncul.
+3. Pilih **Sensor type** sesuai sensor yang terpasang (untuk sensor bawaan
+   pilih *Bosch LSU4.9*), lalu tekan *Set sensor type*.
+4. **Matikan dan nyalakan lagi modul.** Tipe sensor langsung berlaku, tetapi
+   setelan pemanasnya baru berganti setelah modul di-restart.
+
+Kalau LED hijau di modul **berkedip sangat lambat**, artinya pemanas belum
+diizinkan oleh ECU, misalnya karena mesin belum hidup. Ini normal: pemanas baru
+menyala setelah mesin hidup.
 
 ---
 

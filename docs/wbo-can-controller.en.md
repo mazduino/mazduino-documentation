@@ -142,7 +142,79 @@ firmware version, and sets the index and sensor type.
 
 The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
 2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
-update the module from TunerStudio.
+update the module from TunerStudio. The right way to update is in
+[Updating the Module Firmware](#updating-the-module-firmware).
+
+---
+
+## Updating the Module Firmware
+
+Latest firmware: **[f0-module-v2-2026-12-08](https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08)**
+
+| File | Use |
+| :---- | :---- |
+| `wideband_f0_module_v2_with_bl.bin` | **The file to use.** Bootloader and firmware together |
+| `wideband_f0_module_v2_app.bin` | Firmware only, without bootloader. Not used for a normal update |
+| `SHA256SUMS.txt` | Checksums to check the downloaded files |
+
+Changes compared with the previous module firmware:
+
+- The ECU no longer shows *Preheat* for a healthy module
+- The *Ping/Get FW version* button in TunerStudio shows the module's firmware
+  version and date
+- No more timeouts or module lockups
+- After an error the module restarts by itself and recovers, instead of hanging
+- Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors
+
+### What you need
+
+- An **ST-Link** (ST-Link V2 or newer) and four jumper wires
+- **STM32CubeProgrammer** from ST's website, or its command-line version
+  (`STM32_Programmer_CLI`)
+
+The update works **only through the ST-Link**, not over the CAN bus.
+
+### Update steps
+
+1. Download `wideband_f0_module_v2_with_bl.bin` from the release page above.
+   To make sure the file is not damaged, compare its checksum with
+   `SHA256SUMS.txt`:
+    - macOS/Linux: `shasum -a 256 wideband_f0_module_v2_with_bl.bin`
+    - Windows: `certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256`
+2. Connect the ST-Link to the SWD header on the module, following the labels
+   printed on the board: **GND**, **3.3V**, **SWDIO** and **SWCLK**.
+    - The dongle-type ST-Link V2 powers the module through its 3.3V pin, so the
+      module does not need 12V.
+    - An ST-Link whose 3.3V pin only senses voltage (for example the original
+      ST-Link on Nucleo/Discovery boards) does not power it, so power the module
+      from 12V as usual.
+3. Open STM32CubeProgrammer, choose **ST-LINK**, port **SWD**, mode
+   **Under reset**, then **Connect**.
+4. Open the **Erasing & Programming** tab, choose
+   `wideband_f0_module_v2_with_bl.bin`, set **Start address** to `0x08000000`,
+   tick **Verify programming** and **Run after programming**, then
+   **Start Programming**.
+
+From the command line, steps 3 and 4 are one command:
+
+```
+STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x08000000 -v -rst
+```
+
+### After the update
+
+1. Disconnect the ST-Link and connect the module to the CAN bus and 12V as
+   usual.
+2. In **Sensors → rusEFI Wideband Tools**, choose **Idx 4** and press
+   *Ping/Get FW version*. The module's firmware version and date must appear.
+3. Choose the **Sensor type** that matches the fitted sensor (*Bosch LSU4.9*
+   for the supplied sensor), then press *Set sensor type*.
+4. **Power the module off and on again.** The sensor type applies at once, but
+   its heater settings change only after the module restarts.
+
+If the green LED on the module **blinks very slowly**, the ECU has not allowed
+the heater yet, for example because the engine is not running. This is normal:
+the heater starts once the engine runs.
 
 ---
 
