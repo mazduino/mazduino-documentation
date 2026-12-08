@@ -309,7 +309,7 @@
     <a href="../../mazduino-lite-v0.1/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 13:58:27 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 14:03:43 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-lite-v01">Mazduino LITE v0.1<a class="headerlink" href="#mazduino-lite-v01" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. This version is ideal for a <strong>Coil On Plug</strong> setup or for applications with an <strong>External IGBT</strong>.</p>
@@ -446,7 +446,7 @@ build. Both have been tested running. See the
 <tr>
 <td>9</td>
 <td><strong>Ground Coil</strong></td>
-<td><strong>Ground for the coil</strong></td>
+<td><strong>Not used on v0.1</strong> (the IGBT cannot be used)</td>
 </tr>
 <tr>
 <td>10</td>
@@ -571,15 +571,6 @@ build. Both have been tested running. See the
 </tbody>
 </table>
 <p><strong>Important</strong>: On v0.1, pins 7 and 9 are <strong>Ignition 2</strong> and <strong>Ground Coil</strong></p>
-<div class="admonition warning">
-<p class="admonition-title">Ground Coil (pin 9) is required on the IGBT variant</p>
-<p>On the <strong>IGBT</strong> variant, pin 9 <strong>Ground Coil</strong> must be connected. Without the coil ground the coil (dump) signal does not come out and there is no spark.</p>
-<p>The coil ground is a <strong>dirty ground</strong> (high coil current). <strong>Do not</strong> join it with the ECU ground:</p>
-<ul>
-<li><strong>Ground Coil (pin 9)</strong>: straight to the engine block.</li>
-<li><strong>Ground ECU (pin 22)</strong>: straight to the battery negative.</li>
-</ul>
-</div>
 <h3 id="can-bus-connector-4-pin">CAN Bus Connector (4-Pin)<a class="headerlink" href="#can-bus-connector-4-pin" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
