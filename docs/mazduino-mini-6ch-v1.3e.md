@@ -330,6 +330,8 @@ Download software TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
 - **Speeduino**: Tidak didukung pada v1.3E — gunakan rusEFI
 - **Analog divider ratio** (Analog Input Settings): atur ke **1.56**. Tune dari board v1.3D atau lebih lama memakai 1.516; dengan nilai itu semua sensor analog terbaca sekitar 3% terlalu rendah
 - **Pullup resistor** (CLT sensor dan IAT sensor): **2700** Ω
+- **LED status**: Tiga LED di board dikendalikan firmware: PB7 sebagai **Community Comms LED**, PB6 sebagai **Trigger error LED**, dan PB4 sebagai **Critical error LED**. Semuanya ada di menu **Status LEDs**. Tune baru sudah memakai pin ini. Pada tune lama, pilih **LED 2 v1.3C+ / VVT v1.4 (PB6)** di **Trigger error LED**. Ada di firmware Nightly 2026-12-09 atau yang lebih baru
+- **Trigger Oscilloscope**: v1.3E membawa sinyal crank dari input VR1 ke MCU, sehingga bentuk sinyalnya bisa dilihat di logger **Trigger Oscilloscope** (tab Diagnostics & High Speed Loggers di TunerStudio). Knock sensing dan trigger scope memakai ADC yang sama, jadi matikan dulu **Knock sensing** di **Knock Control**, Burn, lalu restart ECU. Nyalakan lagi setelah selesai. Ada di firmware Nightly 2026-12-09 atau yang lebih baru
 - **Download**: Firmware dan file konfigurasi tersedia di [halaman download](downloads.md)
 
 ## Wiring Diagram

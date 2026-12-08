@@ -230,6 +230,9 @@ For advanced users and firmware development, here is the STM32F407VGT6 pin assig
 #### Boost Control
 - Pin 6 (BOOST), MCU PB4: low-side PWM output for a boost control solenoid; connect the other side of the solenoid to 12V
 
+!!! warning "PB4 and PB6 are also status LED pins"
+    The `mazduino-mini6ch` firmware is shared with v1.3C and later, which use PB4 and PB6 for LEDs. On v1.4, open **Status LEDs**: set **Critical error LED** to **Off** and **Trigger error LED** to **NONE**, Burn, then restart the ECU. After that PB4 can be used for boost and PB6 for VVT. The Critical error LED option is in firmware Nightly 2026-12-09 or newer
+
 #### Dual Electronic Throttle Body (ETB)
 - **ETB1**: Pins 33/34 (ETB-/ETB+) controlled by PB8, PB9, PA8; TPS1 on pin 30 and TPS2 on pin 43
 - **ETB2**: Pins 11/12 (ETB2-/ETB2+) controlled by PD12, PD11, PD14; TPS feedback uses an additional analog input

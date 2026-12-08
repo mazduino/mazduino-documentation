@@ -327,6 +327,7 @@ Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
 ### Firmware and Configuration
 - **rusEFI**: Supported, using the same `mazduino-mini6ch` firmware as v1.3C
 - **Speeduino**: Not supported on v1.3D — use rusEFI
+- **Status LEDs**: The firmware drives the three LEDs on the board: PB7 as **Community Comms LED**, PB6 as **Trigger error LED** and PB4 as **Critical error LED**. All of them are in the **Status LEDs** menu. A new tune already uses these pins. On an older tune, pick **LED 2 v1.3C+ / VVT v1.4 (PB6)** in **Trigger error LED**. Available in firmware Nightly 2026-12-09 or newer
 - **Download**: Firmware and configuration files are on the [downloads page](downloads.md)
 
 ## Wiring Diagram

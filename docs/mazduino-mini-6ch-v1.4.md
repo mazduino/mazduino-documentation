@@ -230,6 +230,9 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 #### Boost Control
 - Pin 6 (BOOST), MCU PB4: output PWM low-side untuk solenoid boost control; sisi lain solenoid dihubungkan ke 12V
 
+!!! warning "PB4 dan PB6 juga dipakai LED status"
+    Firmware `mazduino-mini6ch` dipakai bersama v1.3C dan yang lebih baru, yang memakai PB4 dan PB6 untuk LED. Di v1.4, buka **Status LEDs**: atur **Critical error LED** ke **Off** dan **Trigger error LED** ke **NONE**, Burn, lalu restart ECU. Setelah itu PB4 bisa dipakai untuk Boost dan PB6 untuk VVT. Pilihan Critical error LED ada di firmware Nightly 2026-12-09 atau yang lebih baru
+
 #### Dual Electronic Throttle Body (ETB)
 - **ETB1**: Pin 33/34 (ETB-/ETB+) dengan kontrol PB8, PB9, PA8; TPS1 di pin 30 dan TPS2 di pin 43
 - **ETB2**: Pin 11/12 (ETB2-/ETB2+) dengan kontrol PD12, PD11, PD14; feedback TPS memakai input analog tambahan
