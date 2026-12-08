@@ -321,7 +321,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 13:50:19 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 13:58:27 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Dibanding v0.2, board ini praktis sama — yang ditambahkan adalah header I2C untuk perangkat tambahan.</p>
@@ -600,6 +600,15 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 </tbody>
 </table>
 <p><strong>Perbedaan Penting terhadap v0.1</strong>: Pin 7 dan 9 <strong>ditukar</strong> sejak v0.2 — Pin 7 adalah <strong>Ground Coil</strong>, Pin 9 adalah <strong>Ignition 2</strong>. Pinout v0.3 sama persis dengan v0.2</p>
+<div class="admonition warning">
+<p class="admonition-title">Ground Coil (pin 7) wajib dipasang pada varian IGBT</p>
+<p>Pada varian <strong>IGBT</strong>, pin 7 <strong>Ground Coil</strong> wajib disambung. Tanpa ground coil, sinyal coil (dump) tidak keluar dan pengapian tidak bekerja.</p>
+<p>Ground coil adalah <strong>ground kotor</strong> (arus besar dari coil). <strong>Jangan</strong> satukan dengan Ground ECU:</p>
+<ul>
+<li><strong>Ground Coil (pin 7)</strong>: langsung ke blok mesin (engine).</li>
+<li><strong>Ground ECU (pin 22)</strong>: langsung ke negatif aki.</li>
+</ul>
+</div>
 <h3 id="can-bus-konektor-4-pin">CAN Bus Konektor (4-Pin)<a class="headerlink" href="#can-bus-konektor-4-pin" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
