@@ -329,7 +329,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3b/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:35:01 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B adalah perbaikan dari v1.3: Engine Control Unit 6-channel dengan prosesor <strong>ARM Cortex-M4 180 MHz</strong> 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -364,34 +364,34 @@
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../img/mazduino-mini6ch-new-case.jpeg" /></p>
 <h2 id="konfigurasi-jumper">Konfigurasi Jumper<a class="headerlink" href="#konfigurasi-jumper" title="Permanent link">&para;</a></h2>
-<p>Mazduino Mini 6CH v1.3B memakai solder jumper untuk mengatur fungsi hardware tanpa mengubah firmware. Solder jumper Tach Pullup, Ignition VDrive dan Knock/PC13 ada di bagian belakang board.</p>
+<p>Mazduino Mini 6CH v1.3B memakai solder jumper untuk mengatur fungsi hardware tanpa mengubah firmware. Solder jumper Tach Pullup, Ignition Vdrive dan Knock/PC13 ada di bagian belakang board.</p>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="zona-konfigurasi-atas-kanan">Zona Konfigurasi Atas (Kanan)<a class="headerlink" href="#zona-konfigurasi-atas-kanan" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Menentukan tegangan sinyal output tachometer</p>
+<p><strong>Fungsi</strong>: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis <strong>JP11</strong> dan <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Pilihan</strong>: 12V atau 5V</p>
 </li>
 <li>
-<p><strong>Aplikasi</strong>: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda</p>
+<p><strong>Default pabrik</strong>: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk <strong>Smart Coil Only</strong></p>
+<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis <strong>Ignition Vdrive</strong> dengan pilihan <strong>5V</strong> dan <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Pilihan</strong>: Sinyal 12V atau 5V. Gunakan 5V untuk coil dengan sinyal 5V dan 12V untuk coil dengan sinyal 12V</p>
+<p><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</p>
 </li>
 <li>
-<p><strong>Khusus Smart Coil</strong>: Jumper ini hanya untuk smart coil dengan driver internal; smart coil dapat dihubungkan langsung</p>
+<p><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</p>
 </li>
 <li>
-<p><strong>PENTING</strong>: Dumb coil memerlukan IGBT eksternal; jumper VDrive <strong>tidak</strong> digunakan untuk dumb coil</p>
+<p><strong>Unit produksi 2026</strong>: Sebagian board v1.3B yang diproduksi mulai 2026 punya <strong>dua</strong> jumper Ignition Vdrive, bertanda <strong>1-2-3-4</strong> (channel ignition 1-4) dan <strong>5-6</strong> (channel ignition 5-6), sama seperti <a href="../mazduino-mini-6ch-v1.3c/#ignition-vdrive-1-2-3-4">v1.3C</a>. Periksa bagian bawah PCB. Jika ada dua jumper, atur keduanya dengan aturan di atas; untuk mesin 6 silinder, jumper 5-6 juga harus diatur</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>

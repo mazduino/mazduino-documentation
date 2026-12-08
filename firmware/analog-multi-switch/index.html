@@ -296,7 +296,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/analog-multi-switch/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 01:11:32 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch membaca beberapa posisi switch dari <strong>satu input analog</strong>. Contohnya rotary switch untuk memilih map, launch RPM, atau mode traction control. Setiap posisi switch menghasilkan tegangan yang berbeda, lalu ECU mengubah tegangan itu menjadi nomor posisi.</p>
 <p>Ada <strong>4 analog multi-switch</strong> yang berdiri sendiri. Masing-masing memakai satu input analog dan bisa membaca sampai 16 posisi.</p>
@@ -440,7 +440,7 @@
 <h3 id="pin-posisi">Pin Posisi<a class="headerlink" href="#pin-posisi" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Versi firmware</p>
-<p>Pin posisi dan field <strong>Position pins</strong> ada mulai firmware Mazduino FW yang lebih baru dari Nightly 2026-12-05.</p>
+<p>Pin posisi dan field <strong>Position pins</strong> ada mulai firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru.</p>
 </div>
 <p>Setiap posisi switch muncul sebagai pin di daftar pin switch input, sama seperti CAN Switch 1–8. Namanya <strong>Multi-Switch N Pos P</strong>: N nomor switch (1–4), P nomor posisi (0–15). Jadi ada 64 pin, 16 untuk setiap switch.</p>
 <p>Contoh: rotary switch di Analog multi-switch 1, posisi 3 dipakai untuk launch. Di field pin launch, pilih <strong>Multi-Switch 1 Pos 3</strong>.</p>

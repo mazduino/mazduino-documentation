@@ -296,7 +296,7 @@
     <a href="../../../firmware/analog-multi-switch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 01:11:32 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
   <h1 id="analog-multi-switch">Analog Multi-Switch<a class="headerlink" href="#analog-multi-switch" title="Permanent link">&para;</a></h1>
 <p>Analog multi-switch reads several switch positions from <strong>one analog input</strong>. For example a rotary switch to select a map, launch RPM, or traction control mode. Each switch position produces a different voltage, and the ECU converts that voltage into a position number.</p>
 <p>There are <strong>4 independent analog multi-switches</strong>. Each one uses one analog input and can read up to 16 positions.</p>
@@ -440,7 +440,7 @@
 <h3 id="position-pins">Position Pins<a class="headerlink" href="#position-pins" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Firmware version</p>
-<p>Position pins and the <strong>Position pins</strong> field are in Mazduino FW firmware newer than Nightly 2026-12-05.</p>
+<p>Position pins and the <strong>Position pins</strong> field are in Mazduino FW firmware Nightly 2026-12-06 or newer.</p>
 </div>
 <p>Every switch position shows up as a pin in the switch input pin list, the same way CAN Switch 1–8 do. The name is <strong>Multi-Switch N Pos P</strong>: N is the switch number (1–4), P the position number (0–15). That makes 64 pins, 16 for each switch.</p>
 <p>Example: a rotary switch on Analog multi-switch 1, with position 3 used for launch. In the launch pin field, choose <strong>Multi-Switch 1 Pos 3</strong>.</p>

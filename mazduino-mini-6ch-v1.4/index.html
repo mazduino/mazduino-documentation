@@ -303,7 +303,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.4/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 14:05:03 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Catatan</strong>: v1.4 sempat diproduksi. Setelah itu lini Mini 6CH kembali ke seri v1.3, karena seri tersebut mendukung modul stepper DRV8825, dan revisinya berlanjut hingga <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, versi produksi terbaru.</p>
@@ -341,28 +341,28 @@
 <p>Fungsi board disesuaikan dengan jumper solder, tanpa mengubah firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="zona-konfigurasi-atas-kanan">Zona Konfigurasi Atas (Kanan)<a class="headerlink" href="#zona-konfigurasi-atas-kanan" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Menentukan tegangan sinyal output tachometer</p>
+<p><strong>Fungsi</strong>: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis <strong>JP11</strong> dan <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Pilihan</strong>: 12V atau 5V</p>
 </li>
 <li>
-<p><strong>Aplikasi</strong>: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda</p>
+<p><strong>Default pabrik</strong>: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk <strong>Smart Coil Only</strong> (smart coil dengan driver internal, dapat dihubungkan langsung)</p>
+<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis <strong>Ignition Vdrive</strong> dengan pilihan <strong>5V</strong> dan <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Pilihan</strong>: Sinyal 12V atau 5V. Gunakan 5V untuk coil dengan sinyal 5V dan 12V untuk coil dengan sinyal 12V</p>
+<p><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</p>
 </li>
 <li>
-<p><strong>PENTING</strong>: Dumb coil (coil konvensional) memerlukan IGBT eksternal</p>
+<p><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>

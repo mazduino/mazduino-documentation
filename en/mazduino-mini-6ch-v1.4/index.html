@@ -303,7 +303,7 @@
     <a href="../../mazduino-mini-6ch-v1.4/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 14:05:03 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Note</strong>: v1.4 was produced. After it, the Mini 6CH line went back to the v1.3 series, because that series supports the DRV8825 stepper module, and its revisions continued up to <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, the current production version.</p>
@@ -341,28 +341,28 @@
 <p>Board functions are set with solder jumpers, without changing the firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="top-configuration-zone-right">Top Configuration Zone (Right)<a class="headerlink" href="#top-configuration-zone-right" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the voltage of the tachometer output signal</p>
+<p><strong>Function</strong>: Sets the pull-up voltage of the tachometer output signal. The PCB is marked <strong>JP11</strong> and <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Options</strong>: 12V or 5V</p>
 </li>
 <li>
-<p><strong>Application</strong>: Match it to your vehicle's dashboard</p>
+<p><strong>Factory default</strong>: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the ignition signal voltage for <strong>Smart Coil Only</strong> (smart coils with an internal driver, which connect directly)</p>
+<p><strong>Function</strong>: Sets the ignition signal voltage for all ignition channels. The PCB is marked <strong>Ignition Vdrive</strong> with the options <strong>5V</strong> and <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Options</strong>: 12V or 5V signal. Use 5V for coils with a 5V signal and 12V for coils with a 12V signal</p>
+<p><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</p>
 </li>
 <li>
-<p><strong>IMPORTANT</strong>: Dumb coils (conventional coils) require an external IGBT</p>
+<p><strong>Dumb coil through an IGBT/igniter</strong>: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>

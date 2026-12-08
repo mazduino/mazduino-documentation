@@ -351,7 +351,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3e/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 13:56:53 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E adalah <strong>versi produksi terbaru</strong> dari lini Mini 6CH. Pinout konektor dan pemetaan pin MCU sama dengan v1.3D; yang berubah adalah setelan input analog dan sensor suhu, serta soket driver stepper. Board kompak ini memakai prosesor 32-bit <strong>ARM Cortex-M4 180 MHz</strong> dan cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -386,7 +386,7 @@
 <p><strong>Terminasi CAN Onboard</strong>: Resistor <strong>120 Ω terpasang tetap</strong> antara CANH dan CANL (pin 4 dan 21). Lihat <a href="#terminasi-can-onboard">catatan soal terminasi</a> sebelum menyambung ke bus yang sudah punya terminator</p>
 </li>
 <li>
-<p><strong>JP9 Tanpa Bridge Pabrik</strong>: Jumper Knock/PC13 datang <strong>terbuka</strong>; pin 8 belum tersambung sampai Anda menjembatani salah satu sisinya</p>
+<p><strong>JP9 Cukup Pindah Solder</strong>: Jumper Knock/PC13 dikirim dengan sisi <strong>Knock</strong> terhubung; pindah ke PC13 cukup dengan memindahkan solder</p>
 </li>
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../img/mazduino-mini-6ch-v1.3B.jpeg" /></p>
@@ -399,7 +399,7 @@
 <li>3 input digital pullup untuk AC Switch, VSS dan Clutch; tombol launch control memakai Spare Input 3 (pin 40) dengan Pullup Launch</li>
 <li>8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya</li>
 <li>5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer</li>
-<li><strong>6x output ignition</strong> dengan VDrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)</li>
+<li><strong>6x output ignition</strong> dengan Vdrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)</li>
 <li><strong>Knock Input</strong>: Satu input sensor knock (PA3)</li>
 <li><strong>ETB Support</strong>: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2</li>
 <li>Dukungan untuk Modul VR Conditioner tambahan</li>
@@ -435,7 +435,7 @@
 </tr>
 </tbody>
 </table>
-<p>Untuk mesin 4-silinder, <strong>channel ignition 5 dan 6 (pin 25 dan 24) dapat digunakan sebagai output switching control</strong> (5V atau 12V) sesuai konfigurasi jumper VDrive 5-6 di bagian bawah PCB, misalnya untuk selenoid, relay, atau beban lainnya.</p>
+<p>Untuk mesin 4-silinder, <strong>channel ignition 5 dan 6 (pin 25 dan 24) dapat digunakan sebagai output switching control</strong> (5V atau 12V) sesuai konfigurasi jumper Vdrive 5-6 di bagian bawah PCB, misalnya untuk selenoid, relay, atau beban lainnya.</p>
 <h3 id="injection-channel-6x">Injection Channel (6x)<a class="headerlink" href="#injection-channel-6x" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -463,52 +463,58 @@
 <p>Solder jumper di bagian belakang PCB menentukan fungsi beberapa input dan output tanpa perlu mengubah firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="zona-konfigurasi-atas-kanan">Zona Konfigurasi Atas (Kanan)<a class="headerlink" href="#zona-konfigurasi-atas-kanan" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Menentukan tegangan sinyal output tachometer</p>
+<p><strong>Fungsi</strong>: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis <strong>JP11</strong> dan <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Pilihan</strong>: 12V atau 5V</p>
 </li>
 <li>
-<p><strong>Aplikasi</strong>: Sesuaikan dengan kompatibilitas dashboard kendaraan Anda</p>
+<p><strong>Default pabrik</strong>: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-1-4-jumper">Ignition VDrive 1-4 Jumper<a class="headerlink" href="#ignition-vdrive-1-4-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-1-2-3-4">Ignition Vdrive 1-2-3-4<a class="headerlink" href="#ignition-vdrive-1-2-3-4" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk channel <strong>Ignition 1, 2, 3, 4</strong> — hanya untuk smart coil dengan driver internal; untuk dumb coil lihat <a href="#persyaratan-sistem-pengapian">Persyaratan Sistem Pengapian</a></p>
+<p><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk channel <strong>Ignition 1, 2, 3, 4</strong>. Di PCB tertulis <strong>Ignition Vdrive</strong> dan <strong>1-2-3-4</strong>, dengan pilihan <strong>5V</strong> dan <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Pilihan</strong>: Sinyal 12V atau 5V</p>
+<p><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</p>
+</li>
+<li>
+<p><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-5-6-jumper">Ignition VDrive 5-6 Jumper<a class="headerlink" href="#ignition-vdrive-5-6-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-5-6">Ignition Vdrive 5-6<a class="headerlink" href="#ignition-vdrive-5-6" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Fungsi</strong>: Mengatur tegangan sinyal untuk channel <strong>Ignition 5 dan 6</strong> secara <strong>terpisah</strong> dari channel 1-4</p>
+<p><strong>Fungsi</strong>: Mengatur tegangan sinyal untuk channel <strong>Ignition 5 dan 6</strong>, terpisah dari channel 1-4. Di PCB tertulis <strong>5-6</strong></p>
 </li>
 <li>
-<p><strong>Pilihan</strong>: Sinyal 12V atau 5V</p>
+<p><strong>Default pabrik</strong>: 5V, sama seperti Vdrive 1-2-3-4</p>
 </li>
 <li>
-<p><strong>Penggunaan Alternatif</strong>: Saat digunakan sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban</p>
+<p><strong>Mesin 6 silinder</strong>: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti aturan yang sama (5V untuk smart coil, 12V jika IGBT/igniter tidak terpicu)</p>
 </li>
 <li>
-<p><strong>Lokasi</strong>: Bagian bawah PCB (lihat foto jumper)</p>
+<p><strong>Penggunaan Alternatif</strong>: Saat channel 5-6 dipakai sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban</p>
+</li>
+<li>
+<p><strong>Lokasi</strong>: Vdrive 1-2-3-4 dan Vdrive 5-6 adalah dua jumper yang <strong>berbeda</strong>, keduanya di bagian bawah PCB (lihat foto jumper). Atur sebelum instalasi final</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection-jp9">Knock/PC13 Input Selection (JP9)<a class="headerlink" href="#knockpc13-input-selection-jp9" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi ketukan mesin</p>
+<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi ketukan mesin (default pabrik)</p>
 </li>
 <li>
 <p><strong>Mode PC13</strong>: Akses langsung ke pin MCU untuk fungsi custom</p>
 </li>
 <li>
-<p><strong>Datang Terbuka</strong>: Pin 8 tidak tersambung ke mana pun sampai Anda menjembatani salah satu sisi JP9. <strong>Jika sensor knock tidak terbaca sama sekali pada board baru, periksa JP9 lebih dulu.</strong></p>
+<p><strong>Default pabrik</strong>: Sisi <strong>Knock</strong> sudah dijembatani saat board dikirim. Di PCB tertulis <strong>JP9</strong>, <strong>Knock</strong> dan <strong>PC13</strong>. Untuk memakai PC13, lepas solder di sisi Knock lalu jembatani sisi PC13</p>
 </li>
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/mazduino-mini-6ch-v1.3B-jumper.jpeg" /></p>
@@ -632,7 +638,7 @@
 <tr>
 <td>8</td>
 <td><strong>Knock/PC13</strong></td>
-<td>Input sensor knock atau akses pin MCU langsung — pilih lewat JP9, yang datang terbuka dari pabrik</td>
+<td>Input sensor knock atau akses pin MCU langsung — pilih lewat JP9 (default pabrik: Knock)</td>
 </tr>
 <tr>
 <td>9</td>
@@ -712,12 +718,12 @@
 <tr>
 <td>24</td>
 <td><strong>Ignition 6</strong></td>
-<td>Channel pengapian 6 atau switching control (5V/12V sesuai VDrive 5-6)</td>
+<td>Channel pengapian 6 atau switching control (5V/12V sesuai Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>25</td>
 <td><strong>Ignition 5</strong></td>
-<td>Channel pengapian 5 atau switching control (5V/12V sesuai VDrive 5-6)</td>
+<td>Channel pengapian 5 atau switching control (5V/12V sesuai Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>26</td>
@@ -1167,10 +1173,10 @@
 <h3 id="persyaratan-sistem-pengapian">Persyaratan Sistem Pengapian<a class="headerlink" href="#persyaratan-sistem-pengapian" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
-<p><strong>Smart Coils</strong>: Koneksi langsung didukung — VDrive 1-4 dan VDrive 5-6 dapat dikonfigurasi tegangan berbeda (5V atau 12V per grup)</p>
+<p><strong>Smart coil</strong>: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)</p>
 </li>
 <li>
-<p><strong>Dumb Coils</strong>: IGBT eksternal diperlukan; VDrive jumper <strong>tidak</strong> digunakan untuk dumb coil</p>
+<p><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal; mulai dengan Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu. Vdrive 1-2-3-4 dan 5-6 diatur terpisah</p>
 </li>
 </ul>
 <h3 id="migrasi-dari-v13d">Migrasi dari v1.3D<a class="headerlink" href="#migrasi-dari-v13d" title="Permanent link">&para;</a></h3>

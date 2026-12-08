@@ -315,7 +315,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 Desember 2026 15:41:51 UTC">5 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -345,15 +345,17 @@
 <p>Beberapa fungsi Mazduino Mini 6CH v1.3 dipilih dengan jumper solder, tanpa mengubah firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="zona-konfigurasi-atas-kanan">Zona Konfigurasi Atas (Kanan)<a class="headerlink" href="#zona-konfigurasi-atas-kanan" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Fungsi</strong>: Menentukan tegangan sinyal output tachometer</li>
-<li><strong>Pilihan</strong>: 12V atau 5V, sesuaikan dengan dashboard kendaraan Anda</li>
+<li><strong>Fungsi</strong>: Menentukan tegangan pullup sinyal output tachometer. Di PCB tertulis <strong>JP11</strong> dan <strong>Tach Pullup</strong></li>
+<li><strong>Pilihan</strong>: 12V atau 5V</li>
+<li><strong>Default pabrik</strong>: 12V. Pindahkan ke 5V hanya jika dashboard kendaraan Anda membutuhkan sinyal 5V</li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian, <strong>khusus smart coil</strong> (coil dengan driver internal)</li>
-<li><strong>Pilihan</strong>: 5V untuk coil dengan sinyal 5V, 12V untuk coil dengan sinyal 12V</li>
+<li><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis <strong>Ignition Vdrive</strong> dengan pilihan <strong>5V</strong> dan <strong>12V</strong></li>
+<li><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</li>
+<li><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
@@ -918,8 +920,8 @@
 <p>Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi cadangan untuk kontrol boost, kontrol VVT, injeksi air/methanol, dll.</p>
 <h2 id="persyaratan-sistem-pengapian">Persyaratan Sistem Pengapian<a class="headerlink" href="#persyaratan-sistem-pengapian" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Smart coil</strong>: dapat dihubungkan langsung; pilih VDrive 5V atau 12V sesuai spesifikasi coil</li>
-<li><strong>Dumb coil</strong>: memerlukan IGBT eksternal; jumper VDrive <strong>tidak</strong> digunakan untuk dumb coil</li>
+<li><strong>Smart coil</strong>: dapat dihubungkan langsung; Ignition Vdrive di 5V (default pabrik)</li>
+<li><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal; mulai dengan Ignition Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu</li>
 </ul>
 <h2 id="file-firmware-konfigurasi">File Firmware &amp; Konfigurasi<a class="headerlink" href="#file-firmware-konfigurasi" title="Permanent link">&para;</a></h2>
 <p><strong><a href="../downloads/">Download firmware dan file konfigurasi</a></strong></p>

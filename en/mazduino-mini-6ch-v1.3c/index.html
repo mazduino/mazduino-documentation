@@ -339,7 +339,7 @@
     <a href="../../mazduino-mini-6ch-v1.3c/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 13:56:53 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13c">Mazduino Mini 6CH (v1.3C)<a class="headerlink" href="#mazduino-mini-6ch-v13c" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3C is the Mini 6CH version that improves on v1.3B. Built around a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor, it suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -347,7 +347,7 @@
 <ul>
 <li><strong>MCU Pin Optimization</strong>: TPS moved from PA3 to PA6; Battery/Voltage Reference stays on PA7</li>
 <li><strong>Knock Pin</strong>: Knock input moved from PC0 to PA3</li>
-<li><strong>Separate Ignition VDrive</strong>: Two separate VDrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6, so the two groups can be set to different voltages</li>
+<li><strong>Separate Ignition Vdrive</strong>: Two separate Vdrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6, so the two groups can be set to different voltages</li>
 <li><strong>Channel Flexibility</strong>: 6 ignition channels and 6 injection channels, all configurable to suit the application</li>
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mazduino-mini-6ch-v1.3B.jpeg" /></p>
@@ -360,7 +360,7 @@
 <li>3 pullup digital inputs for AC Switch, VSS and Clutch; a launch control button uses Spare Input 3 (pin 40) with the launch pullup</li>
 <li>8x 3A high-current low-side drivers for high-impedance injectors, idle PWM (ISC), Boost, VVT and more</li>
 <li>5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan, and tachometer control</li>
-<li><strong>6x ignition outputs</strong> with separate VDrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)</li>
+<li><strong>6x ignition outputs</strong> with separate Vdrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)</li>
 <li>One knock sensor input (PA3)</li>
 <li><strong>ETB Support</strong>: Electronic Throttle Body control with TPS1 and TPS2</li>
 <li>Support for an add-on VR Conditioner Module</li>
@@ -396,7 +396,7 @@
 </tr>
 </tbody>
 </table>
-<p>On 4-cylinder engines, <strong>ignition channels 5 and 6 (pins 25, 24) can be used as switching control outputs</strong> at 5V or 12V, depending on the VDrive 5-6 jumper, for controlling solenoids, relays, or other loads.</p>
+<p>On 4-cylinder engines, <strong>ignition channels 5 and 6 (pins 25, 24) can be used as switching control outputs</strong> at 5V or 12V, depending on the Vdrive 5-6 jumper, for controlling solenoids, relays, or other loads.</p>
 <h3 id="injection-channel-6x">Injection Channel (6x)<a class="headerlink" href="#injection-channel-6x" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -424,21 +424,25 @@
 <p>Several input and output functions are set with solder jumpers on the back of the PCB, without changing the firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="top-configuration-zone-right">Top Configuration Zone (Right)<a class="headerlink" href="#top-configuration-zone-right" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Function</strong>: Sets the voltage of the tachometer output signal</li>
-<li><strong>Options</strong>: 12V or 5V, matched to what your vehicle's dashboard accepts</li>
+<li><strong>Function</strong>: Sets the pull-up voltage of the tachometer output signal. The PCB is marked <strong>JP11</strong> and <strong>Tach Pullup</strong></li>
+<li><strong>Options</strong>: 12V or 5V</li>
+<li><strong>Factory default</strong>: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal</li>
 </ul>
-<h4 id="ignition-vdrive-1-4-jumper">Ignition VDrive 1-4 Jumper<a class="headerlink" href="#ignition-vdrive-1-4-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-1-2-3-4">Ignition Vdrive 1-2-3-4<a class="headerlink" href="#ignition-vdrive-1-2-3-4" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Function</strong>: Sets the ignition signal voltage for channels <strong>Ignition 1, 2, 3, 4</strong> — only for smart coils with a built-in driver</li>
-<li><strong>Options</strong>: 12V or 5V signal, to match the coil specification</li>
+<li><strong>Function</strong>: Sets the ignition signal voltage for channels <strong>Ignition 1, 2, 3, 4</strong>. The PCB is marked <strong>Ignition Vdrive</strong> and <strong>1-2-3-4</strong>, with the options <strong>5V</strong> and <strong>12V</strong></li>
+<li><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</li>
+<li><strong>Dumb coil through an IGBT/igniter</strong>: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</li>
 </ul>
-<h4 id="ignition-vdrive-5-6-jumper-new-in-v13c">Ignition VDrive 5-6 Jumper <em>(New in v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-jumper-new-in-v13c" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-5-6-new-in-v13c">Ignition Vdrive 5-6 <em>(New in v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-new-in-v13c" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Function</strong>: Sets the signal voltage for channels <strong>Ignition 5 and 6</strong> <strong>separately</strong> from channels 1-4, so it can differ from channels 1-4</li>
-<li><strong>Options</strong>: 12V or 5V signal, to match the coil specification; when used as switching control, match the voltage to the load</li>
-<li><strong>Location</strong>: VDrive 1-4 and VDrive 5-6 are <strong>different</strong> jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation</li>
+<li><strong>Function</strong>: Sets the signal voltage for channels <strong>Ignition 5 and 6</strong>, separately from channels 1-4. The PCB is marked <strong>5-6</strong></li>
+<li><strong>Factory default</strong>: 5V, the same as Vdrive 1-2-3-4</li>
+<li><strong>6-cylinder engines</strong>: Set both Vdrive jumpers for your coils; the same rule applies to both (5V for smart coils, 12V if the IGBT/igniter does not trigger)</li>
+<li><strong>Alternative Use</strong>: When channels 5-6 are used as switching control, match the voltage (5V or 12V) to the load</li>
+<li><strong>Location</strong>: Vdrive 1-2-3-4 and Vdrive 5-6 are two <strong>different</strong> jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation</li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
@@ -615,12 +619,12 @@
 <tr>
 <td>24</td>
 <td><strong>Ignition 6</strong></td>
-<td>Ignition channel 6 or switching control (5V/12V per VDrive 5-6)</td>
+<td>Ignition channel 6 or switching control (5V/12V per Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>25</td>
 <td><strong>Ignition 5</strong></td>
-<td>Ignition channel 5 or switching control (5V/12V per VDrive 5-6)</td>
+<td>Ignition channel 5 or switching control (5V/12V per Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>26</td>
@@ -1039,14 +1043,14 @@
 <p><img alt="Ignition Wiring" src="../../img/ignition-wiring.png" /></p>
 <h2 id="ignition-system-requirements">Ignition System Requirements<a class="headerlink" href="#ignition-system-requirements" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Smart coils</strong>: can be connected directly — VDrive 1-4 and VDrive 5-6 can be set to different voltages (5V or 12V per group)</li>
-<li><strong>Dumb coils / conventional coils</strong>: need an external IGBT; the VDrive jumpers are <strong>not</strong> used for dumb coils</li>
+<li><strong>Smart coils</strong>: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)</li>
+<li><strong>Dumb coils</strong>: need an external IGBT/igniter; start with Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger. Vdrive 1-2-3-4 and 5-6 are set separately</li>
 </ul>
 <h2 id="migrating-from-v13b">Migrating from v1.3B<a class="headerlink" href="#migrating-from-v13b" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>TPS</strong>: Update to <strong>PA6</strong> (from PA3) — must be changed in the firmware configuration</li>
 <li><strong>Knock</strong>: Update to <strong>PA3</strong> (from PC0)</li>
-<li><strong>VDrive</strong>: Reconfigure the VDrive 1-4 and VDrive 5-6 jumpers separately on the bottom of the PCB</li>
+<li><strong>Vdrive</strong>: Reconfigure the Vdrive 1-2-3-4 and Vdrive 5-6 jumpers separately on the bottom of the PCB</li>
 </ul>
 <h2 id="wiring-harness">Wiring Harness<a class="headerlink" href="#wiring-harness" title="Permanent link">&para;</a></h2>
 <p>Per-pin wire size recommendations for Mazduino Mini 6CH v1.3C, with a count of wires for each size, are in <a href="../rekomendasi-ukuran-kabel/">Harness Wire Size Recommendations</a>.</p>

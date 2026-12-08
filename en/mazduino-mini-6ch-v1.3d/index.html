@@ -353,7 +353,7 @@
     <a href="../../mazduino-mini-6ch-v1.3d/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 13:56:53 UTC">November 24, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13d">Mazduino Mini 6CH (v1.3D)<a class="headerlink" href="#mazduino-mini-6ch-v13d" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3D is the Mini 6CH version before <a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>, the current production version. Functionally this board is exactly the same as v1.3C — what changed are the analog sensor readings and the CAN termination. This compact board uses a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor and suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -366,7 +366,7 @@
 <p><strong>Onboard CAN Termination</strong>: A <strong>fixed 120 Ω</strong> resistor between CANH and CANL (pins 4 and 21). See the <a href="#onboard-can-termination-new-in-v13d">important note on termination</a> before connecting to a bus that already has terminators</p>
 </li>
 <li>
-<p><strong>JP9 Without Factory Bridge</strong>: The Knock/PC13 jumper ships <strong>open</strong> — on v1.3C the Knock side was bridged at the factory; on v1.3D you decide</p>
+<p><strong>JP9 Moves With Solder</strong>: The Knock/PC13 jumper still ships with the <strong>Knock</strong> side connected. Unlike v1.3C, that connection is now a solder bridge, so switching to PC13 only means moving the solder</p>
 </li>
 </ul>
 <div class="admonition info">
@@ -382,7 +382,7 @@
 <p><strong>Knock Pin</strong>: Knock input moved from PC0 to PA3</p>
 </li>
 <li>
-<p><strong>Separate Ignition VDrive</strong>: Two separate VDrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6</p>
+<p><strong>Separate Ignition Vdrive</strong>: Two separate Vdrive jumpers, one for ignition channels 1-4 and one for ignition channels 5-6</p>
 </li>
 <li>
 <p><strong>Channel Flexibility</strong>: 6 ignition channels and 6 injection channels, all configurable to suit the application</p>
@@ -398,7 +398,7 @@
 <li>3 pullup digital inputs for AC Switch, VSS and Clutch; a launch control button uses Spare Input 3 (pin 40) with the launch pullup</li>
 <li>8x 3A high-current low-side drivers for high-impedance injectors, idle PWM (ISC), Boost, VVT and more</li>
 <li>5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan, and tachometer control</li>
-<li><strong>6x ignition outputs</strong> with separate VDrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)</li>
+<li><strong>6x ignition outputs</strong> with separate Vdrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)</li>
 <li><strong>Knock Input</strong>: One knock sensor input (PA3)</li>
 <li><strong>ETB Support</strong>: Electronic Throttle Body control with TPS1 and TPS2</li>
 <li>Support for an add-on VR Conditioner Module</li>
@@ -434,7 +434,7 @@
 </tr>
 </tbody>
 </table>
-<p>On 4-cylinder engines, <strong>ignition channels 5 and 6 (pins 25 and 24) can be used as switching control outputs</strong> (5V or 12V), depending on the VDrive 5-6 jumper setting on the bottom of the PCB, for example for solenoids, relays, or other loads.</p>
+<p>On 4-cylinder engines, <strong>ignition channels 5 and 6 (pins 25 and 24) can be used as switching control outputs</strong> (5V or 12V), depending on the Vdrive 5-6 jumper setting on the bottom of the PCB, for example for solenoids, relays, or other loads.</p>
 <h3 id="injection-channel-6x">Injection Channel (6x)<a class="headerlink" href="#injection-channel-6x" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -462,49 +462,52 @@
 <p>Solder jumpers on the back of the PCB set the function of several inputs and outputs without changing the firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="top-configuration-zone-right">Top Configuration Zone (Right)<a class="headerlink" href="#top-configuration-zone-right" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the voltage of the tachometer output signal</p>
+<p><strong>Function</strong>: Sets the pull-up voltage of the tachometer output signal. The PCB is marked <strong>JP11</strong> and <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Options</strong>: 12V or 5V</p>
 </li>
 <li>
-<p><strong>Application</strong>: Match it to what your vehicle's dashboard accepts</p>
+<p><strong>Factory default</strong>: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-1-4-jumper">Ignition VDrive 1-4 Jumper<a class="headerlink" href="#ignition-vdrive-1-4-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-1-2-3-4">Ignition Vdrive 1-2-3-4<a class="headerlink" href="#ignition-vdrive-1-2-3-4" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the ignition signal voltage for channels <strong>Ignition 1, 2, 3, 4</strong> — only for smart coils with a built-in driver; for dumb coils see <a href="#ignition-system-requirements">Ignition System Requirements</a></p>
+<p><strong>Function</strong>: Sets the ignition signal voltage for channels <strong>Ignition 1, 2, 3, 4</strong>. The PCB is marked <strong>Ignition Vdrive</strong> and <strong>1-2-3-4</strong>, with the options <strong>5V</strong> and <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Options</strong>: 12V or 5V signal</p>
+<p><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</p>
+</li>
+<li>
+<p><strong>Dumb coil through an IGBT/igniter</strong>: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-5-6-jumper-since-v13c">Ignition VDrive 5-6 Jumper <em>(since v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-jumper-since-v13c" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive-5-6-since-v13c">Ignition Vdrive 5-6 <em>(since v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-since-v13c" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the signal voltage for channels <strong>Ignition 5 and 6</strong> <strong>separately</strong> from channels 1-4</p>
+<p><strong>Function</strong>: Sets the signal voltage for channels <strong>Ignition 5 and 6</strong>, separately from channels 1-4. The PCB is marked <strong>5-6</strong></p>
 </li>
 <li>
-<p><strong>Options</strong>: 12V or 5V signal</p>
+<p><strong>Factory default</strong>: 5V, the same as Vdrive 1-2-3-4</p>
 </li>
 <li>
-<p><strong>Flexibility</strong>: Channels 5-6 can be set to a different voltage than channels 1-4</p>
+<p><strong>6-cylinder engines</strong>: Set both Vdrive jumpers for your coils; the same rule applies to both (5V for smart coils, 12V if the IGBT/igniter does not trigger)</p>
 </li>
 <li>
-<p><strong>Alternative Use</strong>: When used as switching control, match the voltage (5V or 12V) to the load</p>
+<p><strong>Alternative Use</strong>: When channels 5-6 are used as switching control, match the voltage (5V or 12V) to the load</p>
 </li>
 <li>
-<p><strong>Location</strong>: Bottom of the PCB (see jumper photo)</p>
+<p><strong>Location</strong>: Vdrive 1-2-3-4 and Vdrive 5-6 are two <strong>different</strong> jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Knock Mode</strong>: Knock sensor input for engine knock detection</p>
+<p><strong>Knock Mode</strong>: Knock sensor input for engine knock detection (factory default)</p>
 </li>
 <li>
 <p><strong>PC13 Mode</strong>: Direct access to the MCU pin for custom functions</p>
@@ -513,7 +516,7 @@
 <p><strong>MCU Pin</strong>: Knock input on PA3</p>
 </li>
 <li>
-<p><strong>Changed in v1.3D</strong>: JP9 ships <strong>open</strong>. On v1.3C the Knock side was connected at the factory; on v1.3D pin 8 is not connected to anything until you bridge one side of JP9. <strong>If the knock sensor reads nothing at all on a new board, check JP9 first.</strong></p>
+<p><strong>Factory default</strong>: The <strong>Knock</strong> side is bridged when the board ships. The PCB is marked <strong>JP9</strong>, <strong>Knock</strong> and <strong>PC13</strong>. To use PC13, remove the solder from the Knock side and bridge the PC13 side</p>
 </li>
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/mazduino-mini-6ch-v1.3B-jumper.jpeg" /></p>
@@ -628,7 +631,7 @@
 <tr>
 <td>8</td>
 <td><strong>Knock/PC13</strong></td>
-<td>Knock sensor input or direct MCU pin access — selected with JP9, which ships open on v1.3D</td>
+<td>Knock sensor input or direct MCU pin access — selected with JP9 (factory default: Knock)</td>
 </tr>
 <tr>
 <td>9</td>
@@ -708,12 +711,12 @@
 <tr>
 <td>24</td>
 <td><strong>Ignition 6</strong></td>
-<td>Ignition channel 6 or switching control (5V/12V per VDrive 5-6)</td>
+<td>Ignition channel 6 or switching control (5V/12V per Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>25</td>
 <td><strong>Ignition 5</strong></td>
-<td>Ignition channel 5 or switching control (5V/12V per VDrive 5-6)</td>
+<td>Ignition channel 5 or switching control (5V/12V per Vdrive 5-6)</td>
 </tr>
 <tr>
 <td>26</td>
@@ -1158,10 +1161,10 @@
 <h3 id="ignition-system-requirements">Ignition System Requirements<a class="headerlink" href="#ignition-system-requirements" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
-<p><strong>Smart Coils</strong>: Direct connection supported — VDrive 1-4 and VDrive 5-6 can be set to different voltages (5V or 12V per group)</p>
+<p><strong>Smart coils</strong>: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)</p>
 </li>
 <li>
-<p><strong>Dumb Coils</strong>: External IGBT required; the VDrive jumpers are <strong>not</strong> used for dumb coils</p>
+<p><strong>Dumb coils</strong>: need an external IGBT/igniter; start with Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger. Vdrive 1-2-3-4 and 5-6 are set separately</p>
 </li>
 </ul>
 <h3 id="migrating-from-v13c">Migrating from v1.3C<a class="headerlink" href="#migrating-from-v13c" title="Permanent link">&para;</a></h3>
@@ -1170,7 +1173,7 @@
 <p><strong>Firmware/Tune</strong>: Nothing needs to change — the connector pinout and MCU pin mapping are identical</p>
 </li>
 <li>
-<p><strong>JP9</strong>: Bridge the Knock side if you use a knock sensor; the board no longer ships with that side connected</p>
+<p><strong>JP9</strong>: Nothing to change — the Knock side is still connected when the board ships</p>
 </li>
 <li>
 <p><strong>CAN</strong>: Check the number of terminators on the network before connecting — this board carries its own 120 Ω</p>
@@ -1188,7 +1191,7 @@
 <p><strong>Knock</strong>: Update to <strong>PA3</strong> (from PC0)</p>
 </li>
 <li>
-<p><strong>VDrive</strong>: Reconfigure the VDrive 1-4 and VDrive 5-6 jumpers separately on the bottom of the PCB</p>
+<p><strong>Vdrive</strong>: Reconfigure the Vdrive 1-2-3-4 and Vdrive 5-6 jumpers separately on the bottom of the PCB</p>
 </li>
 </ul>
 <h2 id="wiring-harness">Wiring Harness<a class="headerlink" href="#wiring-harness" title="Permanent link">&para;</a></h2>

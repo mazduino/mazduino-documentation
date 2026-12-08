@@ -315,7 +315,7 @@
     <a href="../../mazduino-mini-6ch-v1.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:41:51 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 is a compact 6-channel Engine Control Unit designed for use with rusEFI and Speeduino firmware. Built around a 32-bit ARM Cortex-M4 processor, it comes in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -345,15 +345,17 @@
 <p>Several functions of the Mazduino Mini 6CH v1.3 are selected with solder jumpers, without changing the firmware.</p>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="top-configuration-zone-right">Top Configuration Zone (Right)<a class="headerlink" href="#top-configuration-zone-right" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Function</strong>: Sets the voltage of the tachometer output signal</li>
-<li><strong>Options</strong>: 12V or 5V, matched to what your vehicle's dashboard accepts</li>
+<li><strong>Function</strong>: Sets the pull-up voltage of the tachometer output signal. The PCB is marked <strong>JP11</strong> and <strong>Tach Pullup</strong></li>
+<li><strong>Options</strong>: 12V or 5V</li>
+<li><strong>Factory default</strong>: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal</li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Function</strong>: Sets the ignition signal voltage, <strong>smart coils only</strong> (coils with a built-in driver)</li>
-<li><strong>Options</strong>: 5V for coils with a 5V signal, 12V for coils with a 12V signal</li>
+<li><strong>Function</strong>: Sets the ignition signal voltage for all ignition channels. The PCB is marked <strong>Ignition Vdrive</strong> with the options <strong>5V</strong> and <strong>12V</strong></li>
+<li><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</li>
+<li><strong>Dumb coil through an IGBT/igniter</strong>: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
@@ -918,8 +920,8 @@
 <p>On 4-cylinder engines, Injectors 5 and 6 can be used as spare high-current outputs for boost control, VVT control, water/methanol injection, etc.</p>
 <h2 id="ignition-system-requirements">Ignition System Requirements<a class="headerlink" href="#ignition-system-requirements" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Smart coil</strong>: can be connected directly; select VDrive 5V or 12V to match the coil specification</li>
-<li><strong>Dumb coil</strong>: needs an external IGBT; the VDrive jumper is <strong>not</strong> used for dumb coils</li>
+<li><strong>Smart coils</strong>: can be connected directly; Ignition Vdrive at 5V (factory default)</li>
+<li><strong>Dumb coils</strong>: need an external IGBT/igniter; start with Ignition Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger</li>
 </ul>
 <h2 id="firmware-configuration-files">Firmware &amp; Configuration Files<a class="headerlink" href="#firmware-configuration-files" title="Permanent link">&para;</a></h2>
 <p><strong><a href="../downloads/">Download firmware and configuration files</a></strong></p>

@@ -329,7 +329,7 @@
     <a href="../../mazduino-mini-6ch-v1.3b/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:41:51 UTC">December 5, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:35:01 UTC">December 8, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B is a revised version of v1.3: a 6-channel Engine Control Unit with a 32-bit <strong>180 MHz ARM Cortex-M4</strong> processor, in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -364,34 +364,34 @@
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mazduino-mini6ch-new-case.jpeg" /></p>
 <h2 id="jumper-configuration">Jumper Configuration<a class="headerlink" href="#jumper-configuration" title="Permanent link">&para;</a></h2>
-<p>Mazduino Mini 6CH v1.3B uses solder jumpers to set hardware functions without changing the firmware. The Tach Pullup, Ignition VDrive and Knock/PC13 solder jumpers are on the back of the board.</p>
+<p>Mazduino Mini 6CH v1.3B uses solder jumpers to set hardware functions without changing the firmware. The Tach Pullup, Ignition Vdrive and Knock/PC13 solder jumpers are on the back of the board.</p>
 <p><img alt="Mazduino Mini 6ch" src="../../img/mini6ch/IMG_6232.jpeg" /></p>
 <h3 id="top-configuration-zone-right">Top Configuration Zone (Right)<a class="headerlink" href="#top-configuration-zone-right" title="Permanent link">&para;</a></h3>
-<h4 id="jp11-tachometer-pullup">JP11 - Tachometer Pullup<a class="headerlink" href="#jp11-tachometer-pullup" title="Permanent link">&para;</a></h4>
+<h4 id="jp11-tach-pullup">JP11 - Tach Pullup<a class="headerlink" href="#jp11-tach-pullup" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the voltage of the tachometer output signal</p>
+<p><strong>Function</strong>: Sets the pull-up voltage of the tachometer output signal. The PCB is marked <strong>JP11</strong> and <strong>Tach Pullup</strong></p>
 </li>
 <li>
 <p><strong>Options</strong>: 12V or 5V</p>
 </li>
 <li>
-<p><strong>Application</strong>: Match it to what your vehicle's dashboard accepts</p>
+<p><strong>Factory default</strong>: 12V. Move it to 5V only if your vehicle's dashboard needs a 5V signal</p>
 </li>
 </ul>
-<h4 id="ignition-vdrive-jumper">Ignition VDrive Jumper<a class="headerlink" href="#ignition-vdrive-jumper" title="Permanent link">&para;</a></h4>
+<h4 id="ignition-vdrive">Ignition Vdrive<a class="headerlink" href="#ignition-vdrive" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Function</strong>: Sets the ignition signal voltage for <strong>Smart Coil Only</strong></p>
+<p><strong>Function</strong>: Sets the ignition signal voltage for all ignition channels. The PCB is marked <strong>Ignition Vdrive</strong> with the options <strong>5V</strong> and <strong>12V</strong></p>
 </li>
 <li>
-<p><strong>Options</strong>: 12V or 5V signal. Use 5V for coils with a 5V signal and 12V for coils with a 12V signal</p>
+<p><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</p>
 </li>
 <li>
-<p><strong>Smart Coil Only</strong>: This jumper is only for smart coils with a built-in driver; smart coils can be connected directly</p>
+<p><strong>Dumb coil through an IGBT/igniter</strong>: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</p>
 </li>
 <li>
-<p><strong>IMPORTANT</strong>: Dumb coils need an external IGBT; the VDrive jumper is <strong>not</strong> used for dumb coils</p>
+<p><strong>Units produced in 2026</strong>: Some v1.3B boards produced from 2026 have <strong>two</strong> Ignition Vdrive jumpers, marked <strong>1-2-3-4</strong> (ignition channels 1-4) and <strong>5-6</strong> (ignition channels 5-6), the same as <a href="../mazduino-mini-6ch-v1.3c/#ignition-vdrive-1-2-3-4">v1.3C</a>. Check the bottom of the PCB. If there are two jumpers, set both by the rules above; on a 6-cylinder engine the 5-6 jumper must be set too</p>
 </li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
