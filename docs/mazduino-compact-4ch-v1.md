@@ -71,6 +71,26 @@ ECU Mazduino Compact menggunakan konektor 30-pin dengan pin assignment sebagai b
 | 29 | CLT | Suhu coolant |
 | 30 | O2 | Sensor oksigen |
 
+### Batas Arus Output Relay
+
+Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan **coil relay**, bukan untuk menggerakkan beban besar secara langsung.
+
+| Output | Pin | Arus maksimum |
+|--------|-----|---------------|
+| Main Relay (pin 6 diset ke relay lewat solder jumper) | 6 | 1 A |
+| Fuel Pump | 22 | 1 A |
+| Fan | 9 | 1 A |
+| AC Compressor | 21 | 1 A |
+| Tacho | 10 | 0.1 A (sinyal saja) |
+
+- Coil relay otomotif standar hanya menarik sekitar 0.1-0.25 A, jadi aman di semua output relay di atas.
+- Beban resistif kecil seperti LED, lampu indikator, atau shift light (sampai sekitar 5 W) boleh langsung dipasang, selama arusnya tidak lebih dari 1 A.
+- Beban induktif kecil seperti solenoid kecil maksimal 0.3 A pada v1.0 sampai v1.2, dan 1 A pada v1.3.
+- **Jangan** menghubungkan pompa bensin, motor kipas, atau kopling kompresor AC langsung ke ECU. Selalu gunakan relay.
+- Output tacho hanya untuk sinyal ke tachometer atau dashboard. Jangan dipakai untuk relay atau beban induktif.
+
+> **Penting**: Ambil + coil semua relay yang dikendalikan ECU dari 12V switched (ikut kunci kontak) yang sama dengan pin 7, jangan langsung dari aki. Jika + coil disambung ke aki, saat kunci kontak OFF arus bisa mengalir balik dari coil ke ECU lewat proteksi internal output. ECU jadi tetap teraliri listrik, dan main relay bisa tidak mau mati.
+
 ### Pin Mapping MCU
 
 Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment STM32F407VGT6:

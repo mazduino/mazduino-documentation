@@ -71,6 +71,26 @@ The Mazduino Compact ECU uses a 30-pin connector with the following pin assignme
 | 29 | CLT | Coolant temperature |
 | 30 | O2 | Oxygen sensor |
 
+### Relay Output Current Limits
+
+The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a **relay coil**, not to drive a large load directly.
+
+| Output | Pin | Maximum current |
+|--------|-----|-----------------|
+| Main Relay (pin 6 set to relay with the solder jumper) | 6 | 1 A |
+| Fuel Pump | 22 | 1 A |
+| Fan | 9 | 1 A |
+| AC Compressor | 21 | 1 A |
+| Tacho | 10 | 0.1 A (signal only) |
+
+- A standard automotive relay coil draws only about 0.1-0.25 A, so it is safe on every relay output above.
+- Small resistive loads such as an LED, an indicator lamp, or a shift light (up to about 5 W) can be connected directly, as long as the current stays at or below 1 A.
+- Small inductive loads such as a small solenoid are limited to 0.3 A on v1.0 to v1.2, and 1 A on v1.3.
+- **Never** connect a fuel pump, fan motor, or AC compressor clutch directly to the ECU. Always use a relay.
+- The tacho output is only a signal for a tachometer or dashboard. Do not use it for a relay or an inductive load.
+
+> **Important**: Feed the + side of every relay coil the ECU controls from the same switched 12V (on with the ignition key) as pin 7, not directly from the battery. If the coil + is on the battery, current can flow back from the coil into the ECU through the output's internal protection when the key is OFF. The ECU then stays powered, and the main relay may not turn off.
+
 ### MCU Pin Mapping
 
 For advanced users and firmware development, this is the STM32F407VGT6 pin assignment:

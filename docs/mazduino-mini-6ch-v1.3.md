@@ -150,6 +150,26 @@ Mazduino Mini 6CH v1.3 menggunakan konektor ECU Yamaha 48-pin dengan pin assignm
 | 47 | Injector 1 | Channel injektor 1 |
 | 48 | Injector 3 | Channel injektor 3 |
 
+### Batas Arus Output Relay
+
+Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan **coil relay**, bukan untuk menggerakkan beban besar secara langsung.
+
+| Output | Pin | Arus maksimum |
+|--------|-----|---------------|
+| Main Relay | 17 | 1 A |
+| Fuel Pump | 7 | 1 A |
+| Fan | 23 | 1 A |
+| AC Compressor | 6 | 1 A |
+| Tacho | 39 | 0.1 A (sinyal saja) |
+
+- Coil relay otomotif standar hanya menarik sekitar 0.1-0.25 A, jadi aman di semua output relay di atas.
+- Beban resistif kecil seperti LED, lampu indikator, atau shift light (sampai sekitar 5 W) boleh langsung dipasang, selama arusnya tidak lebih dari 1 A.
+- Beban induktif kecil seperti solenoid kecil maksimal 1 A.
+- **Jangan** menghubungkan pompa bensin, motor kipas, atau kopling kompresor AC langsung ke ECU. Selalu gunakan relay.
+- Output tacho hanya untuk sinyal ke tachometer atau dashboard. Jangan dipakai untuk relay atau beban induktif.
+
+> **Penting**: Ambil + coil semua relay yang dikendalikan ECU dari 12V switched (ikut kunci kontak) yang sama dengan pin 1, jangan langsung dari aki. Jika + coil disambung ke aki, saat kunci kontak OFF arus bisa mengalir balik dari coil ke ECU lewat proteksi internal output. ECU jadi tetap teraliri listrik, dan main relay bisa tidak mau mati.
+
 ### Pin Mapping MCU
 
 Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment STM32F407VGT6 untuk v1.3:

@@ -128,6 +128,26 @@ Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluar
 | 3 | CAN High |
 | 4 | Ground |
 
+### Batas Arus Output Relay
+
+Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan **coil relay**, bukan untuk menggerakkan beban besar secara langsung.
+
+| Output | Pin | Arus maksimum |
+|--------|-----|---------------|
+| Main Relay | 6 | 1 A |
+| Fuel Pump | 18 | 1 A |
+| Fan | 19 | 1 A |
+| AC Relay | 17 | 1 A |
+| Tacho | 8 | 0.1 A (sinyal saja) |
+
+- Coil relay otomotif standar hanya menarik sekitar 0.1-0.25 A, jadi aman di semua output relay di atas.
+- Beban resistif kecil seperti LED, lampu indikator, atau shift light (sampai sekitar 5 W) boleh langsung dipasang, selama arusnya tidak lebih dari 1 A.
+- Beban induktif kecil seperti solenoid kecil maksimal 1 A.
+- **Jangan** menghubungkan pompa bensin, motor kipas, atau kopling kompresor AC langsung ke ECU. Selalu gunakan relay.
+- Output tacho hanya untuk sinyal ke tachometer atau dashboard. Jangan dipakai untuk relay atau beban induktif.
+
+> **Penting**: Ambil + coil semua relay yang dikendalikan ECU dari 12V switched (ikut kunci kontak) yang sama dengan pin 11, jangan langsung dari aki. Jika + coil disambung ke aki, saat kunci kontak OFF arus bisa mengalir balik dari coil ke ECU lewat proteksi internal output. ECU jadi tetap teraliri listrik, dan main relay bisa tidak mau mati.
+
 ## Pin Mapping MCU
 
 Untuk pengguna lanjutan dan pengembangan firmware:

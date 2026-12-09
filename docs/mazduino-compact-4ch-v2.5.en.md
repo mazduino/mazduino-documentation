@@ -110,6 +110,26 @@ The Mazduino Compact v2.5 ECU uses a Yamaha 33-pin connector with the following 
 | 32 | Clutch Switch | Clutch position input |
 | 33 | VSS | Vehicle speed sensor |
 
+### Relay Output Current Limits
+
+The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a **relay coil**, not to drive a large load directly.
+
+| Output | Pin | Maximum current |
+|--------|-----|-----------------|
+| Main Relay | 10 | 1 A |
+| Fuel Pump | 17 | 1 A |
+| Fan | 7 | 1 A |
+| AC Compressor | 18 | 1 A |
+| Tacho | 6 | 0.1 A (signal only) |
+
+- A standard automotive relay coil draws only about 0.1-0.25 A, so it is safe on every relay output above.
+- Small resistive loads such as an LED, an indicator lamp, or a shift light (up to about 5 W) can be connected directly, as long as the current stays at or below 1 A.
+- Small inductive loads such as a small solenoid are limited to 1 A.
+- **Never** connect a fuel pump, fan motor, or AC compressor clutch directly to the ECU. Always use a relay.
+- The tacho output is only a signal for a tachometer or dashboard. Do not use it for a relay or an inductive load.
+
+> **Important**: Feed the + side of every relay coil the ECU controls from the same switched 12V (on with the ignition key) as pin 9, not directly from the battery. If the coil + is on the battery, current can flow back from the coil into the ECU through the output's internal protection when the key is OFF. The ECU then stays powered, and the main relay may not turn off.
+
 ### MCU Pin Mapping (v2.5)
 
 STM32F407VGT6 MCU pin mapping on v2.5:
