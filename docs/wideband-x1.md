@@ -38,17 +38,14 @@ Sensor yang didukung: Bosch **LSU 4.9**, **LSU ADV**, dan **LSU 4.2**.
 
 ![Konektor DTM4 Wideband X1 dan konektor kabel, tampak samping](img/wbo/wideband-x1-dtm4-side.png)
 
-Tanda mata dan panah menunjukkan sisi konektor yang digambar di pinout di
-bawah ini.
-
 ![Pinout konektor DTM4 Wideband X1](img/wbo/wideband-x1-dtm4-pinout.png)
 
-**Sisi yang digambar:** konektor DTM4 **di body Wideband X1**, dilihat dari depan
-(sisi yang ditancapkan), dengan tab pengunci di atas.
+Lihat konektor DTM4 di body Wideband X1 dari depan, dengan tab pengunci di atas:
+posisi pinnya seperti gambar ini.
 
-Untuk merakit kabel sendiri: konektor **male** di ujung kabel, **dilihat dari belakang
-(sisi masuk kabel)** dengan tab pengunci di atas, punya susunan pin yang sama
-dengan gambar ini.
+Saat merakit kabel sendiri, lihat konektor **male** di ujung kabel dari belakang
+(sisi masuk kabel), dengan tab pengunci di atas: posisi pinnya juga seperti
+gambar ini.
 
 | Pin | Fungsi |
 | :---- | :---- |
@@ -66,19 +63,14 @@ konektor lainnya bisa dipakai untuk menyambung bus CAN ke perangkat berikutnya.
 
 ![Konektor DTM6 Wideband X1 dan konektor kabel, tampak samping](img/wbo/wideband-x1-dtm6-side.png)
 
-Tanda mata dan panah menunjukkan sisi konektor yang digambar di pinout di
-bawah ini.
-
 ![Pinout konektor DTM6 Wideband X1](img/wbo/wideband-x1-dtm6-pinout.png)
 
-**Sisi yang digambar:** konektor DTM6 **di ujung kabel pendek yang keluar dari
-Wideband X1**, dilihat dari depan (sisi yang ditancapkan), dengan tab pengunci di
-atas.
+Lihat konektor DTM6 di ujung kabel pendek Wideband X1 dari depan, dengan tab
+pengunci di atas: posisi pinnya seperti gambar ini.
 
-Untuk merakit kabel sensor sendiri: konektor **male** di ujung kabel sensor,
-**dilihat
-dari belakang (sisi masuk kabel)** dengan tab pengunci di atas, punya susunan pin
-yang sama dengan gambar ini.
+Saat merakit kabel sensor sendiri, lihat konektor **male** di ujung kabel sensor
+dari belakang (sisi masuk kabel), dengan tab pengunci di atas: posisi pinnya
+juga seperti gambar ini.
 
 Nomor pin sesuai yang tercetak di konektor DTM6. Warna kabel adalah warna
 standar Bosch LSU 4.9, jadi kabel dari konektor sensor bisa diikuti warnanya.

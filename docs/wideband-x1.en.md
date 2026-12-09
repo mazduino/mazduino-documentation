@@ -38,16 +38,14 @@ Supported sensors: Bosch **LSU 4.9**, **LSU ADV** and **LSU 4.2**.
 
 ![Wideband X1 DTM4 connector and cable connector, side view](img/wbo/wideband-x1-dtm4-side.png)
 
-The eye and arrow mark the connector face shown in the pinout below.
-
 ![Wideband X1 DTM4 connector pinout](img/wbo/wideband-x1-dtm4-pinout.png)
 
-**View shown:** the DTM4 connector **on the Wideband X1 body**, seen from the
-front (the side you plug into), with the locking tab up.
+Look at the DTM4 connector on the Wideband X1 body from the front, locking tab
+up: the pins sit as in this picture.
 
-When you build the cable yourself: the **male** connector on the cable end, **seen from
-the back (where the wires go in)** with the locking tab up, has the same pin
-layout as this picture.
+When you build the cable yourself, look at the **male** connector on the cable
+end from the back (where the wires go in), locking tab up: the pins sit the same
+way.
 
 | Pin | Function |
 | :---- | :---- |
@@ -65,17 +63,14 @@ other can extend the CAN bus to the next device.
 
 ![Wideband X1 DTM6 connector and cable connector, side view](img/wbo/wideband-x1-dtm6-side.png)
 
-The eye and arrow mark the connector face shown in the pinout below.
-
 ![Wideband X1 DTM6 connector pinout](img/wbo/wideband-x1-dtm6-pinout.png)
 
-**View shown:** the DTM6 connector **at the end of the short lead coming out of
-the Wideband X1**, seen from the front (the side you plug into), with the locking
-tab up.
+Look at the DTM6 connector at the end of the short Wideband X1 lead from the
+front, locking tab up: the pins sit as in this picture.
 
-When you build the sensor cable yourself: the **male** connector on the sensor cable,
-**seen from the back (where the wires go in)** with the locking tab up, has the
-same pin layout as this picture.
+When you build the sensor cable yourself, look at the **male** connector on the
+sensor cable from the back (where the wires go in), locking tab up: the pins sit
+the same way.
 
 Pin numbers as printed on the DTM6 connector. The wire colors are the standard
 Bosch LSU 4.9 colors, so the wires from the sensor connector can be followed by
