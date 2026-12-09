@@ -4,10 +4,9 @@
 
 ![Mazduino WBO CAN Controller](img/wbo/wbo-can-controller.png)
 
-WBO CAN Controller adalah **wideband oxygen controller** untuk sensor Bosch
-**LSU 4.9**. Modul ini membaca sensor, menghitung nilai lambda/AFR, lalu
-mengirimkannya ke bus CAN — sehingga ECU membacanya tanpa memerlukan input
-analog khusus.
+WBO CAN Controller adalah controller wideband satu channel. Modul ini membaca
+sensor wideband Bosch, menghitung nilai lambda/AFR, lalu mengirimkannya ke bus
+CAN, sehingga ECU membacanya tanpa memerlukan input analog khusus.
 
 Modul memakai **protokol wideband rusEFI**, jadi hanya bisa dipasangkan dengan
 **ECU berbasis rusEFI**, termasuk seluruh lini Mazduino.
@@ -20,8 +19,10 @@ Kegunaannya ada dua:
 - **Menambah sensor kedua.** Untuk mesin dengan dua bank, dua modul bisa
   dipasang di bus yang sama.
 
-Modul memakai konektor **Molex 2x6 (12 pin)** yang membawa daya, CAN, dan
-seluruh enam kabel sensor dalam satu konektor.
+Sensor yang didukung: Bosch **LSU 4.9**, **LSU ADV**, dan **LSU 4.2**.
+
+Modul memakai satu konektor **Molex 2x6 (12 pin)** yang membawa power, CAN, dan
+seluruh enam kabel sensor.
 
 ---
 
@@ -38,7 +39,7 @@ Ringkasnya per fungsi:
 
 | Fungsi | Pin |
 | :---- | :---- |
-| Daya | +12V (Baris 2, Pin 1) dan GND (Baris 2, Pin 6) |
+| Power | +12V (Baris 2, Pin 1) dan GND (Baris 2, Pin 6) |
 | CAN | CANH (Baris 1, Pin 2) dan CANL (Baris 2, Pin 2) |
 | Pemanas sensor | Heater+ (Baris 1, Pin 1) dan Heater- (Baris 2, Pin 4) |
 | Sinyal sensor | LSU_Un, LSU_Rtrim, LSU_Vm, LSU_Ip |
@@ -46,7 +47,7 @@ Ringkasnya per fungsi:
 > **Perhatikan Heater+ dan +12V.** Keduanya sama-sama Pin 1, hanya beda baris.
 > Tertukar berarti pemanas sensor tersambung langsung ke 12V tanpa kendali
 > modul, dan sensor akan rusak karena kepanasan. Pastikan baris konektornya
-> benar sebelum menyalakan daya.
+> benar sebelum menyalakan modul.
 
 ---
 
@@ -76,9 +77,9 @@ menuju Pin 1 modul. Ikuti **warna kabelnya**, jangan mencocokkan nomor pin.
 
 ---
 
-## Wiring Daya dan CAN
+## Wiring Power dan CAN
 
-**Daya.** Ambil +12V dari jalur yang **ikut mati saat kunci kontak off**,
+**Power.** Ambil +12V dari jalur yang **ikut mati saat kunci kontak off**,
 jangan langsung dari aki. Pemanas sensor menarik arus cukup besar dan akan
 mengosongkan aki kalau modul tetap menyala saat mesin mati.
 
@@ -137,11 +138,14 @@ versi firmware-nya, dan mengatur index serta tipe sensor.
   firmware modul muncul di bawahnya.
 - Kalau memakai dua modul, sambungkan **satu per satu** saat mengatur index,
   karena keduanya menjawab di HW ID yang sama.
-
-Tombol update firmware WBO tidak ditampilkan di firmware Mazduino (Nightly
-2026-12-09 atau yang lebih baru). Firmware WBO standar tidak cocok untuk modul
-ini, jadi jangan meng-update modul dari TunerStudio. Cara update yang benar ada
-di bagian [Update Firmware Modul](#update-firmware-modul).
+- **All (broadcast)** mengirim perintah ke semua modul di bus. Pakai hanya
+  untuk meng-update modul dengan firmware lama atau modul yang update-nya
+  terputus, dan hanya dengan **satu modul** tersambung. Lihat
+  [Update lewat ECU](#update-lewat-ecu-bus-can).
+- **Update WBO firmware (built-in image)** meng-update modul lewat bus CAN,
+  mulai firmware Mazduino Nightly NIGHTLY. Di firmware Mazduino yang lebih lama,
+  tombol ini disembunyikan atau mem-flash firmware WBO standar yang tidak cocok
+  untuk modul ini, jadi jangan dipakai.
 
 ---
 
@@ -165,15 +169,47 @@ Perubahan dibanding firmware modul sebelumnya:
   berhenti di tempat
 - Mendukung sensor Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2, dan LSU ADV
 
-### Yang dibutuhkan
+Ada dua cara update:
+
+- **Lewat ECU, melalui bus CAN.** Tidak perlu alat tambahan. ECU memasang
+  firmware modul yang ikut di dalam firmware ECU.
+- **Dengan ST-Link.** Memasang file dari halaman release di atas, dan juga bisa
+  memperbaiki modul yang tidak bisa dijangkau ECU.
+
+### Update lewat ECU (bus CAN)
+
+Cara ini butuh firmware ECU Mazduino Nightly NIGHTLY atau yang lebih baru.
+Firmware itu membawa firmware modul f0-module-v2-2026-12-08. Release modul yang
+lebih baru baru ikut di firmware ECU berikutnya.
+
+1. Sambungkan modul ke bus CAN dan 12V seperti biasa. Mesin mati, kunci kontak
+   ON.
+2. Buka **Sensors → rusEFI Wideband Tools**.
+3. Pilih **Target device HW ID**:
+    - **Idx 4** untuk modul yang sudah memakai f0-module-v2-2026-12-08 atau
+      yang lebih baru (*Ping/Get FW version* menampilkan versi dan tanggal).
+    - **All (broadcast)** untuk modul dengan firmware lama (*Ping* dengan Idx 4
+      tidak dijawab), atau modul yang update sebelumnya terputus. Dengan *All*,
+      **hanya boleh ada satu modul** di bus: lepas modul kedua dulu.
+4. Tekan **Update WBO firmware (built-in image)**. Update butuh sekitar
+   4 detik, lalu status menunjukkan **Done**. Jangan matikan kunci kontak selama
+   proses berjalan.
+5. Lanjutkan ke [Setelah update](#setelah-update).
+
+Kalau status menunjukkan **Failed** dengan Idx 4, belum ada yang terhapus di
+modul: ulangi update dengan **All (broadcast)**. Kalau update terputus di
+tengah jalan, modul menunggu di bootloader dan hanya menjawab
+**All (broadcast)**, jadi ulangi update dengan pilihan itu.
+
+### Update dengan ST-Link
+
+#### Yang dibutuhkan
 
 - **ST-Link** (ST-Link V2 atau yang lebih baru) dan empat kabel jumper
 - **STM32CubeProgrammer** dari situs ST, atau versi command line-nya
   (`STM32_Programmer_CLI`)
 
-Update **hanya bisa lewat ST-Link**, tidak lewat bus CAN.
-
-### Langkah update
+#### Langkah update
 
 1. Download `wideband_f0_module_v2_with_bl.bin` dari halaman release di atas.
    Kalau ingin memastikan file tidak rusak, bandingkan checksum-nya dengan isi
@@ -182,10 +218,10 @@ Update **hanya bisa lewat ST-Link**, tidak lewat bus CAN.
     - Windows: `certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256`
 2. Sambungkan ST-Link ke header SWD di modul, sesuai label yang tercetak di
    board: **GND**, **3.3V**, **SWDIO**, dan **SWCLK**.
-    - ST-Link V2 model dongle memberi daya modul lewat pin 3.3V, jadi modul
+    - ST-Link V2 model dongle menyuplai listrik ke modul lewat pin 3.3V, jadi modul
       tidak perlu disambung ke 12V.
     - ST-Link yang pin 3.3V-nya hanya membaca tegangan (misalnya ST-Link
-      original di board Nucleo/Discovery) tidak memberi daya, jadi nyalakan
+      original di board Nucleo/Discovery) tidak menyuplai listrik, jadi nyalakan
       modul dari 12V seperti biasa.
 3. Buka STM32CubeProgrammer, pilih **ST-LINK**, port **SWD**, mode
    **Under reset**, lalu **Connect**.
@@ -202,7 +238,8 @@ STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x
 
 ### Setelah update
 
-1. Lepas ST-Link, sambungkan modul ke bus CAN dan 12V seperti biasa.
+1. Kalau memakai ST-Link, lepas ST-Link lalu sambungkan modul ke bus CAN dan
+   12V seperti biasa.
 2. Di **Sensors → rusEFI Wideband Tools**, pilih **Idx 4** lalu tekan
    *Ping/Get FW version*. Versi dan tanggal firmware modul harus muncul.
 3. Pilih **Sensor type** sesuai sensor yang terpasang (untuk sensor bawaan

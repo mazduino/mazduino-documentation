@@ -43,6 +43,7 @@ nav:
           - Switch Panel untuk Fitur ECU: racedash-switch-panel-ecu.md
   - Aksesori:
       - WBO CAN Controller: wbo-can-controller.md
+      - Wideband X1: wideband-x1.md
       - CAN IO Extender: can-io-extender.md
   - Sensor dan Wiring: 
     - Persiapan: persiapan-sensor-wiring.md

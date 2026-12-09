@@ -4,10 +4,9 @@
 
 ![Mazduino WBO CAN Controller](img/wbo/wbo-can-controller.png)
 
-The WBO CAN Controller is a **wideband oxygen controller** for the Bosch
-**LSU 4.9** sensor. The module reads the sensor, calculates the lambda/AFR
-value, then sends it onto the CAN bus, so the ECU reads it without needing a
-dedicated analog input.
+The WBO CAN Controller is a single-channel wideband controller. It reads a
+Bosch wideband sensor, calculates the lambda/AFR value, then sends it onto the
+CAN bus, so the ECU reads it without needing a dedicated analog input.
 
 The module uses the **rusEFI wideband protocol**, so it can only be paired with
 **rusEFI-based ECUs**, including the entire Mazduino line.
@@ -20,8 +19,10 @@ It has two uses:
 - **Adding a second sensor.** For engines with two banks, two modules can be
   installed on the same bus.
 
-The module uses a **Molex 2x6 (12 pin)** connector that carries power, CAN, and
-all six sensor wires in one connector.
+Supported sensors: Bosch **LSU 4.9**, **LSU ADV** and **LSU 4.2**.
+
+The module uses one **Molex 2x6 (12 pin)** connector that carries power, CAN, and
+all six sensor wires.
 
 ---
 
@@ -139,11 +140,14 @@ firmware version, and sets the index and sensor type.
   version and date appear below it.
 - With two modules, connect them **one at a time** while setting the index,
   because both answer on the same HW ID.
-
-The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
-2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
-update the module from TunerStudio. The right way to update is in
-[Updating the Module Firmware](#updating-the-module-firmware).
+- **All (broadcast)** sends the command to every module on the bus. Use it only
+  to update a module with old firmware or one whose update was interrupted, with
+  **only one module** connected. See
+  [Update through the ECU](#update-through-the-ecu-can-bus).
+- **Update WBO firmware (built-in image)** updates the module over the CAN bus,
+  from Mazduino firmware Nightly NIGHTLY on. In older Mazduino firmware this
+  button is hidden or flashes the stock WBO firmware, which does not fit this
+  module: do not use it there.
 
 ---
 
@@ -166,15 +170,47 @@ Changes compared with the previous module firmware:
 - After an error the module restarts by itself and recovers, instead of hanging
 - Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors
 
-### What you need
+There are two ways to update:
+
+- **Through the ECU, over the CAN bus.** No extra tools. The ECU installs the
+  module firmware built into the ECU firmware.
+- **With an ST-Link.** Installs the file from the release page above, and also
+  repairs a module the ECU cannot reach.
+
+### Update through the ECU (CAN bus)
+
+This needs Mazduino ECU firmware Nightly NIGHTLY or newer. That firmware
+carries module firmware f0-module-v2-2026-12-08. A newer module release reaches
+the ECU only in a later ECU firmware.
+
+1. Connect the module to the CAN bus and 12V as usual. Engine off, ignition on.
+2. Open **Sensors → rusEFI Wideband Tools**.
+3. Choose the **Target device HW ID**:
+    - **Idx 4** for a module that already runs f0-module-v2-2026-12-08 or newer
+      (*Ping/Get FW version* shows a version and date).
+    - **All (broadcast)** for a module with older firmware (*Ping* with Idx 4
+      gets no answer), or a module whose last update was interrupted. With
+      *All*, **only one module** may be on the bus: disconnect the second module
+      first.
+4. Press **Update WBO firmware (built-in image)**. The update takes about
+   4 seconds and the status shows **Done**. Do not switch the ignition off
+   while it runs.
+5. Continue with [After the update](#after-the-update).
+
+If the status shows **Failed** with Idx 4, nothing on the module has been
+erased: repeat the update with **All (broadcast)**. If an update is cut off, the
+module waits in its bootloader and answers only to
+**All (broadcast)**, so update it again with that choice.
+
+### Update with an ST-Link
+
+#### What you need
 
 - An **ST-Link** (ST-Link V2 or newer) and four jumper wires
 - **STM32CubeProgrammer** from ST's website, or its command-line version
   (`STM32_Programmer_CLI`)
 
-The update works **only through the ST-Link**, not over the CAN bus.
-
-### Update steps
+#### Update steps
 
 1. Download `wideband_f0_module_v2_with_bl.bin` from the release page above.
    To make sure the file is not damaged, compare its checksum with
@@ -203,8 +239,8 @@ STM32_Programmer_CLI -c port=SWD mode=UR -w wideband_f0_module_v2_with_bl.bin 0x
 
 ### After the update
 
-1. Disconnect the ST-Link and connect the module to the CAN bus and 12V as
-   usual.
+1. If you used the ST-Link, disconnect it and connect the module to the CAN
+   bus and 12V as usual.
 2. In **Sensors → rusEFI Wideband Tools**, choose **Idx 4** and press
    *Ping/Get FW version*. The module's firmware version and date must appear.
 3. Choose the **Sensor type** that matches the fitted sensor (*Bosch LSU4.9*

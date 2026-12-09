@@ -10,7 +10,7 @@ perangkat pendukungnya.
 | :--- | :--- | :--- |
 | **[ECU](#ecu)** | Engine Control Unit standalone, firmware rusEFI dan Speeduino | [Mazduino LITE](mazduino-lite-v0.3.md) |
 | **[Dash Display](#dash-display)** | Layar digital yang menampilkan data ECU secara real-time | [Racedash](mazduino-racedash.md) |
-| **[Aksesori](#aksesori)** | Modul tambahan di bus CAN: wideband dan input/output tambahan | [WBO CAN Controller](wbo-can-controller.md) |
+| **[Aksesori](#aksesori)** | Modul tambahan di bus CAN: wideband dan input/output tambahan | [WBO CAN Controller](wbo-can-controller.md), [Wideband X1](wideband-x1.md) |
 | **[Software](#software)** | Software tuning ECU dan aplikasi pengaturan dash | [Mazduino Tuner](mazduino-tuner-manual.md) |
 
 Baru pertama kali? Lihat **[Memulai](#memulai)** di bawah — langkahnya berbeda
@@ -226,6 +226,9 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 - **[WBO CAN Controller](wbo-can-controller.md)** — wideband oxygen controller
   untuk sensor LSU 4.9; nilai lambda/AFR dikirim lewat CAN, jadi ECU tidak perlu
   input analog untuk wideband.
+- **[Wideband X1](wideband-x1.md)** — wideband controller satu channel dengan
+  konektor DTM, untuk sensor LSU 4.9, LSU ADV, dan LSU 4.2; data dikirim lewat
+  CAN.
 - **[CAN IO Extender](can-io-extender.md)** — menambah input dan output ke
   Racedash lewat bus CAN, untuk sensor dan saklar yang tidak dibaca ECU.
 
@@ -301,6 +304,7 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 
 ### Dokumentasi Hardware — Aksesori
 - **[WBO CAN Controller](wbo-can-controller.md)** - Wideband controller LSU 4.9 lewat CAN
+- **[Wideband X1](wideband-x1.md)** - Wideband controller dengan konektor DTM, lewat CAN
 - **[CAN IO Extender](can-io-extender.md)** - Input dan output tambahan untuk Racedash lewat CAN
 
 ---
