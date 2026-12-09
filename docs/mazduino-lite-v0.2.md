@@ -85,7 +85,7 @@ Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluar
 | 8 | Tacho/RPM | Output tachometer |
 | 9 | **Ignition 2** | **Channel pengapian 2** |
 | 10 | +5V | Output referensi 5V |
-| 11 | +12V | Catu daya utama |
+| 11 | +12V | Power utama 12V |
 | 12 | Injector 3 | Channel injektor 3 |
 | 13 | Injector 4 | Channel injektor 4 |
 | 14 | CMP/Digital2 | Camshaft position |

@@ -23,7 +23,7 @@ ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-ch
 - Input trigger kedua untuk sensor CMP hall atau optical
 - 6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan
 - Input knock sensor khusus dengan conditioning yang kompatibel firmware official
-- Catu daya 5V untuk sensor dengan perlindungan fuse internal
+- Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS, dan Clutch
 - 6x driver low-side arus tinggi 3A: 4 injektor + Idle 1 + Idle 2
 
@@ -43,7 +43,7 @@ ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-ch
 - Pada konektor, terdapat opsi **GND / HS2 (Jumper)** untuk menyesuaikan mode pemakaian
 - Memungkinkan pengiriman sinyal 12V lebih fleksibel untuk kebutuhan setup lanjutan
 
-> **Penting**: HS1 dan HS2 adalah **12V logic switching (sinyal)**, bukan output daya. Keduanya tidak dirancang untuk menarik arus besar dan **tidak boleh dipakai langsung untuk solenoid, VVT solenoid, atau beban induktif lain**. Untuk menggerakkan aktuator, hubungkan output high side ke **relay atau driver/modul eksternal** yang sesuai.
+> **Penting**: HS1 dan HS2 adalah **12V logic switching (sinyal)**, bukan output power. Keduanya tidak dirancang untuk menarik arus besar dan **tidak boleh dipakai langsung untuk solenoid, VVT solenoid, atau beban induktif lain**. Untuk menggerakkan aktuator, hubungkan output high side ke **relay atau driver/modul eksternal** yang sesuai.
 
 ### Optimasi Hall Input (v2.5)
 - Alokasi pin hall tetap: **CKP = PD3** dan **CMP = PD4**
@@ -84,7 +84,7 @@ ECU Mazduino Compact v2.5 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 6 | Tacho/RPM | Output tachometer |
 | 7 | Fan | Kontrol relay kipas |
 | 8 | 5V | Output referensi 5V |
-| 9 | 12V | Catu daya utama |
+| 9 | 12V | Power utama 12V |
 | 10 | Main Relay | Kontrol relay utama |
 | 11 | GND | Ground |
 | 12 | Idle 2 | Output kontrol idle 2 (high current 3A) |
@@ -192,7 +192,7 @@ Pin mapping MCU untuk STM32F407VGT6 pada v2.5:
 | Ignition Outputs | 4 channels (12V/5V) |
 | Low Side MOSFET Outputs | 6 channels (4 Injector + Idle 1 + Idle 2, 3A max) |
 | Auxiliary Outputs | 7 channels |
-| High Side Output | 2 channels (HS1 + HS2), 12V logic switching (sinyal, bukan output daya) |
+| High Side Output | 2 channels (HS1 + HS2), 12V logic switching (sinyal, bukan output power) |
 | Communication | USB-C, CAN, Serial |
 | Data Logging | SD Card |
 | Operating Temp | -40C to +85C |

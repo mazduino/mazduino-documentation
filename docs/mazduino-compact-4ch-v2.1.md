@@ -20,7 +20,7 @@ ECU Mazduino Compact v2.1 adalah Engine Control Unit standalone 4-channel yang d
 - 6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya
 - **Knock Sensor Input (v2.1)**: Input khusus untuk sensor knock dengan IC conditioning
 
-- Catu daya 5V untuk sensor dengan perlindungan fuse internal
+- Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS, Clutch (AC atau VSS dapat digunakan untuk tombol Launch Control jika tidak diperlukan)
 - **6x driver low-side arus tinggi 3A (v2.1)**: 4 injektor + Idle 1 + Idle 2 untuk high-impedance injector, idle PWM, boost control, VVT
 
@@ -61,7 +61,7 @@ ECU Mazduino Compact v2.1 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 6 | Tacho | Output tachometer |
 | 7 | Fan | Kontrol relay kipas |
 | 8 | 5V | Output referensi 5V |
-| 9 | 12V | Catu daya utama |
+| 9 | 12V | Power utama 12V |
 | 10 | Main Relay | Kontrol relay utama |
 | 11 | GND | Ground |
 | 12 | **Idle 2** | **Output kontrol idle 2 (high current 3A) - dapat digunakan untuk boost/VVT** |
@@ -203,7 +203,7 @@ PCB termasuk solder jumper di bagian belakang untuk konfigurasi:
 
 ### Langkah Instalasi
 1. **Pemasangan**: Amankan ECU di lokasi yang sesuai dengan akses yang baik untuk konektor
-2. **Koneksi Daya**: Hubungkan daya utama (pin 9) dan ground (pin 11, 20, 21, 22)
+2. **Koneksi Power**: Hubungkan power 12V utama (pin 9) dan ground (pin 11, 20, 21, 22)
 3. **Wiring Sensor**: Hubungkan sensor mesin sesuai pin mapping di atas
 4. **Knock Sensor**: Hubungkan sensor knock ke pin 30 jika digunakan
 5. **Wiring Aktuator**: Hubungkan injektor dan koil pengapian ke pin masing-masing

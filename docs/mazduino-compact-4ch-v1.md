@@ -10,7 +10,7 @@ ECU Mazduino Compact v1 adalah Engine Control Unit standalone 4-channel yang dir
 - Input trigger utama untuk sensor CKP hall atau optical saja
 - Input trigger kedua untuk sensor CMP hall atau optical saja
 - 6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya
-- Catu daya 5V untuk sensor dengan perlindungan fuse internal
+- Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS, Clutch (AC atau VSS dapat digunakan untuk tombol Launch Control jika tidak diperlukan)
 - 5x driver low-side arus tinggi 3A untuk injektor high-impedance dan idle PWM (ISC)
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
@@ -46,7 +46,7 @@ ECU Mazduino Compact menggunakan konektor 30-pin dengan pin assignment sebagai b
 | 4 | VSS | Sensor kecepatan kendaraan |
 | 5 | GND | Ground |
 | 6 | CANL/Main Relay | CAN Low atau relay utama (solder jumper) |
-| 7 | 12V | Catu daya utama |
+| 7 | 12V | Power utama 12V |
 | 8 | 5V | Output referensi 5V |
 | 9 | Fan | Kontrol relay kipas |
 | 10 | Tacho | Output tachometer |
@@ -157,7 +157,7 @@ PCB termasuk solder jumper di bagian belakang untuk konfigurasi:
 
 ### Langkah Instalasi
 1. **Pemasangan**: Amankan ECU di lokasi yang sesuai
-2. **Koneksi Daya**: Hubungkan daya utama (pin 7) dan ground (pin 5, 19, 20)
+2. **Koneksi Power**: Hubungkan power 12V utama (pin 7) dan ground (pin 5, 19, 20)
 3. **Wiring Sensor**: Hubungkan sensor mesin sesuai pin mapping di atas
 4. **Wiring Aktuator**: Hubungkan injektor dan koil pengapian ke pin masing-masing
 5. **Verifikasi**: Periksa semua koneksi sebelum power-up

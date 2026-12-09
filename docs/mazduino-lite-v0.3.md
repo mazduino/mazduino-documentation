@@ -94,7 +94,7 @@ Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Diranca
 | 8 | Tacho/RPM | Output tachometer |
 | 9 | **Ignition 2** | **Channel pengapian 2** |
 | 10 | +5V | Output referensi 5V |
-| 11 | +12V | Catu daya utama |
+| 11 | +12V | Power utama 12V |
 | 12 | Injector 3 | Channel injektor 3 |
 | 13 | Injector 4 | Channel injektor 4 |
 | 14 | CMP/Digital2 | Camshaft position |
@@ -293,7 +293,7 @@ Dua pin bus I2C dibawa keluar ke header **J10**, sebaris dengan header serial RX
 
 - **Pull-up sudah ada**: Modul tambahan tidak perlu membawa pull-up sendiri
 
-- **Hanya dua jalur**: Header ini hanya membawa SDA dan SCL — tidak ada catu daya maupun ground di situ, jadi modul tambahan perlu mengambil daya dan ground dari tempat lain
+- **Hanya dua jalur**: Header ini hanya membawa SDA dan SCL — tidak ada power maupun ground di situ, jadi modul tambahan perlu mengambil power dan ground dari tempat lain
 
 - **Bus dipakai bersama**: Ini bus yang sama dengan sensor barometer internal. Modul tambahan harus memakai alamat I2C yang berbeda dari barometer
 

@@ -80,7 +80,7 @@ Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang di
 | 8 | Tacho/RPM | Output tachometer |
 | 9 | **Ground Coil** | **Tidak dipakai di v0.1** (IGBT tidak bisa dipakai) |
 | 10 | +5V | Output referensi 5V |
-| 11 | +12V | Catu daya utama |
+| 11 | +12V | Power utama 12V |
 | 12 | Injector 3 | Channel injektor 3 |
 | 13 | Injector 4 | Channel injektor 4 |
 | 14 | CMP/Digital2 | Camshaft position |

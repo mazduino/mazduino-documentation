@@ -89,7 +89,7 @@ Karena terdapat dual IC untuk kontrol **ETB1** dan **ETB2**, jalur driver terseb
 - Untuk setup **6 ignition penuh**, aktifkan mode ignition pada Pin 4 dan Pin 20.
 - Untuk setup yang butuh analog ekstra, aktifkan mode analog di Pin 4/5/20.
 - Untuk sensor trigger VR, pindahkan jalur Digital 3/4 atau CANH/CANL ke VR sesuai kebutuhan.
-- Selalu matikan sumber daya ECU sebelum mengubah konfigurasi jumper.
+- Selalu matikan power ECU sebelum mengubah konfigurasi jumper.
 
 ## Wiring dan Instalasi
 ![Mazduino Core 48-pin Connector](img/mazduino-48p-connector.jpeg)
@@ -106,7 +106,7 @@ Karena terdapat dual IC untuk kontrol **ETB1** dan **ETB2**, jalur driver terseb
 
 | Pin | Fungsi | Keterangan |
 |-----|--------|------------|
-| 1 | 12V ECU | Catu daya utama ECU |
+| 1 | 12V ECU | Power utama ECU |
 | 2 | Ignition 1 | Output pengapian 1 |
 | 3 | High Side 1 | Output high side 1.3A untuk 12V switching (contoh: alternator control) |
 | 4 | OUT4 (JP3) | Pilih AVS2 (Analog Volt 5) atau Ignition 6 |
@@ -209,7 +209,7 @@ Berikut mapping fungsi umum untuk setup firmware. Assignment dapat disesuaikan d
 - Jalur output low current dipakai untuk relay atau beban ringan, bukan beban motor langsung.
 - **HS1 dan HS2** dapat digunakan sebagai output **12V switching**, misalnya untuk **alternator control**.
 - Pastikan setting **Ignition Volt Drive** (12V/5V) sesuai spesifikasi coil sebelum menyalakan sistem.
-- Semua perubahan jumper harus dilakukan saat ECU **tanpa daya**.
+- Semua perubahan jumper harus dilakukan saat ECU **mati** (power dilepas).
 - Untuk pemanfaatan **CAN2**, ikuti skema hardware dan konfigurasi firmware yang sesuai revisi board.
 
 ## Software Tuning

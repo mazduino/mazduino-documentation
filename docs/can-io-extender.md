@@ -76,10 +76,10 @@ kait pengunci di atas, memakai susunan yang sama.
 | 11 | Input: A1 (pull-up NTC) | 23 | Output LC1 (low-side) |
 | 12 | Ground | 24 | 12 V dari kontak (switched) |
 
-Penjelasan tiap kelompok pin ada di bagian [Daya](#daya-can-dan-terminasi),
+Penjelasan tiap kelompok pin ada di bagian [Power](#power-can-dan-terminasi),
 [Input](#input), dan [Output](#output) di bawah.
 
-## Daya, CAN, dan Terminasi
+## Power, CAN, dan Terminasi
 
 | Pin konektor | Fungsi |
 | :--- | :--- |
@@ -88,12 +88,12 @@ Penjelasan tiap kelompok pin ada di bagian [Daya](#daya-can-dan-terminasi),
 | J2-14 | CAN H |
 | J2-13 | CAN L |
 
-Tersedia juga header CAN + daya 4 pin terpisah (J12) sebagai alternatif.
+Tersedia juga header CAN + power 4 pin terpisah (J12) sebagai alternatif.
 
 **Terminasi:** modul menyediakan resistor 120 Ω yang bisa diaktifkan di board.
 Aktifkan **hanya kalau modul ini berada di salah satu ujung bus**. Sebuah bus
 CAN perlu tepat dua terminator, dan menambah yang ketiga akan membuat
-komunikasi gagal. Dengan semua daya mati, hambatan antara CAN H dan CAN L yang
+komunikasi gagal. Saat semua perangkat mati, hambatan antara CAN H dan CAN L yang
 benar sekitar 60 Ω (lihat [Cek terminasi CAN dengan multimeter](setting-ecu-racedash.md#cek-terminasi-can-dengan-multimeter)).
 
 ## Input
@@ -219,7 +219,7 @@ membaca sinyal dari kendaraan dan mengirimnya ke dash lewat CAN.
 **Langkah pemasangan:**
 
 1. Sambungkan CAN H dan CAN L modul ke dash, dan pastikan bus punya dua
-   terminator 120 Ω (lihat [Daya, CAN, dan Terminasi](#daya-can-dan-terminasi)).
+   terminator 120 Ω (lihat [Power, CAN, dan Terminasi](#power-can-dan-terminasi)).
 2. Di dash, buka **Setting → CAN → ECU protocol → M-Link**, atau di DashTune
    **General Setting → ECU → M-Link**. Bitrate-nya 500 kbps dan dash mengirim
    sinyal "hidup" ke modul setiap 100 ms, jadi modul langsung terkunci ke bus.
@@ -511,7 +511,7 @@ Modul ini berbasis Arduino Mega 2560 dan di-flash lewat kabel USB-nya.
 
 !!! warning "Lepas 12 V sebelum menyambungkan USB"
     Cabut konektor utama (J2) atau matikan kunci kontak dulu. Board akan
-    mendapat daya dari USB selama proses flash.
+    mendapat listrik dari USB selama proses flash.
 
 **Dengan script flash (build dari source).** Script `flash.bat` (Windows) dan
 `flash.sh` (macOS/Linux) ada di source code firmware. Script ini mem-build

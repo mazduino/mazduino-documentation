@@ -261,7 +261,7 @@ Pin output sudah terisi sesuai board. Pin dan namanya berbeda antar board: di se
 
 | Field | Keterangan |
 |---|---|
-| **Main relay output** | Relay utama yang memberi daya ke injektor, coil, dan sistem lain. |
+| **Main relay output** | Relay utama yang menyuplai listrik ke injektor, coil, dan sistem lain. |
 | **Main Relay Disable Time** | Berapa lama main relay tetap ON setelah kunci kontak OFF. |
 | **Fuel Pump → Output** | Relay pompa bensin. |
 | **Prime duration** | Lama pompa menyala saat kunci ON untuk membangun tekanan bensin, umumnya 2-5 detik. Sesuaikan dengan volume sistem bahan bakar. |

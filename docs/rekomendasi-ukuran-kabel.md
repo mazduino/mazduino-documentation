@@ -169,7 +169,7 @@ Tabel berikut memakai mode **Smart Coil** (jumper JP3/JP4). Untuk mode **IGBT in
 | 32 | Clutch Switch | 0.3 mm² | — |
 | 33 | VSS | 0.3 mm² | — |
 
-> **High Side (pin 22 HS1, dan pin 21 bila mode HS2)**: output ini adalah **12V logic switching (sinyal)**, bukan output daya. **Jangan** menyambungkannya langsung ke solenoid, VVT solenoid, atau beban induktif lain — gunakan relay atau modul driver eksternal.
+> **High Side (pin 22 HS1, dan pin 21 bila mode HS2)**: output ini adalah **12V logic switching (sinyal)**, bukan output power. **Jangan** menyambungkannya langsung ke solenoid, VVT solenoid, atau beban induktif lain — gunakan relay atau modul driver eksternal.
 
 > **Ground**: pakai semua pin ground yang tersedia, dan **ambil langsung dari negatif aki** — bukan dari ground bodi atau blok mesin. Susunan yang rapi: pin 11 dan 21 sebagai ground power ke negatif aki, pin 20 didedikasikan sebagai ground sensor (0.5 mm²).
 

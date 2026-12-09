@@ -10,7 +10,7 @@ Mazduino Mini 6CH v1.0-v1.2 adalah Engine Control Unit 6-channel yang kompak dir
 - Input trigger utama untuk sensor CKP VR, hall atau optical
 - Input trigger kedua untuk sensor CMP VR, hall atau optical
 - 7 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 2 cadangan yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya
-- Catu daya 5V untuk sensor dengan perlindungan fuse internal
+- Output 5V untuk sensor dengan perlindungan fuse internal
 - 4 input digital pullup untuk AC Switch, VSS, Clutch, Launch Control
 - 8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
@@ -43,7 +43,7 @@ Mazduino Mini 6CH menggunakan konektor ECU Yamaha 48-pin dengan pin assignment s
 
 | Pin | Fungsi | Deskripsi |
 |-----|----------|-------------|
-| 1 | 12V ECU | Catu daya utama ECU |
+| 1 | 12V ECU | Power utama ECU |
 | 2 | IDLE1 | Output kontrol idle 1 |
 | 3 | IDLE2 | Output kontrol idle 2 |
 | 4 | CANH | CAN bus high |

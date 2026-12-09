@@ -82,7 +82,7 @@ P26  P27  P28  P29  P30  P31  P32  P33  P34
 
 ### Jalur Bersama (Jumper Option)
 
-Beberapa pin memiliki fungsi ganda yang dipilih melalui **jumper**. Konfigurasi jumper dapat **ditentukan saat pemesanan pertama** (dipilih sesuai kebutuhan mesin) atau **diubah sendiri** dengan mengatur jumper pada board. Selalu matikan sumber daya ECU sebelum mengubah konfigurasi jumper.
+Beberapa pin memiliki fungsi ganda yang dipilih melalui **jumper**. Konfigurasi jumper dapat **ditentukan saat pemesanan pertama** (dipilih sesuai kebutuhan mesin) atau **diubah sendiri** dengan mengatur jumper pada board. Selalu matikan power ECU sebelum mengubah konfigurasi jumper.
 
 - **P2 (IGN6 / HS2)** dan **P3 (IGN5 / HS1)** — dapat dikonfigurasi sebagai output **ignition** (IGN5/IGN6) atau sebagai **High Side** (HS1/HS2) untuk beban 12V switching, misalnya alternator control atau solenoid 12V.
 - **P6 (AT6 / VR1-)** dan **P20 (DIGITAL1 / VR1+)** — pasangan jalur untuk **VR1**. Pilih sebagai VR (VR1+ dan VR1-) untuk sensor CKP/CMP tipe variable reluctor, atau sebagai Analog Temp 6 + Digital 1 (Hall) untuk sensor Hall/temperatur.

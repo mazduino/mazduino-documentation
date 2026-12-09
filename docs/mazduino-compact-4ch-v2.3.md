@@ -26,7 +26,7 @@ ECU Mazduino Compact v2.3 adalah versi terbaru dari Engine Control Unit standalo
 - 6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan
 - **Knock Sensor Input**: Input khusus untuk sensor knock dengan IC conditioning yang diperbaiki
 
-- Catu daya 5V untuk sensor dengan perlindungan fuse internal
+- Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS, Clutch (AC atau VSS dapat digunakan untuk tombol Launch Control jika tidak diperlukan)
 - **6x driver low-side arus tinggi 3A**: 4 injektor + Idle 1 + Idle 2 untuk high-impedance injector, idle PWM, boost control, VVT
 
@@ -94,7 +94,7 @@ ECU Mazduino Compact v2.3 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 6 | Tacho | Output tachometer |
 | 7 | Fan | Kontrol relay kipas |
 | 8 | 5V | Output referensi 5V |
-| 9 | 12V | Catu daya utama |
+| 9 | 12V | Power utama 12V |
 | 10 | Main Relay | Kontrol relay utama |
 | 11 | GND | Ground |
 | 12 | Idle 2 | Output kontrol idle 2 (high current 3A) |

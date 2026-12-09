@@ -220,7 +220,7 @@ Dash tidak bisa mengukur terminasi sendiri; yang bisa hanya multimeter. Cek ini
 dilakukan kalau data tidak masuk padahal kecepatan CAN dan broadcast di ECU sudah
 benar.
 
-1. Matikan semua daya: kunci kontak OFF. Lebih aman lagi, lepas terminal negatif
+1. Matikan semua kelistrikan: kunci kontak OFF. Lebih aman lagi, lepas terminal negatif
    aki. Mengukur ohm saat bus bertegangan memberi angka yang salah.
 2. Pasang multimeter di mode ohm (Ω), lalu ukur antara **CAN H** dan **CAN L** di
    salah satu konektor, misalnya di konektor dash.
