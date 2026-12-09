@@ -218,10 +218,10 @@ tengah jalan, modul menunggu di bootloader dan hanya menjawab
     - Windows: `certutil -hashfile wideband_f0_module_v2_with_bl.bin SHA256`
 2. Sambungkan ST-Link ke header SWD di modul, sesuai label yang tercetak di
    board: **GND**, **3.3V**, **SWDIO**, dan **SWCLK**.
-    - ST-Link V2 model dongle menyuplai listrik ke modul lewat pin 3.3V, jadi modul
+    - ST-Link V2 model dongle memberi power ke modul lewat pin 3.3V, jadi modul
       tidak perlu disambung ke 12V.
     - ST-Link yang pin 3.3V-nya hanya membaca tegangan (misalnya ST-Link
-      original di board Nucleo/Discovery) tidak menyuplai listrik, jadi nyalakan
+      original di board Nucleo/Discovery) tidak memberi power, jadi nyalakan
       modul dari 12V seperti biasa.
 3. Buka STM32CubeProgrammer, pilih **ST-LINK**, port **SWD**, mode
    **Under reset**, lalu **Connect**.

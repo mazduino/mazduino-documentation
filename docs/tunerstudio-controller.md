@@ -119,7 +119,7 @@ Indikator di bawahnya: **SD card present**, aktivitas **SD WR**/**SD RD**.
 **SD Card Logging:**
 
 - ECU mulai menulis log saat menyala **tanpa** USB, dan USB tidak tersambung selama 15 detik.
-- Saat ECU mendapat listrik dari USB, SD card muncul di komputer sebagai drive, dan ECU tidak menulis log.
+- Saat ECU mendapat power dari USB, SD card muncul di komputer sebagai drive, dan ECU tidak menulis log.
 - **Always start in Logging mode**: tetap menulis log walaupun USB tersambung.
 - **SD logger mode**: **Full MLG** (log sensor dan fungsi mesin, seperti datalog TunerStudio) atau **Trigger** (log trigger kecepatan tinggi, sangat boros tempat).
 - **MLG logger rate**: baris log per detik (Hz).

@@ -511,7 +511,7 @@ Modul ini berbasis Arduino Mega 2560 dan di-flash lewat kabel USB-nya.
 
 !!! warning "Lepas 12 V sebelum menyambungkan USB"
     Cabut konektor utama (J2) atau matikan kunci kontak dulu. Board akan
-    mendapat listrik dari USB selama proses flash.
+    mendapat power dari USB selama proses flash.
 
 **Dengan script flash (build dari source).** Script `flash.bat` (Windows) dan
 `flash.sh` (macOS/Linux) ada di source code firmware. Script ini mem-build

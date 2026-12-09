@@ -29,7 +29,7 @@ Tidak ada software lain yang perlu dipasang. Semua alat untuk menulis firmware s
 
 ## Sebelum Update ECU
 
-- **Lepas suplai 12V dan pastikan mesin mati.** Selama update, ECU hanya hidup dari listrik USB.
+- **Lepas suplai 12V dan pastikan mesin mati.** Selama update, ECU hanya mendapat power dari USB.
 - Jangan cabut kabel USB sampai proses selesai.
 - Simpan tune ECU dulu (file `.msq` dari TunerStudio atau proyek dari Mazduino Tuner). Mazduino Flasher hanya menulis firmware dan tidak menyimpan tune.
 - Firmware untuk board yang salah membuat ECU mati sampai di-flash ulang secara manual dalam mode update. Pastikan **Board** sesuai dengan ECU Anda.
