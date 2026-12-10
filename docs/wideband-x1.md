@@ -157,7 +157,7 @@ versi firmware-nya, dan mengatur index serta tipe sensor.
   terputus, dan hanya dengan **satu modul** tersambung. Lihat
   [Update lewat ECU](#update-lewat-ecu-bus-can).
 - **Update WBO firmware (built-in image)** meng-update modul lewat bus CAN,
-  mulai firmware Mazduino Nightly NIGHTLY. Di firmware Mazduino yang lebih lama,
+  mulai firmware Mazduino Nightly 2026-12-10. Di firmware Mazduino yang lebih lama,
   tombol ini disembunyikan atau mem-flash firmware WBO standar yang tidak cocok
   untuk modul ini, jadi jangan dipakai.
 
@@ -169,7 +169,7 @@ Firmware modul di-update lewat ECU, melalui bus CAN, tanpa alat tambahan.
 
 ### Update lewat ECU (bus CAN)
 
-Cara ini butuh firmware ECU Mazduino Nightly NIGHTLY atau yang lebih baru.
+Cara ini butuh firmware ECU Mazduino Nightly 2026-12-10 atau yang lebih baru.
 Firmware itu membawa firmware modul f0-module-v2-2026-12-08. Release modul yang
 lebih baru baru ikut di firmware ECU berikutnya.
 

@@ -145,7 +145,7 @@ firmware version, and sets the index and sensor type.
   **only one module** connected. See
   [Update through the ECU](#update-through-the-ecu-can-bus).
 - **Update WBO firmware (built-in image)** updates the module over the CAN bus,
-  from Mazduino firmware Nightly NIGHTLY on. In older Mazduino firmware this
+  from Mazduino firmware Nightly 2026-12-10 on. In older Mazduino firmware this
   button is hidden or flashes the stock WBO firmware, which does not fit this
   module: do not use it there.
 
@@ -179,7 +179,7 @@ There are two ways to update:
 
 ### Update through the ECU (CAN bus)
 
-This needs Mazduino ECU firmware Nightly NIGHTLY or newer. That firmware
+This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. That firmware
 carries module firmware f0-module-v2-2026-12-08. A newer module release reaches
 the ECU only in a later ECU firmware.
 
