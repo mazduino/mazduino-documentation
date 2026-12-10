@@ -139,6 +139,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
               </ul>
@@ -314,7 +316,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/rekomendasi-ukuran-kabel/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 11:43:12 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:21:39 UTC">9 Desember 2026</span></em></p>
   <h1 id="rekomendasi-ukuran-kabel-harness">Rekomendasi Ukuran Kabel Harness<a class="headerlink" href="#rekomendasi-ukuran-kabel-harness" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Halaman ini berisi rekomendasi ukuran kabel (luas penampang, mm²) untuk setiap pin konektor ECU Mazduino, beserta rekap jumlah kabel yang dibutuhkan tiap ukuran.</p>
@@ -934,7 +936,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>High Side (pin 22 HS1, dan pin 21 bila mode HS2)</strong>: output ini adalah <strong>12V logic switching (sinyal)</strong>, bukan output daya. <strong>Jangan</strong> menyambungkannya langsung ke solenoid, VVT solenoid, atau beban induktif lain — gunakan relay atau modul driver eksternal.</p>
+<p><strong>High Side (pin 22 HS1, dan pin 21 bila mode HS2)</strong>: output ini adalah <strong>12V logic switching (sinyal)</strong>, bukan output power. <strong>Jangan</strong> menyambungkannya langsung ke solenoid, VVT solenoid, atau beban induktif lain — gunakan relay atau modul driver eksternal.</p>
 <p><strong>Ground</strong>: pakai semua pin ground yang tersedia, dan <strong>ambil langsung dari negatif aki</strong> — bukan dari ground bodi atau blok mesin. Susunan yang rapi: pin 11 dan 21 sebagai ground power ke negatif aki, pin 20 didedikasikan sebagai ground sensor (0.5 mm²).</p>
 </blockquote>
 <h3 id="rekap-jumlah-kabel-compact-4ch-v25">Rekap Jumlah Kabel Compact 4CH v2.5<a class="headerlink" href="#rekap-jumlah-kabel-compact-4ch-v25" title="Permanent link">&para;</a></h3>

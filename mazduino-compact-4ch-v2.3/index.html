@@ -87,6 +87,8 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#pin-mapping-konektor">Pin Mapping Konektor</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#batas-arus-output-relay">Batas Arus Output Relay</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#pin-mapping-mcu-v23">Pin Mapping MCU (v2.3)</a>
     </li>
         </ul>
@@ -162,6 +164,8 @@
               <p class="caption"><span class="caption-text">Aksesori</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
@@ -297,7 +301,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-compact-4ch-v2.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 November 2026 08:47:21 UTC">24 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v23">ECU Mazduino Compact (v2.3)<a class="headerlink" href="#ecu-mazduino-compact-v23" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>ECU Mazduino Compact v2.3 adalah versi terbaru dari Engine Control Unit standalone 4-channel yang menghadirkan perbaikan penting dan fitur tambahan. Dibuat khusus untuk firmware rusEFI dan Speeduino, memberikan engine control komprehensif dalam paket kompak yang cocok untuk operasi 4-silinder sequential penuh atau 8-silinder paired.</p>
@@ -330,7 +334,7 @@
 <p><strong>Knock Sensor Input</strong>: Input khusus untuk sensor knock dengan IC conditioning yang diperbaiki</p>
 </li>
 <li>
-<p>Catu daya 5V untuk sensor dengan perlindungan fuse internal</p>
+<p>Output 5V untuk sensor dengan perlindungan fuse internal</p>
 </li>
 <li>3 input digital pullup untuk AC Switch, VSS, Clutch (AC atau VSS dapat digunakan untuk tombol Launch Control jika tidak diperlukan)</li>
 <li>
@@ -456,7 +460,7 @@
 <tr>
 <td>9</td>
 <td>12V</td>
-<td>Catu daya utama</td>
+<td>Power utama 12V</td>
 </tr>
 <tr>
 <td>10</td>
@@ -580,6 +584,54 @@
 </tr>
 </tbody>
 </table>
+<h3 id="batas-arus-output-relay">Batas Arus Output Relay<a class="headerlink" href="#batas-arus-output-relay" title="Permanent link">&para;</a></h3>
+<p>Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan <strong>coil relay</strong>, bukan untuk menggerakkan beban besar secara langsung.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Pin</th>
+<th>Arus maksimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main Relay</td>
+<td>10</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fuel Pump</td>
+<td>17</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>7</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>AC Compressor</td>
+<td>18</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Tacho</td>
+<td>6</td>
+<td>0.1 A (sinyal saja)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Coil relay otomotif standar hanya menarik sekitar 0.1-0.25 A, jadi aman di semua output relay di atas.</li>
+<li>Beban resistif kecil seperti LED, lampu indikator, atau shift light (sampai sekitar 5 W) boleh langsung dipasang, selama arusnya tidak lebih dari 1 A.</li>
+<li>Beban induktif kecil seperti solenoid kecil maksimal 1 A.</li>
+<li><strong>Jangan</strong> menghubungkan pompa bensin, motor kipas, atau kopling kompresor AC langsung ke ECU. Selalu gunakan relay.</li>
+<li>Output tacho hanya untuk sinyal ke tachometer atau dashboard. Jangan dipakai untuk relay atau beban induktif.</li>
+</ul>
+<blockquote>
+<p><strong>Penting</strong>: Ambil + coil semua relay yang dikendalikan ECU dari 12V switched (ikut kunci kontak) yang sama dengan pin 9, jangan langsung dari aki. Jika + coil disambung ke aki, saat kunci kontak OFF arus bisa mengalir balik dari coil ke ECU lewat proteksi internal output. ECU jadi tetap mendapat power, dan main relay bisa tidak mau mati.</p>
+</blockquote>
 <h3 id="pin-mapping-mcu-v23">Pin Mapping MCU (v2.3)<a class="headerlink" href="#pin-mapping-mcu-v23" title="Permanent link">&para;</a></h3>
 <p>Pin mapping MCU yang diperbarui untuk STM32F407VGT6 di v2.3:</p>
 <table>

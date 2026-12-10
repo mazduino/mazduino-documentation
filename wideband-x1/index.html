@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/wideband-x1/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Wideband X1 - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Wideband X1";
+        var mkdocs_page_input_path = "wideband-x1.md";
+        var mkdocs_page_url = "/wideband-x1/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Wideband X1</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#spesifikasi">Spesifikasi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pinout-konektor-dtm4-can-bus-power">Pinout Konektor DTM4 (CAN Bus + Power)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pinout-konektor-dtm6-sensor">Pinout Konektor DTM6 (Sensor)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wiring-power-dan-can">Wiring Power dan CAN</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#menghubungkan-ke-ecu-dan-dash">Menghubungkan ke ECU dan Dash</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setelan-di-ecu">Setelan di ECU</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wideband-tools-di-tunerstudio">Wideband Tools di TunerStudio</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#update-firmware-modul">Update Firmware Modul</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#update-lewat-ecu-bus-can">Update lewat ECU (bus CAN)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#setelah-update">Setelah update</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Aksesori</li>
+      <li class="breadcrumb-item active">Wideband X1</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/wideband-x1/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10 Desember 2026 02:51:58 UTC">10 Desember 2026</span></em></p>
+  <h1 id="wideband-x1">Wideband X1<a class="headerlink" href="#wideband-x1" title="Permanent link">&para;</a></h1>
+<h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
+<p><img alt="Mazduino Wideband X1" src="../img/wbo/wideband-x1.jpg" /></p>
+<p>Wideband X1 adalah controller wideband satu channel. Modul ini membaca sensor
+wideband Bosch, menghitung nilai lambda/AFR, lalu mengirimkannya ke bus CAN,
+sehingga ECU membacanya tanpa memerlukan input analog khusus.</p>
+<p>Modul memakai <strong>protokol wideband rusEFI</strong>, jadi hanya bisa dipasangkan dengan
+<strong>ECU berbasis rusEFI</strong>, termasuk seluruh lini Mazduino.</p>
+<p>Kegunaannya ada dua:</p>
+<ul>
+<li><strong>Menghemat pin ECU.</strong> Sensor wideband butuh enam kabel dan rangkaian
+  pengendali pemanas tersendiri. Dengan modul ini, ECU cukup terhubung ke bus
+  CAN yang mungkin sudah terpasang.</li>
+<li><strong>Menambah sensor kedua.</strong> Untuk mesin dengan dua bank, dua modul bisa
+  dipasang di bus yang sama.</li>
+</ul>
+<p>Sensor yang didukung: Bosch <strong>LSU 4.9</strong>, <strong>LSU ADV</strong>, dan <strong>LSU 4.2</strong>.</p>
+<hr />
+<h2 id="spesifikasi">Spesifikasi<a class="headerlink" href="#spesifikasi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Satu channel (satu sensor)</li>
+<li>Sensor Bosch LSU 4.9, LSU ADV, dan LSU 4.2</li>
+<li>Komunikasi bus CAN</li>
+<li>2x konektor DTM4 (CAN bus + power)</li>
+<li>1x konektor DTM6 (sensor)</li>
+<li>Kabel sensor 1.5 meter, DTM6 ke konektor LSU 4.9 (opsional saat order)</li>
+</ul>
+<hr />
+<h2 id="pinout-konektor-dtm4-can-bus-power">Pinout Konektor DTM4 (CAN Bus + Power)<a class="headerlink" href="#pinout-konektor-dtm4-can-bus-power" title="Permanent link">&para;</a></h2>
+<p><img alt="Konektor DTM4 Wideband X1 dan konektor kabel, tampak samping" src="../img/wbo/wideband-x1-dtm4-side.png" /></p>
+<p><img alt="Pinout konektor DTM4 Wideband X1" src="../img/wbo/wideband-x1-dtm4-pinout.png" /></p>
+<p>Lihat konektor DTM4 di body Wideband X1 dari depan, dengan tab pengunci di atas:
+posisi pinnya seperti gambar ini.</p>
+<p>Saat merakit kabel sendiri, lihat konektor <strong>male</strong> di ujung kabel dari belakang
+(sisi masuk kabel), dengan tab pengunci di atas: posisi pinnya juga seperti
+gambar ini.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">+12V</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">CAN High</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">CAN Low</td>
+</tr>
+</tbody>
+</table>
+<p>Kedua konektor DTM4 tersambung ke jalur yang sama. Satu konektor ke ECU, dan
+konektor lainnya bisa dipakai untuk menyambung bus CAN ke perangkat berikutnya.</p>
+<hr />
+<h2 id="pinout-konektor-dtm6-sensor">Pinout Konektor DTM6 (Sensor)<a class="headerlink" href="#pinout-konektor-dtm6-sensor" title="Permanent link">&para;</a></h2>
+<p><img alt="Konektor DTM6 Wideband X1 dan konektor kabel, tampak samping" src="../img/wbo/wideband-x1-dtm6-side.png" /></p>
+<p><img alt="Pinout konektor DTM6 Wideband X1" src="../img/wbo/wideband-x1-dtm6-pinout.png" /></p>
+<p>Lihat konektor DTM6 di ujung kabel pendek Wideband X1 dari depan, dengan tab
+pengunci di atas: posisi pinnya seperti gambar ini.</p>
+<p>Saat merakit kabel sensor sendiri, lihat konektor <strong>male</strong> di ujung kabel sensor
+dari belakang (sisi masuk kabel), dengan tab pengunci di atas: posisi pinnya
+juga seperti gambar ini.</p>
+<p>Nomor pin sesuai yang tercetak di konektor DTM6. Warna kabel adalah warna
+standar Bosch LSU 4.9, jadi kabel dari konektor sensor bisa diikuti warnanya.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pin DTM6</th>
+<th style="text-align: left;">Sinyal</th>
+<th style="text-align: left;">Warna Kabel Sensor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Heater+</td>
+<td style="text-align: left;">Abu-abu</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">LSU_Vm (Input)</td>
+<td style="text-align: left;">Kuning</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">LSU_Ip (Pump)</td>
+<td style="text-align: left;">Merah</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">LSU_Un (Nernst)</td>
+<td style="text-align: left;">Hitam</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Heater-</td>
+<td style="text-align: left;">Putih</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">LSU_Rtrim (Cal)</td>
+<td style="text-align: left;">Hijau</td>
+</tr>
+</tbody>
+</table>
+<p>Tabel ini dipakai kalau merakit kabel sensor sendiri.</p>
+<hr />
+<h2 id="wiring-power-dan-can">Wiring Power dan CAN<a class="headerlink" href="#wiring-power-dan-can" title="Permanent link">&para;</a></h2>
+<p><strong>Power.</strong> Ambil +12V dari jalur yang <strong>ikut mati saat kunci kontak off</strong>,
+jangan langsung dari aki. Pemanas sensor menarik arus cukup besar dan akan
+mengosongkan aki kalau modul tetap menyala saat mesin mati.</p>
+<p><strong>Ground.</strong> Sambungkan GND ke titik ground yang sama dengan ECU. Ground yang
+berbeda antara modul dan ECU membuat pembacaan bergeser dan bisa mengganggu
+komunikasi CAN.</p>
+<p><strong>CAN.</strong> CANH dan CANL harus berupa <strong>kabel berpilin (twisted pair)</strong>, dan bus
+memerlukan resistor terminasi <strong>120 Ω di kedua ujung</strong> — bukan di setiap
+perangkat.</p>
+<p><strong>Wideband X1</strong> sudah memiliki terminasi 120 Ω di dalam modul, dan terminasi
+ini aktif dari pabrik. Pasang X1 di salah satu ujung bus, dan jangan tambahkan
+resistor terminasi lagi di sisi X1.</p>
+<p>Kesalahan paling umum: memasang terminasi di setiap perangkat. Tiga resistor
+120 Ω paralel membuat impedansi bus terlalu rendah dan komunikasi berhenti
+total.</p>
+<hr />
+<h2 id="menghubungkan-ke-ecu-dan-dash">Menghubungkan ke ECU dan Dash<a class="headerlink" href="#menghubungkan-ke-ecu-dan-dash" title="Permanent link">&para;</a></h2>
+<p>Alur datanya bertingkat, satu arah:</p>
+<pre><code>Sensor LSU 4.9  →  WBO CAN Controller  →  bus CAN  →  ECU Mazduino  →  Dash
+</code></pre>
+<p><strong>Dash tidak membaca modul ini secara langsung.</strong> Yang ditampilkan dash adalah
+nilai AFR yang sudah diolah ECU, dikirim lewat protokol ECU seperti data mesin
+lainnya. Jadi tidak ada yang perlu dikonfigurasi di sisi dash — begitu ECU
+membaca lambda dengan benar, angkanya ikut muncul.</p>
+<h3 id="setelan-di-ecu">Setelan di ECU<a class="headerlink" href="#setelan-di-ecu" title="Permanent link">&para;</a></h3>
+<p><strong>Bitrate bus CAN modul ini 500 kbps</strong>, dan bus di sisi ECU harus diset sama.
+Bitrate yang berbeda tidak membuat data "sebagian masuk" — sama sekali tidak ada
+yang terbaca.</p>
+<p>Lalu di bagian konfigurasi lambda sensor:</p>
+<ul>
+<li><strong>Wideband mode</strong> — pilih mode wideband internal rusEFI, bukan <em>Analog</em> dan
+  bukan <em>AEM X-Series</em></li>
+<li><strong>Sensor index</strong> — <code>0</code> untuk modul pertama, <code>1</code> untuk modul kedua</li>
+</ul>
+<p>Dua modul dalam satu bus wajib memakai index yang berbeda. Kalau index-nya sama,
+keduanya saling menimpa dan pembacaannya kacau.</p>
+<h3 id="wideband-tools-di-tunerstudio">Wideband Tools di TunerStudio<a class="headerlink" href="#wideband-tools-di-tunerstudio" title="Permanent link">&para;</a></h3>
+<p>Menu <strong>Sensors → rusEFI Wideband Tools</strong> dipakai untuk mengecek modul, membaca
+versi firmware-nya, dan mengatur index serta tipe sensor.</p>
+<ul>
+<li><strong>Target device HW ID</strong>: pilih <strong>Idx 4</strong>. Modul ini menjawab di HW ID 4.
+  Dengan pilihan bawaan <em>Idx 0</em>, tombol <em>Ping/Get FW version</em>, <em>Set Index</em>, dan
+  <em>Set sensor type</em> tidak sampai ke modul.</li>
+<li><strong>Ping/Get FW version</strong>: kalau komunikasinya benar, versi dan tanggal
+  firmware modul muncul di bawahnya.</li>
+<li>Kalau memakai dua modul, sambungkan <strong>satu per satu</strong> saat mengatur index,
+  karena keduanya menjawab di HW ID yang sama.</li>
+<li><strong>All (broadcast)</strong> mengirim perintah ke semua modul di bus. Pakai hanya
+  untuk meng-update modul dengan firmware lama atau modul yang update-nya
+  terputus, dan hanya dengan <strong>satu modul</strong> tersambung. Lihat
+  <a href="#update-lewat-ecu-bus-can">Update lewat ECU</a>.</li>
+<li><strong>Update WBO firmware (built-in image)</strong> meng-update modul lewat bus CAN,
+  mulai firmware Mazduino Nightly 2026-12-10. Di firmware Mazduino yang lebih lama,
+  tombol ini disembunyikan atau mem-flash firmware WBO standar yang tidak cocok
+  untuk modul ini, jadi jangan dipakai.</li>
+</ul>
+<hr />
+<h2 id="update-firmware-modul">Update Firmware Modul<a class="headerlink" href="#update-firmware-modul" title="Permanent link">&para;</a></h2>
+<p>Firmware modul di-update lewat ECU, melalui bus CAN, tanpa alat tambahan.</p>
+<h3 id="update-lewat-ecu-bus-can">Update lewat ECU (bus CAN)<a class="headerlink" href="#update-lewat-ecu-bus-can" title="Permanent link">&para;</a></h3>
+<p>Cara ini butuh firmware ECU Mazduino Nightly 2026-12-10 atau yang lebih baru.
+Firmware itu membawa firmware modul f0-module-v2-2026-12-08. Release modul yang
+lebih baru baru ikut di firmware ECU berikutnya.</p>
+<ol>
+<li>Sambungkan modul ke bus CAN dan 12V seperti biasa. Mesin mati, kunci kontak
+   ON.</li>
+<li>Buka <strong>Sensors → rusEFI Wideband Tools</strong>.</li>
+<li>Pilih <strong>Target device HW ID</strong>:<ul>
+<li><strong>Idx 4</strong> untuk modul yang sudah memakai f0-module-v2-2026-12-08 atau
+  yang lebih baru (<em>Ping/Get FW version</em> menampilkan versi dan tanggal).</li>
+<li><strong>All (broadcast)</strong> untuk modul dengan firmware lama (<em>Ping</em> dengan Idx 4
+  tidak dijawab), atau modul yang update sebelumnya terputus. Dengan <em>All</em>,
+  <strong>hanya boleh ada satu modul</strong> di bus: lepas modul kedua dulu.</li>
+</ul>
+</li>
+<li>Tekan <strong>Update WBO firmware (built-in image)</strong>. Update butuh sekitar
+   4 detik, lalu status menunjukkan <strong>Done</strong>. Jangan matikan kunci kontak selama
+   proses berjalan.</li>
+<li>Lanjutkan ke <a href="#setelah-update">Setelah update</a>.</li>
+</ol>
+<p>Kalau status menunjukkan <strong>Failed</strong> dengan Idx 4, belum ada yang terhapus di
+modul: ulangi update dengan <strong>All (broadcast)</strong>. Kalau update terputus di
+tengah jalan, modul menunggu di bootloader dan hanya menjawab
+<strong>All (broadcast)</strong>, jadi ulangi update dengan pilihan itu.</p>
+<h3 id="setelah-update">Setelah update<a class="headerlink" href="#setelah-update" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Di <strong>Sensors → rusEFI Wideband Tools</strong>, pilih <strong>Idx 4</strong> lalu tekan
+   <em>Ping/Get FW version</em>. Versi dan tanggal firmware modul harus muncul.</li>
+<li>Pilih <strong>Sensor type</strong> sesuai sensor yang terpasang (untuk sensor bawaan
+   pilih <em>Bosch LSU4.9</em>), lalu tekan <em>Set sensor type</em>.</li>
+<li><strong>Matikan dan nyalakan lagi modul.</strong> Tipe sensor langsung berlaku, tetapi
+   setelan pemanasnya baru berganti setelah modul di-restart.</li>
+</ol>
+<p>Kalau LED hijau di modul <strong>berkedip sangat lambat</strong>, artinya pemanas belum
+diizinkan oleh ECU, misalnya karena mesin belum hidup. Ini normal: pemanas baru
+menyala setelah mesin hidup.</p>
+<hr />
+<h2 id="catatan-penting-sensor-wideband">Catatan Penting Sensor Wideband<a class="headerlink" href="#catatan-penting-sensor-wideband" title="Permanent link">&para;</a></h2>
+<p>Sensor LSU 4.9 adalah komponen habis pakai, dan sebagian besar kerusakannya
+berasal dari pemasangan, bukan dari umur.</p>
+<p><strong>Posisi pemasangan.</strong> Pasang sensor <strong>minimal 10° di atas garis horizontal</strong>,
+dengan ujung sensor mengarah sedikit ke atas. Kalau dipasang mendatar atau
+menghadap ke bawah, air hasil kondensasi knalpot akan menggenang di ujung
+sensor. Saat pemanas menyala, air itu mendidih seketika dan meretakkan keramik
+di dalamnya.</p>
+<p><strong>Jangan menyalakan modul tanpa sensor terpasang di knalpot.</strong> Pemanas yang
+menyala di udara terbuka membuat sensor kepanasan karena tidak ada aliran gas
+yang mendinginkannya.</p>
+<p><strong>Bahan bakar bertimbal (leaded) merusak sensor.</strong> Timbal melapisi elemen
+sensor secara permanen. Untuk mesin balap yang memakai avgas atau bensin
+bertimbal, sensor ini tidak cocok dipakai permanen.</p>
+<p><strong>Hindari silikon.</strong> Uap dari sealant RTV, sebagian cairan pembersih, dan
+beberapa jenis spray bisa meracuni sensor. Kalau memakai sealant di sistem
+knalpot atau intake, pastikan jenisnya <em>sensor-safe</em>.</p>
+<p><strong>Pembacaan baru valid setelah sensor panas.</strong> Beberapa detik pertama setelah
+modul menyala, angkanya belum bisa dipercaya. Ini normal dan bukan tanda
+kerusakan.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<p><strong>Tidak ada data di bus CAN</strong></p>
+<ul>
+<li>Periksa CANH dan CANL tidak tertukar</li>
+<li>Pastikan terminasi 120 Ω ada di <strong>kedua ujung</strong> bus, bukan di tiap perangkat</li>
+<li>Pastikan bus CAN di ECU diset <strong>500 kbps</strong></li>
+<li>Pastikan ECU memakai mode wideband rusEFI, dan sensor index-nya cocok</li>
+<li>Ukur tegangan di pin +12V dan GND langsung di konektor modul</li>
+</ul>
+<p><strong>AFR terbaca tapi angkanya tidak masuk akal</strong></p>
+<ul>
+<li>Cek seluruh enam kabel sensor terpasang di posisi yang benar</li>
+<li>Cek ground modul dan ECU berada di titik yang sama</li>
+<li>Cek tidak ada kebocoran knalpot sebelum posisi sensor; udara luar yang masuk
+  membuat pembacaan tampak jauh lebih miskin (lean) dari sebenarnya</li>
+</ul>
+<p><strong>AFR selalu menunjukkan sangat miskin (lean)</strong></p>
+<ul>
+<li>Kebocoran knalpot di antara mesin dan sensor adalah penyebab paling umum</li>
+<li>Pada mesin yang baru dihidupkan, tunggu sampai sensor mencapai suhu kerja</li>
+</ul>
+<p><strong>Sensor cepat rusak berulang kali</strong></p>
+<ul>
+<li>Periksa sudut pemasangan; kondensasi adalah penyebab paling sering</li>
+<li>Periksa jenis bahan bakar yang dipakai</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../wbo-can-controller/" class="btn btn-neutral float-left" title="WBO CAN Controller"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../can-io-extender/" class="btn btn-neutral float-right" title="CAN IO Extender">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../wbo-can-controller/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../can-io-extender/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

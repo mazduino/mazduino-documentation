@@ -119,6 +119,8 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#pin-mapping-konektor">Pin Mapping Konektor</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#batas-arus-output-relay">Batas Arus Output Relay</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#pin-mapping-mcu-v13e">Pin Mapping MCU (v1.3E)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#catatan-wiring">Catatan Wiring</a>
@@ -216,6 +218,8 @@
               <p class="caption"><span class="caption-text">Aksesori</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
@@ -351,7 +355,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3e/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 08:14:04 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E adalah <strong>versi produksi terbaru</strong> dari lini Mini 6CH. Pinout konektor dan pemetaan pin MCU sama dengan v1.3D; yang berubah adalah setelan input analog dan sensor suhu, serta soket driver stepper. Board kompak ini memakai prosesor 32-bit <strong>ARM Cortex-M4 180 MHz</strong> dan cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -395,7 +399,7 @@
 <li>Input trigger utama untuk sensor CKP VR, hall atau optical</li>
 <li>Input trigger kedua untuk sensor CMP VR, hall atau optical</li>
 <li>8 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 3 cadangan termasuk input analog khusus untuk TPS2/ETB yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya</li>
-<li>Catu daya 5V untuk sensor dengan perlindungan fuse internal</li>
+<li>Output 5V untuk sensor dengan perlindungan fuse internal</li>
 <li>3 input digital pullup untuk AC Switch, VSS dan Clutch; tombol launch control memakai Spare Input 3 (pin 40) dengan Pullup Launch</li>
 <li>8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya</li>
 <li>5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer</li>
@@ -603,7 +607,7 @@
 <tr>
 <td>1</td>
 <td>12V ECU</td>
-<td>Catu daya utama ECU</td>
+<td>Power utama ECU</td>
 </tr>
 <tr>
 <td>2</td>
@@ -842,6 +846,54 @@
 </tr>
 </tbody>
 </table>
+<h3 id="batas-arus-output-relay">Batas Arus Output Relay<a class="headerlink" href="#batas-arus-output-relay" title="Permanent link">&para;</a></h3>
+<p>Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan <strong>coil relay</strong>, bukan untuk menggerakkan beban besar secara langsung.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Pin</th>
+<th>Arus maksimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main Relay</td>
+<td>17</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fuel Pump</td>
+<td>7</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>23</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>AC Compressor</td>
+<td>6</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Tacho</td>
+<td>39</td>
+<td>0.1 A (sinyal saja)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Coil relay otomotif standar hanya menarik sekitar 0.1-0.25 A, jadi aman di semua output relay di atas.</li>
+<li>Beban resistif kecil seperti LED, lampu indikator, atau shift light (sampai sekitar 5 W) boleh langsung dipasang, selama arusnya tidak lebih dari 1 A.</li>
+<li>Beban induktif kecil seperti solenoid kecil maksimal 1 A.</li>
+<li><strong>Jangan</strong> menghubungkan pompa bensin, motor kipas, atau kopling kompresor AC langsung ke ECU. Selalu gunakan relay.</li>
+<li>Output tacho hanya untuk sinyal ke tachometer atau dashboard. Jangan dipakai untuk relay atau beban induktif.</li>
+</ul>
+<blockquote>
+<p><strong>Penting</strong>: Ambil + coil semua relay yang dikendalikan ECU dari 12V switched (ikut kunci kontak) yang sama dengan pin 1, jangan langsung dari aki. Jika + coil disambung ke aki, saat kunci kontak OFF arus bisa mengalir balik dari coil ke ECU lewat proteksi internal output. ECU jadi tetap mendapat power, dan main relay bisa tidak mau mati.</p>
+</blockquote>
 <h3 id="pin-mapping-mcu-v13e">Pin Mapping MCU (v1.3E)<a class="headerlink" href="#pin-mapping-mcu-v13e" title="Permanent link">&para;</a></h3>
 <p>Pin assignment <strong>STM32F427VGT6</strong> untuk v1.3E. <strong>Tidak ada satu pun pin yang berpindah dari v1.3D dan v1.3C.</strong> Kolom terakhir mencatat perubahan pada v1.3C relatif terhadap v1.3B, untuk pengguna yang datang dari board lama, serta pin yang baru dipakai di v1.3E.</p>
 <table>

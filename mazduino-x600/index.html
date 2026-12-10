@@ -171,6 +171,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
               </ul>
@@ -305,7 +307,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-x600/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Agustus 2026 08:56:11 UTC">9 Agustus 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:21:39 UTC">9 Desember 2026</span></em></p>
   <h1 id="mazduino-x600">Mazduino X600<a class="headerlink" href="#mazduino-x600" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino X600 adalah ECU dengan <strong>layar terintegrasi 4.3 inch</strong> — unit <strong>Dash dan ECU menjadi satu</strong>, sehingga tidak memerlukan dash display terpisah untuk memantau data mesin secara real-time. Produk ini berbasis firmware <strong>rusEFI</strong> dan dikonfigurasi/tuning melalui software <strong>TunerStudio</strong>.</p>
@@ -520,7 +522,7 @@ P26  P27  P28  P29  P30  P31  P32  P33  P34
 </tbody>
 </table>
 <h3 id="jalur-bersama-jumper-option">Jalur Bersama (Jumper Option)<a class="headerlink" href="#jalur-bersama-jumper-option" title="Permanent link">&para;</a></h3>
-<p>Beberapa pin memiliki fungsi ganda yang dipilih melalui <strong>jumper</strong>. Konfigurasi jumper dapat <strong>ditentukan saat pemesanan pertama</strong> (dipilih sesuai kebutuhan mesin) atau <strong>diubah sendiri</strong> dengan mengatur jumper pada board. Selalu matikan sumber daya ECU sebelum mengubah konfigurasi jumper.</p>
+<p>Beberapa pin memiliki fungsi ganda yang dipilih melalui <strong>jumper</strong>. Konfigurasi jumper dapat <strong>ditentukan saat pemesanan pertama</strong> (dipilih sesuai kebutuhan mesin) atau <strong>diubah sendiri</strong> dengan mengatur jumper pada board. Selalu matikan power ECU sebelum mengubah konfigurasi jumper.</p>
 <ul>
 <li><strong>P2 (IGN6 / HS2)</strong> dan <strong>P3 (IGN5 / HS1)</strong> — dapat dikonfigurasi sebagai output <strong>ignition</strong> (IGN5/IGN6) atau sebagai <strong>High Side</strong> (HS1/HS2) untuk beban 12V switching, misalnya alternator control atau solenoid 12V.</li>
 <li><strong>P6 (AT6 / VR1-)</strong> dan <strong>P20 (DIGITAL1 / VR1+)</strong> — pasangan jalur untuk <strong>VR1</strong>. Pilih sebagai VR (VR1+ dan VR1-) untuk sensor CKP/CMP tipe variable reluctor, atau sebagai Analog Temp 6 + Digital 1 (Hall) untuk sensor Hall/temperatur.</li>

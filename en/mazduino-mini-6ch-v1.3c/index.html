@@ -115,6 +115,8 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#connector-pin-mapping">Connector Pin Mapping</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#relay-output-current-limits">Relay Output Current Limits</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#mcu-pin-mapping-v13c">MCU Pin Mapping (v1.3C)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#wiring-notes">Wiring Notes</a>
@@ -204,6 +206,8 @@
               <p class="caption"><span class="caption-text">Accessories</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
@@ -339,7 +343,7 @@
     <a href="../../mazduino-mini-6ch-v1.3c/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 08:14:04 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 21:21:32 UTC">December 9, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13c">Mazduino Mini 6CH (v1.3C)<a class="headerlink" href="#mazduino-mini-6ch-v13c" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3C is the Mini 6CH version that improves on v1.3B. Built around a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor, it suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -743,6 +747,54 @@
 </tr>
 </tbody>
 </table>
+<h3 id="relay-output-current-limits">Relay Output Current Limits<a class="headerlink" href="#relay-output-current-limits" title="Permanent link">&para;</a></h3>
+<p>The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a <strong>relay coil</strong>, not to drive a large load directly.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Pin</th>
+<th>Maximum current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main Relay</td>
+<td>17</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fuel Pump</td>
+<td>7</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>23</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>AC Compressor</td>
+<td>6</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Tacho</td>
+<td>39</td>
+<td>0.1 A (signal only)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A standard automotive relay coil draws only about 0.1-0.25 A, so it is safe on every relay output above.</li>
+<li>Small resistive loads such as an LED, an indicator lamp, or a shift light (up to about 5 W) can be connected directly, as long as the current stays at or below 1 A.</li>
+<li>Small inductive loads such as a small solenoid are limited to 1 A.</li>
+<li><strong>Never</strong> connect a fuel pump, fan motor, or AC compressor clutch directly to the ECU. Always use a relay.</li>
+<li>The tacho output is only a signal for a tachometer or dashboard. Do not use it for a relay or an inductive load.</li>
+</ul>
+<blockquote>
+<p><strong>Important</strong>: Feed the + side of every relay coil the ECU controls from the same switched 12V (on with the ignition key) as pin 1, not directly from the battery. If the coil + is on the battery, current can flow back from the coil into the ECU through the output's internal protection when the key is OFF. The ECU then stays powered, and the main relay may not turn off.</p>
+</blockquote>
 <h3 id="mcu-pin-mapping-v13c">MCU Pin Mapping (v1.3C)<a class="headerlink" href="#mcu-pin-mapping-v13c" title="Permanent link">&para;</a></h3>
 <p>Optimized <strong>STM32F427VGT6</strong> pin assignment for v1.3C:</p>
 <table>

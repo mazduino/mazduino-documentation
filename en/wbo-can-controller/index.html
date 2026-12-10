@@ -157,9 +157,15 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#updating-the-module-firmware">Updating the Module Firmware</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#what-you-need">What you need</a>
+    <li class="toctree-l3"><a class="reference internal" href="#update-through-the-ecu-can-bus">Update through the ECU (CAN bus)</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#update-steps">Update steps</a>
+    <li class="toctree-l3"><a class="reference internal" href="#update-with-an-st-link">Update with an ST-Link</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#what-you-need">What you need</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#update-steps">Update steps</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#after-the-update">After the update</a>
     </li>
@@ -170,6 +176,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
     </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
@@ -304,14 +312,13 @@
     <a href="../../wbo-can-controller/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:59:22 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 02:51:58 UTC">December 10, 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../../img/wbo/wbo-can-controller.png" /></p>
-<p>The WBO CAN Controller is a <strong>wideband oxygen controller</strong> for the Bosch
-<strong>LSU 4.9</strong> sensor. The module reads the sensor, calculates the lambda/AFR
-value, then sends it onto the CAN bus, so the ECU reads it without needing a
-dedicated analog input.</p>
+<p>The WBO CAN Controller is a single-channel wideband controller. It reads a
+Bosch wideband sensor, calculates the lambda/AFR value, then sends it onto the
+CAN bus, so the ECU reads it without needing a dedicated analog input.</p>
 <p>The module uses the <strong>rusEFI wideband protocol</strong>, so it can only be paired with
 <strong>rusEFI-based ECUs</strong>, including the entire Mazduino line.</p>
 <p>It has two uses:</p>
@@ -322,8 +329,9 @@ dedicated analog input.</p>
 <li><strong>Adding a second sensor.</strong> For engines with two banks, two modules can be
   installed on the same bus.</li>
 </ul>
-<p>The module uses a <strong>Molex 2x6 (12 pin)</strong> connector that carries power, CAN, and
-all six sensor wires in one connector.</p>
+<p>Supported sensors: Bosch <strong>LSU 4.9</strong>, <strong>LSU ADV</strong> and <strong>LSU 4.2</strong>.</p>
+<p>The module uses one <strong>Molex 2x6 (12 pin)</strong> connector that carries power, CAN, and
+all six sensor wires.</p>
 <hr />
 <h2 id="connector-pinout">Connector Pinout<a class="headerlink" href="#connector-pinout" title="Permanent link">&para;</a></h2>
 <p>Molex 2x6 connector, viewed from the wire side:</p>
@@ -501,11 +509,15 @@ firmware version, and sets the index and sensor type.</p>
   version and date appear below it.</li>
 <li>With two modules, connect them <strong>one at a time</strong> while setting the index,
   because both answer on the same HW ID.</li>
+<li><strong>All (broadcast)</strong> sends the command to every module on the bus. Use it only
+  to update a module with old firmware or one whose update was interrupted, with
+  <strong>only one module</strong> connected. See
+  <a href="#update-through-the-ecu-can-bus">Update through the ECU</a>.</li>
+<li><strong>Update WBO firmware (built-in image)</strong> updates the module over the CAN bus,
+  from Mazduino firmware Nightly 2026-12-10 on. In older Mazduino firmware this
+  button is hidden or flashes the stock WBO firmware, which does not fit this
+  module: do not use it there.</li>
 </ul>
-<p>The WBO firmware update buttons are not shown in Mazduino firmware (Nightly
-2026-12-09 or newer). The stock WBO firmware does not fit this module, so do not
-update the module from TunerStudio. The right way to update is in
-<a href="#updating-the-module-firmware">Updating the Module Firmware</a>.</p>
 <hr />
 <h2 id="updating-the-module-firmware">Updating the Module Firmware<a class="headerlink" href="#updating-the-module-firmware" title="Permanent link">&para;</a></h2>
 <p>Latest firmware: <strong><a href="https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08">f0-module-v2-2026-12-08</a></strong></p>
@@ -540,14 +552,46 @@ update the module from TunerStudio. The right way to update is in
 <li>After an error the module restarts by itself and recovers, instead of hanging</li>
 <li>Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors</li>
 </ul>
-<h3 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h3>
+<p>There are two ways to update:</p>
+<ul>
+<li><strong>Through the ECU, over the CAN bus.</strong> No extra tools. The ECU installs the
+  module firmware built into the ECU firmware.</li>
+<li><strong>With an ST-Link.</strong> Installs the file from the release page above, and also
+  repairs a module the ECU cannot reach.</li>
+</ul>
+<h3 id="update-through-the-ecu-can-bus">Update through the ECU (CAN bus)<a class="headerlink" href="#update-through-the-ecu-can-bus" title="Permanent link">&para;</a></h3>
+<p>This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. That firmware
+carries module firmware f0-module-v2-2026-12-08. A newer module release reaches
+the ECU only in a later ECU firmware.</p>
+<ol>
+<li>Connect the module to the CAN bus and 12V as usual. Engine off, ignition on.</li>
+<li>Open <strong>Sensors → rusEFI Wideband Tools</strong>.</li>
+<li>Choose the <strong>Target device HW ID</strong>:<ul>
+<li><strong>Idx 4</strong> for a module that already runs f0-module-v2-2026-12-08 or newer
+  (<em>Ping/Get FW version</em> shows a version and date).</li>
+<li><strong>All (broadcast)</strong> for a module with older firmware (<em>Ping</em> with Idx 4
+  gets no answer), or a module whose last update was interrupted. With
+  <em>All</em>, <strong>only one module</strong> may be on the bus: disconnect the second module
+  first.</li>
+</ul>
+</li>
+<li>Press <strong>Update WBO firmware (built-in image)</strong>. The update takes about
+   4 seconds and the status shows <strong>Done</strong>. Do not switch the ignition off
+   while it runs.</li>
+<li>Continue with <a href="#after-the-update">After the update</a>.</li>
+</ol>
+<p>If the status shows <strong>Failed</strong> with Idx 4, nothing on the module has been
+erased: repeat the update with <strong>All (broadcast)</strong>. If an update is cut off, the
+module waits in its bootloader and answers only to
+<strong>All (broadcast)</strong>, so update it again with that choice.</p>
+<h3 id="update-with-an-st-link">Update with an ST-Link<a class="headerlink" href="#update-with-an-st-link" title="Permanent link">&para;</a></h3>
+<h4 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h4>
 <ul>
 <li>An <strong>ST-Link</strong> (ST-Link V2 or newer) and four jumper wires</li>
 <li><strong>STM32CubeProgrammer</strong> from ST's website, or its command-line version
   (<code>STM32_Programmer_CLI</code>)</li>
 </ul>
-<p>The update works <strong>only through the ST-Link</strong>, not over the CAN bus.</p>
-<h3 id="update-steps">Update steps<a class="headerlink" href="#update-steps" title="Permanent link">&para;</a></h3>
+<h4 id="update-steps">Update steps<a class="headerlink" href="#update-steps" title="Permanent link">&para;</a></h4>
 <ol>
 <li>Download <code>wideband_f0_module_v2_with_bl.bin</code> from the release page above.
    To make sure the file is not damaged, compare its checksum with
@@ -577,8 +621,8 @@ update the module from TunerStudio. The right way to update is in
 </code></pre>
 <h3 id="after-the-update">After the update<a class="headerlink" href="#after-the-update" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Disconnect the ST-Link and connect the module to the CAN bus and 12V as
-   usual.</li>
+<li>If you used the ST-Link, disconnect it and connect the module to the CAN
+   bus and 12V as usual.</li>
 <li>In <strong>Sensors → rusEFI Wideband Tools</strong>, choose <strong>Idx 4</strong> and press
    <em>Ping/Get FW version</em>. The module's firmware version and date must appear.</li>
 <li>Choose the <strong>Sensor type</strong> that matches the fitted sensor (<em>Bosch LSU4.9</em>
@@ -642,7 +686,7 @@ not a sign of damage.</p>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../racedash-switch-panel-ecu/" class="btn btn-neutral float-left" title="Switch Panel for ECU Features"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../can-io-extender/" class="btn btn-neutral float-right" title="CAN IO Extender">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../wideband-x1/" class="btn btn-neutral float-right" title="Wideband X1">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -668,7 +712,7 @@ not a sign of damage.</p>
       <span><a href="../racedash-switch-panel-ecu/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../can-io-extender/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../wideband-x1/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

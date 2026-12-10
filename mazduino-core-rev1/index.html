@@ -187,6 +187,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
               </ul>
@@ -321,7 +323,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-core-rev1/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 September 2026 18:31:36 UTC">1 September 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:21:39 UTC">9 Desember 2026</span></em></p>
   <h1 id="mazduino-core-rev1">Mazduino Core Rev1<a class="headerlink" href="#mazduino-core-rev1" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Core Rev1 adalah revisi lanjutan dari <a href="../mazduino-core-rev0/">Mazduino Core Rev0</a>, ECU berbasis konektor otomotif 48-pin dengan arsitektur I/O yang lebih lengkap dari lini Mini 6CH. Produk ini menggunakan <strong>ARM Cortex-M4 180 MHz</strong> sebagai MCU utama untuk kebutuhan kontrol mesin advanced, termasuk dukungan <strong>dual ETB</strong>, <strong>dual CAN bus</strong>, kombinasi input <strong>Hall + VR</strong>, serta output aktuator yang lebih banyak untuk mesin modern.</p>
@@ -509,7 +511,7 @@
 <li>Untuk setup <strong>6 ignition penuh</strong>, aktifkan mode ignition pada Pin 4 dan Pin 20.</li>
 <li>Untuk setup yang butuh analog ekstra, aktifkan mode analog di Pin 4/5/20/21/37.</li>
 <li>Untuk sensor trigger VR, pindahkan jalur Digital 3/4 atau CANH/CANL ke VR sesuai kebutuhan.</li>
-<li>Selalu matikan sumber daya ECU sebelum mengubah konfigurasi jumper.</li>
+<li>Selalu matikan power ECU sebelum mengubah konfigurasi jumper.</li>
 </ul>
 <h2 id="wiring-dan-instalasi">Wiring dan Instalasi<a class="headerlink" href="#wiring-dan-instalasi" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino Core 48-pin Connector" src="../img/mazduino-48p-connector.jpeg" /></p>
@@ -531,7 +533,7 @@
 <tr>
 <td>1</td>
 <td>12V ECU</td>
-<td>Catu daya utama ECU</td>
+<td>Power utama ECU</td>
 </tr>
 <tr>
 <td>2</td>
@@ -913,7 +915,7 @@
 <li>Jalur output low current dipakai untuk relay atau beban ringan, bukan beban motor langsung.</li>
 <li><strong>HS1 dan HS2</strong> dapat digunakan sebagai output <strong>12V switching</strong>, misalnya untuk <strong>alternator control</strong>.</li>
 <li>Pastikan setting <strong>Ignition Volt Drive</strong> (12V/5V) sesuai spesifikasi coil sebelum menyalakan sistem.</li>
-<li>Semua perubahan jumper harus dilakukan saat ECU <strong>tanpa daya</strong>.</li>
+<li>Semua perubahan jumper harus dilakukan saat ECU <strong>mati</strong> (power dilepas).</li>
 <li>Untuk pemanfaatan <strong>CAN2</strong>, ikuti skema hardware dan konfigurasi firmware yang sesuai revisi board.</li>
 </ul>
 <h2 id="software-tuning">Software Tuning<a class="headerlink" href="#software-tuning" title="Permanent link">&para;</a></h2>

@@ -139,13 +139,15 @@
               <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">CAN IO Extender</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#konektor-utama-j2">Konektor Utama (J2)</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#daya-can-dan-terminasi">Daya, CAN, dan Terminasi</a>
+    <li class="toctree-l2"><a class="reference internal" href="#power-can-dan-terminasi">Power, CAN, dan Terminasi</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#input">Input</a>
     </li>
@@ -314,7 +316,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/can-io-extender/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 November 2026 19:43:34 UTC">13 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
   <h1 id="can-io-extender">CAN IO Extender<a class="headerlink" href="#can-io-extender" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino CAN IO Extender dengan konektor kabel Molex 24 pin" src="../img/can-io/can-io-extender.jpeg" /></p>
@@ -497,9 +499,9 @@ kait pengunci di atas, memakai susunan yang sama.</p>
 </tr>
 </tbody>
 </table>
-<p>Penjelasan tiap kelompok pin ada di bagian <a href="#daya-can-dan-terminasi">Daya</a>,
+<p>Penjelasan tiap kelompok pin ada di bagian <a href="#power-can-dan-terminasi">Power</a>,
 <a href="#input">Input</a>, dan <a href="#output">Output</a> di bawah.</p>
-<h2 id="daya-can-dan-terminasi">Daya, CAN, dan Terminasi<a class="headerlink" href="#daya-can-dan-terminasi" title="Permanent link">&para;</a></h2>
+<h2 id="power-can-dan-terminasi">Power, CAN, dan Terminasi<a class="headerlink" href="#power-can-dan-terminasi" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -526,11 +528,11 @@ kait pengunci di atas, memakai susunan yang sama.</p>
 </tr>
 </tbody>
 </table>
-<p>Tersedia juga header CAN + daya 4 pin terpisah (J12) sebagai alternatif.</p>
+<p>Tersedia juga header CAN + power 4 pin terpisah (J12) sebagai alternatif.</p>
 <p><strong>Terminasi:</strong> modul menyediakan resistor 120 Ω yang bisa diaktifkan di board.
 Aktifkan <strong>hanya kalau modul ini berada di salah satu ujung bus</strong>. Sebuah bus
 CAN perlu tepat dua terminator, dan menambah yang ketiga akan membuat
-komunikasi gagal. Dengan semua daya mati, hambatan antara CAN H dan CAN L yang
+komunikasi gagal. Saat semua perangkat mati, hambatan antara CAN H dan CAN L yang
 benar sekitar 60 Ω (lihat <a href="../setting-ecu-racedash/#cek-terminasi-can-dengan-multimeter">Cek terminasi CAN dengan multimeter</a>).</p>
 <h2 id="input">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 <p>Delapan pin input bisa dipilih fungsinya, dan dua pin lagi khusus analog.</p>
@@ -774,7 +776,7 @@ membaca sinyal dari kendaraan dan mengirimnya ke dash lewat CAN.</p>
 <p><strong>Langkah pemasangan:</strong></p>
 <ol>
 <li>Sambungkan CAN H dan CAN L modul ke dash, dan pastikan bus punya dua
-   terminator 120 Ω (lihat <a href="#daya-can-dan-terminasi">Daya, CAN, dan Terminasi</a>).</li>
+   terminator 120 Ω (lihat <a href="#power-can-dan-terminasi">Power, CAN, dan Terminasi</a>).</li>
 <li>Di dash, buka <strong>Setting → CAN → ECU protocol → M-Link</strong>, atau di DashTune
    <strong>General Setting → ECU → M-Link</strong>. Bitrate-nya 500 kbps dan dash mengirim
    sinyal "hidup" ke modul setiap 100 ms, jadi modul langsung terkunci ke bus.</li>
@@ -1252,7 +1254,7 @@ dimodifikasi, dan hanya dipakai kalau tim Mazduino mengarahkan Anda ke sana.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lepas 12 V sebelum menyambungkan USB</p>
 <p>Cabut konektor utama (J2) atau matikan kunci kontak dulu. Board akan
-mendapat daya dari USB selama proses flash.</p>
+mendapat power dari USB selama proses flash.</p>
 </div>
 <p><strong>Dengan script flash (build dari source).</strong> Script <code>flash.bat</code> (Windows) dan
 <code>flash.sh</code> (macOS/Linux) ada di source code firmware. Script ini mem-build
@@ -1355,7 +1357,7 @@ dash mengirim perintah; itu kondisi normal (failsafe), bukan tanda flash gagal.<
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
-        <a href="../wbo-can-controller/" class="btn btn-neutral float-left" title="WBO CAN Controller"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../wideband-x1/" class="btn btn-neutral float-left" title="Wideband X1"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
         <a href="../persiapan-sensor-wiring/" class="btn btn-neutral float-right" title="Persiapan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -1379,7 +1381,7 @@ dash mengirim perintah; itu kondisi normal (failsafe), bukan tanda flash gagal.<
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../wbo-can-controller/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+      <span><a href="../wideband-x1/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
     
     
       <span><a href="../persiapan-sensor-wiring/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>

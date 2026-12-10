@@ -139,6 +139,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
               </ul>
@@ -291,7 +293,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-flasher/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:16:29 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
   <h1 id="update-firmware-dengan-mazduino-flasher">Update Firmware dengan Mazduino Flasher<a class="headerlink" href="#update-firmware-dengan-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> adalah aplikasi desktop untuk mengupdate firmware ECU Mazduino, dash Racedash, dan CAN IO Extender. Untuk ECU, aplikasi ini memasukkan ECU ke mode update sendiri, jadi tidak perlu jumper BOOT0, tidak perlu membuka case, dan tidak perlu software lain.</p>
 <p>Cara lain untuk update firmware ECU adalah lewat <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Pakai salah satu saja.</p>
@@ -320,7 +322,7 @@
 <p>Tidak ada software lain yang perlu dipasang. Semua alat untuk menulis firmware sudah ada di dalam aplikasi.</p>
 <h2 id="sebelum-update-ecu">Sebelum Update ECU<a class="headerlink" href="#sebelum-update-ecu" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Lepas suplai 12V dan pastikan mesin mati.</strong> Selama update, ECU hidup dari daya USB saja.</li>
+<li><strong>Lepas suplai 12V dan pastikan mesin mati.</strong> Selama update, ECU hanya mendapat power dari USB.</li>
 <li>Jangan cabut kabel USB sampai proses selesai.</li>
 <li>Simpan tune ECU dulu (file <code>.msq</code> dari TunerStudio atau proyek dari Mazduino Tuner). Mazduino Flasher hanya menulis firmware dan tidak menyimpan tune.</li>
 <li>Firmware untuk board yang salah membuat ECU mati sampai di-flash ulang secara manual dalam mode update. Pastikan <strong>Board</strong> sesuai dengan ECU Anda.</li>
@@ -377,7 +379,7 @@
 <tbody>
 <tr>
 <td><strong>No ECU found</strong></td>
-<td>Cek kabel USB dan pastikan kabelnya bisa untuk data, bukan hanya untuk mengisi daya. ECU muncul beberapa detik setelah dicolok.</td>
+<td>Cek kabel USB dan pastikan kabelnya bisa untuk data, bukan kabel khusus charging. ECU muncul beberapa detik setelah dicolok.</td>
 </tr>
 <tr>
 <td><strong>The ECU did not enter update mode</strong></td>

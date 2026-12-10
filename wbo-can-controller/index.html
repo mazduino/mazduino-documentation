@@ -145,7 +145,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#wiring-sensor-lsu-49">Wiring Sensor LSU 4.9</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#wiring-daya-dan-can">Wiring Daya dan CAN</a>
+    <li class="toctree-l2"><a class="reference internal" href="#wiring-power-dan-can">Wiring Power dan CAN</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#menghubungkan-ke-ecu-dan-dash">Menghubungkan ke ECU dan Dash</a>
         <ul>
@@ -157,9 +157,15 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#update-firmware-modul">Update Firmware Modul</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#yang-dibutuhkan">Yang dibutuhkan</a>
+    <li class="toctree-l3"><a class="reference internal" href="#update-lewat-ecu-bus-can">Update lewat ECU (bus CAN)</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#langkah-update">Langkah update</a>
+    <li class="toctree-l3"><a class="reference internal" href="#update-dengan-st-link">Update dengan ST-Link</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#yang-dibutuhkan">Yang dibutuhkan</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#langkah-update">Langkah update</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#setelah-update">Setelah update</a>
     </li>
@@ -170,6 +176,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
     </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
                   </li>
@@ -304,14 +312,13 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/wbo-can-controller/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 10:59:22 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="10 Desember 2026 02:51:58 UTC">10 Desember 2026</span></em></p>
   <h1 id="wbo-can-controller">WBO CAN Controller<a class="headerlink" href="#wbo-can-controller" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Mazduino WBO CAN Controller" src="../img/wbo/wbo-can-controller.png" /></p>
-<p>WBO CAN Controller adalah <strong>wideband oxygen controller</strong> untuk sensor Bosch
-<strong>LSU 4.9</strong>. Modul ini membaca sensor, menghitung nilai lambda/AFR, lalu
-mengirimkannya ke bus CAN — sehingga ECU membacanya tanpa memerlukan input
-analog khusus.</p>
+<p>WBO CAN Controller adalah controller wideband satu channel. Modul ini membaca
+sensor wideband Bosch, menghitung nilai lambda/AFR, lalu mengirimkannya ke bus
+CAN, sehingga ECU membacanya tanpa memerlukan input analog khusus.</p>
 <p>Modul memakai <strong>protokol wideband rusEFI</strong>, jadi hanya bisa dipasangkan dengan
 <strong>ECU berbasis rusEFI</strong>, termasuk seluruh lini Mazduino.</p>
 <p>Kegunaannya ada dua:</p>
@@ -322,8 +329,9 @@ analog khusus.</p>
 <li><strong>Menambah sensor kedua.</strong> Untuk mesin dengan dua bank, dua modul bisa
   dipasang di bus yang sama.</li>
 </ul>
-<p>Modul memakai konektor <strong>Molex 2x6 (12 pin)</strong> yang membawa daya, CAN, dan
-seluruh enam kabel sensor dalam satu konektor.</p>
+<p>Sensor yang didukung: Bosch <strong>LSU 4.9</strong>, <strong>LSU ADV</strong>, dan <strong>LSU 4.2</strong>.</p>
+<p>Modul memakai satu konektor <strong>Molex 2x6 (12 pin)</strong> yang membawa power, CAN, dan
+seluruh enam kabel sensor.</p>
 <hr />
 <h2 id="pinout-konektor">Pinout Konektor<a class="headerlink" href="#pinout-konektor" title="Permanent link">&para;</a></h2>
 <p>Konektor Molex 2x6, dilihat dari sisi kabel:</p>
@@ -370,7 +378,7 @@ seluruh enam kabel sensor dalam satu konektor.</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Daya</td>
+<td style="text-align: left;">Power</td>
 <td style="text-align: left;">+12V (Baris 2, Pin 1) dan GND (Baris 2, Pin 6)</td>
 </tr>
 <tr>
@@ -391,7 +399,7 @@ seluruh enam kabel sensor dalam satu konektor.</p>
 <p><strong>Perhatikan Heater+ dan +12V.</strong> Keduanya sama-sama Pin 1, hanya beda baris.
 Tertukar berarti pemanas sensor tersambung langsung ke 12V tanpa kendali
 modul, dan sensor akan rusak karena kepanasan. Pastikan baris konektornya
-benar sebelum menyalakan daya.</p>
+benar sebelum menyalakan modul.</p>
 </blockquote>
 <hr />
 <h2 id="wiring-sensor-lsu-49">Wiring Sensor LSU 4.9<a class="headerlink" href="#wiring-sensor-lsu-49" title="Permanent link">&para;</a></h2>
@@ -453,8 +461,8 @@ CAN Controller.</p>
 <p>Nomor pin di kedua sisi tidak berurutan satu sama lain — Pin 1 sensor tidak
 menuju Pin 1 modul. Ikuti <strong>warna kabelnya</strong>, jangan mencocokkan nomor pin.</p>
 <hr />
-<h2 id="wiring-daya-dan-can">Wiring Daya dan CAN<a class="headerlink" href="#wiring-daya-dan-can" title="Permanent link">&para;</a></h2>
-<p><strong>Daya.</strong> Ambil +12V dari jalur yang <strong>ikut mati saat kunci kontak off</strong>,
+<h2 id="wiring-power-dan-can">Wiring Power dan CAN<a class="headerlink" href="#wiring-power-dan-can" title="Permanent link">&para;</a></h2>
+<p><strong>Power.</strong> Ambil +12V dari jalur yang <strong>ikut mati saat kunci kontak off</strong>,
 jangan langsung dari aki. Pemanas sensor menarik arus cukup besar dan akan
 mengosongkan aki kalau modul tetap menyala saat mesin mati.</p>
 <p><strong>Ground.</strong> Sambungkan GND ke titik ground yang sama dengan ECU. Ground yang
@@ -499,11 +507,15 @@ versi firmware-nya, dan mengatur index serta tipe sensor.</p>
   firmware modul muncul di bawahnya.</li>
 <li>Kalau memakai dua modul, sambungkan <strong>satu per satu</strong> saat mengatur index,
   karena keduanya menjawab di HW ID yang sama.</li>
+<li><strong>All (broadcast)</strong> mengirim perintah ke semua modul di bus. Pakai hanya
+  untuk meng-update modul dengan firmware lama atau modul yang update-nya
+  terputus, dan hanya dengan <strong>satu modul</strong> tersambung. Lihat
+  <a href="#update-lewat-ecu-bus-can">Update lewat ECU</a>.</li>
+<li><strong>Update WBO firmware (built-in image)</strong> meng-update modul lewat bus CAN,
+  mulai firmware Mazduino Nightly 2026-12-10. Di firmware Mazduino yang lebih lama,
+  tombol ini disembunyikan atau mem-flash firmware WBO standar yang tidak cocok
+  untuk modul ini, jadi jangan dipakai.</li>
 </ul>
-<p>Tombol update firmware WBO tidak ditampilkan di firmware Mazduino (Nightly
-2026-12-09 atau yang lebih baru). Firmware WBO standar tidak cocok untuk modul
-ini, jadi jangan meng-update modul dari TunerStudio. Cara update yang benar ada
-di bagian <a href="#update-firmware-modul">Update Firmware Modul</a>.</p>
 <hr />
 <h2 id="update-firmware-modul">Update Firmware Modul<a class="headerlink" href="#update-firmware-modul" title="Permanent link">&para;</a></h2>
 <p>Firmware terbaru: <strong><a href="https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08">f0-module-v2-2026-12-08</a></strong></p>
@@ -539,14 +551,46 @@ di bagian <a href="#update-firmware-modul">Update Firmware Modul</a>.</p>
   berhenti di tempat</li>
 <li>Mendukung sensor Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2, dan LSU ADV</li>
 </ul>
-<h3 id="yang-dibutuhkan">Yang dibutuhkan<a class="headerlink" href="#yang-dibutuhkan" title="Permanent link">&para;</a></h3>
+<p>Ada dua cara update:</p>
+<ul>
+<li><strong>Lewat ECU, melalui bus CAN.</strong> Tidak perlu alat tambahan. ECU memasang
+  firmware modul yang ikut di dalam firmware ECU.</li>
+<li><strong>Dengan ST-Link.</strong> Memasang file dari halaman release di atas, dan juga bisa
+  memperbaiki modul yang tidak bisa dijangkau ECU.</li>
+</ul>
+<h3 id="update-lewat-ecu-bus-can">Update lewat ECU (bus CAN)<a class="headerlink" href="#update-lewat-ecu-bus-can" title="Permanent link">&para;</a></h3>
+<p>Cara ini butuh firmware ECU Mazduino Nightly 2026-12-10 atau yang lebih baru.
+Firmware itu membawa firmware modul f0-module-v2-2026-12-08. Release modul yang
+lebih baru baru ikut di firmware ECU berikutnya.</p>
+<ol>
+<li>Sambungkan modul ke bus CAN dan 12V seperti biasa. Mesin mati, kunci kontak
+   ON.</li>
+<li>Buka <strong>Sensors → rusEFI Wideband Tools</strong>.</li>
+<li>Pilih <strong>Target device HW ID</strong>:<ul>
+<li><strong>Idx 4</strong> untuk modul yang sudah memakai f0-module-v2-2026-12-08 atau
+  yang lebih baru (<em>Ping/Get FW version</em> menampilkan versi dan tanggal).</li>
+<li><strong>All (broadcast)</strong> untuk modul dengan firmware lama (<em>Ping</em> dengan Idx 4
+  tidak dijawab), atau modul yang update sebelumnya terputus. Dengan <em>All</em>,
+  <strong>hanya boleh ada satu modul</strong> di bus: lepas modul kedua dulu.</li>
+</ul>
+</li>
+<li>Tekan <strong>Update WBO firmware (built-in image)</strong>. Update butuh sekitar
+   4 detik, lalu status menunjukkan <strong>Done</strong>. Jangan matikan kunci kontak selama
+   proses berjalan.</li>
+<li>Lanjutkan ke <a href="#setelah-update">Setelah update</a>.</li>
+</ol>
+<p>Kalau status menunjukkan <strong>Failed</strong> dengan Idx 4, belum ada yang terhapus di
+modul: ulangi update dengan <strong>All (broadcast)</strong>. Kalau update terputus di
+tengah jalan, modul menunggu di bootloader dan hanya menjawab
+<strong>All (broadcast)</strong>, jadi ulangi update dengan pilihan itu.</p>
+<h3 id="update-dengan-st-link">Update dengan ST-Link<a class="headerlink" href="#update-dengan-st-link" title="Permanent link">&para;</a></h3>
+<h4 id="yang-dibutuhkan">Yang dibutuhkan<a class="headerlink" href="#yang-dibutuhkan" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>ST-Link</strong> (ST-Link V2 atau yang lebih baru) dan empat kabel jumper</li>
 <li><strong>STM32CubeProgrammer</strong> dari situs ST, atau versi command line-nya
   (<code>STM32_Programmer_CLI</code>)</li>
 </ul>
-<p>Update <strong>hanya bisa lewat ST-Link</strong>, tidak lewat bus CAN.</p>
-<h3 id="langkah-update">Langkah update<a class="headerlink" href="#langkah-update" title="Permanent link">&para;</a></h3>
+<h4 id="langkah-update">Langkah update<a class="headerlink" href="#langkah-update" title="Permanent link">&para;</a></h4>
 <ol>
 <li>Download <code>wideband_f0_module_v2_with_bl.bin</code> dari halaman release di atas.
    Kalau ingin memastikan file tidak rusak, bandingkan checksum-nya dengan isi
@@ -557,10 +601,10 @@ di bagian <a href="#update-firmware-modul">Update Firmware Modul</a>.</p>
 </li>
 <li>Sambungkan ST-Link ke header SWD di modul, sesuai label yang tercetak di
    board: <strong>GND</strong>, <strong>3.3V</strong>, <strong>SWDIO</strong>, dan <strong>SWCLK</strong>.<ul>
-<li>ST-Link V2 model dongle memberi daya modul lewat pin 3.3V, jadi modul
+<li>ST-Link V2 model dongle memberi power ke modul lewat pin 3.3V, jadi modul
   tidak perlu disambung ke 12V.</li>
 <li>ST-Link yang pin 3.3V-nya hanya membaca tegangan (misalnya ST-Link
-  original di board Nucleo/Discovery) tidak memberi daya, jadi nyalakan
+  original di board Nucleo/Discovery) tidak memberi power, jadi nyalakan
   modul dari 12V seperti biasa.</li>
 </ul>
 </li>
@@ -576,7 +620,8 @@ di bagian <a href="#update-firmware-modul">Update Firmware Modul</a>.</p>
 </code></pre>
 <h3 id="setelah-update">Setelah update<a class="headerlink" href="#setelah-update" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Lepas ST-Link, sambungkan modul ke bus CAN dan 12V seperti biasa.</li>
+<li>Kalau memakai ST-Link, lepas ST-Link lalu sambungkan modul ke bus CAN dan
+   12V seperti biasa.</li>
 <li>Di <strong>Sensors → rusEFI Wideband Tools</strong>, pilih <strong>Idx 4</strong> lalu tekan
    <em>Ping/Get FW version</em>. Versi dan tanggal firmware modul harus muncul.</li>
 <li>Pilih <strong>Sensor type</strong> sesuai sensor yang terpasang (untuk sensor bawaan
@@ -640,7 +685,7 @@ kerusakan.</p>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
         <a href="../racedash-switch-panel-ecu/" class="btn btn-neutral float-left" title="Switch Panel untuk Fitur ECU"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
-        <a href="../can-io-extender/" class="btn btn-neutral float-right" title="CAN IO Extender">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../wideband-x1/" class="btn btn-neutral float-right" title="Wideband X1">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -666,7 +711,7 @@ kerusakan.</p>
       <span><a href="../racedash-switch-panel-ecu/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
     
     
-      <span><a href="../can-io-extender/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+      <span><a href="../wideband-x1/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
     
   </span>
 </div>
