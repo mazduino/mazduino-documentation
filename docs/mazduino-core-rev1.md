@@ -254,7 +254,7 @@ Jalur Low Side, Analog Volt, dan Analog Temp bersifat generik sehingga alokasiny
 
 ## Software Tuning
 
-- Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+- Download TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downloads][tunerstudio-dl]
 
 - Referensi firmware rusEFI: [wiki.rusefi.com][rusefi-wiki]
 

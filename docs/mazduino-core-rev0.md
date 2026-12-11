@@ -214,7 +214,7 @@ Berikut mapping fungsi umum untuk setup firmware. Assignment dapat disesuaikan d
 
 ## Software Tuning
 
-- Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+- Download TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downloads][tunerstudio-dl]
 
 - Referensi firmware rusEFI: [wiki.rusefi.com][rusefi-wiki]
 

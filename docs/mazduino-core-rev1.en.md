@@ -254,7 +254,7 @@ The Low Side, Analog Volt, and Analog Temp channels are generic, so how they are
 
 ## Software Tuning
 
-- Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+- Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstudio-dl]
 
 - rusEFI firmware reference: [wiki.rusefi.com][rusefi-wiki]
 

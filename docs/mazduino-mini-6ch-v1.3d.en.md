@@ -338,7 +338,7 @@ Idle Control with a stepper motor requires an add-on module, the Idle Stepper Mo
 ## Software Tuning
 
 ### Download Software
-Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstudio-dl]
 
 ![TunerStudio](img/manual/ts-download-page-overview.png)
 

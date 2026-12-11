@@ -182,7 +182,9 @@ Mini 6CH v1.4 punya banyak pin yang berbeda (MAP, TPS, O2, ETB kedua, VVT, boost
   software tuning Mazduino, termasuk update firmware lewat USB. Lihat
   [Manual Mazduino Tuner](mazduino-tuner-manual.md).
 
-- **TunerStudio MS**: [tunerstudio.com][tunerstudio] — software tuning dan konfigurasi ECU
+- **TunerStudio MS** versi 3.3.01 atau lebih baru: [tunerstudio.com][tunerstudio] — software tuning dan konfigurasi ECU.
+  Versi lama, misalnya 3.1.08, masih bisa membuka file `.ini` Mazduino, tetapi menunya hanya muncul
+  **Setup** dan **Fuel**. Versi yang terpasang terlihat di judul jendela TunerStudio.
 
 - **STM32CubeProgrammer**: [st.com][stm32cubeprog] — untuk flashing firmware via ST-Link atau DFU
 
@@ -290,7 +292,7 @@ update atau untuk modul kedua dan seterusnya di bus yang sama.
 
 Setelah firmware ECU ter-flash:
 
-1. Install TunerStudio dari [tunerstudio.com][tunerstudio].
+1. Install TunerStudio versi terbaru (minimal 3.3.01) dari [tunerstudio.com][tunerstudio]. Kalau yang terpasang masih versi lama, update dulu.
 2. Buat project baru di TunerStudio.
 3. Extract bundle release dan load file `.ini` yang sesuai versi firmware yang digunakan. Kalau bundle-nya tidak ada, ambil file `.ini` dari [mazduino.github.io/mazduino-fw][mazduino-ini] sesuai signature firmware.
 4. Hubungkan ECU ke PC via USB dan pilih port yang benar.

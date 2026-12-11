@@ -297,7 +297,7 @@ On 4-cylinder engines, Injector 5 and 6 can be used as spare high-current output
 ## Software Tuning
 
 ### Download Software
-Download the TunerStudio software: [TunerStudio Downloads][tunerstudio-dl]
+Download the TunerStudio software (version 3.3.01 or newer): [TunerStudio Downloads][tunerstudio-dl]
 
 ![TunerStudio](img/manual/ts-download-page-overview.png)
 

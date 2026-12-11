@@ -214,7 +214,7 @@ Below is a typical function mapping for the firmware setup. The assignment can b
 
 ## Software Tuning
 
-- Download TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+- Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstudio-dl]
 
 - rusEFI firmware reference: [wiki.rusefi.com][rusefi-wiki]
 

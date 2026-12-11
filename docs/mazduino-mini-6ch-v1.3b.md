@@ -297,7 +297,7 @@ Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi
 ## Software Tuning
 
 ### Download Software
-Download software TunerStudio: [TunerStudio Downloads][tunerstudio-dl]
+Download software TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downloads][tunerstudio-dl]
 
 ![TunerStudio](img/manual/ts-download-page-overview.png)
 
