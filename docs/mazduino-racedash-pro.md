@@ -300,6 +300,43 @@ tambahan. Ikon diatur di DashTune (**Switch Panel**, lalu edit switch-nya). **Ta
 Cara memakai Switch Panel untuk start engine, rotational idle, DFCO, STFT,
 launch control dan anti-lag: [Switch Panel untuk Fitur ECU](racedash-switch-panel-ecu.md).
 
+#### Tombol panel (M7 Pro)
+
+M7 Pro punya empat tombol di panel, dengan tanda **▲** (kiri atas), **▼** (kiri
+bawah), **+** (kanan atas) dan **−** (kanan bawah). Dengan firmware terbaru,
+menu dan semua pengaturan bisa dipakai tanpa menyentuh layar, misalnya saat
+memakai sarung tangan atau saat dash terpasang jauh dari jangkauan.
+
+**Di dashboard**, tiap tombol menjalankan fungsi yang dipilih di
+**Setting → Panel Buttons**. Bawaannya:
+
+| Tombol | Ditekan | Ditahan |
+| :---- | :---- | :---- |
+| ▲ | Dashboard berikutnya | — |
+| ▼ | Dashboard sebelumnya | — |
+| + | Buka menu | Brightness naik |
+| − | Brightness turun | Brightness terus turun |
+
+**Di menu dan pengaturan**, tombol selalu mengikuti tandanya, apa pun yang
+dipilih untuk dashboard:
+
+| Tombol | Ditekan | Ditahan |
+| :---- | :---- | :---- |
+| ▲ / ▼ | Pindah pilihan ke atas / bawah (bingkai putih) | Pindah terus |
+| + | Buka atau tekan pilihan | Switch tetap tertekan selama ditahan |
+| − | Kembali satu halaman | Kembali ke dashboard |
+
+- Baris dengan **< nilai >**: tekan **+**, bingkai berubah warna, lalu **▲ / ▼**
+  mengubah nilainya. Tekan **+** atau **−** untuk selesai. Baris ON / OFF
+  langsung berganti dengan **+**.
+- Switch dengan **Tahan untuk aktif** bekerja seperti disentuh: tahan **+**
+  sampai bar-nya penuh.
+- Di akhir daftar, dash berbunyi bip dua kali; pilihan tidak melompat ke awal.
+- Begitu layar disentuh, bingkai pilihan hilang. Touchscreen tetap bekerja
+  seperti biasa.
+- Mengetik teks (nama, password WiFi) dan mengatur posisi elemen tema tetap
+  memerlukan layar sentuh atau DashTune.
+
 ### Pengaturan lain yang hanya ada di DashTune
 
 Beberapa pengaturan tidak tersedia di menu layar dan hanya bisa diubah dari

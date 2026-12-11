@@ -303,6 +303,44 @@ settings. The icon is set in DashTune (**Switch Panel**, then edit the switch). 
 Using the Switch Panel for start engine, rotational idle, DFCO, STFT, launch
 control and anti-lag: [Switch Panel for ECU Features](racedash-switch-panel-ecu.md).
 
+#### Panel buttons (M7 Pro)
+
+The M7 Pro has four buttons on its panel, marked **▲** (left top), **▼** (left
+bottom), **+** (right top) and **−** (right bottom). With the latest firmware,
+the menu and every setting can be used without touching the screen, for
+example with gloves on or when the dash is mounted out of reach.
+
+**On a dashboard**, each button does what is chosen in
+**Setting → Panel Buttons**. The defaults:
+
+| Button | Press | Hold |
+| :---- | :---- | :---- |
+| ▲ | Next dashboard | — |
+| ▼ | Previous dashboard | — |
+| + | Open the menu | Brightness up |
+| − | Brightness down | Brightness keeps going down |
+
+**In the menu and the settings**, the buttons always follow their marks,
+whatever is chosen for the dashboards:
+
+| Button | Press | Hold |
+| :---- | :---- | :---- |
+| ▲ / ▼ | Move the selection up / down (white frame) | Keeps moving |
+| + | Open or press the selection | A switch stays pressed while held |
+| − | Back one page | Back to the dashboard |
+
+- Rows with **< value >**: press **+**, the frame changes colour, then **▲ / ▼**
+  change the value. Press **+** or **−** when done. ON / OFF rows flip
+  straight away on **+**.
+- Switches with **Hold to activate** work as they do under a finger: hold **+**
+  until the bar is full.
+- At the end of a list the dash beeps twice; the selection does not jump back
+  to the top.
+- A touch on the screen hides the selection frame. The touchscreen keeps
+  working as usual.
+- Typing text (names, WiFi passwords) and moving theme elements still need the
+  touchscreen or DashTune.
+
 ### Other settings only in DashTune
 
 Some settings are not available in the on-screen menu and can only be changed in the
