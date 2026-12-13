@@ -136,8 +136,9 @@ all is read.
 
 Then in the lambda sensor configuration section:
 
-- **Wideband mode**: choose the rusEFI internal wideband mode, not *Analog* and
-  not *AEM X-Series*
+- **Wideband mode**: choose the rusEFI internal wideband mode, not *Analog*.
+  ECUs that are not rusEFI use the *AEM X-Series* type, see
+  [Mazduino WBO with Different ECUs](firmware/wbo-ecu.md)
 - **Sensor index**: `0` for the first module, `1` for the second module
 
 Two modules on one bus must use different indexes. If the index is the same,
@@ -164,6 +165,21 @@ firmware version, and sets the index and sensor type.
   button is hidden or flashes the stock WBO firmware, which does not fit this
   module: do not use it there.
 
+### Use with Other ECUs and Pump Gain
+
+- **Mazduino ECU**: everything is set from TunerStudio: the *RusEFI* type,
+  Wideband Tools, and *Pump gain reduction (all WBO)*.
+- **Other rusEFI ECUs** (for example MRE): sensor type and pump gain through Lua
+  scripts. Update the module firmware with an ST-Link, not with that ECU's own
+  wideband update.
+- **Other ECUs** (for example MaxxECU, Haltech): pick the *AEM X-Series* type in
+  the ECU, CAN bus at 500 kbps, needs module firmware f0-module-v2-2026-12-13 or
+  newer.
+- **AFR swinging around 13–15** with a non-Bosch LSU 4.9 sensor: lower the pump
+  gain.
+
+Details and scripts are on **[Mazduino WBO with Different ECUs](firmware/wbo-ecu.md)**.
+
 ---
 
 ## Updating the Module Firmware
@@ -173,9 +189,9 @@ extra tools.
 
 ### Update through the ECU (CAN bus)
 
-This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. That firmware
-carries module firmware f0-module-v2-2026-12-08. A newer module release reaches
-the ECU only in a later ECU firmware.
+This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. Nightly 2026-12-10
+to 2026-12-12 carry module firmware f0-module-v2-2026-12-08, Nightly 2026-12-13
+and newer carry the normal (not gain50) f0-module-v2-2026-12-13.
 
 1. Connect the module to the CAN bus and 12V as usual. Engine off, ignition on.
 2. Open **Sensors → rusEFI Wideband Tools**.
@@ -255,6 +271,11 @@ not a sign of damage.
 - Check that the module and ECU grounds are at the same point
 - Check for exhaust leaks before the sensor position; outside air getting in
   makes the reading look much leaner than it really is
+
+**AFR swings around 13–15 while the engine runs steadily near stoichiometric**
+
+- Non-Bosch LSU 4.9 sensors need a lower pump gain. See
+  [AFR swings around lambda 1](firmware/wbo-ecu.md#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor).
 
 **AFR always shows very lean**
 

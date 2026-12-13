@@ -133,8 +133,9 @@ yang terbaca.
 
 Lalu di bagian konfigurasi lambda sensor:
 
-- **Wideband mode** — pilih mode wideband internal rusEFI, bukan *Analog* dan
-  bukan *AEM X-Series*
+- **Wideband mode** — pilih mode wideband internal rusEFI, bukan *Analog*. ECU
+  yang bukan rusEFI memakai tipe *AEM X-Series*, lihat
+  [WBO Mazduino di Berbagai ECU](firmware/wbo-ecu.md)
 - **Sensor index** — `0` untuk modul pertama, `1` untuk modul kedua
 
 Dua modul dalam satu bus wajib memakai index yang berbeda. Kalau index-nya sama,
@@ -161,6 +162,21 @@ versi firmware-nya, dan mengatur index serta tipe sensor.
   tombol ini disembunyikan atau mem-flash firmware WBO standar yang tidak cocok
   untuk modul ini, jadi jangan dipakai.
 
+### Pemakaian di ECU Lain dan Pump Gain
+
+- **ECU Mazduino**: semua diatur dari TunerStudio, yaitu tipe *RusEFI*,
+  Wideband Tools, dan *Pump gain reduction (all WBO)*.
+- **ECU rusEFI lain** (misalnya MRE): tipe sensor dan pump gain lewat skrip Lua.
+  Update firmware modul dengan ST-Link, jangan dengan update wideband bawaan ECU
+  itu.
+- **ECU lain** (misalnya MaxxECU, Haltech): pilih tipe *AEM X-Series* di ECU,
+  bus CAN 500 kbps, butuh firmware modul f0-module-v2-2026-12-13 atau yang lebih
+  baru.
+- **AFR berayun di kisaran 13–15** dengan sensor LSU 4.9 non-Bosch: turunkan
+  pump gain.
+
+Detail dan skripnya ada di **[WBO Mazduino di Berbagai ECU](firmware/wbo-ecu.md)**.
+
 ---
 
 ## Update Firmware Modul
@@ -170,8 +186,9 @@ Firmware modul di-update lewat ECU, melalui bus CAN, tanpa alat tambahan.
 ### Update lewat ECU (bus CAN)
 
 Cara ini butuh firmware ECU Mazduino Nightly 2026-12-10 atau yang lebih baru.
-Firmware itu membawa firmware modul f0-module-v2-2026-12-08. Release modul yang
-lebih baru baru ikut di firmware ECU berikutnya.
+Nightly 2026-12-10 sampai 2026-12-12 membawa firmware modul f0-module-v2-2026-12-08,
+Nightly 2026-12-13 dan yang lebih baru membawa f0-module-v2-2026-12-13 versi
+normal (bukan gain50).
 
 1. Sambungkan modul ke bus CAN dan 12V seperti biasa. Mesin mati, kunci kontak
    ON.
@@ -252,6 +269,11 @@ kerusakan.
 - Cek ground modul dan ECU berada di titik yang sama
 - Cek tidak ada kebocoran knalpot sebelum posisi sensor; udara luar yang masuk
   membuat pembacaan tampak jauh lebih miskin (lean) dari sebenarnya
+
+**AFR berayun di kisaran 13–15 saat mesin stabil di sekitar stoikiometri**
+
+- Sensor LSU 4.9 non-Bosch butuh gain pompa lebih rendah. Lihat
+  [AFR berayun di sekitar lambda 1](firmware/wbo-ecu.md#afr-berayun-di-sekitar-lambda-1-sensor-lsu-49-non-bosch).
 
 **AFR selalu menunjukkan sangat miskin (lean)**
 

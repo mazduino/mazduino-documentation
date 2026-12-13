@@ -90,6 +90,7 @@ nav:
     - TunerStudio lewat Bluetooth: firmware/bluetooth.md
     - Varian BIGFUEL: firmware/bigfuel.md
     - Konsumsi Bahan Bakar: firmware/fuel-consumption.md
+    - WBO Mazduino di Berbagai ECU: firmware/wbo-ecu.md
   - Tentang: about.md
 theme:
   name: readthedocs
@@ -151,6 +152,7 @@ plugins:
             TunerStudio lewat Bluetooth: TunerStudio over Bluetooth
             Varian BIGFUEL: BIGFUEL Variants
             Konsumsi Bahan Bakar: Fuel Consumption
+            WBO Mazduino di Berbagai ECU: Mazduino WBO with Different ECUs
             CAN Monitor dan Test Sender: CAN Monitor and Test Sender
             Tentang: About
   # No fixed locale: it follows the theme locale, so English pages get English dates.

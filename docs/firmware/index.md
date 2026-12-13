@@ -27,6 +27,7 @@ Berikut fitur yang ditambahkan pada custom firmware Mazduino:
 - **[Analog Multi-Switch](analog-multi-switch.md)** — membaca sampai 16 posisi rotary switch dari satu input analog, 4 switch terpisah; tiap posisi bisa dipilih sebagai pin switch (momentary atau latch)
 - **[CAN Monitor dan CAN Test Sender](can-tools.md)** — melihat frame CAN terakhir yang diterima dan mengirim frame uji langsung dari TunerStudio
 - **[Pit Limiter](pit-limiter.md)** — menahan batas kecepatan pit lane dengan timing retard dan spark cut, tombol dari pin, CAN Switch atau Lua, menahan RPM kalau sinyal kecepatan hilang, status dikirim ke dash lewat CAN
+- **[WBO Mazduino di Berbagai ECU](wbo-ecu.md)** — memakai modul WBO dan Wideband X1 di ECU Mazduino, ECU rusEFI lain dan ECU lain, skrip Lua tipe sensor, dan pump gain untuk sensor LSU 4.9 non-Bosch
 - **[Rotational Idle](rotational-idle.md)** — batas CLT dan TPS yang juga berlaku saat switch ON, stop STFT, tambahan udara idle, dan timing khusus selama aktif
 
 Download firmware ada di **[halaman Downloads](../downloads.md)**.

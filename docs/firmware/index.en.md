@@ -27,6 +27,7 @@ The following features have been added in the Mazduino custom firmware:
 - **[Analog Multi-Switch](analog-multi-switch.md)** — reads up to 16 rotary switch positions from one analog input, 4 separate switches; each position can be picked as a switch pin (momentary or latch)
 - **[CAN Monitor and CAN Test Sender](can-tools.md)** — see the last CAN frame received and send a test frame straight from TunerStudio
 - **[Pit Limiter](pit-limiter.md)** — holds the pit lane speed with timing retard and spark cut, button from a pin, CAN Switch or Lua, holds the RPM when the speed signal is lost, state sent to the dash over CAN
+- **[Mazduino WBO with Different ECUs](wbo-ecu.md)** — using the WBO module and Wideband X1 with Mazduino ECUs, other rusEFI ECUs and other ECUs, the sensor type Lua script, and pump gain for non-Bosch LSU 4.9 sensors
 - **[Rotational Idle](rotational-idle.md)** — CLT and TPS limits that also apply when the switch is ON, STFT stop, extra idle air, and dedicated timing while active
 
 Firmware downloads are on the **[Downloads page](../downloads.md)**.
