@@ -28,7 +28,7 @@ are on each product page.
 - **Sensor type** is changed with the [Lua script](#setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu).
 - **Pump gain** is lowered with the [Lua script](#pump-gain-lua-script) or the
   gain50 module firmware.
-- **Module firmware update** with an [ST-Link](../wbo-can-controller.md#update-with-an-st-link).
+- **Module firmware update**: the WBO CAN Controller with an [ST-Link](../wbo-can-controller.md#update-with-an-st-link). The Wideband X1 only from a Mazduino ECU, see the [X1 note](#wideband-x1-note).
 
 ### Other ECUs (for example MaxxECU, Haltech)
 
@@ -45,8 +45,17 @@ are on each product page.
 - The ECU cannot change the pump gain. For non-Bosch LSU 4.9 sensors use the
   gain50 module firmware.
 - The **module index** (for two modules on one bus) and **module firmware
-  updates** are done from a Mazduino ECU or with an
-  [ST-Link](../wbo-can-controller.md#update-with-an-st-link).
+  updates** are done from a Mazduino ECU, or for the WBO CAN Controller with an
+  [ST-Link](../wbo-can-controller.md#update-with-an-st-link). Wideband X1: see the
+  [X1 note](#wideband-x1-note).
+
+### Wideband X1 Note
+
+X1 firmware can only be updated from a Mazduino ECU, over the CAN bus; the X1 has
+no ST-Link access. With other rusEFI ECUs or other ECUs, the X1 firmware cannot
+be changed by the user, including to the gain50 variant. For a non-Bosch LSU 4.9
+sensor on such an ECU, order the X1 with the gain50 firmware from the factory, or
+update it with a Mazduino ECU.
 
 ## Setting the Sensor Type from a Non-Mazduino rusEFI ECU
 
@@ -105,7 +114,7 @@ Pick **one** way only:
 | :---- | :---- |
 | Mazduino ECU | **Sensors → rusEFI Wideband Tools → Pump gain reduction (all WBO)** = `50`, then Burn. Needs Mazduino firmware Nightly 2026-12-13 or newer |
 | Other rusEFI ECU (for example MRE) | The Lua script [below](#pump-gain-lua-script) with `G=50` |
-| Any ECU | Flash the gain50 module firmware, `wideband_f0_module_v2_gain50_with_bl.bin`, with an [ST-Link](../wbo-can-controller.md#update-with-an-st-link) |
+| Any ECU | The gain50 module firmware: flash the WBO CAN Controller with an [ST-Link](../wbo-can-controller.md#update-with-an-st-link) (`wideband_f0_module_v2_gain50_with_bl.bin`), order the Wideband X1 with the gain50 firmware from the factory ([X1 note](#wideband-x1-note)) |
 
 - **Do not combine them.** The gain50 firmware plus a reduction of 50 or the
   Lua script gives 25% gain, and the pump can no longer read free air. The

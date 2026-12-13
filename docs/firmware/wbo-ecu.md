@@ -27,7 +27,7 @@ halaman produk masing-masing.
 - **Sensor type** diganti dengan [skrip Lua](#set-tipe-sensor-dari-ecu-rusefi-non-mazduino).
 - **Pump gain** diturunkan dengan [skrip Lua](#skrip-lua-pump-gain) atau
   firmware modul varian gain50.
-- **Update firmware modul** dengan [ST-Link](../wbo-can-controller.md#update-dengan-st-link).
+- **Update firmware modul**: WBO CAN Controller dengan [ST-Link](../wbo-can-controller.md#update-dengan-st-link). Wideband X1 hanya dari ECU Mazduino, lihat [catatan X1](#catatan-wideband-x1).
 
 ### ECU Lain (misalnya MaxxECU, Haltech)
 
@@ -44,8 +44,17 @@ halaman produk masing-masing.
 - ECU tidak bisa mengubah gain pompa. Untuk sensor LSU 4.9 non-Bosch pakai
   firmware modul varian gain50.
 - **Index modul** (untuk dua modul di satu bus) dan **update firmware modul**
-  dilakukan dari ECU Mazduino atau dengan
-  [ST-Link](../wbo-can-controller.md#update-dengan-st-link).
+  dilakukan dari ECU Mazduino, atau untuk WBO CAN Controller dengan
+  [ST-Link](../wbo-can-controller.md#update-dengan-st-link). Wideband X1: lihat
+  [catatan X1](#catatan-wideband-x1).
+
+### Catatan Wideband X1
+
+Firmware X1 hanya bisa di-update dari ECU Mazduino, lewat bus CAN; X1 tidak
+punya akses ST-Link. Di ECU rusEFI lain atau ECU lain, firmware X1 tidak bisa
+diganti sendiri, termasuk ke varian gain50. Untuk sensor LSU 4.9 non-Bosch di
+ECU seperti itu, pesan X1 dengan firmware gain50 dari pabrik, atau update dengan
+ECU Mazduino.
 
 ## Set Tipe Sensor dari ECU rusEFI Non-Mazduino
 
@@ -105,7 +114,7 @@ Pilih **satu** cara saja:
 | :---- | :---- |
 | ECU Mazduino | **Sensors → rusEFI Wideband Tools → Pump gain reduction (all WBO)** = `50`, lalu Burn. Butuh firmware Mazduino Nightly 2026-12-13 atau yang lebih baru |
 | ECU rusEFI lain (misalnya MRE) | Skrip Lua [di bawah](#skrip-lua-pump-gain) dengan `G=50` |
-| ECU apa saja | Flash firmware modul varian gain50, `wideband_f0_module_v2_gain50_with_bl.bin`, dengan [ST-Link](../wbo-can-controller.md#update-dengan-st-link) |
+| ECU apa saja | Firmware modul varian gain50: WBO CAN Controller di-flash dengan [ST-Link](../wbo-can-controller.md#update-dengan-st-link) (`wideband_f0_module_v2_gain50_with_bl.bin`), Wideband X1 dipesan dengan firmware gain50 dari pabrik ([catatan X1](#catatan-wideband-x1)) |
 
 - **Jangan digabung.** Firmware gain50 ditambah reduction 50 atau skrip Lua
   menghasilkan gain 25%, dan pompa tidak lagi sanggup membaca udara bebas. Gain

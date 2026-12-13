@@ -167,13 +167,18 @@ versi firmware-nya, dan mengatur index serta tipe sensor.
 - **ECU Mazduino**: semua diatur dari TunerStudio, yaitu tipe *RusEFI*,
   Wideband Tools, dan *Pump gain reduction (all WBO)*.
 - **ECU rusEFI lain** (misalnya MRE): tipe sensor dan pump gain lewat skrip Lua.
-  Update firmware modul dengan ST-Link, jangan dengan update wideband bawaan ECU
-  itu.
+  Jangan memakai update wideband bawaan ECU itu.
 - **ECU lain** (misalnya MaxxECU, Haltech): pilih tipe *AEM X-Series* di ECU,
   bus CAN 500 kbps, butuh firmware modul f0-module-v2-2026-12-13 atau yang lebih
   baru.
 - **AFR berayun di kisaran 13–15** dengan sensor LSU 4.9 non-Bosch: turunkan
   pump gain.
+
+**Firmware X1 hanya bisa di-update dari ECU Mazduino**, lewat bus CAN; X1 tidak
+punya akses ST-Link. Di ECU rusEFI lain atau ECU lain, firmware X1 tidak bisa
+diganti sendiri, termasuk ke varian gain50. Untuk sensor LSU 4.9 non-Bosch di
+ECU seperti itu, pesan X1 dengan firmware gain50 dari pabrik, atau update dengan
+ECU Mazduino.
 
 Detail dan skripnya ada di **[WBO Mazduino di Berbagai ECU](firmware/wbo-ecu.md)**.
 

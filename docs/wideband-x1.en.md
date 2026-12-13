@@ -170,13 +170,18 @@ firmware version, and sets the index and sensor type.
 - **Mazduino ECU**: everything is set from TunerStudio: the *RusEFI* type,
   Wideband Tools, and *Pump gain reduction (all WBO)*.
 - **Other rusEFI ECUs** (for example MRE): sensor type and pump gain through Lua
-  scripts. Update the module firmware with an ST-Link, not with that ECU's own
-  wideband update.
+  scripts. Do not use that ECU's own wideband update.
 - **Other ECUs** (for example MaxxECU, Haltech): pick the *AEM X-Series* type in
   the ECU, CAN bus at 500 kbps, needs module firmware f0-module-v2-2026-12-13 or
   newer.
 - **AFR swinging around 13–15** with a non-Bosch LSU 4.9 sensor: lower the pump
   gain.
+
+**X1 firmware can only be updated from a Mazduino ECU**, over the CAN bus; the X1
+has no ST-Link access. With other rusEFI ECUs or other ECUs, the X1 firmware
+cannot be changed by the user, including to the gain50 variant. For a non-Bosch
+LSU 4.9 sensor on such an ECU, order the X1 with the gain50 firmware from the
+factory, or update it with a Mazduino ECU.
 
 Details and scripts are on **[Mazduino WBO with Different ECUs](firmware/wbo-ecu.md)**.
 
