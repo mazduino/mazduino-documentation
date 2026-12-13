@@ -102,9 +102,10 @@ komunikasi CAN.
 memerlukan resistor terminasi **120 Ω di kedua ujung** — bukan di setiap
 perangkat.
 
-**Wideband X1** sudah memiliki terminasi 120 Ω di dalam modul, dan terminasi
-ini aktif dari pabrik. Pasang X1 di salah satu ujung bus, dan jangan tambahkan
-resistor terminasi lagi di sisi X1.
+**Wideband X1** dikirim tanpa resistor terminasi. Kalau X1 berada di salah
+satu ujung bus, pasang resistor 120 Ω di antara CANH dan CANL di sisi X1,
+misalnya di kabel dekat konektor. Kalau X1 berada di tengah bus, tidak perlu
+terminasi.
 
 Kesalahan paling umum: memasang terminasi di setiap perangkat. Tiga resistor
 120 Ω paralel membuat impedansi bus terlalu rendah dan komunikasi berhenti

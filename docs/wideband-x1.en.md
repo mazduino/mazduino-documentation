@@ -101,13 +101,12 @@ difference between the module and the ECU shifts the reading and can disturb
 CAN communication.
 
 **CAN.** CANH and CANL must be a **twisted pair**, and the bus needs a
-**120 Ω** termination resistor **at both ends**, not at every device. If this
-module is at an end of the bus, one of the terminations is here; if it is in
-the middle, it needs no termination at all.
+**120 Ω** termination resistor **at both ends**, not at every device.
 
-The **Wideband X1** has a 120 Ω termination built into the module, switched
-on from the factory. Place the X1 at one end of the bus, and do not add another
-termination resistor on the X1 side.
+The **Wideband X1** ships without a termination resistor. If the X1 is at one
+end of the bus, fit a 120 Ω resistor between CANH and CANL on the X1 side, for
+example in the harness near the connector. If the X1 is in the middle of the
+bus, it needs no termination.
 
 The most common mistake: fitting termination at every device. Three 120 Ω
 resistors in parallel make the bus impedance too low and communication stops
