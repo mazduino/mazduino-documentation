@@ -149,16 +149,106 @@ firmware version, and sets the index and sensor type.
   button is hidden or flashes the stock WBO firmware, which does not fit this
   module: do not use it there.
 
+### Setting the Sensor Type from a Non-Mazduino rusEFI ECU
+
+The module leaves the factory set to the **LSU 4.9** sensor type. On rusEFI
+ECUs other than Mazduino, Wideband Tools in TunerStudio does not show the
+*Set sensor type* button, so the type cannot be changed there. If the fitted
+sensor is an **LSU ADV** or **LSU 4.2**, change the type with the Lua script
+below. Run it once: the sensor type is stored in the module.
+
+Sign of a wrong sensor type: AFR jumps from very rich to very lean while the
+engine runs steadily, and its valid status keeps dropping out.
+
+1. Download the script **[wbo_set_sensor_type.lua](myfiles/wbo/wbo_set_sensor_type.lua)**.
+2. Open the script in a text editor and check three lines at the top:
+    - `B`: the CAN bus the module is on (`1` = CAN1, `2` = CAN2).
+    - `T`: `2` for LSU ADV (the script default), `1` for LSU 4.2.
+    - `D`: the module's data frame ID, `0x190` for a module at index 0 (the
+      script default), `0x192` for index 1.
+3. Engine off, ignition on. Close TunerStudio, then connect the ECU to the
+   **rusEFI console**.
+4. Open the **Lua Scripting** tab. Clear the editor, paste the whole script into
+   it, then press **Write to ECU**. Do not press *Burn to ECU*.
+5. Wait about 5 seconds. Lines starting with `WBO:` appear in the console's
+   message panel:
+
+    | Message | Meaning |
+    | :---- | :---- |
+    | `WBO: done, turn the ignition off and on again` | **Success** |
+    | `WBO: no answer, check wiring and B` | The module does not answer: check the CAN wiring and `B` |
+    | `WBO: engine running, stop it` | Engine running: stop the engine, keep the ignition on |
+    | `WBO: more than one wideband, nothing changed` | More than one module on the bus: disconnect the others first |
+    | `WBO: wideband firmware too old, update it first` | Module firmware too old: update the module firmware first |
+    | `WBO: no data frame, check D` | The module's data is not received: set `D` to match the module's index |
+    | `WBO: type is not LSU 4.9 already, nothing changed` | The module's sensor type is no longer LSU 4.9: nothing changed |
+    | `WBO: no confirmation, nothing changed` | The module did not confirm: nothing changed |
+
+6. After `WBO: done`, **turn the ignition off and on again**. The module uses
+   the new sensor settings, and the script is gone because it was never burned.
+   Any Lua script the ECU had before comes back as it was.
+
+The same progress is also shown as a number in **Lua: Gauge 1** (6 = done), for
+anyone who prefers to watch it in TunerStudio.
+
+### AFR Swings Around Lambda 1 (Non-Bosch LSU 4.9 Sensor)
+
+**Symptom:** the engine runs steadily near stoichiometric, but AFR keeps jumping
+around 13–15, and the pump duty in Wideband Tools keeps swinging up and down.
+
+**Cause:** OEM LSU 4.9 sensors not made by Bosch need about half the default
+pump control gain. Genuine Bosch LSU 4.9 and LSU 4.2 sensors are fine at the
+default gain and do not need any of this.
+
+Pick **one** way only:
+
+| ECU | How |
+| :---- | :---- |
+| Mazduino ECU | **Sensors → rusEFI Wideband Tools → Pump gain reduction (all WBO)** = `50`, then Burn. Needs Mazduino firmware Nightly 2026-12-13 or newer |
+| Other rusEFI ECU (for example MRE) | The Lua script [below](#pump-gain-lua-script) with `G=50` |
+| Any ECU | Flash the gain50 module firmware, `wideband_f0_module_v2_gain50_with_bl.bin`, with an [ST-Link](#update-with-an-st-link) |
+
+- **Do not combine them.** The gain50 firmware plus a reduction of 50 or the
+  Lua script gives 25% gain, and the pump can no longer read free air. The
+  lowest gain is 40%.
+- The ECU setting and the Lua script need module firmware from 2025-07 or newer.
+  Every module firmware release on this page qualifies.
+- The gain from the ECU is not stored in the module: the ECU keeps sending it
+  while the setting is on. Setting it back to `0` returns to normal gain right
+  away.
+- **Update WBO firmware (built-in image)** on a Mazduino ECU installs the normal
+  module firmware. A module that ran the gain50 firmware goes back to normal
+  gain, so on a Mazduino ECU the ECU setting is the better choice.
+
+#### Pump Gain Lua Script
+
+For rusEFI ECUs other than Mazduino.
+
+1. Download the script **[wbo_pump_gain.lua](myfiles/wbo/wbo_pump_gain.lua)**.
+2. `G` on the top line is the pump gain in percent: `50` (the script default)
+   for non-Bosch sensors, `100` is the same as no script, do not go under `40`.
+   The CAN bus follows the ECU's *Wideband CAN bus* setting.
+3. The ECU runs **one** Lua script only. If the ECU already has a script, merge
+   this one into it: there can be only one `setTickRate` and one
+   `function onTick`, and the frame goes out about once a second.
+4. Paste the script into the Lua editor in TunerStudio or the **Lua Scripting**
+   tab of the rusEFI console, then **Burn**. Unlike the sensor type script, this
+   one must stay stored, because the gain is sent all the time.
+5. The console shows `WBO: pump gain 50% on CAN1` (or CAN2) when the script
+   starts.
+
 ---
 
 ## Updating the Module Firmware
 
-Latest firmware: **[f0-module-v2-2026-12-08](https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-08)**
+Latest firmware: **[f0-module-v2-2026-12-13](https://github.com/mazduino/wideband/releases/tag/f0-module-v2-2026-12-13)**
 
 | File | Use |
 | :---- | :---- |
 | `wideband_f0_module_v2_with_bl.bin` | **The file to use.** Bootloader and firmware together |
 | `wideband_f0_module_v2_app.bin` | Firmware only, without bootloader. Not used for a normal update |
+| `wideband_f0_module_v2_gain50_with_bl.bin` | 50% pump gain variant for non-Bosch LSU 4.9 sensors, see [AFR swings](#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor) |
+| `wideband_f0_module_v2_gain50_app.bin` | gain50 variant without bootloader. Not used for a normal update |
 | `SHA256SUMS.txt` | Checksums to check the downloaded files |
 
 Changes compared with the previous module firmware:
@@ -169,6 +259,7 @@ Changes compared with the previous module firmware:
 - No more timeouts or module lockups
 - After an error the module restarts by itself and recovers, instead of hanging
 - Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors
+- A gain50 variant for non-Bosch LSU 4.9 sensors
 
 There are two ways to update:
 
@@ -179,9 +270,13 @@ There are two ways to update:
 
 ### Update through the ECU (CAN bus)
 
-This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. That firmware
-carries module firmware f0-module-v2-2026-12-08. A newer module release reaches
-the ECU only in a later ECU firmware.
+This needs Mazduino ECU firmware Nightly 2026-12-10 or newer. Nightly 2026-12-10
+to 2026-12-12 carry module firmware f0-module-v2-2026-12-08, Nightly 2026-12-13
+and newer carry the normal (not gain50) f0-module-v2-2026-12-13.
+
+On rusEFI ECUs other than Mazduino, do **not** use that ECU's own wideband
+firmware update on this module. It installs the stock module firmware, which
+does not match this module's hardware. Use an [ST-Link](#update-with-an-st-link).
 
 1. Connect the module to the CAN bus and 12V as usual. Engine off, ignition on.
 2. Open **Sensors → rusEFI Wideband Tools**.
@@ -298,6 +393,19 @@ not a sign of damage.
 - Check that the module and ECU grounds are at the same point
 - Check for exhaust leaks before the sensor position; outside air getting in
   makes the reading look much leaner than it really is
+
+**AFR jumps between very rich and very lean**
+
+- The module's sensor type does not match the fitted sensor, for example an
+  LSU ADV sensor with the module still on LSU 4.9. Set the sensor type in
+  Wideband Tools, or with the
+  [Lua script](#setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu) on a
+  non-Mazduino rusEFI ECU.
+
+**AFR swings around 13–15 while the engine runs steadily near stoichiometric**
+
+- Non-Bosch LSU 4.9 sensors need a lower pump gain. See
+  [AFR swings around lambda 1](#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor).
 
 **AFR always shows very lean**
 
