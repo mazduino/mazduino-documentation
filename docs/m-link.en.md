@@ -181,7 +181,7 @@ reads are the car's movement and not the module shaking.
 
 ### Universal inputs (UIN1–UIN8)
 
-Choose each UIN's function in DashTune:
+Choose each UIN's function in DashTune (it calls them Input 1–8):
 
 | Function | For | Wiring |
 | :--- | :--- | :--- |
@@ -272,23 +272,35 @@ M-Link**, or in DashTune **General Setting → ECU → M-Link**.
 
 ## Settings in DashTune
 
-The **M-Link** card in DashTune appears when the dash firmware supports it. It
-holds:
+Open the **M-Link** card on the DashTune home screen. The card appears when the
+dash supports MLink.
+
+![The M-Link card on the DashTune home screen](img/mlink/dashtune-en-home-card.png){ width="260" }
+![Module status in DashTune](img/mlink/dashtune-en-module.png){ width="260" }
 
 - **Module:** node, firmware version, input status, and GPS and IMU status.
 - **Settings:**
     - **Coil tach pulses per revolution** and **ECU tach pulses per
       revolution**.
-    - **Switch inputs:** whether each switch is on when grounded (GND) or at
-      12 V.
     - **Send GPS and IMU:** turn it on for only one MLink in the car.
     - **Change node:** each MLink and CAN IO Extender on the bus needs a node
       of its own. Custom Channels made for the old node stop updating.
-- **Inputs:** each UIN's function (switch or sensor, with name, unit and
+    - Press **Save** after changing a value.
+
+![MLink settings in DashTune](img/mlink/dashtune-en-settings.png){ width="260" }
+
+- **Inputs:** the function of Input 1–8, which are UIN1–UIN8. Choose
+  **Switch** (on at 12 V or on at ground) or **Sensor** (with a name, unit and
   decimals).
+
+![MLink input list in DashTune](img/mlink/dashtune-en-inputs.png){ width="260" }
+![Choosing an input's function](img/mlink/dashtune-en-input-used-for.png){ width="260" }
+
 - **Input curves:** turn an input voltage or a sender resistance into your own
   value, 2 to 8 points.
 - **Firmware update** and **Restart M-Link**.
+
+![CLT curve in ohms in DashTune](img/mlink/dashtune-en-curve-clt.png){ width="260" }
 
 ### GPS and IMU on the dash
 
@@ -296,6 +308,28 @@ With the GPS variant, **Setting → GPS** on the dash shows the source **M-Link
 GPS**, fix status, satellite count, speed and position. The dash uses GPS speed
 while it has a fix. With the IMU variant, the dash's G meter uses the module's
 G forces.
+
+### GPS speed to a rusEFI ECU
+
+From module firmware **0.6**, the GPS variant can send its GPS speed to a rusEFI
+ECU as CAN VSS, for example for a car without a speed sensor.
+
+1. Update the module firmware to 0.6 or newer (see
+   [Module Firmware Update](#module-firmware-update)).
+2. On the dash open **Setting → GPS**, then turn on **M-Link speed to ECU**.
+3. In TunerStudio, **CAN-bus** menu: turn on CAN read and **Enable CAN VSS**,
+   set **CAN VSS type** to **BMW E8x/E9x**, with scaling 1.0.
+
+- Speed goes out only while the GPS has a fix. Without a fix, the ECU reads no
+  speed.
+- While the car stands still, the speed stays at 0.
+- Off by default, and off by itself on the OBD-II ECU protocol. The module also
+  stops sending when the bus carries an OBD-II device or another speed source.
+
+!!! note "Mazduino ECUs"
+    A Mazduino ECU on current firmware can choose **CAN VSS type = M-Link GPS**
+    directly (see [M-Link GPS as the Speed Source](tunerstudio-canbus.md#m-link-gps-as-the-speed-source)),
+    without turning this on.
 
 ---
 
@@ -307,13 +341,15 @@ G forces.
 3. Keep the screen open until it is done. The dash keeps running; the MLink
    inputs stop for about half a minute.
 
+![MLink firmware update in DashTune](img/mlink/dashtune-en-update.png){ width="260" }
+
 If the new firmware does not start, the module goes back to its old firmware by
 itself. A module on firmware older than 0.4 needs a one-time USB update: contact
 Mazduino support.
 
 !!! note
-    The module reports its firmware version only while **Send GPS and IMU** is
-    on.
+    A module on firmware older than 0.5 reports its version only while **Send
+    GPS and IMU** is on. From 0.5 on, the version always shows.
 
 ---
 

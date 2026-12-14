@@ -176,7 +176,7 @@ yang terbaca adalah gerakan mobil, bukan getaran modul.
 
 ### Universal input (UIN1–UIN8)
 
-Setiap UIN dipilih fungsinya di DashTune:
+Setiap UIN dipilih fungsinya di DashTune (di sana namanya Input 1–8):
 
 | Fungsi | Untuk | Sambungan |
 | :--- | :--- | :--- |
@@ -266,22 +266,34 @@ M-Link**, atau di DashTune **General Setting → ECU → M-Link**.
 
 ## Pengaturan di DashTune
 
-Kartu **M-Link** di DashTune muncul bila firmware dash mendukungnya. Isinya:
+Buka kartu **M-Link** di beranda DashTune. Kartu ini muncul bila dash mendukung
+MLink.
 
-- **Module:** node, versi firmware, status input, serta status GPS dan IMU.
-- **Settings:**
-    - **Coil tach pulses per revolution** dan **ECU tach pulses per
-      revolution**.
-    - **Switch inputs:** apakah tiap switch menyala saat ground (GND) atau
-      saat 12 V.
-    - **Send GPS and IMU:** nyalakan hanya di satu MLink dalam mobil.
-    - **Change node:** setiap MLink dan CAN IO Extender di bus perlu node
+![Kartu M-Link di beranda DashTune](img/mlink/dashtune-id-home-card.png){ width="260" }
+![Status modul di DashTune](img/mlink/dashtune-id-module.png){ width="260" }
+
+- **Modul:** node, versi firmware, status input, serta status GPS dan IMU.
+- **Pengaturan:**
+    - **Pulsa tach coil per putaran** dan **Pulsa tach ECU per putaran**.
+    - **Kirim GPS dan IMU:** nyalakan hanya di satu MLink dalam mobil.
+    - **Ganti node:** setiap MLink dan CAN IO Extender di bus perlu node
       sendiri. Custom Channel untuk node lama berhenti terbarui.
-- **Inputs:** fungsi tiap UIN (switch atau sensor, dengan nama, satuan, dan
-  jumlah desimal).
-- **Input curves:** ubah tegangan input atau resistansi sender menjadi nilai
+    - Tekan **Simpan** setelah mengubah nilai.
+
+![Pengaturan MLink di DashTune](img/mlink/dashtune-id-settings.png){ width="260" }
+
+- **Input:** fungsi Input 1–8, yaitu UIN1–UIN8. Pilih **Switch** (nyala saat
+  12 V atau saat ground) atau **Sensor** (dengan nama, satuan, dan jumlah
+  desimal).
+
+![Daftar input MLink di DashTune](img/mlink/dashtune-id-inputs.png){ width="260" }
+![Memilih fungsi input](img/mlink/dashtune-id-input-used-for.png){ width="260" }
+
+- **Kurva input:** ubah tegangan input atau resistansi sender menjadi nilai
   sendiri, 2 sampai 8 titik.
-- **Firmware update** dan **Restart M-Link**.
+- **Update firmware** dan **Restart M-Link**.
+
+![Kurva CLT dalam ohm di DashTune](img/mlink/dashtune-id-curve-clt.png){ width="260" }
 
 ### GPS dan IMU di dash
 
@@ -290,22 +302,47 @@ status fix, jumlah satelit, kecepatan, dan posisi. Kecepatan dari GPS dipakai
 dash selama ada fix. Dengan varian IMU, G meter di dash memakai gaya G dari
 modul.
 
+### Kecepatan GPS ke ECU rusEFI
+
+Mulai firmware modul **0.6**, varian GPS bisa mengirim kecepatan GPS ke ECU
+rusEFI sebagai CAN VSS, misalnya untuk mobil tanpa sensor kecepatan.
+
+1. Update firmware modul ke 0.6 atau lebih baru (lihat
+   [Update Firmware Modul](#update-firmware-modul)).
+2. Di dash buka **Setting → GPS**, lalu nyalakan **M-Link speed to ECU**.
+3. Di TunerStudio, menu **CAN-bus**: nyalakan CAN read dan **Enable CAN VSS**,
+   pilih **CAN VSS type** = **BMW E8x/E9x**, dengan scaling 1.0.
+
+- Kecepatan hanya dikirim selama GPS fix. Tanpa fix, ECU membaca tidak ada
+  kecepatan.
+- Saat mobil diam, kecepatan tetap 0.
+- Default mati, dan mati sendiri di protokol ECU OBD-II. Modul juga berhenti
+  mengirim bila di bus ada perangkat OBD-II atau sumber kecepatan lain.
+
+!!! note "ECU Mazduino"
+    ECU Mazduino dengan firmware terbaru bisa langsung memilih **CAN VSS type
+    = M-Link GPS** (lihat [GPS M-Link sebagai Sumber Kecepatan](tunerstudio-canbus.md#gps-m-link-sebagai-sumber-kecepatan)),
+    tanpa menyalakan fitur ini.
+
 ---
 
 ## Update Firmware Modul
 
 1. Mesin mati, kunci kontak ON, dan HP dekat dash.
-2. Di DashTune buka **M-Link → Firmware update**. DashTune mengunduh firmware
+2. Di DashTune buka **M-Link → Update firmware**. DashTune mengunduh firmware
    terbaru dan mengirimnya lewat dash.
 3. Biarkan layar terbuka sampai selesai. Dash tetap jalan; input MLink berhenti
    sekitar setengah menit.
+
+![Update firmware MLink di DashTune](img/mlink/dashtune-id-update.png){ width="260" }
 
 Bila firmware baru gagal berjalan, modul kembali sendiri ke firmware lamanya.
 Modul dengan firmware lebih lama dari 0.4 perlu satu kali update lewat USB:
 hubungi support Mazduino.
 
 !!! note
-    Versi firmware modul hanya terbaca saat **Send GPS and IMU** aktif.
+    Modul dengan firmware lebih lama dari 0.5 hanya melaporkan versinya saat
+    **Kirim GPS dan IMU** aktif. Mulai 0.5, versi selalu terbaca.
 
 ---
 
@@ -315,7 +352,7 @@ hubungi support Mazduino.
 | :--- | :--- |
 | DashTune: "No M-Link found" | Supply 12 V di pin 1 dan ground; kabel CAN H/L tidak tertukar; ada lalu lintas di bus (ECU menyala, atau protokol dash M-Link) |
 | Data tidak stabil atau hilang-hilang | Jumlah terminator di bus harus tepat dua |
-| Lampu indikator berkedip saat input dipakai sensor | Pastikan fungsi UIN itu di DashTune adalah **Sensor**, bukan switch |
+| Lampu indikator berkedip saat input dipakai sensor | Pastikan fungsi input itu di DashTune adalah **Sensor**, bukan switch |
 | RPM dua kali lipat atau setengah | Pulsa per putaran di DashTune |
 | GPS tidak fix | Posisi antena; lihat [Antena GPS](#antena-gps) |
-| Dua MLink di satu bus | Beri node berbeda, dan nyalakan **Send GPS and IMU** hanya di satu modul |
+| Dua MLink di satu bus | Beri node berbeda, dan nyalakan **Kirim GPS dan IMU** hanya di satu modul |
