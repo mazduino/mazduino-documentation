@@ -45,6 +45,7 @@ nav:
       - WBO CAN Controller: wbo-can-controller.md
       - Wideband X1: wideband-x1.md
       - CAN IO Extender: can-io-extender.md
+      - MLink Extra Input: m-link.md
   - Sensor dan Wiring: 
     - Persiapan: persiapan-sensor-wiring.md
     - Rekomendasi Ukuran Kabel: rekomendasi-ukuran-kabel.md
