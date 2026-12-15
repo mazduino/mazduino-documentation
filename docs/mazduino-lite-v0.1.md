@@ -39,6 +39,29 @@ Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang di
 
 - **Idle Control**: 2x PWM outputs untuk ISC valve
 
+### Coil dan Channel Ignition
+
+Lite v0.1 punya **2 channel ignition**, dan IGBT internalnya tidak bisa dipakai,
+jadi outputnya hanya untuk **smart coil**. Untuk dumb coil pakai IGBT eksternal,
+misalnya [IGBT 4CH](igbt-4ch.md). Satu channel IGBT hanya bisa menggerakkan satu coil.
+
+| Coil | Yang dibutuhkan |
+| :--- | :--- |
+| Smart coil | Coil disambung langsung |
+| 2 dumb coil wasted spark | IGBT eksternal, 2 channel dipakai |
+| 4 dumb coil, satu per silinder | IGBT eksternal 4 channel |
+
+**4 dumb coil dengan 2 channel ignition** tetap bisa. ECU menyalakan coil secara
+wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
+berpasangan.
+
+- Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
+  silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
+  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
+  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke pin 1 dan 4,
+  Ignition 2 ke pin 2 dan 3.
+- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
+
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
 

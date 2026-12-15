@@ -84,6 +84,11 @@ Engine ground  ──► pin 6 and pin 7
   This module does not carry +12 V to the coils.
 - For a **wasted spark** engine with two coils, use only two channels. Leave
   the unused channels unconnected.
+- **An ECU with 2 ignition channels** (for example Mazduino LITE) can still
+  fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
+  inputs: Ignition 1 to pins 1 and 4 (cylinders 1 & 4), Ignition 2 to pins 2
+  and 3 (cylinders 2 & 3), for firing order 1-3-4-2. Set **Ignition Mode** to
+  `Wasted Spark` in the ECU.
 
 ---
 

@@ -44,6 +44,32 @@ Mazduino LITE v0.2 is the improved and recommended version of the Mazduino LITE 
 
 - **Idle Control**: 2x PWM outputs for the ISC valve
 
+### Coils and Ignition Channels
+
+Lite has **2 ignition channels**, and the **IGBT** variant has only **2
+internal IGBTs**. One IGBT can drive only one dumb coil, so the internal IGBTs
+are for **wasted spark with 2 coils**: double-ended coils that fire two
+cylinders at once.
+
+| Coils | What you need |
+| :--- | :--- |
+| 2 wasted spark dumb coils | **IGBT** variant (internal IGBTs) |
+| 4 dumb coils, one per cylinder | **COP only** variant + a 4-channel external IGBT, such as the [IGBT 4CH](igbt-4ch.md) |
+| Smart coils | **COP only** variant, coils wired directly |
+
+**4 dumb coils on 2 ignition channels** still works. The ECU fires the coils
+in wasted spark: each ignition channel fires the two coils of a cylinder pair.
+Because one IGBT drives only one coil, all four coils need an external IGBT:
+
+- Use the **COP only** variant, so the Lite ignition outputs carry a signal,
+  not a coil dump.
+- Wire **Ignition 1** to the inputs of two external IGBT channels for the first
+  cylinder pair, and **Ignition 2** to the inputs of two channels for the second
+  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
+  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to pins 1 and
+  4, Ignition 2 to pins 2 and 3.
+- In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
+
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming
 

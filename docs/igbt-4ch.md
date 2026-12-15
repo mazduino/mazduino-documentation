@@ -83,6 +83,11 @@ Ground mesin   ──► pin 6 dan pin 7
   tidak menyalurkan +12 V ke coil.
 - Untuk mesin **wasted spark** dengan dua coil, pakai dua channel saja. Channel
   yang tidak dipakai biarkan kosong.
+- **ECU dengan 2 channel ignition** (misalnya Mazduino LITE) tetap bisa
+  menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
+  disambung ke dua input: Ignition 1 ke pin 1 dan 4 (silinder 1 & 4), Ignition 2
+  ke pin 2 dan 3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
+  Mode** ke `Wasted Spark` di ECU.
 
 ---
 
