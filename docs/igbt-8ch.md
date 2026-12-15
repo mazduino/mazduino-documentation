@@ -31,14 +31,28 @@ boleh disambung langsung ke coil.
 Modul punya tiga konektor. Namanya tercetak di tutup case, di dekat
 konektornya:
 
-- **IGN** (DTM8): input sinyal ignition 1–8 dari ECU. Letaknya di sisi case
-  yang ada kuping bautnya.
-- **COIL** (DTM8): output ke negatif coil 1–8. Letaknya di sisi sebelahnya,
-  berdampingan dengan GND.
-- **GND** (DT2): ground modul. Seluruh arus coil kembali lewat konektor ini.
+- **IGN** (DTM8): input sinyal ignition 1–8 dari ECU. Letaknya di tengah sisi
+  case yang ada dua kuping bautnya.
+- **COIL** (DTM8): output ke negatif coil 1–8. Letaknya di sisi sebelahnya, di
+  ujung yang lebih dekat ke sisi IGN.
+- **GND** (DT2): ground modul. Letaknya di samping COIL. Seluruh arus coil
+  kembali lewat konektor ini.
 
 Nomor pin sama dengan nomor channel: pin 1 adalah channel 1, pin 2 channel 2,
 dan seterusnya sampai pin 8.
+
+![Pinout konektor IGBT 8CH dilihat dari luar dengan tutup case di atas: IGN di sisi kuping baut, COIL dan GND di sisi sebelahnya, pin 1 ditandai merah](img/igbt-8ch/igbt-8ch-pinout.png)
+
+Dilihat dari luar ke arah muka konektor, dengan tutup case di atas:
+
+- **IGN dan COIL (DTM8)**: baris atas berisi pin 1–4 dari kiri ke kanan, dan
+  baris bawah berisi pin 8–5 dari kiri ke kanan, sehingga pin 8 ada tepat di
+  bawah pin 1. Konektor kabel terkunci di kedua sisi pendek konektor.
+- **GND (DT2)**: pin 1 ada di sisi yang dekat COIL, pin 2 di sisi luar.
+  Pengunci konektor ada di atas (sisi tutup case).
+
+Nomor pin juga tercetak di konektor kabel, di sisi masuknya kabel. Cocokkan
+posisi pin 1 di sana sebelum memasang terminal.
 
 ### IGN (DTM8)
 
@@ -73,24 +87,17 @@ dan seterusnya sampai pin 8.
 | 1 | Ground |
 | 2 | Ground |
 
-| | Part number Deutsch |
-| :--- | :--- |
-| Konektor IGN dan COIL di modul | DTM04-08PA (2x) |
-| Konektor kabel IGN dan COIL | DTM06-08SA, dengan wedgelock WM-8S dan terminal socket DTM |
-| Konektor GND di modul | DT04-2P |
-| Konektor kabel GND | DT06-2S, dengan wedgelock W2S dan terminal socket DT |
+### Part Number Konektor Kabel
 
-Dilihat ke arah muka konektor DTM8, baris atas berisi pin 1–4 dari kiri ke
-kanan, dan baris bawah berisi pin 8–5 dari kiri ke kanan, sehingga pin 8 ada
-tepat di bawah pin 1. Nomor pin juga tercetak di muka konektor.
+| Konektor | Di modul | Konektor kabel (pasangannya) | Terminal di kabel |
+| :--- | :--- | :--- | :--- |
+| IGN | DTM04-08PB | DTM06-08SB + wedgelock WM-8S | Socket DTM size 20 (0462-201-20141) |
+| COIL | DTM04-08PA | DTM06-08SA + wedgelock WM-8S | Socket DTM size 20 (0462-201-20141) |
+| GND | DT04-2P | DT06-2S + wedgelock W2S | Socket DT size 16 (0462-201-16141) |
 
-<table class="pin-grid">
-<tr><th>Atas</th><td align="center"><b>1</b><br>CH1</td><td align="center"><b>2</b><br>CH2</td><td align="center"><b>3</b><br>CH3</td><td align="center"><b>4</b><br>CH4</td></tr>
-<tr><th>Bawah</th><td align="center"><b>8</b><br>CH8</td><td align="center"><b>7</b><br>CH7</td><td align="center"><b>6</b><br>CH6</td><td align="center"><b>5</b><br>CH5</td></tr>
-</table>
-
-Konektor IGN dan COIL sama persis bentuknya. Beri tanda pada harness supaya
-keduanya tidak tertukar.
+IGN memakai key **B** dan COIL memakai key **A**, jadi konektor kabel IGN dan
+COIL tidak bisa tertukar. Pastikan membeli konektor kabel dengan key yang
+benar: DTM06-08**SB** untuk IGN dan DTM06-08**SA** untuk COIL.
 
 ---
 
@@ -141,3 +148,12 @@ Di TunerStudio (atau Mazduino Tuner):
     Sebelum menyalakan mesin, pakai fitur test coil di ECU untuk memastikan
     tiap channel menyalakan coil yang benar. Lepas busi dari mesin dan
     groundkan ke blok saat menguji percikan.
+
+---
+
+## Dimensi
+
+![Gambar dimensi case IGBT 8CH: tampak atas, sisi IGN, dan sisi COIL/GND, dalam mm, dengan slot baut M6](img/igbt-8ch/igbt-8ch-dimensions.png)
+
+Case dipasang dengan baut M6. Sediakan ruang di depan ketiga konektor untuk
+konektor kabel dan tekukan kabelnya.

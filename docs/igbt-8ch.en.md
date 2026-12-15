@@ -31,15 +31,28 @@ and must not be wired straight to the coil.
 The module has three connectors. Their names are printed on the case lid,
 next to each connector:
 
-- **IGN** (DTM8): ignition signal inputs 1–8 from the ECU. It sits on the
-  side of the case with the mounting ears.
+- **IGN** (DTM8): ignition signal inputs 1–8 from the ECU. It sits in the
+  middle of the side with the two mounting ears.
 - **COIL** (DTM8): outputs to the negative of coils 1–8. It sits on the
-  adjacent side, next to GND.
-- **GND** (DT2): module ground. All coil current returns through this
-  connector.
+  adjacent side, at the end nearer the IGN side.
+- **GND** (DT2): module ground, next to COIL. All coil current returns through
+  this connector.
 
 Pin numbers match channel numbers: pin 1 is channel 1, pin 2 is channel 2, and
 so on up to pin 8.
+
+![IGBT 8CH connector pinout seen from outside with the case lid up: IGN on the mounting ear side, COIL and GND on the adjacent side, pin 1 marked in red](img/igbt-8ch/igbt-8ch-pinout.png)
+
+Looking into the connector faces from outside, with the case lid up:
+
+- **IGN and COIL (DTM8)**: the top row holds pins 1–4 from left to right and
+  the bottom row holds pins 8–5 from left to right, so pin 8 sits right below
+  pin 1. The harness plug latches on both short sides of the connector.
+- **GND (DT2)**: pin 1 is on the side nearer COIL, pin 2 on the outer side.
+  The lock is on top (the lid side).
+
+The pin numbers are also printed on the harness plug, on the side where the
+wires go in. Match pin 1 there before inserting the terminals.
 
 ### IGN (DTM8)
 
@@ -74,24 +87,17 @@ so on up to pin 8.
 | 1 | Ground |
 | 2 | Ground |
 
-| | Deutsch part number |
-| :--- | :--- |
-| IGN and COIL connectors on the module | DTM04-08PA (2x) |
-| IGN and COIL harness plugs | DTM06-08SA, with WM-8S wedgelock and DTM socket terminals |
-| GND connector on the module | DT04-2P |
-| GND harness plug | DT06-2S, with W2S wedgelock and DT socket terminals |
+### Harness Connector Part Numbers
 
-Looking into the face of a DTM8 connector, the top row holds pins 1–4 from
-left to right and the bottom row holds pins 8–5 from left to right, so pin 8
-sits right below pin 1. The pin numbers are also printed on the connector face.
+| Connector | On the module | Harness plug (mating part) | Harness terminals |
+| :--- | :--- | :--- | :--- |
+| IGN | DTM04-08PB | DTM06-08SB + WM-8S wedgelock | DTM size 20 sockets (0462-201-20141) |
+| COIL | DTM04-08PA | DTM06-08SA + WM-8S wedgelock | DTM size 20 sockets (0462-201-20141) |
+| GND | DT04-2P | DT06-2S + W2S wedgelock | DT size 16 sockets (0462-201-16141) |
 
-<table class="pin-grid">
-<tr><th>Top</th><td align="center"><b>1</b><br>CH1</td><td align="center"><b>2</b><br>CH2</td><td align="center"><b>3</b><br>CH3</td><td align="center"><b>4</b><br>CH4</td></tr>
-<tr><th>Bottom</th><td align="center"><b>8</b><br>CH8</td><td align="center"><b>7</b><br>CH7</td><td align="center"><b>6</b><br>CH6</td><td align="center"><b>5</b><br>CH5</td></tr>
-</table>
-
-The IGN and COIL connectors have the same shape. Mark the harness so the two
-plugs cannot be swapped.
+IGN uses key **B** and COIL uses key **A**, so the IGN and COIL harness plugs
+cannot be swapped. Make sure to buy plugs with the right key: DTM06-08**SB**
+for IGN and DTM06-08**SA** for COIL.
 
 ---
 
@@ -142,3 +148,12 @@ In TunerStudio (or Mazduino Tuner):
     Before starting the engine, use the ECU coil test to make sure each
     channel fires the right coil. Take the spark plugs out and ground them to
     the block when checking for spark.
+
+---
+
+## Dimensions
+
+![IGBT 8CH case dimension drawing: top view, IGN side and COIL/GND side, in mm, with M6 mounting slots](img/igbt-8ch/igbt-8ch-dimensions.png)
+
+The case mounts with M6 bolts. Leave room in front of all three connectors for
+the harness plugs and the bend of the wires.
