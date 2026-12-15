@@ -117,15 +117,4 @@ Di TunerStudio (atau Mazduino Tuner):
 
 ![Gambar dimensi case IGBT 4CH: tampak atas, samping, dan sisi konektor, dalam mm](img/igbt-4ch/igbt-4ch-dimensions.png)
 
-Semua ukuran dalam mm.
-
-| | Ukuran |
-| :--- | :--- |
-| Panjang total, termasuk konektor | 97,1 |
-| Pelat dasar | 76,7 × 67,0 |
-| Lebar melintang kuping baut | 100,4 |
-| Tinggi di sisi konektor | 32,2 |
-| Lubang baut | 2 × Ø6,5 untuk baut M6, berjarak 84,4, di tengah panjang pelat |
-| Konektor menonjol dari case | 22,2 |
-
 Sediakan ruang di depan konektor untuk konektor kabel dan tekukan kabelnya.

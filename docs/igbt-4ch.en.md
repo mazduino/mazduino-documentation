@@ -118,16 +118,5 @@ In TunerStudio (or Mazduino Tuner):
 
 ![IGBT 4CH case dimension drawing: top, side and connector end views, in mm](img/igbt-4ch/igbt-4ch-dimensions.png)
 
-All dimensions in mm.
-
-| | Size |
-| :--- | :--- |
-| Overall length, including the connector | 97.1 |
-| Base plate | 76.7 × 67.0 |
-| Across the mounting ears | 100.4 |
-| Height at the connector end | 32.2 |
-| Mounting holes | 2 × Ø6.5 for M6 bolts, 84.4 apart, centred on the plate length |
-| Connector sticks out of the case | 22.2 |
-
 Leave room in front of the connector for the wire connector and the bend of
 its wires.
