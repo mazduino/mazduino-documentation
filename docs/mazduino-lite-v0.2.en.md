@@ -68,6 +68,8 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:
   pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
   cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to pins 1 and
   4, Ignition 2 to pins 2 and 3.
+- Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
+  drive two IGBT inputs at once; at 5V it cannot.
 - In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
 
 ### Communication

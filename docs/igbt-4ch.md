@@ -87,7 +87,8 @@ Ground mesin   ──► pin 6 dan pin 7
   menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
   disambung ke dua input: Ignition 1 ke pin 1 dan 4 (silinder 1 & 4), Ignition 2
   ke pin 2 dan 3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
-  Mode** ke `Wasted Spark` di ECU.
+  Mode** ke `Wasted Spark` di ECU. Pada LITE, jumper **Coil Voltage** harus di
+  **12V**: dengan 5V satu output tidak kuat memicu dua input.
 
 ---
 

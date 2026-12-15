@@ -60,6 +60,8 @@ berpasangan.
   kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
   silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke pin 1 dan 4,
   Ignition 2 ke pin 2 dan 3.
+- Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
+  memicu dua input IGBT sekaligus; dengan 5V tidak.
 - Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
 
 ### Komunikasi
