@@ -9,6 +9,9 @@ The IGBT 4CH is a four-channel **coil driver** (igniter) module for
 (+12 V and negative). The module takes the ignition signal from the ECU and
 switches the coil negative to ground following that signal (coil dump).
 
+This module covers engines up to 4 cylinders. For 5 to 8 cylinder engines with
+a coil per cylinder (COP), see the [IGBT 8CH](igbt-8ch.md).
+
 Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
 and must not be wired straight to the coil.
