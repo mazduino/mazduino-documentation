@@ -1,0 +1,127 @@
+# IGBT 4CH
+
+## Overview
+
+![IGBT 4CH module with the DTM12 connector and two mounting ears](img/igbt-4ch/igbt-4ch.jpg)
+
+The IGBT 4CH is a four-channel **coil driver** (igniter) module for
+**dumb coils**: coils without a built-in igniter, which have only two wires
+(+12 V and negative). The module takes the ignition signal from the ECU and
+switches the coil negative to ground following that signal (coil dump).
+
+Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
+built-in igniter). For dumb coils, the ECU output must go through this module
+and must not be wired straight to the coil.
+
+| | |
+| :--- | :--- |
+| Channels | 4 |
+| Coils | Dumb coils (2 wires), one channel per coil or per wasted spark pair |
+| Connector | Deutsch **DTM 12 pin** |
+| Input | Ignition signal from the ECU, one per channel |
+| Output | To the coil negative, one per channel |
+
+---
+
+## DTM12 Connector
+
+All wires go through one **Deutsch DTM 12 pin** connector. The signals for
+coils 1 to 4 are on pins 1–4, and the outputs to coils 1 to 4 are on pins 12,
+11, 10 and 9.
+
+| Pin | Function | Pin | Function |
+| :---: | :--- | :---: | :--- |
+| 1 | Coil 1 signal (from the ECU) | 12 | Coil 1 output (to coil 1 negative) |
+| 2 | Coil 2 signal (from the ECU) | 11 | Coil 2 output (to coil 2 negative) |
+| 3 | Coil 3 signal (from the ECU) | 10 | Coil 3 output (to coil 3 negative) |
+| 4 | Coil 4 signal (from the ECU) | 9 | Coil 4 output (to coil 4 negative) |
+| 5 | Not used | 8 | Not used |
+| 6 | Ground | 7 | Ground |
+
+| | Deutsch part number |
+| :--- | :--- |
+| Connector on the module | DTM04-12PA |
+| Mating wire connector | DTM06-12SA, with WM-12S wedgelock and DTM socket terminals |
+
+Looking from outside into the connector face, with the case upright (base
+plate at the bottom), **pin 1 is top left**. The top row holds pins 1–6 from
+left to right and the bottom row holds pins 12–7 from left to right, so pin 12
+sits right under pin 1. Each channel's input and output are in one column. The
+wire connector latches on both short sides of the connector (left and right).
+
+<table class="pin-grid">
+<tr><th>Top</th><td align="center"><b>1</b><br>IN1</td><td align="center"><b>2</b><br>IN2</td><td align="center"><b>3</b><br>IN3</td><td align="center"><b>4</b><br>IN4</td><td align="center"><b>5</b><br>—</td><td align="center"><b>6</b><br>GND</td></tr>
+<tr><th>Bottom</th><td align="center"><b>12</b><br>OUT1</td><td align="center"><b>11</b><br>OUT2</td><td align="center"><b>10</b><br>OUT3</td><td align="center"><b>9</b><br>OUT4</td><td align="center"><b>8</b><br>—</td><td align="center"><b>7</b><br>GND</td></tr>
+</table>
+
+The pin numbers are also printed on the connector face, next to the terminal
+holes.
+
+---
+
+## Wiring
+
+```
+ECU ignition 1 ──► pin 1    pin 12 ──► coil 1 negative
+ECU ignition 2 ──► pin 2    pin 11 ──► coil 2 negative
+ECU ignition 3 ──► pin 3    pin 10 ──► coil 3 negative
+ECU ignition 4 ──► pin 4    pin 9  ──► coil 4 negative
+Engine ground  ──► pin 6 and pin 7
+
++12 V from the ignition relay ──► positive of every coil (not through the module)
+```
+
+- **Signals (pins 1–4).** Connect to the ECU ignition outputs in the ECU's
+  ignition order, not the cylinder order on the engine block. The firing order
+  is set in the ECU.
+- **Outputs (pins 9–12).** Connect to the coil negative wires. The coil current
+  flows through these wires, so use wire larger than the signal wires. See
+  [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).
+- **Ground (pins 6 and 7).** Connect **both** pins to the same engine ground
+  point as the ECU ground, with wire as large as the output wires. All coil
+  current returns to ground through these two pins.
+- **Coil +12 V** comes straight from the ignition relay to the coil positive.
+  This module does not carry +12 V to the coils.
+- For a **wasted spark** engine with two coils, use only two channels. Leave
+  the unused channels unconnected.
+
+---
+
+## Mazduino ECU Settings
+
+In TunerStudio (or Mazduino Tuner):
+
+1. **Ignition > Ignition hardware**, **Ignition Outputs** section:
+   - **Ignition Output Mode**: `default`. Do not use an `inverted` mode: with
+     this module an inverted mode keeps current flowing through the coil and
+     can damage both the coil and the module.
+   - **Ignition Cylinder 1–4**: the ECU ignition output pins wired to module
+     pins 1–4.
+2. **Ignition > Dwell**: set the dwell to the coil's specification. Dumb coils
+   usually need a longer dwell than smart coils. Too long a dwell makes the
+   coil and the module hot.
+
+!!! warning "Test with the engine off first"
+    Before starting the engine, use the ECU's coil test to check that each
+    channel fires the right coil. Take the spark plug out of the engine and
+    ground it to the block when checking for spark.
+
+---
+
+## Dimensions
+
+![IGBT 4CH case dimension drawing: top, side and connector end views, in mm](img/igbt-4ch/igbt-4ch-dimensions.png)
+
+All dimensions in mm.
+
+| | Size |
+| :--- | :--- |
+| Overall length, including the connector | 97.1 |
+| Base plate | 76.7 × 67.0 |
+| Across the mounting ears | 100.4 |
+| Height at the connector end | 32.2 |
+| Mounting holes | 2 × Ø6.5 for M6 bolts, 84.4 apart, centred on the plate length |
+| Connector sticks out of the case | 22.2 |
+
+Leave room in front of the connector for the wire connector and the bend of
+its wires.
