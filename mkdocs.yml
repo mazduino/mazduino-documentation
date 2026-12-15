@@ -47,6 +47,7 @@ nav:
       - CAN IO Extender: can-io-extender.md
       - MLink Extra Input: m-link.md
       - IGBT 4CH: igbt-4ch.md
+      - IGBT 8CH: igbt-8ch.md
   - Sensor dan Wiring: 
     - Persiapan: persiapan-sensor-wiring.md
     - Rekomendasi Ukuran Kabel: rekomendasi-ukuran-kabel.md
