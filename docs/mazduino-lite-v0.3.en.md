@@ -362,7 +362,7 @@ Contact the Mazduino team and mention that you need the "internal barometer" whe
 | **Internal Barometer** | Not available | Optional | Optional |
 | **PCB Traces** | Standard | Improved | Improved |
 | **I2C Header** | None | None | Yes (J10) |
-| **Recommendation** | COP/External IGBT | All applications | All applications |
+| **Recommendation** | COP/External IGBT ([IGBT 4CH](igbt-4ch.md)) | All applications | All applications |
 
 Upgrading from v0.2 to v0.3 requires no changes to the harness or the firmware configuration.
 

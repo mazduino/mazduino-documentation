@@ -33,7 +33,7 @@ Mazduino LITE v0.1 is the first variant of the Mazduino LITE ECU family, designe
 - **Injection**: 4x high-current drivers for sequential or batch mode
 
 - **Ignition**: 2x outputs with Smart Coil (5V/12V) support
-  - **v0.1**: The IGBT footprint is uncommon - **use an external IGBT or COP**
+  - **v0.1**: The IGBT footprint is uncommon - **use an external IGBT or COP**. For an external IGBT you can use the [IGBT 4CH](igbt-4ch.md)
 
 - **Control**: 5x relay outputs for fuel pump, fan, AC, main relay, tachometer
 

@@ -155,7 +155,7 @@ The X600 is configured and tuned with **TunerStudio** over a **USB Type B** conn
 ## Important Notes
 
 - The 4.3 inch display is **display-only**; all tuning is done in TunerStudio.
-- The ignition outputs are meant for **smart coils**. Dumb coils require an external driver/IGBT.
+- The ignition outputs are meant for **smart coils**. Dumb coils require an external driver/IGBT, such as the [IGBT 4CH](igbt-4ch.md).
 - **HS1 and HS2** (the IGN5/IGN6 lines) can be used as **12V switching** outputs, for example for alternator control.
 - The VR lines (VR1/VR2) share pins with Digital and Analog Temp: make sure only one function is wired per pin pair.
 - The firmware for this board is based on **rusEFI**. Use the X600-specific definition/firmware.

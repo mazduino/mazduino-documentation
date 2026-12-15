@@ -260,7 +260,7 @@ On 4-cylinder engines, Injectors 5 and 6 can be used as spare high-current outpu
 
 ## Ignition System Requirements
 - **Smart coils**: can be connected directly; Ignition Vdrive at 5V (factory default)
-- **Dumb coils**: need an external IGBT/igniter; start with Ignition Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger
+- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); start with Ignition Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger
 
 ## Firmware & Configuration Files
 **[Download firmware and configuration files](downloads.md)**

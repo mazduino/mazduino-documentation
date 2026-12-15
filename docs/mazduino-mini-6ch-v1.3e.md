@@ -370,7 +370,7 @@ Download software TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downl
 ### Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)
 
-- **Dumb coil**: memerlukan IGBT/igniter eksternal; mulai dengan Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
+- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); mulai dengan Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
 
 ### Migrasi dari v1.3D
 - **Analog divider ratio**: Ubah ke **1.56** (dari 1.516) — wajib

@@ -366,7 +366,7 @@ Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstu
 ### Ignition System Requirements
 - **Smart coils**: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)
 
-- **Dumb coils**: need an external IGBT/igniter; start with Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger. Vdrive 1-2-3-4 and 5-6 are set separately
+- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); start with Vdrive at 5V and move it to 12V if the IGBT/igniter does not trigger. Vdrive 1-2-3-4 and 5-6 are set separately
 
 ### Migrating from v1.3C
 - **Firmware/Tune**: Nothing needs to change — the connector pinout and MCU pin mapping are identical

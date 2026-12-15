@@ -200,7 +200,7 @@ VVT Solenoid (-) → Vehicle Ground
 
 ## Notes
 
-- **Smart Coils**: Direct connection supported. **Dump Coils**: Require an external IGBT.
+- **Smart Coils**: Direct connection supported. **Dump Coils**: Require an external IGBT, such as the [IGBT 4CH](igbt-4ch.md).
 
 - **Upgrading from v2.1**: Pin 22 changes to High Side Output. Adjust your wiring if you upgrade.
 

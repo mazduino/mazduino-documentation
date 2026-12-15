@@ -331,7 +331,7 @@ Contact the Mazduino team and mention that you need the "internal barometer" whe
 | **Pin 9** | Ground Coil | Ignition 2 |
 | **Internal Barometer** | Not available | Optional |
 | **PCB Traces** | Standard | Improved |
-| **Recommendation** | COP/External IGBT | All applications |
+| **Recommendation** | COP/External IGBT ([IGBT 4CH](igbt-4ch.md)) | All applications |
 
 ---
 

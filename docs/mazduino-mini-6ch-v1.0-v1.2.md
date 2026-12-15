@@ -190,7 +190,7 @@ Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi
 
 ## Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung
-- **Dumb coil**: memerlukan IGBT eksternal
+- **Dumb coil**: memerlukan IGBT eksternal, misalnya [IGBT 4CH](igbt-4ch.md)
 
 ## File Firmware & Konfigurasi
 Firmware rusEFI terbaru dan file konfigurasi TunerStudio tersedia di [Halaman Download](downloads.md).

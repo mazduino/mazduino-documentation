@@ -33,7 +33,7 @@ Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang di
 - **Injection**: 4x high-current drivers untuk sequential atau batch mode
 
 - **Ignition**: 2x outputs dengan Smart Coil (5V/12V) support
-  - **v0.1**: IGBT footprint tidak umum - **gunakan IGBT eksternal atau COP**
+  - **v0.1**: IGBT footprint tidak umum - **gunakan IGBT eksternal atau COP**. Untuk IGBT eksternal bisa memakai [IGBT 4CH](igbt-4ch.md)
 
 - **Control**: 5x relay outputs untuk fuel pump, fan, AC, main relay, tachometer
 

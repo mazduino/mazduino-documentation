@@ -205,7 +205,7 @@ Below is a typical function mapping for the firmware setup. The assignment can b
 
 ## Important Notes
 
-- The ignition outputs are intended for **smart coils**. Dumb coils require an external driver/IGBT.
+- The ignition outputs are intended for **smart coils**. Dumb coils require an external driver/IGBT, such as the [IGBT 4CH](igbt-4ch.md).
 - The low current outputs are for relays or light loads, not for driving motors directly.
 - **HS1 and HS2** can be used as **12V switching** outputs, for example for **alternator control**.
 - Make sure the **Ignition Volt Drive** setting (12V/5V) matches the coil specification before powering up the system.

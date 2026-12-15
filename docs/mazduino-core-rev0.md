@@ -205,7 +205,7 @@ Berikut mapping fungsi umum untuk setup firmware. Assignment dapat disesuaikan d
 
 ## Catatan Penting
 
-- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal.
+- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal, misalnya [IGBT 4CH](igbt-4ch.md).
 - Jalur output low current dipakai untuk relay atau beban ringan, bukan beban motor langsung.
 - **HS1 dan HS2** dapat digunakan sebagai output **12V switching**, misalnya untuk **alternator control**.
 - Pastikan setting **Ignition Volt Drive** (12V/5V) sesuai spesifikasi coil sebelum menyalakan sistem.

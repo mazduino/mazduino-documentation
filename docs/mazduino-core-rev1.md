@@ -245,7 +245,7 @@ Jalur Low Side, Analog Volt, dan Analog Temp bersifat generik sehingga alokasiny
 
 - **Pin 17 berubah fungsi dibanding Rev0**: dari **Ground** menjadi **12V Out** (suplai 12V untuk sensor, misalnya CKP/CMP tipe 12V). Periksa ulang harness saat migrasi dari Rev0 ke Rev1.
 - **5V Sensor Supply** (pin 6) pada Rev1 sanggup hingga **3A** dan lebih tahan panas dibanding Rev0, sehingga lebih aman untuk banyak sensor 5V sekaligus.
-- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal.
+- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal, misalnya [IGBT 4CH](igbt-4ch.md).
 - Jalur output low current dipakai untuk relay atau beban ringan, bukan beban motor langsung.
 - **HS1 dan HS2** dapat digunakan sebagai output **12V switching**, misalnya untuk **alternator control**.
 - Pastikan setting **Ignition Volt Drive** (12V/5V) sesuai spesifikasi coil sebelum menyalakan sistem.

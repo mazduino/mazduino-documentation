@@ -331,7 +331,7 @@ Hubungi tim Mazduino dan sebutkan kebutuhan "barometer internal" saat pembelian 
 | **Pin 9** | Ground Coil | Ignition 2 |
 | **Barometer Internal** | Tidak tersedia | Optional |
 | **Jalur PCB** | Standard | Diperbaiki |
-| **Rekomendasi** | COP/IGBT Eksternal | Semua aplikasi |
+| **Rekomendasi** | COP/IGBT Eksternal ([IGBT 4CH](igbt-4ch.md)) | Semua aplikasi |
 
 ---
 

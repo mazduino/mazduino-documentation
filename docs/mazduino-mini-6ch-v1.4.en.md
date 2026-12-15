@@ -53,7 +53,7 @@ Board functions are set with solder jumpers, without changing the firmware.
 
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Dumb coil through an IGBT/igniter**: If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
+- **Dumb coil through an IGBT/igniter** (such as the [IGBT 4CH](igbt-4ch.md)): If the IGBT or igniter does not trigger at 5V, move the jumper to 12V
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)

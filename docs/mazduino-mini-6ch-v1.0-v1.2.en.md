@@ -190,7 +190,7 @@ On 4-cylinder engines, Injector 5 and 6 can be used as spare high-current output
 
 ## Ignition System Requirements
 - **Smart coils**: can be connected directly
-- **Dumb coils**: need an external IGBT
+- **Dumb coils**: need an external IGBT, such as the [IGBT 4CH](igbt-4ch.md)
 
 ## Firmware & Configuration Files
 The latest rusEFI firmware and TunerStudio configuration files are on the [Download Page](downloads.md).

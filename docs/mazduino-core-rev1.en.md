@@ -245,7 +245,7 @@ The Low Side, Analog Volt, and Analog Temp channels are generic, so how they are
 
 - **Pin 17 has a different function than on Rev0**: it changed from **Ground** to **12V Out** (12V supply for sensors, for example 12V-type CKP/CMP). Recheck the harness when moving from Rev0 to Rev1.
 - The **5V Sensor Supply** (pin 6) on Rev1 delivers up to **3A** and is more heat tolerant than on Rev0, so it is safer when powering many 5V sensors at once.
-- The ignition outputs are intended for **smart coils**. Dumb coils require an external driver/IGBT.
+- The ignition outputs are intended for **smart coils**. Dumb coils require an external driver/IGBT, such as the [IGBT 4CH](igbt-4ch.md).
 - The low current outputs are for relays or light loads, not for driving motors directly.
 - **HS1 and HS2** can be used as **12V switching** outputs, for example for **alternator control**.
 - Make sure the **Ignition Volt Drive** setting (12V/5V) matches the coil specification before powering up the system.

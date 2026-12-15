@@ -155,7 +155,7 @@ X600 dikonfigurasi dan dituning menggunakan **TunerStudio** melalui koneksi **US
 ## Catatan Penting
 
 - Layar 4.3 inch bersifat **display-only**; seluruh tuning dilakukan via TunerStudio.
-- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal.
+- Output ignition ditujukan untuk **smart coil**. Untuk dumb coil wajib menggunakan driver/IGBT eksternal, misalnya [IGBT 4CH](igbt-4ch.md).
 - **HS1 dan HS2** (jalur IGN5/IGN6) dapat digunakan sebagai output **12V switching**, misalnya alternator control.
 - Jalur VR (VR1/VR2) berbagi pin dengan Digital dan Analog Temp — pastikan hanya satu fungsi yang diwiring per pasangan pin.
 - Firmware untuk board ini berbasis **rusEFI**. Gunakan definition/firmware khusus X600.

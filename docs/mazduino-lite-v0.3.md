@@ -362,7 +362,7 @@ Hubungi tim Mazduino dan sebutkan kebutuhan "barometer internal" saat pembelian 
 | **Barometer Internal** | Tidak tersedia | Optional | Optional |
 | **Jalur PCB** | Standard | Diperbaiki | Diperbaiki |
 | **Header I2C** | Tidak ada | Tidak ada | Ada (J10) |
-| **Rekomendasi** | COP/IGBT Eksternal | Semua aplikasi | Semua aplikasi |
+| **Rekomendasi** | COP/IGBT Eksternal ([IGBT 4CH](igbt-4ch.md)) | Semua aplikasi | Semua aplikasi |
 
 Upgrade dari v0.2 ke v0.3 tidak menuntut perubahan apa pun pada harness maupun konfigurasi firmware.
 

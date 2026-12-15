@@ -260,7 +260,7 @@ Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi
 
 ## Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung; Ignition Vdrive di 5V (default pabrik)
-- **Dumb coil**: memerlukan IGBT/igniter eksternal; mulai dengan Ignition Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu
+- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); mulai dengan Ignition Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu
 
 ## File Firmware & Konfigurasi
 **[Download firmware dan file konfigurasi](downloads.md)**
