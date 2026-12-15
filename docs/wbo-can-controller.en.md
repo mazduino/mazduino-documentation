@@ -189,12 +189,45 @@ Changes compared with the previous module firmware:
 - Supports Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2 and LSU ADV sensors
 - A gain50 variant for non-Bosch LSU 4.9 sensors
 
-There are two ways to update:
+There are three ways to update:
 
+- **Through the Racedash, from the DashTune app.** Just your phone, if the car
+  already has a Racedash M1, M2 or Racedash Pro on the same CAN bus.
 - **Through the ECU, over the CAN bus.** No extra tools. The ECU installs the
   module firmware built into the ECU firmware.
 - **With an ST-Link.** Installs the file from the release page above, and also
   repairs a module the ECU cannot reach.
+
+### Update through the Racedash (DashTune)
+
+If the car already has a Racedash M1, M2 or Racedash Pro (M4, M5, M7, M7 Pro), you
+can set up and update this module straight from your phone. No laptop, no
+ST-Link. You need DashTune **1.2.31** or later, the latest dash firmware (M1:
+**1.8.3** or later, M2: **1.8.2** or later), and the dash on the same CAN bus as the module.
+
+The **Wideband** card shows up on the DashTune Home tab as soon as the dash
+hears this module on the CAN bus.
+
+1. Turn the ignition ON but do not start the engine. Open the **Wideband**
+   card and tap **Scan**. Each module found shows up with its ID and firmware
+   date.
+2. Under **Sensor type**, pick the oxygen sensor fitted. After saving, turn the
+   ignition off and on again so the new setting takes effect.
+3. Tap **Update firmware** to install the newest version. Need a specific
+   version, an older one included? Use **Choose version**. Pick **Original
+   firmware**. **Custom firmware** is the gain50 variant from the table above;
+   use it only if the support team asks for it.
+
+Once downloaded, the module firmware stays on your phone, so you can still
+update in a workshop with no signal.
+
+> **Important**: This is for the Mazduino WBO CAN Controller only. Another
+> brand of wideband can stop working if you update it from here, which is why
+> DashTune asks you first. While the update runs, keep the ignition ON and the
+> engine off. If an update gets cut off halfway, power the module again, tap
+> **Scan**, then **Finish the update**.
+
+When it is done, continue with [After the update](#after-the-update).
 
 ### Update through the ECU (CAN bus)
 

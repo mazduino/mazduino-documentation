@@ -385,11 +385,9 @@ DashTune adalah aplikasi Android untuk mengatur dash dari HP. Untuk Racedash
 Pro M4/M5/M7, sambungannya lewat **Bluetooth** — tidak perlu WiFi dan tidak
 perlu mencabut apa pun.
 
-> **Mendapatkan aplikasinya:** DashTune masih dalam tahap uji. Buka
-> **[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
-> dari HP Android dan ikuti tiga langkahnya dengan akun Google yang sama dengan
-> yang aktif di Play Store: bergabung ke grup tester, tekan **Become a tester**,
-> lalu pasang DashTune dari Play Store.
+> **Mendapatkan aplikasinya:** cari **DashTune** di Play Store, atau buka
+> [halaman DashTune di Google Play](https://play.google.com/store/apps/details?id=com.mazduino.dashtune). Mau coba fitur baru sebelum
+> dirilis? Gabung jadi tester lewat [www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester). Ini opsional.
 
 #### Kalau Play Store menampilkan "Can't download DashTune"
 

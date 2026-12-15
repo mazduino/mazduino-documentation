@@ -261,8 +261,8 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 
 1. **Pasang dash** — Sambungkan ke ECU lewat CAN Bus atau Serial sesuai pinout di halaman varian Anda
 2. **Atur ECU** — Aktifkan broadcast data di ECU sesuai [Konfigurasi ECU](setting-ecu-racedash.md)
-3. **Pilih protokol ECU** — Racedash Pro (M4, M5, M7, M7 Pro): pilih di setting dash atau DashTune. Racedash 3.5" & 4" (M1, M2, M3, C1): protokol sudah mengikuti firmware pesanan; kalau ganti ECU, pakai **Flash protokol lain** di menu Update Firmware DashTune
-4. **Pasang DashTune** — Daftar sebagai tester di [www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester), lalu pasang dari Play Store
+3. **Pilih protokol ECU** — Racedash Pro (M4, M5, M7, M7 Pro): pilih di setting dash atau DashTune. Racedash Basic M2, M3, C1: pilih di kartu **Protokol CAN** DashTune. M1: protokol mengikuti firmware pesanan; kalau ganti ECU, pakai **Flash protokol lain** di menu Update Firmware DashTune
+4. **Pasang DashTune** — Cari DashTune di [Google Play](https://play.google.com/store/apps/details?id=com.mazduino.dashtune), install, lalu sambungkan ke dash lewat Bluetooth
 5. **Atur tampilan** — Pilih template, data tiap panel, lampu peringatan, dan splash screen dari DashTune
 
 ---

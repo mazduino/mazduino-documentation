@@ -389,11 +389,9 @@ DashTune is an Android app for setting up the dash from your phone. For the Race
 Pro M4/M5/M7, it connects over **Bluetooth**: no WiFi needed and nothing
 to unplug.
 
-> **Getting the app:** DashTune is still in testing. Open
-> **[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
-> on your Android phone and follow the three steps with the same Google account
-> that is active in the Play Store: join the tester group, tap **Become a tester**,
-> then install DashTune from the Play Store.
+> **Getting the app:** search for **DashTune** in the Play Store, or open
+> [DashTune on Google Play](https://play.google.com/store/apps/details?id=com.mazduino.dashtune). Want to try new features before they are
+> released? Join as a tester at [www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester). It is optional.
 
 #### If the Play Store shows "Can't download DashTune"
 

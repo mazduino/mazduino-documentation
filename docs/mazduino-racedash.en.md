@@ -107,15 +107,12 @@ Dashes on old firmware that still use WiFi are covered in
 
 ### 1. Install DashTune
 
-DashTune is still in testing, so it is installed through the Google Play tester
-program. DashTune is Android only. Open
-**[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
-on your Android phone and follow the three steps there with the **same Google
-account** that is active in the Play Store:
+DashTune is on the Play Store for Android phones (there is no iPhone version
+yet). Search for **DashTune** in the Play Store, or open
+[DashTune on Google Play](https://play.google.com/store/apps/details?id=com.mazduino.dashtune), then tap **Install**.
 
-1. Join the DashTune tester group.
-2. Tap **Become a tester** on the Google Play tester page.
-3. Install DashTune from the Play Store.
+Want to try new features before they are released? Join as a tester at
+[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester). It is optional; DashTune works fully without it.
 
 If the Play Store shows **"Can't download DashTune"**, see
 [how to fix it](mazduino-racedash-pro.md#if-the-play-store-shows-cant-download-dashtune).
@@ -126,14 +123,30 @@ If the Play Store shows **"Can't download DashTune"**, see
 2. Open DashTune, go to the **Device** tab and tap **Add Dash**.
 3. Under **Dash model**, pick your dash model (M1, M2, M3 or C1).
 4. When asked how the dash is connected, choose **Bluetooth**.
-5. DashTune searches nearby. The dash shows up as **MazduinoDash-M2** (or M1,
-   M3, C1). Pick it. There is no PIN or pairing code.
+5. If Android asks for Bluetooth or **Nearby devices** permission, allow it.
+6. Wait a moment for the dash to show up as **MazduinoDash-M2** (or M1, M3,
+   C1), then tap it. No PIN, and no pairing from the phone's Bluetooth menu.
+
+You only do this once. From then on, as soon as the dash is on and DashTune is
+open, they connect by themselves.
+
+Dash not showing up? Check these:
+
+- The dash is on and the phone is close to it.
+- The dash is not connected to another phone. If it is, close DashTune on that
+  phone first.
+- Dashes on firmware below 1.7 have no Bluetooth yet. In step 4 choose
+  **WiFi**, then follow [Old firmware over WiFi](#old-firmware-over-wifi).
 
 Once connected, the dash appears on the **Home** tab as a set of menu cards:
 **Themes**, **General Setting**, **Indicators**, **LED Lights**, **Data
 Sources**, **CAN Protocol**, **Splash**, **Background**, **Update Firmware**
 and **Info**. The **LED Lights** card only shows on dashes with an LED strip,
-and the **CAN Protocol** card does not show on Speeduino dashes.
+and the **CAN Protocol** card does not show on Speeduino dashes. Got an M1 or M2
+and a Mazduino WBO on the same CAN bus? The **Wideband** card shows up too.
+How to use it is on the
+[WBO CAN Controller](wbo-can-controller.md#update-through-the-racedash-dashtune)
+page.
 
 ### 3. Themes
 

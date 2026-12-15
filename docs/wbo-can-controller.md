@@ -188,12 +188,46 @@ Perubahan dibanding firmware modul sebelumnya:
 - Mendukung sensor Bosch LSU 4.9, LSU 4.9 FAE, LSU 4.2, dan LSU ADV
 - Varian gain50 untuk sensor LSU 4.9 non-Bosch
 
-Ada dua cara update:
+Ada tiga cara update:
 
+- **Lewat Racedash, dari aplikasi DashTune.** Cukup HP, kalau di mobil sudah
+  ada Racedash M1, M2, atau Racedash Pro di bus CAN yang sama.
 - **Lewat ECU, melalui bus CAN.** Tidak perlu alat tambahan. ECU memasang
   firmware modul yang ikut di dalam firmware ECU.
 - **Dengan ST-Link.** Memasang file dari halaman release di atas, dan juga bisa
   memperbaiki modul yang tidak bisa dijangkau ECU.
+
+### Update lewat Racedash (DashTune)
+
+Kalau di mobil sudah ada Racedash M1, M2, atau Racedash Pro (M4, M5, M7, M7 Pro),
+modul ini bisa diatur dan di-update langsung dari HP. Tidak perlu buka laptop,
+tidak perlu ST-Link. Syaratnya DashTune **1.2.31** ke atas, dash memakai
+firmware terbaru (M1: **1.8.3** ke atas, M2: **1.8.2** ke atas), dan dash ada di bus CAN yang
+sama dengan modul.
+
+Kartu **Wideband** muncul di Beranda DashTune begitu dash mendengar modul ini di
+bus CAN.
+
+1. Putar kunci kontak ke ON, tapi jangan hidupkan mesin. Buka kartu
+   **Wideband**, lalu ketuk **Pindai**. Modul yang terdeteksi tampil lengkap
+   dengan ID dan tanggal firmware-nya.
+2. Di **Jenis sensor**, pilih sensor oksigen yang terpasang. Setelah disimpan,
+   matikan kunci kontak lalu nyalakan lagi supaya setelan barunya terpakai.
+3. Ketuk **Update firmware** untuk memasang versi terbaru. Butuh versi
+   tertentu, termasuk versi lama? Pakai **Pilih versi**. Pilih **Firmware
+   Original**. **Firmware Custom** adalah varian gain50 di tabel atas, pakai
+   hanya kalau tim support memintanya.
+
+Firmware modul tersimpan di HP setelah sekali diunduh, jadi update tetap bisa
+jalan walaupun di bengkel tidak ada sinyal.
+
+> **Penting**: Fitur ini khusus WBO CAN Controller dari Mazduino. Wideband
+> merek lain bisa berhenti bekerja kalau di-update dari sini, karena itu
+> DashTune akan menanyakannya dulu. Selama update berjalan, biarkan kunci
+> kontak ON dan mesin mati. Kalau update terputus di tengah jalan, nyalakan lagi
+> modul, ketuk **Pindai**, lalu **Selesaikan update**.
+
+Setelah selesai, lanjutkan ke [Setelah update](#setelah-update).
 
 ### Update lewat ECU (bus CAN)
 

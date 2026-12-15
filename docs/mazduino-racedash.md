@@ -107,15 +107,12 @@ Dash dengan firmware lama yang masih memakai WiFi dibahas di
 
 ### 1. Pasang DashTune
 
-DashTune masih dalam tahap uji, jadi dipasang lewat program tester Google Play.
-DashTune hanya tersedia untuk Android. Buka
-**[www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester)**
-dari HP Android, lalu ikuti tiga langkah di sana dengan **akun Google yang sama**
-dengan yang aktif di Play Store:
+DashTune ada di Play Store untuk HP Android (belum ada versi iPhone). Cari
+**DashTune** di Play Store, atau langsung buka
+[halaman DashTune di Google Play](https://play.google.com/store/apps/details?id=com.mazduino.dashtune), lalu **Install**.
 
-1. Bergabung ke grup tester DashTune.
-2. Tekan **Become a tester** di halaman tester Google Play.
-3. Pasang DashTune dari Play Store.
+Mau coba fitur baru sebelum dirilis? Gabung jadi tester lewat [www.mazduino.com/dashtune/tester](https://www.mazduino.com/dashtune/tester). Ini
+opsional, tanpa itu pun DashTune sudah bisa dipakai penuh.
 
 Kalau Play Store menampilkan **"Can't download DashTune"**, lihat
 [langkah perbaikannya](mazduino-racedash-pro.md#kalau-play-store-menampilkan-cant-download-dashtune).
@@ -126,15 +123,31 @@ Kalau Play Store menampilkan **"Can't download DashTune"**, lihat
 2. Buka DashTune, masuk ke tab **Perangkat**, lalu tekan **Tambah Dash**.
 3. Di bagian **Model Dash**, pilih model dash Anda (M1, M2, M3, atau C1).
 4. Saat ditanya **"Dash ini tersambung lewat apa?"**, pilih **Bluetooth**.
-5. DashTune mencari dash di sekitar. Dash muncul dengan nama
-   **MazduinoDash-M2** (atau M1, M3, C1). Pilih dash tersebut. Tidak ada PIN
-   atau kode pairing.
+5. Kalau Android minta izin Bluetooth atau **Perangkat di sekitar**, pilih
+   izinkan.
+6. Tunggu sebentar sampai dash muncul dengan nama **MazduinoDash-M2** (atau
+   M1, M3, C1), lalu ketuk. Tidak perlu PIN, dan tidak perlu pairing dari menu
+   Bluetooth HP.
+
+Langkah ini cukup sekali. Berikutnya, begitu dash menyala dan DashTune dibuka,
+keduanya langsung tersambung sendiri.
+
+Dash tidak muncul? Coba cek ini:
+
+- Dash sudah menyala dan HP tidak jauh dari dash.
+- Dash sedang tidak tersambung ke HP lain. Kalau iya, tutup dulu DashTune di
+  HP itu.
+- Dash dengan firmware di bawah 1.7 belum punya Bluetooth. Di langkah 4 pilih
+  **WiFi**, lalu ikuti [Firmware lama lewat WiFi](#firmware-lama-lewat-wifi).
 
 Setelah tersambung, dash muncul di tab **Beranda** dalam bentuk kartu-kartu
 menu: **Tema**, **General Setting**, **Indikator**, **Lampu LED**, **Sumber
 Data**, **Protokol CAN**, **Splash**, **Latar**, **Update Firmware**, dan
 **Info**. Kartu **Lampu LED** hanya muncul pada dash yang punya strip LED, dan
-kartu **Protokol CAN** tidak muncul pada dash Speeduino.
+kartu **Protokol CAN** tidak muncul pada dash Speeduino. Punya M1 atau M2 dan
+Mazduino WBO di CAN bus yang sama? Kartu **Wideband** ikut muncul. Cara
+pakainya ada di halaman
+[WBO CAN Controller](wbo-can-controller.md#update-lewat-racedash-dashtune).
 
 ### 3. Tema
 
