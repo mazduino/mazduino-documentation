@@ -202,11 +202,25 @@ There are three ways to update:
 
 If the car already has a Racedash M1, M2 or Racedash Pro (M4, M5, M7, M7 Pro), you
 can set up and update this module straight from your phone. No laptop, no
-ST-Link. You need DashTune **1.2.31** or later, the latest dash firmware (M1:
-**1.8.3** or later, M2: **1.8.2** or later), and the dash on the same CAN bus as the module.
+ST-Link. You need the latest DashTune, the latest dash firmware (M1 and M2:
+**1.8.4** or later), and the dash on the same CAN bus as the module.
 
 The **Wideband** card shows up on the DashTune Home tab as soon as the dash
 hears this module on the CAN bus.
+
+> **If the ECU uses CAN VSS**: on a rusEFI ECU, Mazduino included, with
+> **Enable CAN VSS** turned on (vehicle speed read from CAN), a command from
+> the dash to the wideband can make the ECU stop engine control with code
+> **P0606**. So:
+>
+> - Only Scan, set the Sensor type or Update with the engine off. The dash
+>   refuses while the engine is running anyway.
+> - When you are done, turn the ignition off and on again before starting the
+>   engine.
+> - Not using vehicle speed from CAN? Turn **Enable CAN VSS** off in
+>   TunerStudio and burn, and this will not happen.
+>
+> DashTune shows this warning every time before it sends a command.
 
 1. Turn the ignition ON but do not start the engine. Open the **Wideband**
    card and tap **Scan**. Each module found shows up with its ID and firmware
@@ -339,6 +353,19 @@ not a sign of damage.
 ---
 
 ## Troubleshooting
+
+**TunerStudio shows "ECU stopped engine control" or P0606 "Unexpected
+processCanRxSecondVss"**
+
+- This happens on ECUs with **Enable CAN VSS** turned on, after a device on the
+  bus sent a command to the wideband. See the
+  [CAN VSS warning](#update-through-the-racedash-dashtune).
+- Turn the ignition off and on again, then start the engine as usual.
+- Racedash M1 and M2 on firmware before 1.8.4 send that command by themselves
+  at every ignition on. Update the dash to the latest firmware through
+  DashTune.
+- Not using vehicle speed from CAN? Turn **Enable CAN VSS** off in TunerStudio
+  and burn.
 
 **No data on the CAN bus**
 

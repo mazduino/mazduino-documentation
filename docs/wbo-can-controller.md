@@ -201,12 +201,26 @@ Ada tiga cara update:
 
 Kalau di mobil sudah ada Racedash M1, M2, atau Racedash Pro (M4, M5, M7, M7 Pro),
 modul ini bisa diatur dan di-update langsung dari HP. Tidak perlu buka laptop,
-tidak perlu ST-Link. Syaratnya DashTune **1.2.31** ke atas, dash memakai
-firmware terbaru (M1: **1.8.3** ke atas, M2: **1.8.2** ke atas), dan dash ada di bus CAN yang
-sama dengan modul.
+tidak perlu ST-Link. Syaratnya DashTune versi terbaru, dash memakai firmware
+terbaru (M1 dan M2: **1.8.4** ke atas), dan dash ada di bus CAN yang sama
+dengan modul.
 
 Kartu **Wideband** muncul di Beranda DashTune begitu dash mendengar modul ini di
 bus CAN.
+
+> **Kalau ECU memakai CAN VSS**: di ECU rusEFI, termasuk Mazduino, yang fitur
+> **Enable CAN VSS**-nya menyala (kecepatan kendaraan dibaca dari CAN),
+> perintah dari dash ke wideband bisa membuat ECU menghentikan kontrol mesin
+> dengan kode **P0606**. Jadi:
+>
+> - Pindai, Jenis sensor, dan Update hanya dilakukan dengan mesin mati. Dash
+>   memang menolak kalau mesin masih hidup.
+> - Setelah selesai, matikan lalu nyalakan lagi kunci kontak sebelum
+>   menghidupkan mesin.
+> - Tidak memakai kecepatan dari CAN? Matikan **Enable CAN VSS** di
+>   TunerStudio lalu burn, maka masalah ini tidak akan muncul.
+>
+> DashTune menampilkan peringatan ini setiap kali sebelum perintah dikirim.
 
 1. Putar kunci kontak ke ON, tapi jangan hidupkan mesin. Buka kartu
    **Wideband**, lalu ketuk **Pindai**. Modul yang terdeteksi tampil lengkap
@@ -341,6 +355,19 @@ kerusakan.
 ---
 
 ## Troubleshooting
+
+**TunerStudio menampilkan "ECU stopped engine control" atau P0606
+"Unexpected processCanRxSecondVss"**
+
+- Ini terjadi di ECU yang **Enable CAN VSS**-nya menyala, setelah ada perangkat
+  di bus yang mengirim perintah ke wideband. Lihat
+  [peringatan CAN VSS](#update-lewat-racedash-dashtune).
+- Matikan lalu nyalakan lagi kunci kontak, lalu hidupkan mesin seperti biasa.
+- Racedash M1 dan M2 dengan firmware sebelum 1.8.4 mengirim perintah itu
+  sendiri setiap kunci kontak ON. Update dash ke firmware terbaru lewat
+  DashTune.
+- Tidak memakai kecepatan dari CAN? Matikan **Enable CAN VSS** di TunerStudio
+  lalu burn.
 
 **Tidak ada data di bus CAN**
 
