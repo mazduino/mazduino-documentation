@@ -444,7 +444,7 @@ Order of the menus on the DashTune home screen:
 | **LED lights** | Shift light and indicators, only on dashes that have an LED strip |
 | **Splash** | Create your own opening image (see below) |
 | **Update Firmware** | Updates the dash firmware. At the bottom is **WiFi OTA Mode**, which turns on the dash's WiFi so it can be reached from a computer |
-| **Info** | Firmware version and device status |
+| **Info** | Dash status (battery voltage, temperature, memory, storage, uptime), refreshed every 2 seconds, plus firmware version and data source |
 
 #### Themes and Theme Store
 
@@ -467,6 +467,11 @@ indicator. **Switch Panel** holds the switches shown on the dash screen; tap the
 icon to edit a switch, or **+** to add a new switch. Icon,
 **Hold to activate** and **Stay ON after power-off** are set here (see
 [Switch Panel](#switch-panel)).
+
+When the fuel level comes from the M-Link FUEL sender or a Custom Channel, dash
+firmware **2026-12-16** or newer damps the reading. The fuel number and bar
+stay steadier while driving instead of jumping as the fuel sloshes in the
+tank. A fuel level from the ECU is unchanged and shows as it comes.
 
 **Settings history** is in the **More → Account** tab. It stores the
 dash settings over time. Check its contents first, then choose the one you

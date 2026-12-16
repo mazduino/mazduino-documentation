@@ -300,6 +300,31 @@ MLink.
 
 ![Kurva CLT dalam ohm di DashTune](img/mlink/dashtune-id-curve-clt.png){ width="260" }
 
+#### Mengisi kurva dari pembacaan langsung
+
+Dengan Racedash Pro berfirmware **2026-12-16** atau lebih baru, editor kurva
+menampilkan pembacaan langsung dari modul di baris **Terbaca sekarang**: ohm
+untuk sender CLT dan FUEL, mV untuk input UIN. Pembacaan ini hanya muncul bila
+modul M-Link terdeteksi di bus CAN.
+
+- **Sender terputus: pin tidak membaca apa pun** berarti tidak ada sender yang
+  tersambung ke pin itu, atau kabelnya putus.
+- **Belum ada bacaan dari modul** berarti dash belum menerima data dari modul.
+  Periksa supply dan kabel CAN modul.
+
+Tiap baris kurva punya tombol panah **Pakai nilai sekarang**. Tombol ini
+menyalin pembacaan saat itu ke nilai x baris tersebut, lalu nilai y (suhu, %,
+dan sebagainya) diisi sendiri. Cara paling mudah mengisi kurva:
+
+1. Taruh sender di titik yang diketahui, misalnya tangki kosong, tangki
+   penuh, atau suhu tertentu yang dicocokkan dengan termometer.
+2. Tekan panah **Pakai nilai sekarang** di satu baris.
+3. Ketik nilai y untuk kondisi itu, misalnya 50 %.
+4. Ulangi untuk kondisi berikutnya, lalu simpan.
+
+Update firmware dash ke versi terbaru dulu kalau pembacaan langsung belum
+tampil.
+
 Layar M-Link juga bisa dibuka dari **Custom Channels → Preset modul → M-Link**
 (DashTune 1.2.34).
 

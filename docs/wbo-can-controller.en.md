@@ -367,6 +367,13 @@ processCanRxSecondVss"**
 - Not using vehicle speed from CAN? Turn **Enable CAN VSS** off in TunerStudio
   and burn.
 
+**Wideband update from Racedash Pro fails with "Tidak berhasil (link)"**
+
+- On some phones, a wideband firmware update over Bluetooth from Racedash Pro
+  could fail with this message. Update DashTune to **1.2.35** or newer, then
+  run the update again. If the update was cut off midway, tap **Scan**, then
+  **Finish the update**.
+
 **No data on the CAN bus**
 
 - Check that CANH and CANL are not swapped
