@@ -13,7 +13,8 @@ Kegunaannya ada dua:
 
 - **Menambah input untuk ECU apa pun.** ECU tetap menjadi sumber data utama
   dash. MLink menambahkan lampu indikator (sein, lampu jauh, rem tangan, lampu
-  utama, lampu kota), sensor tambahan, serta GPS dan IMU.
+  utama, lampu kota), sensor tambahan, serta GPS dan IMU. Gauge coolant dan
+  fuel level dash juga bisa diambil dari sender CLT dan FUEL modul.
 - **Sumber data untuk kendaraan tanpa CAN bus.** Contohnya mesin karburator atau
   ECU lama tanpa CAN. Dengan protokol ECU **M-Link** di dash, modul memberikan
   RPM, battery voltage, Coolant Temperature (CLT), dan Fuel Level.
@@ -218,8 +219,12 @@ ke dashboard, atau brightness. Atur di DashTune.
 ### Coolant Temperature dan Fuel Level (CLT, FUEL)
 
 Input ini untuk **sender resistif ke ground** yang hanya tersambung ke modul.
-Kurva resistansi (Ω) ke suhu atau persen diatur di DashTune. Pada protokol ECU
-M-Link, nilainya mengisi gauge CLT dan Fuel Level bawaan dash.
+Kurva resistansi (Ω) ke suhu atau persen diatur di DashTune.
+
+- **Protokol ECU M-Link:** nilainya langsung mengisi gauge Coolant Temperature
+  dan Fuel Level bawaan dash.
+- **Protokol ECU lain:** sejak DashTune 1.2.33, tiap sender bisa menggantikan
+  nilai dari ECU di gauge dash. Lihat [Gauge dash dari CLT dan FUEL](#gauge-dash-dari-clt-dan-fuel).
 
 !!! danger "Jangan berbagi sender dengan ECU atau gauge asli"
     Jangan sambungkan CLT atau FUEL ke sender yang juga tersambung ke ECU atau
@@ -253,7 +258,7 @@ tampil sebagai battery voltage di dash.
 
 | Kendaraan | Protokol di dash | Yang didapat dari MLink |
 | :--- | :--- | :--- |
-| ECU dengan CAN (rusEFI, Haltech, MaxxECU, ECUMASTER, dan lainnya) | Tetap protokol ECU-nya | Lampu indikator UIN1–UIN6, sensor UIN lewat Custom Channel, GPS, IMU |
+| ECU dengan CAN (rusEFI, Haltech, MaxxECU, ECUMASTER, dan lainnya) | Tetap protokol ECU-nya | Lampu indikator UIN1–UIN6, sensor UIN lewat Custom Channel, GPS, IMU, dan bila dipilih, gauge Coolant Temperature dan Fuel Level dari sender CLT dan FUEL |
 | Tanpa CAN bus | **M-Link** | Semua di atas, plus RPM, battery voltage, CLT, dan Fuel Level |
 
 Untuk memilih protokol M-Link: di dash buka **Setting → CAN → ECU protocol →
@@ -294,6 +299,38 @@ MLink.
 - **Update firmware** dan **Restart M-Link**.
 
 ![Kurva CLT dalam ohm di DashTune](img/mlink/dashtune-id-curve-clt.png){ width="260" }
+
+Layar M-Link juga bisa dibuka dari **Custom Channels → Preset modul → M-Link**
+(DashTune 1.2.34).
+
+### Gauge dash dari CLT dan FUEL
+
+Dengan protokol ECU selain M-Link, layar M-Link di DashTune 1.2.33 atau lebih
+baru punya kartu **Gauge dash** dengan dua saklar:
+
+- **Coolant temp dari CLT**
+- **Fuel level dari FUEL**
+
+Saklar yang dinyalakan membuat dash memakai sender itu, bukan nilai dari ECU.
+DashTune menyiapkan satu Custom Channel untuknya sendiri, jadi tidak ada CAN ID
+yang perlu diketik.
+
+1. Atur dulu kurva sender di **Kurva input**, minimal 2 titik. Kurva CLT harus
+   menghasilkan °C, kurva FUEL 0–100 %. Selama kurva belum ada, barisnya
+   menulis "Atur kurva CLT dulu" (atau FUEL); ketuk untuk membuka kurvanya.
+2. Nyalakan saklarnya.
+
+- Bila kurva sender dihapus, saklarnya ikut mati dan gauge itu kembali memakai
+  ECU.
+- **Fuel level dari FUEL** juga bisa dipilih di **General Setting → Sumber fuel
+  level → Sender FUEL M-Link**. Pilihan ini juga butuh kurva FUEL.
+- Bila semua Custom Channel sudah terpakai, DashTune memberi tahu. Hapus satu
+  dulu di Custom Channels.
+- Dengan protokol M-Link kartu ini tidak muncul, karena sender sudah mengisi
+  kedua gauge.
+
+Aturan pemasangan tetap sama: CLT dan FUEL hanya untuk sender yang tersambung ke
+modul saja (lihat [Coolant Temperature dan Fuel Level](#coolant-temperature-dan-fuel-level-clt-fuel)).
 
 ### GPS dan IMU di dash
 

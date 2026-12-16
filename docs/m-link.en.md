@@ -13,7 +13,8 @@ There are two ways to use it:
 
 - **Extra inputs with any ECU.** The ECU stays the dash's main data source.
   MLink adds indicator lamps (turn signals, high beam, handbrake, headlight,
-  park light), extra sensors, and GPS and IMU.
+  park light), extra sensors, and GPS and IMU. The dash's coolant and fuel
+  level gauges can also come from the module's CLT and FUEL senders.
 - **Data source for vehicles without a CAN bus.** For example a carbureted
   engine or an older ECU without CAN. With the **M-Link** ECU protocol on the
   dash, the module provides RPM, battery voltage, Coolant Temperature (CLT) and
@@ -222,9 +223,12 @@ dashboard, or brightness. Set it up in DashTune.
 ### Coolant Temperature and Fuel Level (CLT, FUEL)
 
 These inputs are for **resistive senders to ground** wired only to the module.
-Set the resistance (Ω) to temperature or percent curve in DashTune. On the
-M-Link ECU protocol, the values feed the dash's built-in CLT and Fuel Level
-gauges.
+Set the resistance (Ω) to temperature or percent curve in DashTune.
+
+- **M-Link ECU protocol:** the values feed the dash's built-in Coolant
+  Temperature and Fuel Level gauges directly.
+- **Any other ECU protocol:** from DashTune 1.2.33, each sender can replace the
+  ECU's value on the dash gauge. See [Dash gauges from CLT and FUEL](#dash-gauges-from-clt-and-fuel).
 
 !!! danger "Never share a sender with the ECU or the original gauge"
     Do not connect CLT or FUEL to a sender that is also wired to the ECU or the
@@ -258,7 +262,7 @@ as the dash's battery voltage.
 
 | Vehicle | Protocol on the dash | What MLink adds |
 | :--- | :--- | :--- |
-| ECU with CAN (rusEFI, Haltech, MaxxECU, ECUMASTER and others) | Keep the ECU's protocol | Indicator lamps from UIN1–UIN6, UIN sensors as Custom Channels, GPS, IMU |
+| ECU with CAN (rusEFI, Haltech, MaxxECU, ECUMASTER and others) | Keep the ECU's protocol | Indicator lamps from UIN1–UIN6, UIN sensors as Custom Channels, GPS, IMU, and when chosen, the Coolant Temperature and Fuel Level gauges from the CLT and FUEL senders |
 | No CAN bus | **M-Link** | All of the above, plus RPM, battery voltage, CLT and Fuel Level |
 
 To choose the M-Link protocol: on the dash open **Setting → CAN → ECU protocol →
@@ -301,6 +305,38 @@ dash supports MLink.
 - **Firmware update** and **Restart M-Link**.
 
 ![CLT curve in ohms in DashTune](img/mlink/dashtune-en-curve-clt.png){ width="260" }
+
+The M-Link screen also opens from **Custom Channels → Module presets → M-Link**
+(DashTune 1.2.34).
+
+### Dash gauges from CLT and FUEL
+
+With any ECU protocol other than M-Link, the M-Link screen in DashTune 1.2.33 or
+newer has a **Dash gauges** card with two switches:
+
+- **Coolant temp from CLT**
+- **Fuel level from FUEL**
+
+A switch that is on makes the dash use that sender instead of the ECU's value.
+DashTune sets up one Custom Channel for it by itself, so there is no CAN ID to
+type.
+
+1. First set the sender's curve under **Input curves**, with at least 2 points.
+   The CLT curve must give °C, the FUEL curve 0–100 %. Until it has one, the row
+   says "Set the CLT curve first" (or FUEL); tap it to open the curve.
+2. Turn the switch on.
+
+- Clearing a sender's curve turns its switch off, and that gauge goes back to
+  the ECU.
+- **Fuel level from FUEL** can also be picked in **General Setting → Fuel level
+  source → M-Link FUEL sender**. This also needs the FUEL curve.
+- When every Custom Channel is in use, DashTune says so. Remove one in Custom
+  Channels first.
+- On the M-Link protocol this card is hidden, because the senders already feed
+  both gauges.
+
+The wiring rule stays the same: CLT and FUEL are only for senders wired to the
+module alone (see [Coolant Temperature and Fuel Level](#coolant-temperature-and-fuel-level-clt-fuel)).
 
 ### GPS and IMU on the dash
 
