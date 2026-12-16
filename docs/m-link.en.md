@@ -306,6 +306,30 @@ dash supports MLink.
 
 ![CLT curve in ohms in DashTune](img/mlink/dashtune-en-curve-clt.png){ width="260" }
 
+#### Filling a curve from the live reading
+
+With a Racedash Pro on firmware **2026-12-16** or newer, the curve editor shows
+the live reading from the module on the **Reading now** line: ohms for the CLT
+and FUEL senders, mV for the UIN inputs. The reading only shows when the M-Link
+module is detected on the CAN bus.
+
+- **Sender open: nothing on the pin** means no sender is connected to that pin,
+  or the wire is broken.
+- **No reading from the module yet** means the dash hasn't received data from
+  the module. Check the module's power supply and CAN wiring.
+
+Each curve row has a **Use the reading now** arrow button. It copies the current
+reading into that row's x value, then you type the y value (temperature, %,
+and so on). The easiest way to fill a curve:
+
+1. Put the sender at a known point, for example an empty tank, a full tank,
+   or a set temperature checked with a thermometer.
+2. Tap the **Use the reading now** arrow on one row.
+3. Type the y value for that level, for example 50 %.
+4. Repeat for the next level, then save.
+
+No live reading yet? Update the dash to the latest firmware first.
+
 The M-Link screen also opens from **Custom Channels → Module presets → M-Link**
 (DashTune 1.2.34).
 

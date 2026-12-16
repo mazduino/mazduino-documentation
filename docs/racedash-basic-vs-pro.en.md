@@ -5,7 +5,7 @@ Mazduino Racedash comes in two lines:
 - **Racedash Basic**: M1, M2, M3, C1. 3.5" and 4" screens, no touchscreen,
   every setting done from a phone with the DashTune app.
 - **Racedash Pro**: M4, M5, M7, M7 Pro. 4.3" to 7" touchscreens, a full menu
-  on the screen, and extra features such as the Switch Panel, alarms and data
+  on the screen, and extra features such as an on-screen Switch Panel, alarms and data
   logging.
 
 Both read the same ECUs (they share the same ECU decoders), connect to
@@ -22,7 +22,7 @@ DashTune over **Bluetooth**, and get firmware updates from DashTune.
 | Look | Built-in Classic theme, more themes installed from DashTune | Built-in templates and themes from the Theme Store in DashTune |
 | ECU choice | M2, M3, C1: picked in DashTune. M1: as ordered | Picked in the on-screen menu or DashTune |
 | RPM shift light (LEDs) | RPM bar, on models with an LED strip | Per-LED setup, Shift RPM per gear, flash at the rev limiter, turn signals on the bar |
-| Switch Panel (CAN buttons on screen) | — | Yes, including a START button for Standalone ECU |
+| Switch Panel (CAN buttons) | Set up and switched from DashTune, after updating the dash firmware | On the dash screen, including a START button for Standalone ECU |
 | On-screen alarms | — | Yes |
 | Data log | — | Yes, saved in the dash memory |
 | Navigation and music from the phone | — | Yes, through DashTune |

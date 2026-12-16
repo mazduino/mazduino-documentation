@@ -149,6 +149,9 @@ Mazduino WBO di CAN bus yang sama? Kartu **Wideband** ikut muncul. Cara
 pakainya ada di halaman
 [WBO CAN Controller](wbo-can-controller.md#update-lewat-racedash-dashtune).
 
+Mulai DashTune **1.2.35**, kartu **Switch Panel** juga muncul setelah firmware
+dash diupdate. Lihat [Switch Panel](#switch-panel) di bawah.
+
 ### 3. Tema
 
 Tema menentukan tampilan layar utama dash. Buka kartu **Tema**:
@@ -267,10 +270,33 @@ splash, background, tema, dan pengaturan tetap tersimpan.
 > dash tidak terputus dan aplikasi tidak ditutup sampai proses selesai. Update
 > yang terputus di tengah jalan bisa membuat dash gagal menyala.
 
+### Switch Panel
+
+Racedash Basic tidak punya layar sentuh, jadi switch diatur dan dinyalakan
+dari aplikasi DashTune di HP, lewat Bluetooth. Layarnya sama dengan
+[Switch Panel di Racedash Pro](mazduino-racedash-pro.md#switch-panel): tekan
+**+** untuk menambah switch, ikon pensil untuk mengubahnya, lalu ketuk switch
+untuk menyalakan atau mematikannya.
+
+- Bisa sampai 16 switch.
+- Dash menyimpan status ON/OFF tiap switch, juga setelah dash dimatikan, lalu
+  mengirimnya ke ECU lewat CAN.
+- Switch tidak bisa ditekan dari layar atau tombol di dash.
+- Kartu **Switch Panel** baru muncul setelah firmware dash diupdate. Kalau
+  kartunya belum ada, update dulu lewat [Update Firmware](#7-update-firmware).
+
+Contoh pemakaian switch untuk fitur ECU Mazduino ada di
+[Switch Panel untuk Fitur ECU](racedash-switch-panel-ecu.md).
+
 ### 8. Info dan Reset pabrik
 
-Kartu **Info** menampilkan versi firmware dan protokol ECU dash. Di dalamnya
-ada **Reset pabrik**: semua pengaturan kembali ke bawaan, lalu dash menyala
+Kartu **Info** membuka layar Info yang sama dengan Racedash Pro (DashTune
+1.2.35 ke atas). Di bagian atas tampil kondisi dash: battery voltage, suhu,
+memori, penyimpanan, dan uptime (sudah berapa lama dash menyala). Angkanya
+diperbarui setiap 2 detik. Di bawahnya ada detail dash: versi firmware dan
+sumber data (protokol ECU).
+
+Paling bawah, di bawah detail dash, ada **Reset pabrik**: semua pengaturan kembali ke bawaan, lalu dash menyala
 ulang. Tema yang sudah dipasang, splash, dan background tetap ada.
 
 ### Tanya Dina
