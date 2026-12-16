@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/firmware/wbo-ecu/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Mazduino WBO with Different ECUs - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/print.css" rel="stylesheet" />
+        <link href="../../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Mazduino WBO with Different ECUs";
+        var mkdocs_page_input_path = "firmware/wbo-ecu.en.md";
+        var mkdocs_page_url = "/en/firmware/wbo-ecu/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-tools/">CAN Monitor and Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Fuel Consumption</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Mazduino WBO with Different ECUs</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#use-per-ecu-type">Use per ECU Type</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#mazduino-ecu">Mazduino ECU</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#other-rusefi-ecus-for-example-mre">Other rusEFI ECUs (for example MRE)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#other-ecus-for-example-maxxecu-haltech">Other ECUs (for example MaxxECU, Haltech)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wideband-x1-note">Wideband X1 Note</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu">Setting the Sensor Type from a Non-Mazduino rusEFI ECU</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor">AFR Swings Around Lambda 1 (Non-Bosch LSU 4.9 Sensor)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pump-gain-lua-script">Pump Gain Lua Script</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+      <li class="breadcrumb-item active">Mazduino WBO with Different ECUs</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../../firmware/wbo-ecu/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 05:20:56 UTC">December 13, 2026</span></em></p>
+  <h1 id="mazduino-wbo-with-different-ecus">Mazduino WBO with Different ECUs<a class="headerlink" href="#mazduino-wbo-with-different-ecus" title="Permanent link">&para;</a></h1>
+<p>This page applies to the <strong><a href="../../wbo-can-controller/">WBO CAN Controller</a></strong> and
+the <strong><a href="../../wideband-x1/">Wideband X1</a></strong>. Both use the same hardware and
+firmware; the X1 is the second generation with DTM connectors. Wiring and pinout
+are on each product page.</p>
+<h2 id="use-per-ecu-type">Use per ECU Type<a class="headerlink" href="#use-per-ecu-type" title="Permanent link">&para;</a></h2>
+<h3 id="mazduino-ecu">Mazduino ECU<a class="headerlink" href="#mazduino-ecu" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Sensors → CAN O2 sensors</strong>: <em>Enable CAN Wideband</em> = <code>yes</code>, <em>UEGO type</em> =
+  <strong>RusEFI</strong>. The <em>AEM X-Series</em> type also reads lambda, but the module status
+  (sensor temperature, heater, pump) only shows in full with the RusEFI type.</li>
+<li><strong>Sensor type</strong> and <strong>index</strong> are set from <strong>Sensors → rusEFI Wideband Tools</strong>.</li>
+<li><strong>Module firmware update</strong> from the ECU over the CAN bus, with the
+  <em>Update WBO firmware (built-in image)</em> button. The steps are on the product
+  page.</li>
+<li><strong>Pump gain</strong> for non-Bosch LSU 4.9 sensors is set with
+  <em>Pump gain reduction (all WBO)</em>, see <a href="#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor">AFR swings</a>.</li>
+</ul>
+<h3 id="other-rusefi-ecus-for-example-mre">Other rusEFI ECUs (for example MRE)<a class="headerlink" href="#other-rusefi-ecus-for-example-mre" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Use the ECU's rusEFI CAN wideband input, CAN bus at <strong>500 kbps</strong>.</li>
+<li>Do <strong>not</strong> use that ECU's own wideband firmware update on this module. It
+  installs the stock rusEFI module firmware, which does not match this module's
+  hardware.</li>
+<li><strong>Sensor type</strong> is changed with the <a href="#setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu">Lua script</a>.</li>
+<li><strong>Pump gain</strong> is lowered with the <a href="#pump-gain-lua-script">Lua script</a> or the
+  gain50 module firmware.</li>
+<li><strong>Module firmware update</strong>: the WBO CAN Controller with an <a href="../../wbo-can-controller/#update-with-an-st-link">ST-Link</a>. The Wideband X1 only from a Mazduino ECU, see the <a href="#wideband-x1-note">X1 note</a>.</li>
+</ul>
+<h3 id="other-ecus-for-example-maxxecu-haltech">Other ECUs (for example MaxxECU, Haltech)<a class="headerlink" href="#other-ecus-for-example-maxxecu-haltech" title="Permanent link">&para;</a></h3>
+<ul>
+<li>In the ECU, pick a CAN wideband/UEGO input of type <strong>AEM X-Series</strong>. CAN bus at
+  <strong>500 kbps</strong>. A module at index 0 sends on 29-bit ID <code>0x180</code>, a module at
+  index 1 on <code>0x181</code>.</li>
+<li>The CAN bus must be able to run at <strong>500 kbps</strong>. Some ECUs use 1 Mbps on their
+  main bus; put the module on another bus that can run at 500 kbps.</li>
+<li>Needs module firmware <strong>f0-module-v2-2026-12-13</strong> or newer.</li>
+<li>Without a rusEFI ECU, the module <strong>turns its heater on by itself as soon as it
+  has power</strong>. Take the module's +12V from a source that is only on while the
+  engine runs, for example the fuel pump relay output, so a hot sensor is not
+  hit by condensation while the engine is still cold.</li>
+<li>The ECU cannot change the pump gain. For non-Bosch LSU 4.9 sensors use the
+  gain50 module firmware.</li>
+<li>The <strong>module index</strong> (for two modules on one bus) and <strong>module firmware
+  updates</strong> are done from a Mazduino ECU, or for the WBO CAN Controller with an
+  <a href="../../wbo-can-controller/#update-with-an-st-link">ST-Link</a>. Wideband X1: see the
+  <a href="#wideband-x1-note">X1 note</a>.</li>
+</ul>
+<h3 id="wideband-x1-note">Wideband X1 Note<a class="headerlink" href="#wideband-x1-note" title="Permanent link">&para;</a></h3>
+<p>X1 firmware can only be updated from a Mazduino ECU, over the CAN bus; the X1 has
+no ST-Link access. With other rusEFI ECUs or other ECUs, the X1 firmware cannot
+be changed by the user, including to the gain50 variant. For a non-Bosch LSU 4.9
+sensor on such an ECU, order the X1 with the gain50 firmware from the factory, or
+update it with a Mazduino ECU.</p>
+<h2 id="setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu">Setting the Sensor Type from a Non-Mazduino rusEFI ECU<a class="headerlink" href="#setting-the-sensor-type-from-a-non-mazduino-rusefi-ecu" title="Permanent link">&para;</a></h2>
+<p>The module leaves the factory set to the <strong>LSU 4.9</strong> sensor type. On rusEFI
+ECUs other than Mazduino, Wideband Tools in TunerStudio does not show the
+<em>Set sensor type</em> button, so the type cannot be changed there. If the fitted
+sensor is an <strong>LSU ADV</strong> or <strong>LSU 4.2</strong>, change the type with the Lua script
+below. Run it once: the sensor type is stored in the module.</p>
+<p>Sign of a wrong sensor type: AFR jumps from very rich to very lean while the
+engine runs steadily, and its valid status keeps dropping out.</p>
+<ol>
+<li>Download the script <strong><a href="../../../myfiles/wbo/wbo_set_sensor_type.lua">wbo_set_sensor_type.lua</a></strong>.</li>
+<li>Open the script in a text editor and check three lines at the top:<ul>
+<li><code>B</code>: the CAN bus the module is on (<code>1</code> = CAN1, <code>2</code> = CAN2).</li>
+<li><code>T</code>: <code>2</code> for LSU ADV (the script default), <code>1</code> for LSU 4.2.</li>
+<li><code>D</code>: the module's data frame ID, <code>0x190</code> for a module at index 0 (the
+  script default), <code>0x192</code> for index 1.</li>
+</ul>
+</li>
+<li>Engine off, ignition on. Close TunerStudio, then connect the ECU to the
+   <strong>rusEFI console</strong>.</li>
+<li>Open the <strong>Lua Scripting</strong> tab. Clear the editor, paste the whole script into
+   it, then press <strong>Write to ECU</strong>. Do not press <em>Burn to ECU</em>.</li>
+<li>
+<p>Wait about 5 seconds. Lines starting with <code>WBO:</code> appear in the console's
+   message panel:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Message</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>WBO: done, turn the ignition off and on again</code></td>
+<td style="text-align: left;"><strong>Success</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: no answer, check wiring and B</code></td>
+<td style="text-align: left;">The module does not answer: check the CAN wiring and <code>B</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: engine running, stop it</code></td>
+<td style="text-align: left;">Engine running: stop the engine, keep the ignition on</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: more than one wideband, nothing changed</code></td>
+<td style="text-align: left;">More than one module on the bus: disconnect the others first</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: wideband firmware too old, update it first</code></td>
+<td style="text-align: left;">Module firmware too old: update the module firmware first</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: no data frame, check D</code></td>
+<td style="text-align: left;">The module's data is not received: set <code>D</code> to match the module's index</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: type is not LSU 4.9 already, nothing changed</code></td>
+<td style="text-align: left;">The module's sensor type is no longer LSU 4.9: nothing changed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WBO: no confirmation, nothing changed</code></td>
+<td style="text-align: left;">The module did not confirm: nothing changed</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>After <code>WBO: done</code>, <strong>turn the ignition off and on again</strong>. The module uses
+   the new sensor settings, and the script is gone because it was never burned.
+   Any Lua script the ECU had before comes back as it was.</p>
+</li>
+</ol>
+<p>The same progress is also shown as a number in <strong>Lua: Gauge 1</strong> (6 = done), for
+anyone who prefers to watch it in TunerStudio.</p>
+<h2 id="afr-swings-around-lambda-1-non-bosch-lsu-49-sensor">AFR Swings Around Lambda 1 (Non-Bosch LSU 4.9 Sensor)<a class="headerlink" href="#afr-swings-around-lambda-1-non-bosch-lsu-49-sensor" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom:</strong> the engine runs steadily near stoichiometric, but AFR keeps jumping
+around 13–15, and the pump duty in Wideband Tools keeps swinging up and down.</p>
+<p><strong>Cause:</strong> OEM LSU 4.9 sensors not made by Bosch need about half the default
+pump control gain. Genuine Bosch LSU 4.9 and LSU 4.2 sensors are fine at the
+default gain and do not need any of this.</p>
+<p>Pick <strong>one</strong> way only:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ECU</th>
+<th style="text-align: left;">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Mazduino ECU</td>
+<td style="text-align: left;"><strong>Sensors → rusEFI Wideband Tools → Pump gain reduction (all WBO)</strong> = <code>50</code>, then Burn. Needs Mazduino firmware Nightly 2026-12-13 or newer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other rusEFI ECU (for example MRE)</td>
+<td style="text-align: left;">The Lua script <a href="#pump-gain-lua-script">below</a> with <code>G=50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Any ECU</td>
+<td style="text-align: left;">The gain50 module firmware: flash the WBO CAN Controller with an <a href="../../wbo-can-controller/#update-with-an-st-link">ST-Link</a> (<code>wideband_f0_module_v2_gain50_with_bl.bin</code>), order the Wideband X1 with the gain50 firmware from the factory (<a href="#wideband-x1-note">X1 note</a>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Do not combine them.</strong> The gain50 firmware plus a reduction of 50 or the
+  Lua script gives 25% gain, and the pump can no longer read free air. The
+  lowest gain is 40%.</li>
+<li>The ECU setting and the Lua script need module firmware from 2025-07 or newer.
+  Every module firmware release on this page qualifies.</li>
+<li>The gain from the ECU is not stored in the module: the ECU keeps sending it
+  while the setting is on. Setting it back to <code>0</code> returns to normal gain right
+  away.</li>
+<li><strong>Update WBO firmware (built-in image)</strong> on a Mazduino ECU installs the normal
+  module firmware. A module that ran the gain50 firmware goes back to normal
+  gain, so on a Mazduino ECU the ECU setting is the better choice.</li>
+</ul>
+<h2 id="pump-gain-lua-script">Pump Gain Lua Script<a class="headerlink" href="#pump-gain-lua-script" title="Permanent link">&para;</a></h2>
+<p>For rusEFI ECUs other than Mazduino.</p>
+<ol>
+<li>Download the script <strong><a href="../../../myfiles/wbo/wbo_pump_gain.lua">wbo_pump_gain.lua</a></strong>.</li>
+<li><code>G</code> on the top line is the pump gain in percent: <code>50</code> (the script default)
+   for non-Bosch sensors, <code>100</code> is the same as no script, do not go under <code>40</code>.
+   The CAN bus follows the ECU's <em>Wideband CAN bus</em> setting.</li>
+<li>The ECU runs <strong>one</strong> Lua script only. If the ECU already has a script, merge
+   this one into it: there can be only one <code>setTickRate</code> and one
+   <code>function onTick</code>, and the frame goes out about once a second.</li>
+<li>Paste the script into the Lua editor in TunerStudio or the <strong>Lua Scripting</strong>
+   tab of the rusEFI console, then <strong>Burn</strong>. Unlike the sensor type script, this
+   one must stay stored, because the gain is sent all the time.</li>
+<li>The console shows <code>WBO: pump gain 50% on CAN1</code> (or CAN2) when the script
+   starts.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../fuel-consumption/" class="btn btn-neutral float-left" title="Fuel Consumption"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../about/" class="btn btn-neutral float-right" title="About">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../fuel-consumption/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../about/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../js/external-links.js"></script>
+      <script src="../../../js/print-details.js"></script>
+      <script src="../../../js/print-source.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

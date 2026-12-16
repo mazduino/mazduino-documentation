@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/firmware/logic-outputs/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Logic Outputs - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/print.css" rel="stylesheet" />
+        <link href="../../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Logic Outputs";
+        var mkdocs_page_input_path = "firmware/logic-outputs.en.md";
+        var mkdocs_page_url = "/en/firmware/logic-outputs/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-tools/">CAN Monitor and Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Logic Outputs</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How It Works</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conditions">Conditions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#comparisons-and-hysteresis">Comparisons and Hysteresis</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#extra-fan-relay">Extra fan relay</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#oil-warning-lamp">Oil warning lamp</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#launch-only-while-the-car-is-stopped">Launch only while the car is stopped</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#water-spray-with-set-and-reset">Water spray with set and reset</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lean-mixture-warning">Lean mixture warning</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#storage">Storage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Fuel Consumption</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-ecu/">Mazduino WBO with Different ECUs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+      <li class="breadcrumb-item active">Logic Outputs</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../../firmware/logic-outputs/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
+  <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
+<p>A logic output turns on and off by itself from one to four conditions on ECU live values, without Lua. There are 8 logic outputs. Each one can:</p>
+<ul>
+<li>drive an <strong>output pin</strong> for a relay or a lamp, with an optional flashing light;</li>
+<li>act as a <strong>switch input</strong> named <strong>Logic Output 1–8</strong> in every switch pin list, for any feature that has a switch pin (launch, pit limiter, second table, manual fan, and more);</li>
+<li>be a <strong>live value</strong> that other logic outputs and <a href="../can-output/">CAN Output</a> can read;</li>
+<li>turn on a <a href="../can-output/">CAN Output</a> with Enable mode <strong>Enabled via Logic output</strong>.</li>
+</ul>
+<p>Menu location: <strong>Advanced → Logic outputs → Logic output 1–8</strong> (below Analog multi-switch).</p>
+<div class="admonition note">
+<p class="admonition-title">Firmware version</p>
+<p>Logic outputs are in Mazduino FW firmware Nightly 2026-12-06 or newer.</p>
+</div>
+<hr />
+<h2 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Each condition compares one live value with a number (<em>RPM above 3000</em>), or with another live value (<em>AFR above Target AFR + 0.5</em>).</li>
+<li>Conditions 1–4 are combined as set in <strong>Conditions</strong>.</li>
+<li>The result can be flipped with <strong>Inverted</strong>.</li>
+<li><strong>On delay</strong> and <strong>Off delay</strong> wait before the output actually turns on or off.</li>
+<li>Logic outputs are evaluated 20 times per second.</li>
+</ol>
+<p>A value that is not valid, for example a sensor that is not fitted or has an error, makes its condition <strong>false</strong>.</p>
+<p>The dialog shows a <strong>Logic output N ON/OFF</strong> lamp at the bottom, green while on.</p>
+<hr />
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Turns this logic output on. When off, the output and its pin are always off.</td>
+</tr>
+<tr>
+<td><strong>Output pin</strong></td>
+<td>The pin it drives. Leave it at <strong>NONE</strong> if the logic output is only used as a switch input or for a CAN Output.</td>
+</tr>
+<tr>
+<td><strong>Output pin mode</strong></td>
+<td>Pin polarity, the same as other outputs.</td>
+</tr>
+<tr>
+<td><strong>Light</strong></td>
+<td><strong>Steady</strong>, or <strong>Flash 1 Hz / 2 Hz / 5 Hz</strong> for a warning lamp. Flashing only changes the output pin; the switch input and live data stay on steadily.</td>
+</tr>
+<tr>
+<td><strong>Conditions</strong></td>
+<td>Which conditions are used and how they combine, see <a href="#conditions">Conditions</a>. Unused conditions are greyed out.</td>
+</tr>
+<tr>
+<td><strong>Live value</strong></td>
+<td>The value the condition reads: RPM, CLT, TPS, MAP, speed, gear, AFR, CAN switch 1–8, Analog multi-switch position, another logic output, and more. The list is the same as the value list in CAN Output.</td>
+</tr>
+<tr>
+<td><strong>Is</strong></td>
+<td>How to compare, see the table below. The choices ending in <strong>live value</strong> compare with another live value.</td>
+</tr>
+<tr>
+<td><strong>Other live value</strong></td>
+<td>The live value to compare with, only for the <strong>live value</strong> choices.</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>The number to compare with, in the unit of that live value. For the <strong>live value</strong> choices, it is added to Other live value (an offset, can be negative; 0 compares directly).</td>
+</tr>
+<tr>
+<td><strong>Hysteresis</strong></td>
+<td>See the table below.</td>
+</tr>
+<tr>
+<td><strong>Inverted</strong></td>
+<td>On when the condition result is false, off when it is true.</td>
+</tr>
+<tr>
+<td><strong>On delay</strong></td>
+<td>The condition must be true for this long before the output turns on (0–60000 ms).</td>
+</tr>
+<tr>
+<td><strong>Off delay</strong></td>
+<td>The condition must be false for this long before the output turns off (0–60000 ms).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Conditions used</th>
+<th>On when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>condition 1 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2</strong>, <strong>1 or 2</strong></td>
+<td>1–2</td>
+<td>both are true / either is true</td>
+</tr>
+<tr>
+<td><strong>1 turns on, 2 turns off</strong></td>
+<td>1–2</td>
+<td>turns on when condition 1 is true, stays on until condition 2 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3</strong>, <strong>1 or 2 or 3</strong></td>
+<td>1–3</td>
+<td>all are true / any is true</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3</strong>, <strong>(1 and 2) or 3</strong></td>
+<td>1–3</td>
+<td>as the brackets say</td>
+</tr>
+<tr>
+<td><strong>1 and 2 turn on, 3 turns off</strong></td>
+<td>1–3</td>
+<td>turns on when conditions 1 and 2 are true, stays on until condition 3 is true</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3 and 4</strong>, <strong>1 or 2 or 3 or 4</strong></td>
+<td>1–4</td>
+<td>all are true / any is true</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and (3 or 4)</strong>, <strong>(1 and 2) or (3 and 4)</strong></td>
+<td>1–4</td>
+<td>as the brackets say</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3 and 4</strong>, <strong>(1 or 2 or 3) and 4</strong></td>
+<td>1–4</td>
+<td>as the brackets say</td>
+</tr>
+</tbody>
+</table>
+<p>With the <em>turns on … turns off</em> choices, if the turn-on and turn-off conditions are true together, the output is off.</p>
+<h3 id="comparisons-and-hysteresis">Comparisons and Hysteresis<a class="headerlink" href="#comparisons-and-hysteresis" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Is</th>
+<th>True when</th>
+<th>Hysteresis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>above</strong></td>
+<td>value &gt; Value</td>
+<td>Once true, stays true until the value drops to Value − Hysteresis</td>
+</tr>
+<tr>
+<td><strong>below</strong></td>
+<td>value &lt; Value</td>
+<td>Once true, stays true until the value rises to Value + Hysteresis</td>
+</tr>
+<tr>
+<td><strong>at or above</strong></td>
+<td>value ≥ Value</td>
+<td>Like above</td>
+</tr>
+<tr>
+<td><strong>at or below</strong></td>
+<td>value ≤ Value</td>
+<td>Like below</td>
+</tr>
+<tr>
+<td><strong>equal to</strong></td>
+<td>value equals Value</td>
+<td>A difference up to Hysteresis counts as equal. Use 0 for whole numbers such as gear, switch position or a 0/1 state</td>
+</tr>
+<tr>
+<td><strong>not equal to</strong></td>
+<td>value differs from Value</td>
+<td>The opposite of equal to</td>
+</tr>
+<tr>
+<td><strong>… live value</strong></td>
+<td>as above, with Other live value + Value as the limit</td>
+<td>As above</td>
+</tr>
+</tbody>
+</table>
+<p>Hysteresis keeps the output from flickering when the value sits right on the limit. Example: CLT <strong>above</strong> 95 with Hysteresis 5 turns on above 95 °C and only turns off at 90 °C.</p>
+<hr />
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<h3 id="extra-fan-relay">Extra fan relay<a class="headerlink" href="#extra-fan-relay" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>the fan relay pin</td>
+</tr>
+<tr>
+<td>Live value / Is / Value</td>
+<td>CLT / at or above / 98</td>
+</tr>
+<tr>
+<td>Hysteresis</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Off delay</td>
+<td>10000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The fan turns on at 98 °C, turns off below 94 °C, and keeps running for 10 seconds after that.</p>
+<h3 id="oil-warning-lamp">Oil warning lamp<a class="headerlink" href="#oil-warning-lamp" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>the lamp pin</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Flash 2 Hz</td>
+</tr>
+<tr>
+<td>Condition 1</td>
+<td>Oil pressure / below / 100</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td>Condition 2</td>
+<td>RPM / above / 1500</td>
+</tr>
+<tr>
+<td>On delay</td>
+<td>1000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The lamp flashes when oil pressure stays below 100 kPa with the engine above 1500 RPM for 1 second, so it does not come on at idle or while cranking.</p>
+<h3 id="launch-only-while-the-car-is-stopped">Launch only while the car is stopped<a class="headerlink" href="#launch-only-while-the-car-is-stopped" title="Permanent link">&para;</a></h3>
+<p>Set logic output 1: condition 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>Conditions</strong> = <strong>1 and 2</strong>, condition 2 <strong>Vehicle speed / below / 5</strong>. Then in <strong>Launch Control</strong>, pick <strong>Logic Output 1</strong> as the launch switch pin with pin mode DEFAULT. The CAN button only arms launch while the car is below 5 km/h.</p>
+<h3 id="water-spray-with-set-and-reset">Water spray with set and reset<a class="headerlink" href="#water-spray-with-set-and-reset" title="Permanent link">&para;</a></h3>
+<p>Condition 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, condition 2 <strong>MAP / below / 120</strong>. The pump turns on when boost passes 180 kPa and stays on until MAP drops below 120 kPa.</p>
+<h3 id="lean-mixture-warning">Lean mixture warning<a class="headerlink" href="#lean-mixture-warning" title="Permanent link">&para;</a></h3>
+<p>Condition 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, condition 2 <strong>MAP / above / 150</strong>, condition 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. The lamp flashes when AFR is 0.8 leaner than the target for 0.3 seconds while boost is above 150 kPa and RPM above 3000.</p>
+<hr />
+<h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h2>
+<p>Logic outputs are stored in a settings page of their own, separate from the main tune. An older tune still reads intact after a firmware update, and all logic outputs start off. Settings from an earlier build that had only two conditions per logic output do not carry over to the four-condition version: every logic output goes back to off and needs setting again. Changes take effect right away; press <strong>Burn</strong> to save them in the ECU. Like the main tune, the flash write waits for the engine to stop. Logic output settings are saved in the TunerStudio project's tune file (.msq) too.</p>
+<hr />
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../can-virtual-input/">CAN Virtual Input</a>: CAN buttons as switches, including Latch mode</li>
+<li><a href="../analog-multi-switch/">Analog Multi-Switch</a>: rotary switch positions as switch pins</li>
+<li><a href="../can-output/">CAN Output</a>: sends values on CAN, and can be turned on by a logic output</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../user-tables/" class="btn btn-neutral float-left" title="User Tables (not available yet)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../fuel-spark-cut/" class="btn btn-neutral float-right" title="Spark Cut & Fuel Cut">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../user-tables/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../fuel-spark-cut/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../js/external-links.js"></script>
+      <script src="../../../js/print-details.js"></script>
+      <script src="../../../js/print-source.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

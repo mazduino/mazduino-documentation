@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/m-link/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>MLink Extra Input - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "MLink Extra Input";
+        var mkdocs_page_input_path = "m-link.en.md";
+        var mkdocs_page_url = "/en/m-link/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">MLink Extra Input</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#variants">Variants</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#specifications">Specifications</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dimensions">Dimensions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#24-pin-connector-pinout-vehicle">24-pin Connector Pinout (Vehicle)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-pin-connector-pinout-dash">6-pin Connector Pinout (Dash)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mating-connectors">Mating Connectors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#gps-antenna">GPS antenna</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#imu-variant">IMU variant</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#inputs">Inputs</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#universal-inputs-uin1uin8">Universal inputs (UIN1–UIN8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#indicator-lamps-from-uin1uin6">Indicator lamps from UIN1–UIN6</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uin-as-dash-buttons">UIN as dash buttons</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#coolant-temperature-and-fuel-level-clt-fuel">Coolant Temperature and Fuel Level (CLT, FUEL)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rpm">RPM</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#battery-voltage">Battery voltage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ecu-protocol-on-the-dash">ECU Protocol on the Dash</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings-in-dashtune">Settings in DashTune</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#dash-gauges-from-clt-and-fuel">Dash gauges from CLT and FUEL</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gps-and-imu-on-the-dash">GPS and IMU on the dash</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gps-speed-to-a-rusefi-ecu">GPS speed to a rusEFI ECU</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#module-firmware-update">Module Firmware Update</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor and Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">Mazduino WBO with Different ECUs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Accessories</li>
+      <li class="breadcrumb-item active">MLink Extra Input</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../m-link/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 06:29:07 UTC">December 16, 2026</span></em></p>
+  <h1 id="mlink-extra-input">MLink Extra Input<a class="headerlink" href="#mlink-extra-input" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p><img alt="MLink Extra Input, GPS variant, with its GPS antenna" src="../../img/mlink/m-link-gps-kit.jpg" /></p>
+<p>MLink Extra Input is an add-on module for <strong>Racedash Pro</strong> (M4, M5, M7 and
+M7 Pro). It reads sensors, switches and the RPM signal from the vehicle and sends
+them to the dash over CAN bus. The GPS and IMU variants also send speed,
+position and G forces to the dash.</p>
+<p>There are two ways to use it:</p>
+<ul>
+<li><strong>Extra inputs with any ECU.</strong> The ECU stays the dash's main data source.
+  MLink adds indicator lamps (turn signals, high beam, handbrake, headlight,
+  park light), extra sensors, and GPS and IMU. The dash's coolant and fuel
+  level gauges can also come from the module's CLT and FUEL senders.</li>
+<li><strong>Data source for vehicles without a CAN bus.</strong> For example a carbureted
+  engine or an older ECU without CAN. With the <strong>M-Link</strong> ECU protocol on the
+  dash, the module provides RPM, battery voltage, Coolant Temperature (CLT) and
+  Fuel Level.</li>
+</ul>
+<p>Every module setting is made from <strong>DashTune</strong> through the dash, including the
+module's firmware update. No USB cable is needed.</p>
+<p>On the dash screen and in DashTune, the module and its protocol are called
+<strong>M-Link</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Racedash Pro only</p>
+<p>MLink Extra Input works with Racedash Pro. Racedash Basic (M1, M2, M3,
+C1) does not support it.</p>
+</div>
+<hr />
+<h2 id="variants">Variants<a class="headerlink" href="#variants" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Standard</strong></td>
+<td style="text-align: left;">Inputs only</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GPS</strong></td>
+<td style="text-align: left;">Inputs, plus GPS inside the module and an external GPS antenna (SMA connector on the case)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IMU</strong></td>
+<td style="text-align: left;">Inputs, plus a motion sensor (IMU) inside the module for G forces</td>
+</tr>
+</tbody>
+</table>
+<p>GPS and IMU are fitted at the factory. Owners do not wire anything inside the
+case.</p>
+<hr />
+<h2 id="specifications">Specifications<a class="headerlink" href="#specifications" title="Permanent link">&para;</a></h2>
+<ul>
+<li>12 V supply from the ignition switch (IGN), with reverse polarity protection
+  and a resettable fuse</li>
+<li>8 universal inputs (UIN1–UIN8): switch to ground, 12 V switch, or a 0–5 V
+  sensor / a voltage up to about 18 V</li>
+<li>2 inputs for resistive senders to ground: Coolant Temperature (CLT) and Fuel
+  Level</li>
+<li>2 RPM inputs: ECU tach output, and ignition coil negative</li>
+<li>CAN bus to the dash, bitrate follows the bus automatically</li>
+<li>12 V output for the dash, with a 1.1 A resettable fuse</li>
+<li>Molex Micro-Fit 3.0 connectors: 24-pin (vehicle) and 6-pin (dash)</li>
+<li>GPS variant: 10 Hz updates</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">No 5 V output for sensors</p>
+<p>The module has no 5 V sensor supply. Power 0–5 V sensors from elsewhere,
+for example the ECU's 5 V reference.</p>
+</div>
+<h2 id="dimensions">Dimensions<a class="headerlink" href="#dimensions" title="Permanent link">&para;</a></h2>
+<p><img alt="MLink Extra Input case" src="../../img/mlink/m-link-case.png" /></p>
+<p><img alt="MLink Extra Input case drawing: top view and front view, in mm" src="../../img/mlink/m-link-case-drawing.png" /></p>
+<p>Dimensions in mm. The mounting slots take M6 bolts. The red dots mark pin 1 of
+each connector.</p>
+<hr />
+<h2 id="24-pin-connector-pinout-vehicle">24-pin Connector Pinout (Vehicle)<a class="headerlink" href="#24-pin-connector-pinout-vehicle" title="Permanent link">&para;</a></h2>
+<p>Seen from outside the case, with the 24-pin connector at the bottom edge: pins
+1–12 are on the inner row (away from the case edge), left to right. Pins 13–24
+are on the outer row (the latch side, at the case edge), with pin 13 right below
+pin 1.</p>
+<p>Pin 1 is marked with a red dot on the <a href="#dimensions">case drawing</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">12 V supply from the ignition switch (IGN)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">UIN1</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">UIN2</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">UIN3</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">UIN4</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">UIN5</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">CAN H</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Not used, leave empty</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">RPM: tach output from the ECU (square wave)</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Not used, leave empty</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Leave empty (spacing from the coil input)</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">RPM: ignition coil negative</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">UIN6</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">UIN7</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">UIN8</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;">Coolant Temperature sender to ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;">Fuel Level sender to ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;">CAN L</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">Not used, leave empty</td>
+</tr>
+<tr>
+<td style="text-align: center;">21</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">22</td>
+<td style="text-align: left;">CAN terminator: bridge to pin 7 when needed</td>
+</tr>
+<tr>
+<td style="text-align: center;">23</td>
+<td style="text-align: left;">Not used, leave empty</td>
+</tr>
+<tr>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">Leave empty</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-pin-connector-pinout-dash">6-pin Connector Pinout (Dash)<a class="headerlink" href="#6-pin-connector-pinout-dash" title="Permanent link">&para;</a></h2>
+<p>Seen from outside the case: pins 1–3 are on the inner row, starting from the end
+nearer the 24-pin connector. Pins 4–6 are on the outer row (the latch side), with
+pin 4 next to pin 1.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">12 V to the dash (from the module supply, through a 1.1 A resettable fuse)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">CAN H</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Do not connect</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">CAN L</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+</tbody>
+</table>
+<p>This connector gives the dash power and CAN in one cable. CAN on the 6-pin and
+the 24-pin connectors is the same bus.</p>
+<div class="admonition note">
+<p class="admonition-title">Pin numbers are mirrored on the wire side</p>
+<p>The pin numbers above are seen from the face of the module's connector. On
+the mating plug, seen from the wire side, the order looks mirrored. Go by
+the latch position.</p>
+</div>
+<h2 id="mating-connectors">Mating Connectors<a class="headerlink" href="#mating-connectors" title="Permanent link">&para;</a></h2>
+<p>Use <strong>Molex Micro-Fit 3.0</strong> dual-row cable housings, 24-pin and 6-pin, with
+Micro-Fit crimp terminals for 20–24 AWG wire.</p>
+<hr />
+<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Power.</strong> Connect pin 1 to a 12 V feed that is live with the ignition ON,
+   and pins 13 and 21 to chassis ground.</li>
+<li><strong>CAN.</strong> Connect CAN H and CAN L to the dash's CAN bus, the same bus as the
+   ECU when the ECU uses CAN. When the dash is powered from the module, the
+   6-pin connector is all it needs.</li>
+<li><strong>Terminator.</strong> A CAN bus needs exactly two 120 Ω terminators, one at each
+   end. When the module sits at an end of the bus, bridge pin 7 to pin 22 in the
+   harness to switch on the module's terminator. When it sits in the middle of
+   the bus, leave pin 22 empty.</li>
+<li><strong>Inputs.</strong> Wire switches, sensors and the RPM signal as described below.</li>
+<li><strong>Set up in DashTune.</strong> Open DashTune, connect to the dash, then open the
+   <strong>M-Link</strong> card. See <a href="#settings-in-dashtune">Settings in DashTune</a>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Never put 12 V on the terminator pin</p>
+<p>Pin 22 may only be bridged to pin 7. 12 V on this pin damages the module's
+terminator.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">The module stays silent until there is traffic on the bus</p>
+<p>The module finds the CAN speed from other nodes' frames. With the M-Link ECU
+protocol, the dash always sends the module a "keep alive". With any other
+protocol, the module follows the ECU's frames, so it is silent while the ECU
+is off.</p>
+</div>
+<h3 id="gps-antenna">GPS antenna<a class="headerlink" href="#gps-antenna" title="Permanent link">&para;</a></h3>
+<p>Place the GPS antenna where it sees open sky, for example on top of the
+dashboard near the windscreen. A metal roof, metallic window film and the
+bonnet block the signal. The first fix takes about a minute in the open.</p>
+<h3 id="imu-variant">IMU variant<a class="headerlink" href="#imu-variant" title="Permanent link">&para;</a></h3>
+<p>Mount the module firmly to the body, not on foam or rubber, so the G forces it
+reads are the car's movement and not the module shaking.</p>
+<hr />
+<h2 id="inputs">Inputs<a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h2>
+<h3 id="universal-inputs-uin1uin8">Universal inputs (UIN1–UIN8)<a class="headerlink" href="#universal-inputs-uin1uin8" title="Permanent link">&para;</a></h3>
+<p>Choose each UIN's function in DashTune (it calls them Input 1–8):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">For</th>
+<th style="text-align: left;">Wiring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Switch, on at ground</strong></td>
+<td style="text-align: left;">Switches that connect to ground: handbrake, oil pressure switch, buttons</td>
+<td style="text-align: left;">One wire from the switch to the UIN. No extra resistor needed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Switch, on at 12 V</strong></td>
+<td style="text-align: left;">OEM lamps and indicators: turn signals, high beam, headlight</td>
+<td style="text-align: left;">Wire from the lamp or indicator to the UIN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensor</strong></td>
+<td style="text-align: left;">A 0–5 V sensor, or a voltage up to about 18 V</td>
+<td style="text-align: left;">Sensor signal to the UIN. Set the curve and unit in DashTune</td>
+</tr>
+</tbody>
+</table>
+<p>Sensor inputs show on the dash through a <strong>Custom Channel</strong>. The dash has 12
+Custom Channels.</p>
+<div class="admonition tip">
+<p class="admonition-title">Reading a sensor that is also wired to the ECU</p>
+<p>A UIN set as a sensor can share an ECU sensor's signal wire. Readings below
+about 2.7 V can come out slightly high, so calibrate the curve in DashTune
+against the value the ECU shows.</p>
+</div>
+<h3 id="indicator-lamps-from-uin1uin6">Indicator lamps from UIN1–UIN6<a class="headerlink" href="#indicator-lamps-from-uin1uin6" title="Permanent link">&para;</a></h3>
+<p>Switches on UIN1–UIN6 light the dash's indicator lamps on <strong>every ECU
+protocol</strong>, with no setup on the dash:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Dash lamp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UIN1</td>
+<td style="text-align: left;">Left turn</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN2</td>
+<td style="text-align: left;">Right turn</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN3</td>
+<td style="text-align: left;">High beam</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN4</td>
+<td style="text-align: left;">Handbrake</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN5</td>
+<td style="text-align: left;">Headlight</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN6</td>
+<td style="text-align: left;">Park light</td>
+</tr>
+</tbody>
+</table>
+<p>A UIN used as a sensor or as a dash button does not light its lamp.</p>
+<h3 id="uin-as-dash-buttons">UIN as dash buttons<a class="headerlink" href="#uin-as-dash-buttons" title="Permanent link">&para;</a></h3>
+<p>A switch on a UIN can also work as a dash button. Each UIN has a <strong>press
+action</strong> and a <strong>hold action</strong>: next or previous dashboard, menu, back to the
+dashboard, or brightness. Set it up in DashTune.</p>
+<h3 id="coolant-temperature-and-fuel-level-clt-fuel">Coolant Temperature and Fuel Level (CLT, FUEL)<a class="headerlink" href="#coolant-temperature-and-fuel-level-clt-fuel" title="Permanent link">&para;</a></h3>
+<p>These inputs are for <strong>resistive senders to ground</strong> wired only to the module.
+Set the resistance (Ω) to temperature or percent curve in DashTune.</p>
+<ul>
+<li><strong>M-Link ECU protocol:</strong> the values feed the dash's built-in Coolant
+  Temperature and Fuel Level gauges directly.</li>
+<li><strong>Any other ECU protocol:</strong> from DashTune 1.2.33, each sender can replace the
+  ECU's value on the dash gauge. See <a href="#dash-gauges-from-clt-and-fuel">Dash gauges from CLT and FUEL</a>.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Never share a sender with the ECU or the original gauge</p>
+<p>Do not connect CLT or FUEL to a sender that is also wired to the ECU or the
+car's original gauge: both readings go wrong. To read a sensor that is
+already in use, use a UIN set as a sensor.</p>
+</div>
+<h3 id="rpm">RPM<a class="headerlink" href="#rpm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Pin 9:</strong> tach output from the ECU, square wave.</li>
+<li><strong>Pin 12:</strong> ignition coil negative, for engines without a tach output.
+  Keep pin 11 next to it empty.</li>
+</ul>
+<p>With both wired, the dash uses the ECU tach while it has pulses, then the coil.
+Set the <strong>pulses per revolution</strong> for each input in DashTune:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Engine</th>
+<th style="text-align: center;">Pulses per revolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4-cylinder, wasted spark (double coil)</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">4-cylinder COP, one coil tapped</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>The range is 0.1 to 24, with one decimal.</p>
+<h3 id="battery-voltage">Battery voltage<a class="headerlink" href="#battery-voltage" title="Permanent link">&para;</a></h3>
+<p>The module measures its own supply voltage. On the M-Link ECU protocol, it shows
+as the dash's battery voltage.</p>
+<hr />
+<h2 id="ecu-protocol-on-the-dash">ECU Protocol on the Dash<a class="headerlink" href="#ecu-protocol-on-the-dash" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vehicle</th>
+<th style="text-align: left;">Protocol on the dash</th>
+<th style="text-align: left;">What MLink adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ECU with CAN (rusEFI, Haltech, MaxxECU, ECUMASTER and others)</td>
+<td style="text-align: left;">Keep the ECU's protocol</td>
+<td style="text-align: left;">Indicator lamps from UIN1–UIN6, UIN sensors as Custom Channels, GPS, IMU, and when chosen, the Coolant Temperature and Fuel Level gauges from the CLT and FUEL senders</td>
+</tr>
+<tr>
+<td style="text-align: left;">No CAN bus</td>
+<td style="text-align: left;"><strong>M-Link</strong></td>
+<td style="text-align: left;">All of the above, plus RPM, battery voltage, CLT and Fuel Level</td>
+</tr>
+</tbody>
+</table>
+<p>To choose the M-Link protocol: on the dash open <strong>Setting → CAN → ECU protocol →
+M-Link</strong>, or in DashTune <strong>General Setting → ECU → M-Link</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">OBD-II</p>
+<p>M-Link setup from DashTune is not available while the ECU protocol is
+OBD-II.</p>
+</div>
+<hr />
+<h2 id="settings-in-dashtune">Settings in DashTune<a class="headerlink" href="#settings-in-dashtune" title="Permanent link">&para;</a></h2>
+<p>Open the <strong>M-Link</strong> card on the DashTune home screen. The card appears when the
+dash supports MLink.</p>
+<p><img alt="The M-Link card on the DashTune home screen" src="../../img/mlink/dashtune-en-home-card.png" width="260" />
+<img alt="Module status in DashTune" src="../../img/mlink/dashtune-en-module.png" width="260" /></p>
+<ul>
+<li><strong>Module:</strong> node, firmware version, input status, and GPS and IMU status.</li>
+<li><strong>Settings:</strong><ul>
+<li><strong>Coil tach pulses per revolution</strong> and <strong>ECU tach pulses per
+  revolution</strong>.</li>
+<li><strong>Send GPS and IMU:</strong> turn it on for only one MLink in the car.</li>
+<li><strong>Change node:</strong> each MLink and CAN IO Extender on the bus needs a node
+  of its own. Custom Channels made for the old node stop updating.</li>
+<li>Press <strong>Save</strong> after changing a value.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="MLink settings in DashTune" src="../../img/mlink/dashtune-en-settings.png" width="260" /></p>
+<ul>
+<li><strong>Inputs:</strong> the function of Input 1–8, which are UIN1–UIN8. Choose
+  <strong>Switch</strong> (on at 12 V or on at ground) or <strong>Sensor</strong> (with a name, unit and
+  decimals).</li>
+</ul>
+<p><img alt="MLink input list in DashTune" src="../../img/mlink/dashtune-en-inputs.png" width="260" />
+<img alt="Choosing an input's function" src="../../img/mlink/dashtune-en-input-used-for.png" width="260" /></p>
+<ul>
+<li><strong>Input curves:</strong> turn an input voltage or a sender resistance into your own
+  value, 2 to 8 points.</li>
+<li><strong>Firmware update</strong> and <strong>Restart M-Link</strong>.</li>
+</ul>
+<p><img alt="CLT curve in ohms in DashTune" src="../../img/mlink/dashtune-en-curve-clt.png" width="260" /></p>
+<p>The M-Link screen also opens from <strong>Custom Channels → Module presets → M-Link</strong>
+(DashTune 1.2.34).</p>
+<h3 id="dash-gauges-from-clt-and-fuel">Dash gauges from CLT and FUEL<a class="headerlink" href="#dash-gauges-from-clt-and-fuel" title="Permanent link">&para;</a></h3>
+<p>With any ECU protocol other than M-Link, the M-Link screen in DashTune 1.2.33 or
+newer has a <strong>Dash gauges</strong> card with two switches:</p>
+<ul>
+<li><strong>Coolant temp from CLT</strong></li>
+<li><strong>Fuel level from FUEL</strong></li>
+</ul>
+<p>A switch that is on makes the dash use that sender instead of the ECU's value.
+DashTune sets up one Custom Channel for it by itself, so there is no CAN ID to
+type.</p>
+<ol>
+<li>First set the sender's curve under <strong>Input curves</strong>, with at least 2 points.
+   The CLT curve must give °C, the FUEL curve 0–100 %. Until it has one, the row
+   says "Set the CLT curve first" (or FUEL); tap it to open the curve.</li>
+<li>
+<p>Turn the switch on.</p>
+</li>
+<li>
+<p>Clearing a sender's curve turns its switch off, and that gauge goes back to
+  the ECU.</p>
+</li>
+<li><strong>Fuel level from FUEL</strong> can also be picked in <strong>General Setting → Fuel level
+  source → M-Link FUEL sender</strong>. This also needs the FUEL curve.</li>
+<li>When every Custom Channel is in use, DashTune says so. Remove one in Custom
+  Channels first.</li>
+<li>On the M-Link protocol this card is hidden, because the senders already feed
+  both gauges.</li>
+</ol>
+<p>The wiring rule stays the same: CLT and FUEL are only for senders wired to the
+module alone (see <a href="#coolant-temperature-and-fuel-level-clt-fuel">Coolant Temperature and Fuel Level</a>).</p>
+<h3 id="gps-and-imu-on-the-dash">GPS and IMU on the dash<a class="headerlink" href="#gps-and-imu-on-the-dash" title="Permanent link">&para;</a></h3>
+<p>With the GPS variant, <strong>Setting → GPS</strong> on the dash shows the source <strong>M-Link
+GPS</strong>, fix status, satellite count, speed and position. The dash uses GPS speed
+while it has a fix. With the IMU variant, the dash's G meter uses the module's
+G forces.</p>
+<h3 id="gps-speed-to-a-rusefi-ecu">GPS speed to a rusEFI ECU<a class="headerlink" href="#gps-speed-to-a-rusefi-ecu" title="Permanent link">&para;</a></h3>
+<p>From module firmware <strong>0.6</strong>, the GPS variant can send its GPS speed to a rusEFI
+ECU as CAN VSS, for example for a car without a speed sensor.</p>
+<ol>
+<li>Update the module firmware to 0.6 or newer (see
+   <a href="#module-firmware-update">Module Firmware Update</a>).</li>
+<li>On the dash open <strong>Setting → GPS</strong>, then turn on <strong>M-Link speed to ECU</strong>.</li>
+<li>
+<p>In TunerStudio, <strong>CAN-bus</strong> menu: turn on CAN read and <strong>Enable CAN VSS</strong>,
+   set <strong>CAN VSS type</strong> to <strong>BMW E8x/E9x</strong>, with scaling 1.0.</p>
+</li>
+<li>
+<p>Speed goes out only while the GPS has a fix. Without a fix, the ECU reads no
+  speed.</p>
+</li>
+<li>While the car stands still, the speed stays at 0.</li>
+<li>Off by default, and off by itself on the OBD-II ECU protocol. The module also
+  stops sending when the bus carries an OBD-II device or another speed source.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Mazduino ECUs</p>
+<p>A Mazduino ECU on current firmware can choose <strong>CAN VSS type = M-Link GPS</strong>
+directly (see <a href="../tunerstudio-canbus/#m-link-gps-as-the-speed-source">M-Link GPS as the Speed Source</a>),
+without turning this on.</p>
+</div>
+<hr />
+<h2 id="module-firmware-update">Module Firmware Update<a class="headerlink" href="#module-firmware-update" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Engine off, ignition on, and the phone near the dash.</li>
+<li>In DashTune open <strong>M-Link → Firmware update</strong>. DashTune downloads the newest
+   firmware and sends it through the dash.</li>
+<li>Keep the screen open until it is done. The dash keeps running; the MLink
+   inputs stop for about half a minute.</li>
+</ol>
+<p><img alt="MLink firmware update in DashTune" src="../../img/mlink/dashtune-en-update.png" width="260" /></p>
+<p>If the new firmware does not start, the module goes back to its old firmware by
+itself. A module on firmware older than 0.4 needs a one-time USB update: contact
+Mazduino support.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A module on firmware older than 0.5 reports its version only while <strong>Send
+GPS and IMU</strong> is on. From 0.5 on, the version always shows.</p>
+</div>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DashTune: "No M-Link found"</td>
+<td style="text-align: left;">12 V on pin 1 and ground; CAN H/L not swapped; traffic on the bus (ECU on, or the dash on the M-Link protocol)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Data unstable or dropping out</td>
+<td style="text-align: left;">The bus must have exactly two terminators</td>
+</tr>
+<tr>
+<td style="text-align: left;">An indicator lamp flickers on an input used for a sensor</td>
+<td style="text-align: left;">Make sure that UIN's function in DashTune is <strong>Sensor</strong>, not a switch</td>
+</tr>
+<tr>
+<td style="text-align: left;">RPM doubled or halved</td>
+<td style="text-align: left;">Pulses per revolution in DashTune</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPS has no fix</td>
+<td style="text-align: left;">Antenna placement; see <a href="#gps-antenna">GPS antenna</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Two MLinks on one bus</td>
+<td style="text-align: left;">Give them different nodes, and turn on <strong>Send GPS and IMU</strong> on one module only</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../can-io-extender/" class="btn btn-neutral float-left" title="CAN IO Extender"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../igbt-4ch/" class="btn btn-neutral float-right" title="IGBT 4CH">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../can-io-extender/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../igbt-4ch/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

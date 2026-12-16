@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/igbt-8ch/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>IGBT 8CH - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "IGBT 8CH";
+        var mkdocs_page_input_path = "igbt-8ch.md";
+        var mkdocs_page_url = "/igbt-8ch/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">IGBT 8CH</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#konektor">Konektor</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ign-dtm8">IGN (DTM8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#coil-dtm8">COIL (DTM8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gnd-dt2">GND (DT2)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#part-number-konektor-kabel">Part Number Konektor Kabel</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wiring">Wiring</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setting-di-ecu-mazduino">Setting di ECU Mazduino</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dimensi">Dimensi</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">WBO Mazduino di Berbagai ECU</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Aksesori</li>
+      <li class="breadcrumb-item active">IGBT 8CH</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/igbt-8ch/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 06:37:00 UTC">15 Desember 2026</span></em></p>
+  <h1 id="igbt-8ch">IGBT 8CH<a class="headerlink" href="#igbt-8ch" title="Permanent link">&para;</a></h1>
+<h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
+<p><img alt="Modul IGBT 8CH dengan konektor IGN, COIL, dan GND yang labelnya tercetak di tutup case" src="../img/igbt-8ch/igbt-8ch.jpg" /></p>
+<p>IGBT 8CH adalah modul <strong>coil driver</strong> (ignitor) delapan channel untuk
+<strong>dumb coil</strong>: coil tanpa ignitor di dalamnya, yang hanya punya dua kabel
+(+12 V dan negatif). Modul menerima sinyal ignition dari ECU, lalu menghubungkan
+dan memutus negatif coil ke ground sesuai sinyal itu (coil dump).</p>
+<p>Modul ini cocok untuk mesin 5 sampai 8 silinder dengan coil per silinder
+(COP). Untuk mesin 4 silinder atau kurang, lihat <a href="../igbt-4ch/">IGBT 4CH</a>.</p>
+<p>Output ignition ECU Mazduino ditujukan untuk <strong>smart coil</strong> (coil dengan
+ignitor terpasang). Untuk dumb coil, output ECU harus lewat modul ini dan tidak
+boleh disambung langsung ke coil.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Jumlah channel</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;">Untuk coil</td>
+<td style="text-align: left;">Dumb coil (2 kabel), satu channel per coil atau per pasangan wasted spark</td>
+</tr>
+<tr>
+<td style="text-align: left;">Konektor</td>
+<td style="text-align: left;">2x Deutsch <strong>DTM 8 pin</strong> (sinyal dan output), 1x Deutsch <strong>DT 2 pin</strong> (ground)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Input</td>
+<td style="text-align: left;">Sinyal ignition dari ECU, satu per channel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Output</td>
+<td style="text-align: left;">Ke negatif coil, satu per channel</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="konektor">Konektor<a class="headerlink" href="#konektor" title="Permanent link">&para;</a></h2>
+<p>Modul punya tiga konektor. Namanya tercetak di tutup case, di dekat
+konektornya:</p>
+<ul>
+<li><strong>IGN</strong> (DTM8): input sinyal ignition 1–8 dari ECU. Letaknya di tengah sisi
+  case yang ada dua kuping bautnya.</li>
+<li><strong>COIL</strong> (DTM8): output ke negatif coil 1–8. Letaknya di sisi sebelahnya, di
+  ujung yang lebih dekat ke sisi IGN.</li>
+<li><strong>GND</strong> (DT2): ground modul. Letaknya di samping COIL. Seluruh arus coil
+  kembali lewat konektor ini.</li>
+</ul>
+<p>Nomor pin sama dengan nomor channel: pin 1 adalah channel 1, pin 2 channel 2,
+dan seterusnya sampai pin 8.</p>
+<p><img alt="Pinout konektor IGBT 8CH dilihat dari luar dengan tutup case di atas: IGN di sisi kuping baut, COIL dan GND di sisi sebelahnya, pin 1 ditandai merah" src="../img/igbt-8ch/igbt-8ch-pinout.png" /></p>
+<p>Dilihat dari luar ke arah muka konektor, dengan tutup case di atas:</p>
+<ul>
+<li><strong>IGN dan COIL (DTM8)</strong>: baris atas berisi pin 1–4 dari kiri ke kanan, dan
+  baris bawah berisi pin 8–5 dari kiri ke kanan, sehingga pin 8 ada tepat di
+  bawah pin 1. Konektor kabel terkunci di kedua sisi pendek konektor.</li>
+<li><strong>GND (DT2)</strong>: pin 1 ada di sisi yang dekat COIL, pin 2 di sisi luar.
+  Pengunci konektor ada di atas (sisi tutup case).</li>
+</ul>
+<p>Nomor pin juga tercetak di konektor kabel, di sisi masuknya kabel. Cocokkan
+posisi pin 1 di sana sebelum memasang terminal.</p>
+<h3 id="ign-dtm8">IGN (DTM8)<a class="headerlink" href="#ign-dtm8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Sinyal ignition 1 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Sinyal ignition 2 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Sinyal ignition 3 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Sinyal ignition 4 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Sinyal ignition 5 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Sinyal ignition 6 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Sinyal ignition 7 (dari ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Sinyal ignition 8 (dari ECU)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coil-dtm8">COIL (DTM8)<a class="headerlink" href="#coil-dtm8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Output coil 1 (ke negatif coil 1)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Output coil 2 (ke negatif coil 2)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Output coil 3 (ke negatif coil 3)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Output coil 4 (ke negatif coil 4)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Output coil 5 (ke negatif coil 5)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Output coil 6 (ke negatif coil 6)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Output coil 7 (ke negatif coil 7)</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Output coil 8 (ke negatif coil 8)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gnd-dt2">GND (DT2)<a class="headerlink" href="#gnd-dt2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-number-konektor-kabel">Part Number Konektor Kabel<a class="headerlink" href="#part-number-konektor-kabel" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Konektor</th>
+<th style="text-align: left;">Di modul</th>
+<th style="text-align: left;">Konektor kabel (pasangannya)</th>
+<th style="text-align: left;">Terminal di kabel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">IGN</td>
+<td style="text-align: left;">DTM04-08PB</td>
+<td style="text-align: left;">DTM06-08SB + wedgelock WM-8S</td>
+<td style="text-align: left;">Socket DTM size 20 (0462-201-20141)</td>
+</tr>
+<tr>
+<td style="text-align: left;">COIL</td>
+<td style="text-align: left;">DTM04-08PA</td>
+<td style="text-align: left;">DTM06-08SA + wedgelock WM-8S</td>
+<td style="text-align: left;">Socket DTM size 20 (0462-201-20141)</td>
+</tr>
+<tr>
+<td style="text-align: left;">GND</td>
+<td style="text-align: left;">DT04-2P</td>
+<td style="text-align: left;">DT06-2S + wedgelock W2S</td>
+<td style="text-align: left;">Socket DT size 16 (0462-201-16141)</td>
+</tr>
+</tbody>
+</table>
+<p>IGN memakai key <strong>B</strong> dan COIL memakai key <strong>A</strong>, jadi konektor kabel IGN dan
+COIL tidak bisa tertukar. Pastikan membeli konektor kabel dengan key yang
+benar: DTM06-08<strong>SB</strong> untuk IGN dan DTM06-08<strong>SA</strong> untuk COIL.</p>
+<hr />
+<h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">&para;</a></h2>
+<pre><code>IGN                             COIL
+ECU ignition 1 ──► pin 1        pin 1 ──► negatif coil 1
+ECU ignition 2 ──► pin 2        pin 2 ──► negatif coil 2
+      ...                             ...
+ECU ignition 8 ──► pin 8        pin 8 ──► negatif coil 8
+
+GND: pin 1 dan pin 2 ──► ground mesin
+
++12 V dari relay ignition ──► positif semua coil (tidak lewat modul)
+</code></pre>
+<ul>
+<li><strong>Sinyal (IGN).</strong> Sambungkan ke output ignition ECU sesuai urutan
+  ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
+  ECU.</li>
+<li><strong>Output (COIL).</strong> Sambungkan ke kabel negatif coil. Arus coil mengalir
+  lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
+  Lihat <a href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>.</li>
+<li><strong>Ground (GND).</strong> Sambungkan <strong>kedua</strong> pin ke titik ground mesin yang sama
+  dengan ground ECU. Arus delapan coil kembali lewat konektor ini, jadi pakai
+  kabel yang lebih besar daripada kabel output coil.</li>
+<li><strong>+12 V coil</strong> diambil langsung dari relay ignition ke positif coil. Modul ini
+  tidak menyalurkan +12 V ke coil.</li>
+<li>Channel yang tidak dipakai biarkan kosong.</li>
+</ul>
+<hr />
+<h2 id="setting-di-ecu-mazduino">Setting di ECU Mazduino<a class="headerlink" href="#setting-di-ecu-mazduino" title="Permanent link">&para;</a></h2>
+<p>Di TunerStudio (atau Mazduino Tuner):</p>
+<ol>
+<li><strong>Ignition &gt; Ignition hardware</strong>, bagian <strong>Ignition Outputs</strong>:</li>
+<li><strong>Ignition Output Mode</strong>: <code>default</code>. Jangan pakai mode <code>inverted</code>:
+     dengan modul ini mode inverted membuat coil terus dialiri arus dan bisa
+     merusak coil maupun modul.</li>
+<li><strong>Ignition Cylinder 1–8</strong>: pin output ignition ECU yang disambung ke pin
+     1–8 konektor IGN modul.</li>
+<li><strong>Ignition &gt; Dwell</strong>: isi dwell sesuai spesifikasi coil. Dumb coil
+   umumnya butuh dwell lebih panjang daripada smart coil. Dwell yang terlalu
+   panjang membuat coil dan modul panas.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Uji dulu dengan mesin mati</p>
+<p>Sebelum menyalakan mesin, pakai fitur test coil di ECU untuk memastikan
+tiap channel menyalakan coil yang benar. Lepas busi dari mesin dan
+groundkan ke blok saat menguji percikan.</p>
+</div>
+<hr />
+<h2 id="dimensi">Dimensi<a class="headerlink" href="#dimensi" title="Permanent link">&para;</a></h2>
+<p><img alt="Gambar dimensi case IGBT 8CH: tampak atas, sisi IGN, dan sisi COIL/GND, dalam mm, dengan slot baut M6" src="../img/igbt-8ch/igbt-8ch-dimensions.png" /></p>
+<p>Case dipasang dengan baut M6. Sediakan ruang di depan ketiga konektor untuk
+konektor kabel dan tekukan kabelnya.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../igbt-4ch/" class="btn btn-neutral float-left" title="IGBT 4CH"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../persiapan-sensor-wiring/" class="btn btn-neutral float-right" title="Persiapan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../igbt-4ch/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../persiapan-sensor-wiring/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

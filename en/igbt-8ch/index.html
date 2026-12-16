@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/en/igbt-8ch/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>IGBT 8CH - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "IGBT 8CH";
+        var mkdocs_page_input_path = "igbt-8ch.en.md";
+        var mkdocs_page_url = "/en/igbt-8ch/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" round)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Dash R4 Extra Inputs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">ECU Configuration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Accessories</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">IGBT 8CH</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#connectors">Connectors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ign-dtm8">IGN (DTM8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#coil-dtm8">COIL (DTM8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gnd-dt2">GND (DT2)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#harness-connector-part-numbers">Harness Connector Part Numbers</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#wiring">Wiring</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mazduino-ecu-settings">Mazduino ECU Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dimensions">Dimensions</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensors and Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Overview and Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Connection and Layout</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Changing the Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Projects and Tune Files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger and Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostics</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">TunerStudio Manual</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Project Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Setup Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Fuel Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Ignition Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Cranking Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Idle Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Advanced Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Sensors Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">CAN-bus Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Controller Menu</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching and Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor and Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (not available yet)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio over Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">BIGFUEL Variants</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Fuel Consumption</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">Mazduino WBO with Different ECUs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Accessories</li>
+      <li class="breadcrumb-item active">IGBT 8CH</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <a href="../../igbt-8ch/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <span class="lang-current" lang="en">English</span>
+  </div>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 06:37:00 UTC">December 15, 2026</span></em></p>
+  <h1 id="igbt-8ch">IGBT 8CH<a class="headerlink" href="#igbt-8ch" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p><img alt="IGBT 8CH module with the IGN, COIL and GND connectors, labels printed on the case lid" src="../../img/igbt-8ch/igbt-8ch.jpg" /></p>
+<p>The IGBT 8CH is an eight-channel <strong>coil driver</strong> (igniter) module for
+<strong>dumb coils</strong>: coils without a built-in igniter, which have only two wires
+(+12 V and negative). The module takes the ignition signal from the ECU and
+switches the coil negative to ground following that signal (coil dump).</p>
+<p>This module suits 5 to 8 cylinder engines with a coil per cylinder (COP). For
+4 cylinders or fewer, see the <a href="../igbt-4ch/">IGBT 4CH</a>.</p>
+<p>Mazduino ECU ignition outputs are meant for <strong>smart coils</strong> (coils with a
+built-in igniter). For dumb coils, the ECU output must go through this module
+and must not be wired straight to the coil.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Channels</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coils</td>
+<td style="text-align: left;">Dumb coils (2 wires), one channel per coil or per wasted spark pair</td>
+</tr>
+<tr>
+<td style="text-align: left;">Connectors</td>
+<td style="text-align: left;">2x Deutsch <strong>DTM 8 pin</strong> (signal and output), 1x Deutsch <strong>DT 2 pin</strong> (ground)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Input</td>
+<td style="text-align: left;">Ignition signal from the ECU, one per channel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Output</td>
+<td style="text-align: left;">To the coil negative, one per channel</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="connectors">Connectors<a class="headerlink" href="#connectors" title="Permanent link">&para;</a></h2>
+<p>The module has three connectors. Their names are printed on the case lid,
+next to each connector:</p>
+<ul>
+<li><strong>IGN</strong> (DTM8): ignition signal inputs 1–8 from the ECU. It sits in the
+  middle of the side with the two mounting ears.</li>
+<li><strong>COIL</strong> (DTM8): outputs to the negative of coils 1–8. It sits on the
+  adjacent side, at the end nearer the IGN side.</li>
+<li><strong>GND</strong> (DT2): module ground, next to COIL. All coil current returns through
+  this connector.</li>
+</ul>
+<p>Pin numbers match channel numbers: pin 1 is channel 1, pin 2 is channel 2, and
+so on up to pin 8.</p>
+<p><img alt="IGBT 8CH connector pinout seen from outside with the case lid up: IGN on the mounting ear side, COIL and GND on the adjacent side, pin 1 marked in red" src="../../img/igbt-8ch/igbt-8ch-pinout.png" /></p>
+<p>Looking into the connector faces from outside, with the case lid up:</p>
+<ul>
+<li><strong>IGN and COIL (DTM8)</strong>: the top row holds pins 1–4 from left to right and
+  the bottom row holds pins 8–5 from left to right, so pin 8 sits right below
+  pin 1. The harness plug latches on both short sides of the connector.</li>
+<li><strong>GND (DT2)</strong>: pin 1 is on the side nearer COIL, pin 2 on the outer side.
+  The lock is on top (the lid side).</li>
+</ul>
+<p>The pin numbers are also printed on the harness plug, on the side where the
+wires go in. Match pin 1 there before inserting the terminals.</p>
+<h3 id="ign-dtm8">IGN (DTM8)<a class="headerlink" href="#ign-dtm8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Ignition signal 1 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Ignition signal 2 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Ignition signal 3 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Ignition signal 4 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Ignition signal 5 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Ignition signal 6 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Ignition signal 7 (from the ECU)</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Ignition signal 8 (from the ECU)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coil-dtm8">COIL (DTM8)<a class="headerlink" href="#coil-dtm8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Coil 1 output (to coil 1 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Coil 2 output (to coil 2 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Coil 3 output (to coil 3 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Coil 4 output (to coil 4 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Coil 5 output (to coil 5 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Coil 6 output (to coil 6 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Coil 7 output (to coil 7 negative)</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Coil 8 output (to coil 8 negative)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gnd-dt2">GND (DT2)<a class="headerlink" href="#gnd-dt2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+</tbody>
+</table>
+<h3 id="harness-connector-part-numbers">Harness Connector Part Numbers<a class="headerlink" href="#harness-connector-part-numbers" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Connector</th>
+<th style="text-align: left;">On the module</th>
+<th style="text-align: left;">Harness plug (mating part)</th>
+<th style="text-align: left;">Harness terminals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">IGN</td>
+<td style="text-align: left;">DTM04-08PB</td>
+<td style="text-align: left;">DTM06-08SB + WM-8S wedgelock</td>
+<td style="text-align: left;">DTM size 20 sockets (0462-201-20141)</td>
+</tr>
+<tr>
+<td style="text-align: left;">COIL</td>
+<td style="text-align: left;">DTM04-08PA</td>
+<td style="text-align: left;">DTM06-08SA + WM-8S wedgelock</td>
+<td style="text-align: left;">DTM size 20 sockets (0462-201-20141)</td>
+</tr>
+<tr>
+<td style="text-align: left;">GND</td>
+<td style="text-align: left;">DT04-2P</td>
+<td style="text-align: left;">DT06-2S + W2S wedgelock</td>
+<td style="text-align: left;">DT size 16 sockets (0462-201-16141)</td>
+</tr>
+</tbody>
+</table>
+<p>IGN uses key <strong>B</strong> and COIL uses key <strong>A</strong>, so the IGN and COIL harness plugs
+cannot be swapped. Make sure to buy plugs with the right key: DTM06-08<strong>SB</strong>
+for IGN and DTM06-08<strong>SA</strong> for COIL.</p>
+<hr />
+<h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">&para;</a></h2>
+<pre><code>IGN                             COIL
+ECU ignition 1 ──► pin 1        pin 1 ──► coil 1 negative
+ECU ignition 2 ──► pin 2        pin 2 ──► coil 2 negative
+      ...                             ...
+ECU ignition 8 ──► pin 8        pin 8 ──► coil 8 negative
+
+GND: pin 1 and pin 2 ──► engine ground
+
++12 V from the ignition relay ──► positive of every coil (not through the module)
+</code></pre>
+<ul>
+<li><strong>Signals (IGN).</strong> Wire them to the ECU ignition outputs following
+  the ignition order in the ECU, not the cylinder order on the block. The
+  firing order is set in the ECU.</li>
+<li><strong>Outputs (COIL).</strong> Wire them to the coil negative wires. Coil current
+  flows through these wires, so use thicker wire than for the signals. See
+  <a href="../rekomendasi-ukuran-kabel/">Recommended Wire Sizes</a>.</li>
+<li><strong>Ground (GND).</strong> Wire <strong>both</strong> pins to the same engine ground point as the
+  ECU ground. The current of all eight coils returns through this connector,
+  so use thicker wire than for the coil outputs.</li>
+<li><strong>Coil +12 V</strong> comes straight from the ignition relay to the coil positive.
+  This module does not pass +12 V to the coils.</li>
+<li>Leave unused channels unconnected.</li>
+</ul>
+<hr />
+<h2 id="mazduino-ecu-settings">Mazduino ECU Settings<a class="headerlink" href="#mazduino-ecu-settings" title="Permanent link">&para;</a></h2>
+<p>In TunerStudio (or Mazduino Tuner):</p>
+<ol>
+<li><strong>Ignition &gt; Ignition hardware</strong>, <strong>Ignition Outputs</strong> section:</li>
+<li><strong>Ignition Output Mode</strong>: <code>default</code>. Do not use <code>inverted</code>: with this
+     module, inverted mode keeps current flowing through the coils and can
+     damage both the coils and the module.</li>
+<li><strong>Ignition Cylinder 1–8</strong>: the ECU ignition output pins wired to pins
+     1–8 of the module's IGN connector.</li>
+<li><strong>Ignition &gt; Dwell</strong>: set the dwell to the coil specification. Dumb coils
+   usually need a longer dwell than smart coils. Too much dwell makes the
+   coils and the module hot.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Test with the engine off first</p>
+<p>Before starting the engine, use the ECU coil test to make sure each
+channel fires the right coil. Take the spark plugs out and ground them to
+the block when checking for spark.</p>
+</div>
+<hr />
+<h2 id="dimensions">Dimensions<a class="headerlink" href="#dimensions" title="Permanent link">&para;</a></h2>
+<p><img alt="IGBT 8CH case dimension drawing: top view, IGN side and COIL/GND side, in mm, with M6 mounting slots" src="../../img/igbt-8ch/igbt-8ch-dimensions.png" /></p>
+<p>The case mounts with M6 bolts. Leave room in front of all three connectors for
+the harness plugs and the bend of the wires.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../igbt-4ch/" class="btn btn-neutral float-left" title="IGBT 4CH"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../persiapan-sensor-wiring/" class="btn btn-neutral float-right" title="Preparation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../igbt-4ch/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../persiapan-sensor-wiring/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/firmware/logic-outputs/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Logic Outputs - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print.css" rel="stylesheet" />
+        <link href="../../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Logic Outputs";
+        var mkdocs_page_input_path = "firmware/logic-outputs.md";
+        var mkdocs_page_url = "/firmware/logic-outputs/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Logic Outputs</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#cara-kerja">Cara Kerja</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pengaturan">Pengaturan</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conditions">Conditions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pembanding-dan-hysteresis">Pembanding dan Hysteresis</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contoh">Contoh</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#relay-kipas-tambahan">Relay kipas tambahan</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lampu-peringatan-oli">Lampu peringatan oli</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#launch-hanya-saat-mobil-diam">Launch hanya saat mobil diam</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#water-spray-dengan-set-dan-reset">Water spray dengan set dan reset</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#menyimpan">Menyimpan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lihat-juga">Lihat Juga</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-ecu/">WBO Mazduino di Berbagai ECU</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Custom Firmware</li>
+      <li class="breadcrumb-item active">Logic Outputs</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../../en/firmware/logic-outputs/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
+  <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
+<p>Logic output adalah output yang menyala dan mati sendiri dari satu sampai empat kondisi pada nilai live ECU, tanpa Lua. Ada 8 logic output. Masing-masing bisa:</p>
+<ul>
+<li>menyalakan <strong>pin output</strong> untuk relay atau lampu, dengan pilihan lampu berkedip;</li>
+<li>menjadi <strong>switch input</strong> bernama <strong>Logic Output 1–8</strong> di semua daftar pin switch, untuk fitur apa pun yang punya pin switch (launch, pit limiter, tabel kedua, fan manual, dan lainnya);</li>
+<li>menjadi <strong>nilai live</strong> yang bisa dibaca logic output lain dan <a href="../can-output/">CAN Output</a>;</li>
+<li>menyalakan <a href="../can-output/">CAN Output</a> dengan Enable mode <strong>Enabled via Logic output</strong>.</li>
+</ul>
+<p>Lokasi menu: <strong>Advanced → Logic outputs → Logic output 1–8</strong> (di bawah Analog multi-switch).</p>
+<div class="admonition note">
+<p class="admonition-title">Versi firmware</p>
+<p>Logic output ada di firmware Mazduino FW Nightly 2026-12-06 atau yang lebih baru.</p>
+</div>
+<hr />
+<h2 id="cara-kerja">Cara Kerja<a class="headerlink" href="#cara-kerja" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Setiap kondisi membandingkan satu nilai live dengan angka (<em>RPM di atas 3000</em>), atau dengan nilai live lain (<em>AFR di atas Target AFR + 0,5</em>).</li>
+<li>Kondisi 1–4 digabung sesuai <strong>Conditions</strong>.</li>
+<li>Hasilnya bisa dibalik dengan <strong>Inverted</strong>.</li>
+<li><strong>On delay</strong> dan <strong>Off delay</strong> menunggu sebelum output benar-benar menyala atau mati.</li>
+<li>Logic output dievaluasi 20 kali per detik.</li>
+</ol>
+<p>Nilai yang tidak valid, misalnya sensor yang tidak terpasang atau error, membuat kondisinya <strong>salah</strong>.</p>
+<p>Dialognya menampilkan lampu <strong>Logic output N ON/OFF</strong> di bagian bawah, hijau saat menyala.</p>
+<hr />
+<h2 id="pengaturan">Pengaturan<a class="headerlink" href="#pengaturan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Menyalakan logic output ini. Saat mati, output dan pinnya selalu mati.</td>
+</tr>
+<tr>
+<td><strong>Output pin</strong></td>
+<td>Pin yang digerakkan. Biarkan <strong>NONE</strong> kalau logic output hanya dipakai sebagai switch input atau untuk CAN Output.</td>
+</tr>
+<tr>
+<td><strong>Output pin mode</strong></td>
+<td>Polaritas pin, sama seperti output lain.</td>
+</tr>
+<tr>
+<td><strong>Light</strong></td>
+<td><strong>Steady</strong>, atau <strong>Flash 1 Hz / 2 Hz / 5 Hz</strong> untuk lampu peringatan. Kedip hanya mengubah pin output; switch input dan live data tetap menyala terus.</td>
+</tr>
+<tr>
+<td><strong>Conditions</strong></td>
+<td>Kondisi mana yang dipakai dan cara menggabungkannya, lihat <a href="#conditions">Conditions</a>. Kondisi yang tidak dipakai abu-abu.</td>
+</tr>
+<tr>
+<td><strong>Live value</strong></td>
+<td>Nilai yang dibaca kondisi: RPM, CLT, TPS, MAP, kecepatan, gigi, AFR, CAN switch 1–8, posisi Analog multi-switch, logic output lain, dan lainnya. Daftarnya sama dengan daftar nilai di CAN Output.</td>
+</tr>
+<tr>
+<td><strong>Is</strong></td>
+<td>Cara membandingkan, lihat tabel di bawah. Pilihan yang berakhiran <strong>live value</strong> membandingkan dengan nilai live lain.</td>
+</tr>
+<tr>
+<td><strong>Other live value</strong></td>
+<td>Nilai live pembanding, hanya untuk pilihan <strong>live value</strong>.</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>Angka pembanding, dalam satuan nilai live itu. Untuk pilihan <strong>live value</strong>, angka ini ditambahkan ke Other live value (offset, boleh negatif; isi 0 untuk membandingkan langsung).</td>
+</tr>
+<tr>
+<td><strong>Hysteresis</strong></td>
+<td>Lihat tabel di bawah.</td>
+</tr>
+<tr>
+<td><strong>Inverted</strong></td>
+<td>Menyala saat hasil kondisi salah, mati saat benar.</td>
+</tr>
+<tr>
+<td><strong>On delay</strong></td>
+<td>Kondisi harus benar selama waktu ini sebelum output menyala (0–60000 ms).</td>
+</tr>
+<tr>
+<td><strong>Off delay</strong></td>
+<td>Kondisi harus salah selama waktu ini sebelum output mati (0–60000 ms).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Kondisi yang dipakai</th>
+<th>Menyala saat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>kondisi 1 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2</strong>, <strong>1 or 2</strong></td>
+<td>1–2</td>
+<td>keduanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>1 turns on, 2 turns off</strong></td>
+<td>1–2</td>
+<td>menyala saat kondisi 1 benar, tetap menyala sampai kondisi 2 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3</strong>, <strong>1 or 2 or 3</strong></td>
+<td>1–3</td>
+<td>semuanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3</strong>, <strong>(1 and 2) or 3</strong></td>
+<td>1–3</td>
+<td>sesuai tanda kurung</td>
+</tr>
+<tr>
+<td><strong>1 and 2 turn on, 3 turns off</strong></td>
+<td>1–3</td>
+<td>menyala saat kondisi 1 dan 2 benar, tetap menyala sampai kondisi 3 benar</td>
+</tr>
+<tr>
+<td><strong>1 and 2 and 3 and 4</strong>, <strong>1 or 2 or 3 or 4</strong></td>
+<td>1–4</td>
+<td>semuanya benar / salah satu benar</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and (3 or 4)</strong>, <strong>(1 and 2) or (3 and 4)</strong></td>
+<td>1–4</td>
+<td>sesuai tanda kurung</td>
+</tr>
+<tr>
+<td><strong>(1 or 2) and 3 and 4</strong>, <strong>(1 or 2 or 3) and 4</strong></td>
+<td>1–4</td>
+<td>sesuai tanda kurung</td>
+</tr>
+</tbody>
+</table>
+<p>Pada pilihan <em>turns on … turns off</em>, kalau kondisi menyala dan kondisi mati benar bersamaan, output mati.</p>
+<h3 id="pembanding-dan-hysteresis">Pembanding dan Hysteresis<a class="headerlink" href="#pembanding-dan-hysteresis" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Is</th>
+<th>Benar saat</th>
+<th>Hysteresis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>above</strong></td>
+<td>nilai &gt; Value</td>
+<td>Setelah benar, tetap benar sampai nilai turun ke Value − Hysteresis</td>
+</tr>
+<tr>
+<td><strong>below</strong></td>
+<td>nilai &lt; Value</td>
+<td>Setelah benar, tetap benar sampai nilai naik ke Value + Hysteresis</td>
+</tr>
+<tr>
+<td><strong>at or above</strong></td>
+<td>nilai ≥ Value</td>
+<td>Seperti above</td>
+</tr>
+<tr>
+<td><strong>at or below</strong></td>
+<td>nilai ≤ Value</td>
+<td>Seperti below</td>
+</tr>
+<tr>
+<td><strong>equal to</strong></td>
+<td>nilai sama dengan Value</td>
+<td>Selisih sampai Hysteresis dihitung sama. Isi 0 untuk nilai bulat seperti gigi, posisi switch, atau status 0/1</td>
+</tr>
+<tr>
+<td><strong>not equal to</strong></td>
+<td>nilai tidak sama dengan Value</td>
+<td>Kebalikan equal to</td>
+</tr>
+<tr>
+<td><strong>… live value</strong></td>
+<td>sama seperti di atas, dengan Other live value + Value sebagai batas</td>
+<td>Sama seperti di atas</td>
+</tr>
+</tbody>
+</table>
+<p>Hysteresis mencegah output berkedip saat nilai berada tepat di batas. Contoh: CLT <strong>above</strong> 95 dengan Hysteresis 5 menyala di atas 95 °C dan baru mati di 90 °C.</p>
+<hr />
+<h2 id="contoh">Contoh<a class="headerlink" href="#contoh" title="Permanent link">&para;</a></h2>
+<h3 id="relay-kipas-tambahan">Relay kipas tambahan<a class="headerlink" href="#relay-kipas-tambahan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>pin relay kipas</td>
+</tr>
+<tr>
+<td>Live value / Is / Value</td>
+<td>CLT / at or above / 98</td>
+</tr>
+<tr>
+<td>Hysteresis</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Off delay</td>
+<td>10000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Kipas menyala di 98 °C, mati di bawah 94 °C, dan tetap berputar 10 detik setelah itu.</p>
+<h3 id="lampu-peringatan-oli">Lampu peringatan oli<a class="headerlink" href="#lampu-peringatan-oli" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output pin</td>
+<td>pin lampu</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Flash 2 Hz</td>
+</tr>
+<tr>
+<td>Kondisi 1</td>
+<td>Oil pressure / below / 100</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td>Kondisi 2</td>
+<td>RPM / above / 1500</td>
+</tr>
+<tr>
+<td>On delay</td>
+<td>1000 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Lampu berkedip kalau tekanan oli di bawah 100 kPa saat mesin di atas 1500 RPM selama 1 detik, jadi tidak menyala saat idle atau starter.</p>
+<h3 id="launch-hanya-saat-mobil-diam">Launch hanya saat mobil diam<a class="headerlink" href="#launch-hanya-saat-mobil-diam" title="Permanent link">&para;</a></h3>
+<p>Isi logic output 1: kondisi 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>Conditions</strong> = <strong>1 and 2</strong>, kondisi 2 <strong>Vehicle speed / below / 5</strong>. Lalu di <strong>Launch Control</strong>, pilih <strong>Logic Output 1</strong> sebagai pin switch launch dengan mode pin DEFAULT. Tombol CAN hanya mengaktifkan launch selama mobil di bawah 5 km/jam.</p>
+<h3 id="water-spray-dengan-set-dan-reset">Water spray dengan set dan reset<a class="headerlink" href="#water-spray-dengan-set-dan-reset" title="Permanent link">&para;</a></h3>
+<p>Kondisi 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, kondisi 2 <strong>MAP / below / 120</strong>. Pompa menyala saat boost melewati 180 kPa dan tetap menyala sampai MAP turun di bawah 120 kPa.</p>
+<h3 id="peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus<a class="headerlink" href="#peringatan-campuran-terlalu-kurus" title="Permanent link">&para;</a></h3>
+<p>Kondisi 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, kondisi 2 <strong>MAP / above / 150</strong>, kondisi 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih kurus 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.</p>
+<hr />
+<h2 id="menyimpan">Menyimpan<a class="headerlink" href="#menyimpan" title="Permanent link">&para;</a></h2>
+<p>Logic output disimpan di halaman pengaturan tersendiri, terpisah dari tune utama. Tune lama tetap terbaca utuh setelah update firmware, dan semua logic output mulai dalam keadaan mati. Pengaturan dari build lama yang baru punya dua kondisi per logic output tidak terbawa ke versi empat kondisi: semua logic output kembali mati dan perlu diisi ulang. Perubahan berlaku langsung; tekan <strong>Burn</strong> untuk menyimpannya ke ECU. Seperti tune utama, penulisan ke flash menunggu mesin mati. Pengaturan logic output ikut tersimpan di file tune (.msq) project TunerStudio.</p>
+<hr />
+<h2 id="lihat-juga">Lihat Juga<a class="headerlink" href="#lihat-juga" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../can-virtual-input/">CAN Virtual Input</a>: tombol CAN sebagai switch, termasuk mode Latch</li>
+<li><a href="../analog-multi-switch/">Analog Multi-Switch</a>: posisi switch putar sebagai pin switch</li>
+<li><a href="../can-output/">CAN Output</a>: mengirim nilai ke CAN, bisa dinyalakan oleh logic output</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../user-tables/" class="btn btn-neutral float-left" title="User Tables (belum tersedia)"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../fuel-spark-cut/" class="btn btn-neutral float-right" title="Spark Cut & Fuel Cut">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../user-tables/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../fuel-spark-cut/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/external-links.js"></script>
+      <script src="../../js/print-details.js"></script>
+      <script src="../../js/print-source.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

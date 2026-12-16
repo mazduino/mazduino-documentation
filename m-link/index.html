@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/m-link/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>MLink Extra Input - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "MLink Extra Input";
+        var mkdocs_page_input_path = "m-link.md";
+        var mkdocs_page_url = "/m-link/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">MLink Extra Input</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#gambaran-umum">Gambaran Umum</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#varian">Varian</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#spesifikasi">Spesifikasi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dimensi">Dimensi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pinout-konektor-24-pin-kendaraan">Pinout Konektor 24-pin (Kendaraan)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pinout-konektor-6-pin-dash">Pinout Konektor 6-pin (Dash)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#konektor-pasangan">Konektor Pasangan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pemasangan">Pemasangan</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#antena-gps">Antena GPS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#varian-imu">Varian IMU</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#input">Input</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#universal-input-uin1uin8">Universal input (UIN1–UIN8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lampu-indikator-dari-uin1uin6">Lampu indikator dari UIN1–UIN6</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uin-sebagai-tombol-dash">UIN sebagai tombol dash</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#coolant-temperature-dan-fuel-level-clt-fuel">Coolant Temperature dan Fuel Level (CLT, FUEL)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rpm">RPM</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#battery-voltage">Battery voltage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#protokol-ecu-di-dash">Protokol ECU di Dash</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pengaturan-di-dashtune">Pengaturan di DashTune</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#gauge-dash-dari-clt-dan-fuel">Gauge dash dari CLT dan FUEL</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gps-dan-imu-di-dash">GPS dan IMU di dash</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#kecepatan-gps-ke-ecu-rusefi">Kecepatan GPS ke ECU rusEFI</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#update-firmware-modul">Update Firmware Modul</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">WBO Mazduino di Berbagai ECU</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Aksesori</li>
+      <li class="breadcrumb-item active">MLink Extra Input</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/m-link/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 Desember 2026 06:29:07 UTC">16 Desember 2026</span></em></p>
+  <h1 id="mlink-extra-input">MLink Extra Input<a class="headerlink" href="#mlink-extra-input" title="Permanent link">&para;</a></h1>
+<h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
+<p><img alt="MLink Extra Input varian GPS, dengan antena GPS" src="../img/mlink/m-link-gps-kit.jpg" /></p>
+<p>MLink Extra Input adalah modul tambahan untuk <strong>Racedash Pro</strong> (M4, M5, M7,
+dan M7 Pro). Modul ini membaca sensor, saklar, dan sinyal RPM dari kendaraan,
+lalu mengirimnya ke dash lewat CAN bus. Varian GPS dan IMU juga mengirim
+kecepatan, posisi, dan gaya G ke dash.</p>
+<p>Kegunaannya ada dua:</p>
+<ul>
+<li><strong>Menambah input untuk ECU apa pun.</strong> ECU tetap menjadi sumber data utama
+  dash. MLink menambahkan lampu indikator (sein, lampu jauh, rem tangan, lampu
+  utama, lampu kota), sensor tambahan, serta GPS dan IMU. Gauge coolant dan
+  fuel level dash juga bisa diambil dari sender CLT dan FUEL modul.</li>
+<li><strong>Sumber data untuk kendaraan tanpa CAN bus.</strong> Contohnya mesin karburator atau
+  ECU lama tanpa CAN. Dengan protokol ECU <strong>M-Link</strong> di dash, modul memberikan
+  RPM, battery voltage, Coolant Temperature (CLT), dan Fuel Level.</li>
+</ul>
+<p>Semua pengaturan modul dilakukan dari <strong>DashTune</strong> lewat dash, termasuk update
+firmware modul. Tidak perlu kabel USB.</p>
+<p>Di layar dash dan di DashTune, modul ini dan protokolnya disebut <strong>M-Link</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Hanya Racedash Pro</p>
+<p>MLink Extra Input bekerja dengan Racedash Pro. Racedash Basic (M1, M2, M3,
+C1) tidak mendukungnya.</p>
+</div>
+<hr />
+<h2 id="varian">Varian<a class="headerlink" href="#varian" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Varian</th>
+<th style="text-align: left;">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Standar</strong></td>
+<td style="text-align: left;">Input saja</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GPS</strong></td>
+<td style="text-align: left;">Input, plus GPS di dalam modul dan antena GPS eksternal (konektor SMA di case)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IMU</strong></td>
+<td style="text-align: left;">Input, plus sensor gerak (IMU) di dalam modul untuk gaya G</td>
+</tr>
+</tbody>
+</table>
+<p>GPS dan IMU dipasang di pabrik. Pemilik tidak perlu menyambung apa pun di dalam
+case.</p>
+<hr />
+<h2 id="spesifikasi">Spesifikasi<a class="headerlink" href="#spesifikasi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Supply 12 V dari kunci kontak (IGN), dengan proteksi polaritas terbalik dan
+  sekring resettable</li>
+<li>8 universal input (UIN1–UIN8): switch ke ground, switch 12 V, atau sensor
+  0–5 V / tegangan sampai sekitar 18 V</li>
+<li>2 input sender resistif ke ground: Coolant Temperature (CLT) dan Fuel Level</li>
+<li>2 input RPM: tach output dari ECU, dan negatif ignition coil</li>
+<li>CAN bus ke dash, bitrate mengikuti bus secara otomatis</li>
+<li>Output 12 V untuk dash, dengan sekring resettable 1,1 A</li>
+<li>Konektor Molex Micro-Fit 3.0: 24-pin (kendaraan) dan 6-pin (dash)</li>
+<li>Varian GPS: update 10 Hz</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Tidak ada output 5 V untuk sensor</p>
+<p>Modul tidak menyediakan supply 5 V. Sensor 0–5 V mengambil supply dari
+tempat lain, misalnya 5 V reference ECU.</p>
+</div>
+<h2 id="dimensi">Dimensi<a class="headerlink" href="#dimensi" title="Permanent link">&para;</a></h2>
+<p><img alt="Case MLink Extra Input" src="../img/mlink/m-link-case.png" /></p>
+<p><img alt="Drawing case MLink Extra Input: tampak atas dan tampak depan, dalam mm" src="../img/mlink/m-link-case-drawing.png" /></p>
+<p>Ukuran dalam mm. Slot mounting untuk baut M6. Titik merah adalah posisi pin 1
+di tiap konektor.</p>
+<hr />
+<h2 id="pinout-konektor-24-pin-kendaraan">Pinout Konektor 24-pin (Kendaraan)<a class="headerlink" href="#pinout-konektor-24-pin-kendaraan" title="Permanent link">&para;</a></h2>
+<p>Tampak dari luar case, dengan konektor 24-pin di sisi bawah: pin 1–12 ada di
+baris dalam (jauh dari tepi case), dari kiri ke kanan. Pin 13–24 ada di baris
+luar (sisi latch, di tepi case), dengan pin 13 tepat di bawah pin 1.</p>
+<p>Posisi pin 1 ditandai titik merah di <a href="#dimensi">drawing case</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Supply 12 V dari kunci kontak (IGN)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">UIN1</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">UIN2</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">UIN3</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">UIN4</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">UIN5</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">CAN H</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Tidak dipakai, biarkan kosong</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">RPM: tach output dari ECU (sinyal kotak)</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Tidak dipakai, biarkan kosong</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Biarkan kosong (jarak aman dari input coil)</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">RPM: negatif ignition coil</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">UIN6</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">UIN7</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">UIN8</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;">Sender Coolant Temperature ke ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;">Sender Fuel Level ke ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;">CAN L</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">Tidak dipakai, biarkan kosong</td>
+</tr>
+<tr>
+<td style="text-align: center;">21</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">22</td>
+<td style="text-align: left;">Terminator CAN: sambung ke pin 7 bila perlu</td>
+</tr>
+<tr>
+<td style="text-align: center;">23</td>
+<td style="text-align: left;">Tidak dipakai, biarkan kosong</td>
+</tr>
+<tr>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">Biarkan kosong</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pinout-konektor-6-pin-dash">Pinout Konektor 6-pin (Dash)<a class="headerlink" href="#pinout-konektor-6-pin-dash" title="Permanent link">&para;</a></h2>
+<p>Tampak dari luar case: pin 1–3 ada di baris dalam, mulai dari ujung yang dekat
+konektor 24-pin. Pin 4–6 ada di baris luar (sisi latch), dengan pin 4 di sebelah
+pin 1.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">12 V ke dash (dari supply modul, lewat sekring resettable 1,1 A)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">CAN H</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Jangan disambung</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">CAN L</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Ground</td>
+</tr>
+</tbody>
+</table>
+<p>Konektor ini memberi dash power dan CAN dalam satu kabel. CAN di konektor 6-pin
+dan 24-pin adalah bus yang sama.</p>
+<div class="admonition note">
+<p class="admonition-title">Nomor pin di sisi kabel terbalik</p>
+<p>Nomor pin di atas dilihat dari muka konektor modul. Dilihat dari sisi kabel
+pada konektor pasangan, urutannya tampak terbalik (cermin). Cocokkan dengan
+posisi latch.</p>
+</div>
+<h2 id="konektor-pasangan">Konektor Pasangan<a class="headerlink" href="#konektor-pasangan" title="Permanent link">&para;</a></h2>
+<p>Pakai housing kabel <strong>Molex Micro-Fit 3.0</strong> dua baris, 24-pin dan 6-pin,
+dengan terminal crimp Micro-Fit untuk kabel 20–24 AWG.</p>
+<hr />
+<h2 id="pemasangan">Pemasangan<a class="headerlink" href="#pemasangan" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Power.</strong> Sambungkan pin 1 ke 12 V yang menyala saat kunci kontak ON, dan
+   pin 13 serta 21 ke ground bodi.</li>
+<li><strong>CAN.</strong> Sambungkan CAN H dan CAN L ke CAN bus dash, yaitu bus yang sama
+   dengan ECU bila ECU memakai CAN. Bila dash diberi power dari modul, cukup
+   pakai konektor 6-pin.</li>
+<li><strong>Terminator.</strong> CAN bus butuh tepat dua terminator 120 Ω, satu di tiap ujung.
+   Bila modul berada di ujung bus, jumper pin 7 ke pin 22 di harness untuk
+   menyalakan terminator modul. Bila modul berada di tengah bus, biarkan pin 22
+   kosong.</li>
+<li><strong>Input.</strong> Sambungkan saklar, sensor, dan sinyal RPM sesuai bagian di bawah.</li>
+<li><strong>Atur dari DashTune.</strong> Buka DashTune, sambungkan ke dash, lalu buka kartu
+   <strong>M-Link</strong>. Lihat <a href="#pengaturan-di-dashtune">Pengaturan di DashTune</a>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Jangan beri 12 V ke pin terminator</p>
+<p>Pin 22 hanya boleh disambung ke pin 7. Tegangan 12 V di pin ini merusak
+terminator modul.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Modul diam sampai ada lalu lintas di bus</p>
+<p>Modul mencari kecepatan CAN dari frame node lain. Dengan protokol ECU
+M-Link, dash selalu mengirim sinyal "hidup" ke modul. Dengan protokol lain,
+modul mengikuti frame dari ECU, jadi modul diam selama ECU mati.</p>
+</div>
+<h3 id="antena-gps">Antena GPS<a class="headerlink" href="#antena-gps" title="Permanent link">&para;</a></h3>
+<p>Pasang antena GPS di tempat yang melihat langit terbuka, misalnya di atas
+dashboard dekat kaca depan. Atap logam, kaca film metalik, dan kap mesin
+menghalangi sinyal. Fix pertama butuh sekitar satu menit di tempat terbuka.</p>
+<h3 id="varian-imu">Varian IMU<a class="headerlink" href="#varian-imu" title="Permanent link">&para;</a></h3>
+<p>Pasang modul dengan kuat ke bodi, tidak di atas busa atau karet, supaya gaya G
+yang terbaca adalah gerakan mobil, bukan getaran modul.</p>
+<hr />
+<h2 id="input">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
+<h3 id="universal-input-uin1uin8">Universal input (UIN1–UIN8)<a class="headerlink" href="#universal-input-uin1uin8" title="Permanent link">&para;</a></h3>
+<p>Setiap UIN dipilih fungsinya di DashTune (di sana namanya Input 1–8):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fungsi</th>
+<th style="text-align: left;">Untuk</th>
+<th style="text-align: left;">Sambungan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Switch, nyala saat ground</strong></td>
+<td style="text-align: left;">Saklar yang menyambung ke ground: rem tangan, oil pressure switch, tombol</td>
+<td style="text-align: left;">Satu kabel dari saklar ke UIN. Tidak perlu resistor tambahan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Switch, nyala saat 12 V</strong></td>
+<td style="text-align: left;">Lampu dan indikator OEM: sein, lampu jauh, lampu utama</td>
+<td style="text-align: left;">Kabel dari lampu atau indikator ke UIN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensor</strong></td>
+<td style="text-align: left;">Sensor 0–5 V, atau tegangan sampai sekitar 18 V</td>
+<td style="text-align: left;">Sinyal sensor ke UIN. Kurva dan satuan diatur di DashTune</td>
+</tr>
+</tbody>
+</table>
+<p>Input sensor tampil di dash lewat <strong>Custom Channel</strong>. Dash punya 12 Custom
+Channel.</p>
+<div class="admonition tip">
+<p class="admonition-title">Membaca sensor yang juga tersambung ke ECU</p>
+<p>Sebuah UIN dengan fungsi sensor bisa ikut membaca kabel sinyal sensor ECU.
+Nilai di bawah sekitar 2,7 V bisa terbaca sedikit lebih tinggi, jadi
+kalibrasi kurvanya di DashTune dengan membandingkan nilai di ECU.</p>
+</div>
+<h3 id="lampu-indikator-dari-uin1uin6">Lampu indikator dari UIN1–UIN6<a class="headerlink" href="#lampu-indikator-dari-uin1uin6" title="Permanent link">&para;</a></h3>
+<p>Switch di UIN1–UIN6 langsung menyalakan lampu indikator dash di <strong>semua
+protokol ECU</strong>, tanpa pengaturan di dash:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Lampu dash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UIN1</td>
+<td style="text-align: left;">Sein kiri</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN2</td>
+<td style="text-align: left;">Sein kanan</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN3</td>
+<td style="text-align: left;">Lampu jauh</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN4</td>
+<td style="text-align: left;">Rem tangan</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN5</td>
+<td style="text-align: left;">Lampu utama</td>
+</tr>
+<tr>
+<td style="text-align: left;">UIN6</td>
+<td style="text-align: left;">Lampu kota</td>
+</tr>
+</tbody>
+</table>
+<p>UIN yang dipakai sebagai sensor atau sebagai tombol dash tidak menyalakan
+lampunya.</p>
+<h3 id="uin-sebagai-tombol-dash">UIN sebagai tombol dash<a class="headerlink" href="#uin-sebagai-tombol-dash" title="Permanent link">&para;</a></h3>
+<p>Switch di UIN juga bisa dipakai sebagai tombol dash. Setiap UIN punya <strong>aksi
+tekan</strong> dan <strong>aksi tahan</strong>: dashboard berikutnya atau sebelumnya, menu, kembali
+ke dashboard, atau brightness. Atur di DashTune.</p>
+<h3 id="coolant-temperature-dan-fuel-level-clt-fuel">Coolant Temperature dan Fuel Level (CLT, FUEL)<a class="headerlink" href="#coolant-temperature-dan-fuel-level-clt-fuel" title="Permanent link">&para;</a></h3>
+<p>Input ini untuk <strong>sender resistif ke ground</strong> yang hanya tersambung ke modul.
+Kurva resistansi (Ω) ke suhu atau persen diatur di DashTune.</p>
+<ul>
+<li><strong>Protokol ECU M-Link:</strong> nilainya langsung mengisi gauge Coolant Temperature
+  dan Fuel Level bawaan dash.</li>
+<li><strong>Protokol ECU lain:</strong> sejak DashTune 1.2.33, tiap sender bisa menggantikan
+  nilai dari ECU di gauge dash. Lihat <a href="#gauge-dash-dari-clt-dan-fuel">Gauge dash dari CLT dan FUEL</a>.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Jangan berbagi sender dengan ECU atau gauge asli</p>
+<p>Jangan sambungkan CLT atau FUEL ke sender yang juga tersambung ke ECU atau
+ke gauge asli mobil, karena pembacaan keduanya akan salah. Untuk membaca
+sensor yang sudah dipakai, gunakan UIN dengan fungsi sensor.</p>
+</div>
+<h3 id="rpm">RPM<a class="headerlink" href="#rpm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Pin 9:</strong> tach output dari ECU, sinyal kotak.</li>
+<li><strong>Pin 12:</strong> negatif ignition coil, untuk mesin tanpa tach output.
+  Pin 11 di sebelahnya harus tetap kosong.</li>
+</ul>
+<p>Bila keduanya tersambung, dash memakai RPM dari ECU selama ada pulsa, lalu dari
+coil. Atur <strong>pulsa per putaran</strong> untuk tiap input di DashTune:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mesin</th>
+<th style="text-align: center;">Pulsa per putaran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4 silinder, wasted spark (coil ganda)</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">4 silinder COP, satu coil saja yang disadap</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Rentangnya 0.1 sampai 24, dengan satu desimal.</p>
+<h3 id="battery-voltage">Battery voltage<a class="headerlink" href="#battery-voltage" title="Permanent link">&para;</a></h3>
+<p>Modul mengukur tegangan supply-nya sendiri. Pada protokol ECU M-Link, nilai ini
+tampil sebagai battery voltage di dash.</p>
+<hr />
+<h2 id="protokol-ecu-di-dash">Protokol ECU di Dash<a class="headerlink" href="#protokol-ecu-di-dash" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kendaraan</th>
+<th style="text-align: left;">Protokol di dash</th>
+<th style="text-align: left;">Yang didapat dari MLink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ECU dengan CAN (rusEFI, Haltech, MaxxECU, ECUMASTER, dan lainnya)</td>
+<td style="text-align: left;">Tetap protokol ECU-nya</td>
+<td style="text-align: left;">Lampu indikator UIN1–UIN6, sensor UIN lewat Custom Channel, GPS, IMU, dan bila dipilih, gauge Coolant Temperature dan Fuel Level dari sender CLT dan FUEL</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tanpa CAN bus</td>
+<td style="text-align: left;"><strong>M-Link</strong></td>
+<td style="text-align: left;">Semua di atas, plus RPM, battery voltage, CLT, dan Fuel Level</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk memilih protokol M-Link: di dash buka <strong>Setting → CAN → ECU protocol →
+M-Link</strong>, atau di DashTune <strong>General Setting → ECU → M-Link</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">OBD-II</p>
+<p>Pengaturan M-Link dari DashTune tidak tersedia selama protokol ECU OBD-II.</p>
+</div>
+<hr />
+<h2 id="pengaturan-di-dashtune">Pengaturan di DashTune<a class="headerlink" href="#pengaturan-di-dashtune" title="Permanent link">&para;</a></h2>
+<p>Buka kartu <strong>M-Link</strong> di beranda DashTune. Kartu ini muncul bila dash mendukung
+MLink.</p>
+<p><img alt="Kartu M-Link di beranda DashTune" src="../img/mlink/dashtune-id-home-card.png" width="260" />
+<img alt="Status modul di DashTune" src="../img/mlink/dashtune-id-module.png" width="260" /></p>
+<ul>
+<li><strong>Modul:</strong> node, versi firmware, status input, serta status GPS dan IMU.</li>
+<li><strong>Pengaturan:</strong><ul>
+<li><strong>Pulsa tach coil per putaran</strong> dan <strong>Pulsa tach ECU per putaran</strong>.</li>
+<li><strong>Kirim GPS dan IMU:</strong> nyalakan hanya di satu MLink dalam mobil.</li>
+<li><strong>Ganti node:</strong> setiap MLink dan CAN IO Extender di bus perlu node
+  sendiri. Custom Channel untuk node lama berhenti terbarui.</li>
+<li>Tekan <strong>Simpan</strong> setelah mengubah nilai.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Pengaturan MLink di DashTune" src="../img/mlink/dashtune-id-settings.png" width="260" /></p>
+<ul>
+<li><strong>Input:</strong> fungsi Input 1–8, yaitu UIN1–UIN8. Pilih <strong>Switch</strong> (nyala saat
+  12 V atau saat ground) atau <strong>Sensor</strong> (dengan nama, satuan, dan jumlah
+  desimal).</li>
+</ul>
+<p><img alt="Daftar input MLink di DashTune" src="../img/mlink/dashtune-id-inputs.png" width="260" />
+<img alt="Memilih fungsi input" src="../img/mlink/dashtune-id-input-used-for.png" width="260" /></p>
+<ul>
+<li><strong>Kurva input:</strong> ubah tegangan input atau resistansi sender menjadi nilai
+  sendiri, 2 sampai 8 titik.</li>
+<li><strong>Update firmware</strong> dan <strong>Restart M-Link</strong>.</li>
+</ul>
+<p><img alt="Kurva CLT dalam ohm di DashTune" src="../img/mlink/dashtune-id-curve-clt.png" width="260" /></p>
+<p>Layar M-Link juga bisa dibuka dari <strong>Custom Channels → Preset modul → M-Link</strong>
+(DashTune 1.2.34).</p>
+<h3 id="gauge-dash-dari-clt-dan-fuel">Gauge dash dari CLT dan FUEL<a class="headerlink" href="#gauge-dash-dari-clt-dan-fuel" title="Permanent link">&para;</a></h3>
+<p>Dengan protokol ECU selain M-Link, layar M-Link di DashTune 1.2.33 atau lebih
+baru punya kartu <strong>Gauge dash</strong> dengan dua saklar:</p>
+<ul>
+<li><strong>Coolant temp dari CLT</strong></li>
+<li><strong>Fuel level dari FUEL</strong></li>
+</ul>
+<p>Saklar yang dinyalakan membuat dash memakai sender itu, bukan nilai dari ECU.
+DashTune menyiapkan satu Custom Channel untuknya sendiri, jadi tidak ada CAN ID
+yang perlu diketik.</p>
+<ol>
+<li>Atur dulu kurva sender di <strong>Kurva input</strong>, minimal 2 titik. Kurva CLT harus
+   menghasilkan °C, kurva FUEL 0–100 %. Selama kurva belum ada, barisnya
+   menulis "Atur kurva CLT dulu" (atau FUEL); ketuk untuk membuka kurvanya.</li>
+<li>
+<p>Nyalakan saklarnya.</p>
+</li>
+<li>
+<p>Bila kurva sender dihapus, saklarnya ikut mati dan gauge itu kembali memakai
+  ECU.</p>
+</li>
+<li><strong>Fuel level dari FUEL</strong> juga bisa dipilih di <strong>General Setting → Sumber fuel
+  level → Sender FUEL M-Link</strong>. Pilihan ini juga butuh kurva FUEL.</li>
+<li>Bila semua Custom Channel sudah terpakai, DashTune memberi tahu. Hapus satu
+  dulu di Custom Channels.</li>
+<li>Dengan protokol M-Link kartu ini tidak muncul, karena sender sudah mengisi
+  kedua gauge.</li>
+</ol>
+<p>Aturan pemasangan tetap sama: CLT dan FUEL hanya untuk sender yang tersambung ke
+modul saja (lihat <a href="#coolant-temperature-dan-fuel-level-clt-fuel">Coolant Temperature dan Fuel Level</a>).</p>
+<h3 id="gps-dan-imu-di-dash">GPS dan IMU di dash<a class="headerlink" href="#gps-dan-imu-di-dash" title="Permanent link">&para;</a></h3>
+<p>Dengan varian GPS, <strong>Setting → GPS</strong> di dash menampilkan sumber <strong>M-Link GPS</strong>,
+status fix, jumlah satelit, kecepatan, dan posisi. Kecepatan dari GPS dipakai
+dash selama ada fix. Dengan varian IMU, G meter di dash memakai gaya G dari
+modul.</p>
+<h3 id="kecepatan-gps-ke-ecu-rusefi">Kecepatan GPS ke ECU rusEFI<a class="headerlink" href="#kecepatan-gps-ke-ecu-rusefi" title="Permanent link">&para;</a></h3>
+<p>Mulai firmware modul <strong>0.6</strong>, varian GPS bisa mengirim kecepatan GPS ke ECU
+rusEFI sebagai CAN VSS, misalnya untuk mobil tanpa sensor kecepatan.</p>
+<ol>
+<li>Update firmware modul ke 0.6 atau lebih baru (lihat
+   <a href="#update-firmware-modul">Update Firmware Modul</a>).</li>
+<li>Di dash buka <strong>Setting → GPS</strong>, lalu nyalakan <strong>M-Link speed to ECU</strong>.</li>
+<li>
+<p>Di TunerStudio, menu <strong>CAN-bus</strong>: nyalakan CAN read dan <strong>Enable CAN VSS</strong>,
+   pilih <strong>CAN VSS type</strong> = <strong>BMW E8x/E9x</strong>, dengan scaling 1.0.</p>
+</li>
+<li>
+<p>Kecepatan hanya dikirim selama GPS fix. Tanpa fix, ECU membaca tidak ada
+  kecepatan.</p>
+</li>
+<li>Saat mobil diam, kecepatan tetap 0.</li>
+<li>Default mati, dan mati sendiri di protokol ECU OBD-II. Modul juga berhenti
+  mengirim bila di bus ada perangkat OBD-II atau sumber kecepatan lain.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">ECU Mazduino</p>
+<p>ECU Mazduino dengan firmware terbaru bisa langsung memilih <strong>CAN VSS type
+= M-Link GPS</strong> (lihat <a href="../tunerstudio-canbus/#gps-m-link-sebagai-sumber-kecepatan">GPS M-Link sebagai Sumber Kecepatan</a>),
+tanpa menyalakan fitur ini.</p>
+</div>
+<hr />
+<h2 id="update-firmware-modul">Update Firmware Modul<a class="headerlink" href="#update-firmware-modul" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Mesin mati, kunci kontak ON, dan HP dekat dash.</li>
+<li>Di DashTune buka <strong>M-Link → Update firmware</strong>. DashTune mengunduh firmware
+   terbaru dan mengirimnya lewat dash.</li>
+<li>Biarkan layar terbuka sampai selesai. Dash tetap jalan; input MLink berhenti
+   sekitar setengah menit.</li>
+</ol>
+<p><img alt="Update firmware MLink di DashTune" src="../img/mlink/dashtune-id-update.png" width="260" /></p>
+<p>Bila firmware baru gagal berjalan, modul kembali sendiri ke firmware lamanya.
+Modul dengan firmware lebih lama dari 0.4 perlu satu kali update lewat USB:
+hubungi support Mazduino.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Modul dengan firmware lebih lama dari 0.5 hanya melaporkan versinya saat
+<strong>Kirim GPS dan IMU</strong> aktif. Mulai 0.5, versi selalu terbaca.</p>
+</div>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gejala</th>
+<th style="text-align: left;">Periksa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DashTune: "No M-Link found"</td>
+<td style="text-align: left;">Supply 12 V di pin 1 dan ground; kabel CAN H/L tidak tertukar; ada lalu lintas di bus (ECU menyala, atau protokol dash M-Link)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Data tidak stabil atau hilang-hilang</td>
+<td style="text-align: left;">Jumlah terminator di bus harus tepat dua</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lampu indikator berkedip saat input dipakai sensor</td>
+<td style="text-align: left;">Pastikan fungsi input itu di DashTune adalah <strong>Sensor</strong>, bukan switch</td>
+</tr>
+<tr>
+<td style="text-align: left;">RPM dua kali lipat atau setengah</td>
+<td style="text-align: left;">Pulsa per putaran di DashTune</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPS tidak fix</td>
+<td style="text-align: left;">Posisi antena; lihat <a href="#antena-gps">Antena GPS</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dua MLink di satu bus</td>
+<td style="text-align: left;">Beri node berbeda, dan nyalakan <strong>Kirim GPS dan IMU</strong> hanya di satu modul</td>
+</tr>
+</tbody>
+</table>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../can-io-extender/" class="btn btn-neutral float-left" title="CAN IO Extender"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../igbt-4ch/" class="btn btn-neutral float-right" title="IGBT 4CH">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../can-io-extender/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../igbt-4ch/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
