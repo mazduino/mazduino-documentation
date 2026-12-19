@@ -440,7 +440,7 @@ Urutan menu di beranda DashTune:
 | **Lampu LED** | Shift light dan indikator, hanya pada dash yang memiliki strip LED |
 | **Splash** | Membuat gambar pembuka sendiri (lihat di bawah) |
 | **Update Firmware** | Memperbarui firmware dash. Di bagian bawahnya ada **Mode WiFi OTA** untuk menyalakan WiFi dash agar bisa dijangkau dari komputer |
-| **Info** | Kondisi dash (battery voltage, suhu, memori, penyimpanan, uptime), diperbarui setiap 2 detik, plus versi firmware dan sumber data |
+| **Info** | Kondisi dash (battery voltage, suhu, memori, penyimpanan, uptime) dan versi firmware |
 
 #### Tema dan Theme Store
 
@@ -464,11 +464,8 @@ pensil untuk mengubah switch, atau **+** untuk menambah switch baru. Ikon,
 **Tahan untuk aktif**, dan **Tetap ON setelah dash mati** diatur di sini (lihat
 [Switch Panel](#switch-panel)).
 
-Kalau fuel level diambil dari sender FUEL M-Link atau dari Custom Channel,
-firmware dash **2026-12-16** atau lebih baru meredam pembacaannya. Angka dan
-bar fuel jadi lebih tenang saat mobil berjalan, tidak ikut naik-turun karena
-bensin di tangki bergoyang. Fuel level dari ECU tidak berubah, tetap tampil
-apa adanya.
+Fuel level dari sender FUEL M-Link atau Custom Channel diredam oleh dash,
+jadi tidak ikut naik-turun saat bensin di tangki bergoyang.
 
 **Riwayat Pengaturan** ada di tab **Lainnya → Akun**. Di sana tersimpan
 pengaturan dash dari waktu ke waktu. Periksa dulu isinya, lalu pilih yang

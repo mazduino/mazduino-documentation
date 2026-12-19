@@ -148,9 +148,6 @@ How to use it is on the
 [WBO CAN Controller](wbo-can-controller.md#update-through-the-racedash-dashtune)
 page.
 
-From DashTune **1.2.35**, a **Switch Panel** card also shows up after updating
-the dash firmware. See [Switch Panel](#switch-panel) below.
-
 ### 3. Themes
 
 The theme sets the look of the dash's main screen. Open the **Themes** card:
@@ -282,32 +279,19 @@ splash, background, themes and settings are kept.
 
 ### Switch Panel
 
-Racedash Basic has no touch screen, so you set up the switches and switch them
-from the DashTune app on your phone, over Bluetooth. The screen is the same as
-the [Switch Panel on Racedash Pro](mazduino-racedash-pro.en.md#switch-panel):
-tap **+** to add a switch, the pencil icon to edit it, and tap a switch to turn
-it on or off.
-
-- Up to 16 switches.
-- The dash keeps each switch's ON/OFF state, also after it is switched off,
-  and sends it to the ECU over CAN.
-- The switches can't be pressed from the dash screen or its buttons.
-- The **Switch Panel** card only shows up after updating the dash firmware. No
-  card yet? Update first through [Update Firmware](#7-update-firmware).
-
-Examples of switches for Mazduino ECU features are in
+The **Switch Panel** card lets you make switches that send CAN commands to the
+ECU, then turn them on and off from your phone. Each switch keeps its state
+even after the dash is switched off. It needs dash firmware 1.8.5 or newer
+and the latest DashTune. There is no Switch Panel on Speeduino dashes or while
+the ECU protocol is OBD-II. Examples are in
 [Switch Panel for ECU Features](racedash-switch-panel-ecu.en.md).
 
 ### 8. Info and Factory reset
 
-The **Info** card opens the same Info screen as Racedash Pro (DashTune 1.2.35
-or newer). The top shows how the dash is doing: battery voltage, temperature,
-memory, storage and uptime (how long the dash has been on). The numbers refresh
-every 2 seconds. Below that are the dash details: firmware version and data
-source (ECU protocol).
-
-At the very bottom, under the dash details, is **Factory reset**: every setting goes back to default and the dash restarts.
-Installed themes, the splash and the background are kept.
+The **Info** card shows how the dash is doing (battery voltage, temperature,
+memory, storage, uptime), the firmware version and the ECU protocol. At the
+bottom is **Factory reset**: every setting goes back to default and the dash
+restarts. Installed themes, the splash and the background are kept.
 
 ### Ask Dina
 

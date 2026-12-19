@@ -371,10 +371,7 @@ kerusakan.
 
 **Update wideband dari Racedash Pro gagal dengan "Tidak berhasil (link)"**
 
-- Di beberapa HP, update firmware wideband lewat Bluetooth dari Racedash Pro
-  bisa gagal dengan pesan ini. Update DashTune ke versi **1.2.35** atau lebih
-  baru, lalu ulangi update. Kalau update sempat terputus, ketuk **Pindai**,
-  lalu **Selesaikan update**.
+- Update DashTune ke versi terbaru, lalu ulangi update.
 
 **Tidak ada data di bus CAN**
 

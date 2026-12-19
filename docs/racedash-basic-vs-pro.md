@@ -22,7 +22,7 @@ DashTune lewat **Bluetooth**, dan menerima update firmware dari DashTune.
 | Tampilan | Tema Classic bawaan, tema lain dipasang dari DashTune | Template bawaan dan tema dari Theme Store di DashTune |
 | Pilihan ECU | Sesuai firmware pesanan, bisa diganti lewat DashTune (Flash protokol lain) | Dipilih dari menu di layar atau DashTune |
 | RPM shift light (LED) | Bar RPM, pada model yang punya strip LED | Atur tiap LED, Shift RPM per gigi, kedip di limiter, lampu sein di bar |
-| Switch Panel (tombol CAN) | Diatur dan dinyalakan dari DashTune, setelah update firmware dash | Di layar dash, termasuk tombol START untuk Standalone ECU |
+| Switch Panel (tombol CAN) | Dari DashTune di HP | Di layar dash, termasuk tombol START untuk Standalone ECU |
 | Alarm di layar | — | Ya |
 | Data log | — | Ya, disimpan di memori dash |
 | Navigasi dan musik dari HP | — | Ya, lewat DashTune |

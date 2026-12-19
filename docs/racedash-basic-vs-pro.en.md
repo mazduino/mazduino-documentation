@@ -22,7 +22,7 @@ DashTune over **Bluetooth**, and get firmware updates from DashTune.
 | Look | Built-in Classic theme, more themes installed from DashTune | Built-in templates and themes from the Theme Store in DashTune |
 | ECU choice | Set by the firmware you ordered, changeable through DashTune (Flash a different protocol) | Picked in the on-screen menu or DashTune |
 | RPM shift light (LEDs) | RPM bar, on models with an LED strip | Per-LED setup, Shift RPM per gear, flash at the rev limiter, turn signals on the bar |
-| Switch Panel (CAN buttons) | Set up and switched from DashTune, after updating the dash firmware | On the dash screen, including a START button for Standalone ECU |
+| Switch Panel (CAN buttons) | From DashTune on the phone | On the dash screen, including a START button for Standalone ECU |
 | On-screen alarms | — | Yes |
 | Data log | — | Yes, saved in the dash memory |
 | Navigation and music from the phone | — | Yes, through DashTune |

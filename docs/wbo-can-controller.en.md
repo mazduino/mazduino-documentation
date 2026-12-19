@@ -369,10 +369,7 @@ processCanRxSecondVss"**
 
 **Wideband update from Racedash Pro fails with "Tidak berhasil (link)"**
 
-- On some phones, a wideband firmware update over Bluetooth from Racedash Pro
-  could fail with this message. Update DashTune to **1.2.35** or newer, then
-  run the update again. If the update was cut off midway, tap **Scan**, then
-  **Finish the update**.
+- Update DashTune to the latest version, then run the update again.
 
 **No data on the CAN bus**
 
