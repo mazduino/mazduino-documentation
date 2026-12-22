@@ -329,7 +329,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 14:22:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 Desember 2026 07:37:14 UTC">22 Desember 2026</span></em></p>
   <h1 id="mazduino-racedash-basic">Mazduino Racedash Basic<a class="headerlink" href="#mazduino-racedash-basic" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Racedash Basic adalah dash display digital ringkas (3.5" dan 4") yang
@@ -383,9 +383,9 @@ dash 4" memakai <a href="#racedash-4-cabus-konektor-dtm4">konektor DTM4</a>.</p>
 <li><strong>Tema</strong>: tema Classic bawaan, dan tema lain dari <strong>Galeri tema</strong> di
   DashTune, lengkap dengan background-nya</li>
 <li><strong>ECU</strong>: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II, dan
-  Speeduino (Serial), plus <strong>Custom</strong> untuk peta data CAN sendiri. Di M2, M3,
-  dan C1 tipe ECU dipilih dari DashTune; M1 memakai firmware untuk ECU sesuai
-  pesanan. Lihat <a href="#5-protokol-can">Protokol CAN</a></li>
+  Speeduino (Serial), plus <strong>Custom</strong> untuk peta data CAN sendiri. Protokol ECU
+  mengikuti firmware sesuai pesanan, dan bisa diganti dari DashTune tanpa
+  mengirim dash balik. Lihat <a href="#5-protokol-can">Protokol CAN</a></li>
 <li><strong>LED RPM</strong> pada dash yang punya strip LED: RPM mulai menyala, Shift RPM,
   kecerahan, empat pola bar, dan tes LED</li>
 <li><strong>Reset pabrik</strong> dari DashTune</li>
@@ -557,16 +557,23 @@ Voltage, atau ADV. Pilih <strong>Nonaktif</strong> untuk mengosongkan panel. Daf
 mengikuti tema yang aktif: panel yang tidak dipakai tema itu dikelompokkan di
 <strong>Tidak tampil di tema ini</strong>.</p>
 <h3 id="5-protokol-can">5. Protokol CAN<a class="headerlink" href="#5-protokol-can" title="Permanent link">&para;</a></h3>
-<p>Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya.</p>
+<p>Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya. Pada
+Racedash Basic, protokol ECU ditentukan oleh firmware sesuai pesanan. Karena
+itu, di sini hanya tampil ECU tersebut dan <strong>Custom</strong>, dengan catatan "Dash ini
+dibuat untuk satu ECU". Bitrate mengikuti protokolnya, misalnya Link 1000 kbps
+dan rusEFI 500 kbps.</p>
+<p><img alt="Protokol CAN dan Update Firmware di DashTune pada dash dengan firmware Link" src="../img/dash/dashtune-basic-can-protocol.png" /></p>
+<p>Protokol yang dipakai dash juga terlihat di:</p>
 <ul>
-<li><strong>M2, M3, dan C1</strong> — pilih ECU langsung di sini: Haltech, rusEFI, MaxxECU,
-  OBD-II, aRacer, ECUMASTER, Link, atau <strong>Custom</strong>. Tidak perlu ganti firmware.</li>
-<li><strong>M1</strong> — firmware dibuat untuk satu ECU sesuai pesanan, jadi di sini hanya
-  protokol ECU itu dan <strong>Custom</strong> yang bisa dipilih. Kalau ECU di mobil diganti
-  merek, dash tidak perlu dikirim balik: buka
-  <a href="#7-update-firmware">Update Firmware</a> dan pilih <strong>Flash protokol lain</strong>.
-  DashTune akan meminta konfirmasi sebelum mem-flash.</li>
+<li><strong>Layar splash</strong> saat dash baru menyala, di pojok kanan bawah, misalnya
+  <strong>LINK</strong> atau <strong>RUSEFI</strong></li>
+<li>Kartu <strong>Protokol ECU</strong> di <a href="#7-update-firmware">Update Firmware</a>: "Dash ini
+  memakai build …"</li>
 </ul>
+<p>Kalau ECU di mobil berbeda dari firmware dash, atau mobil ganti ECU, dash tidak
+perlu dikirim balik: buka <a href="#7-update-firmware">Update Firmware</a>, pilih <strong>Flash
+protokol lain</strong>, lalu pilih ECU-nya. DashTune akan meminta konfirmasi sebelum
+mem-flash. Mengganti protokol tanpa ganti firmware hanya ada di Racedash Pro.</p>
 <p><strong>Custom</strong> dipakai untuk ECU yang tidak ada di daftar, dengan peta data CAN
 yang diatur sendiri.</p>
 <p>Dash <strong>Speeduino</strong> tersambung lewat serial dan memakai firmware Speeduino

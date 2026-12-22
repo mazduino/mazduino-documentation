@@ -319,7 +319,7 @@
     <a href="../../setting-ecu-racedash/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 14:46:15 UTC">December 2, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 07:37:14 UTC">December 22, 2026</span></em></p>
   <h1 id="ecu-configuration-for-racedash">ECU Configuration for Racedash<a class="headerlink" href="#ecu-configuration-for-racedash" title="Permanent link">&para;</a></h1>
 <p>This page covers the <strong>ECU</strong> side: what must be enabled on the ECU so its data
 reaches the dash. For the settings on the dash itself, see
@@ -406,11 +406,10 @@ read with the rusEFI profile will not give correct data.</p>
 </tbody>
 </table>
 <p>On <strong>Racedash Pro</strong>, the ECU type is selected from DashTune or the on-screen
-menu without changing firmware. On <strong>Racedash Basic M2, M3 and C1</strong>, the ECU
-type is also picked in DashTune (the <strong>CAN Protocol</strong> menu) without changing
-firmware. On <strong>Racedash M1</strong>, the ECU type is tied to the firmware for your
-order; changing it means flashing another protocol's firmware through
-DashTune (<strong>Flash another protocol</strong>). Speeduino uses its own Speeduino
+menu without changing firmware. On <strong>Racedash Basic</strong> (M1, M2, M3, C1), the
+ECU type is tied to the firmware for your order; changing it means flashing
+another protocol's firmware through DashTune (<strong>Update Firmware</strong> → <strong>Flash a
+different protocol</strong>), without sending the dash back. Speeduino uses its own Speeduino
 firmware, because it connects over serial.</p>
 <hr />
 <h2 id="rusefi">rusEFI<a class="headerlink" href="#rusefi" title="Permanent link">&para;</a></h2>
@@ -509,8 +508,10 @@ tried with a real Megasquirt ECU.</p>
 </ul>
 <p>On the dash, pick the <strong>Megasquirt</strong> protocol.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
-<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On the dash, pick the
-<strong>ECUMASTER</strong> protocol.</p>
+<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On Racedash Pro, pick the
+<strong>ECUMASTER</strong> protocol. Racedash Basic needs the <strong>ECUMASTER</strong> firmware; if the dash
+splash shows another ECU, change it in DashTune: <strong>Update Firmware</strong> → <strong>Flash
+a different protocol</strong> → <strong>ECUMASTER</strong>.</p>
 <ul>
 <li><strong>CAN speed:</strong> <strong>1 Mbps</strong>, the EMU Black default</li>
 <li><strong>What must be enabled on the ECU:</strong> "EMU stream" with <strong>base ID <code>0x600</code></strong>
@@ -519,8 +520,10 @@ tried with a real Megasquirt ECU.</p>
 <p>EMU Black can be set to 500 kbps, but the dash reads this profile <strong>only at
 1 Mbps</strong>. If your ECU has already been set to 500 kbps, set it back to 1 Mbps.</p>
 <h2 id="link-g4-g4x-g5">Link G4+ / G4X / G5<a class="headerlink" href="#link-g4-g4x-g5" title="Permanent link">&para;</a></h2>
-<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On the dash, pick the
-<strong>Link</strong> protocol.</p>
+<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On Racedash Pro, pick the
+<strong>Link</strong> protocol. Racedash Basic needs the <strong>Link</strong> firmware; if the dash
+splash shows another ECU, change it in DashTune: <strong>Update Firmware</strong> → <strong>Flash
+a different protocol</strong> → <strong>Link</strong>.</p>
 <ul>
 <li><strong>CAN speed:</strong> <strong>1 Mbps</strong></li>
 <li><strong>What must be enabled on the ECU:</strong> the <strong>Generic Dash</strong> stream in PCLink

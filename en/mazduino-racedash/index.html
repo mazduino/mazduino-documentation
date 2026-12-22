@@ -329,7 +329,7 @@
     <a href="../../mazduino-racedash/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 14:22:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 07:37:14 UTC">December 22, 2026</span></em></p>
   <h1 id="mazduino-racedash-basic">Mazduino Racedash Basic<a class="headerlink" href="#mazduino-racedash-basic" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Racedash Basic is a compact digital dash display (3.5" and 4") that
@@ -383,9 +383,9 @@ lines are summed up in <a href="../racedash-basic-vs-pro/">Racedash Basic vs Rac
 <li><strong>Themes</strong>: the built-in Classic theme, plus more from the <strong>theme gallery</strong>
   in DashTune, with their backgrounds</li>
 <li><strong>ECUs</strong>: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II and
-  Speeduino (Serial), plus <strong>Custom</strong> for your own CAN data map. On the M2, M3
-  and C1 the ECU type is picked in DashTune; the M1 runs firmware for the ECU
-  you ordered. See <a href="#5-can-protocol">CAN Protocol</a></li>
+  Speeduino (Serial), plus <strong>Custom</strong> for your own CAN data map. The ECU
+  protocol follows the firmware you ordered, and can be changed from DashTune
+  without sending the dash back. See <a href="#5-can-protocol">CAN Protocol</a></li>
 <li><strong>RPM LEDs</strong> on dashes with an LED strip: start RPM, Shift RPM, brightness,
   four bar patterns, and an LED test</li>
 <li><strong>Factory reset</strong> from DashTune</li>
@@ -558,16 +558,24 @@ Voltage or ADV. Pick <strong>Disabled</strong> to leave a panel empty. The panel
 active theme: panels the theme does not use are grouped under <strong>Not shown in
 this theme</strong>.</p>
 <h3 id="5-can-protocol">5. CAN Protocol<a class="headerlink" href="#5-can-protocol" title="Permanent link">&para;</a></h3>
-<p>This menu shows the ECU protocol the dash reads and its CAN bitrate.</p>
+<p>This menu shows the ECU protocol the dash reads and its CAN bitrate. On
+Racedash Basic the ECU protocol is set by the firmware you ordered, so this
+menu shows only that ECU and <strong>Custom</strong>, with a note that the dash was made for
+one ECU. The bitrate follows the protocol, for example 1000 kbps for Link and
+500 kbps for rusEFI.</p>
+<p><img alt="CAN Protocol and Update Firmware in DashTune on a dash with Link firmware" src="../../img/dash/dashtune-basic-can-protocol.png" /></p>
+<p>You can also see the dash's protocol on:</p>
 <ul>
-<li><strong>M2, M3 and C1</strong>: pick the ECU right here: Haltech, rusEFI, MaxxECU,
-  OBD-II, aRacer, ECUMASTER, Link or <strong>Custom</strong>. No firmware change needed.</li>
-<li><strong>M1</strong>: the firmware is built for one ECU as ordered, so only that ECU's
-  protocol and <strong>Custom</strong> can be picked here. If the car gets a different ECU,
-  the dash does not need to be sent back: open
-  <a href="#7-update-firmware">Update Firmware</a> and pick <strong>Flash a different protocol</strong>.
-  DashTune asks for confirmation before flashing.</li>
+<li>The <strong>splash screen</strong> right after power-on, bottom-right corner, for example
+  <strong>LINK</strong> or <strong>RUSEFI</strong></li>
+<li>The <strong>ECU Protocol</strong> card in <a href="#7-update-firmware">Update Firmware</a>: "This
+  dash runs the … build"</li>
 </ul>
+<p>If the car's ECU does not match the dash firmware, or the car gets a different
+ECU, the dash does not need to be sent back: open
+<a href="#7-update-firmware">Update Firmware</a>, pick <strong>Flash a different protocol</strong>,
+then pick the ECU. DashTune asks for confirmation before flashing. Changing the
+protocol without changing firmware is a Racedash Pro feature.</p>
 <p><strong>Custom</strong> is for ECUs that are not on the list, with a CAN data map you set up
 yourself.</p>
 <p><strong>Speeduino</strong> dashes connect over serial and use their own Speeduino firmware,
