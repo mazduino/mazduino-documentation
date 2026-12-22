@@ -319,7 +319,7 @@
     <a href="../../setting-ecu-racedash/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 07:37:14 UTC">December 22, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 07:41:31 UTC">December 22, 2026</span></em></p>
   <h1 id="ecu-configuration-for-racedash">ECU Configuration for Racedash<a class="headerlink" href="#ecu-configuration-for-racedash" title="Permanent link">&para;</a></h1>
 <p>This page covers the <strong>ECU</strong> side: what must be enabled on the ECU so its data
 reaches the dash. For the settings on the dash itself, see
@@ -381,19 +381,19 @@ read with the rusEFI profile will not give correct data.</p>
 </tr>
 <tr>
 <td style="text-align: left;">ECUMASTER EMU Black</td>
-<td style="text-align: center;">Yes (M2, M3, C1)</td>
+<td style="text-align: center;">Yes (M2)</td>
 <td style="text-align: center;">Yes</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Link G4+/G4X/G5</td>
-<td style="text-align: center;">Yes (M2, M3, C1)</td>
+<td style="text-align: center;">Yes (M2)</td>
 <td style="text-align: center;">Yes</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">OBD-II (stock ECU)</td>
-<td style="text-align: center;">Yes (M2, M3, C1)</td>
+<td style="text-align: center;">—</td>
 <td style="text-align: center;">Yes</td>
 <td style="text-align: left;">500 kbps</td>
 </tr>
@@ -508,7 +508,7 @@ tried with a real Megasquirt ECU.</p>
 </ul>
 <p>On the dash, pick the <strong>Megasquirt</strong> protocol.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
-<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On Racedash Pro, pick the
+<p><strong>For Racedash Pro and Racedash Basic M2.</strong> On Racedash Pro, pick the
 <strong>ECUMASTER</strong> protocol. Racedash Basic needs the <strong>ECUMASTER</strong> firmware; if the dash
 splash shows another ECU, change it in DashTune: <strong>Update Firmware</strong> → <strong>Flash
 a different protocol</strong> → <strong>ECUMASTER</strong>.</p>
@@ -520,7 +520,7 @@ a different protocol</strong> → <strong>ECUMASTER</strong>.</p>
 <p>EMU Black can be set to 500 kbps, but the dash reads this profile <strong>only at
 1 Mbps</strong>. If your ECU has already been set to 500 kbps, set it back to 1 Mbps.</p>
 <h2 id="link-g4-g4x-g5">Link G4+ / G4X / G5<a class="headerlink" href="#link-g4-g4x-g5" title="Permanent link">&para;</a></h2>
-<p><strong>For Racedash Pro and Racedash Basic M2, M3, C1.</strong> On Racedash Pro, pick the
+<p><strong>For Racedash Pro and Racedash Basic M2.</strong> On Racedash Pro, pick the
 <strong>Link</strong> protocol. Racedash Basic needs the <strong>Link</strong> firmware; if the dash
 splash shows another ECU, change it in DashTune: <strong>Update Firmware</strong> → <strong>Flash
 a different protocol</strong> → <strong>Link</strong>.</p>
@@ -537,8 +537,8 @@ to confirm is that the car supports it: only <strong>OBD-II over CAN
 shows up depends on which PIDs your car answers.</p>
 <p>Read the <a href="../mazduino-racedash-pro/#obd-ii-limitations">OBD-II limitations</a> before
 relying on this mode.</p>
-<p>On Racedash Basic, OBD-II can be picked on the M2, M3 and C1, but not on
-the M1.</p>
+<p>OBD-II is only available on Racedash Pro. Racedash Basic has no OBD-II
+firmware yet.</p>
 <h2 id="speeduino">Speeduino<a class="headerlink" href="#speeduino" title="Permanent link">&para;</a></h2>
 <p>Speeduino has no CAN, so it connects over <strong>serial</strong>: the dash TX/RX pins to
 the Speeduino secondary serial, with a shared ground.</p>

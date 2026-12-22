@@ -319,7 +319,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/setting-ecu-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 Desember 2026 07:37:14 UTC">22 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 Desember 2026 07:41:31 UTC">22 Desember 2026</span></em></p>
   <h1 id="konfigurasi-ecu-untuk-racedash">Konfigurasi ECU untuk Racedash<a class="headerlink" href="#konfigurasi-ecu-untuk-racedash" title="Permanent link">&para;</a></h1>
 <p>Halaman ini membahas sisi <strong>ECU</strong>-nya: apa yang harus diaktifkan di ECU supaya
 datanya sampai ke dash. Untuk pengaturan dash-nya sendiri, lihat
@@ -382,19 +382,19 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.</p>
 </tr>
 <tr>
 <td style="text-align: left;">ECUMASTER EMU Black</td>
-<td style="text-align: center;">Ya (M2, M3, C1)</td>
+<td style="text-align: center;">Ya (M2)</td>
 <td style="text-align: center;">Ya</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Link G4+/G4X/G5</td>
-<td style="text-align: center;">Ya (M2, M3, C1)</td>
+<td style="text-align: center;">Ya (M2)</td>
 <td style="text-align: center;">Ya</td>
 <td style="text-align: left;"><strong>1 Mbps</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">OBD-II (ECU standar)</td>
-<td style="text-align: center;">Ya (M2, M3, C1)</td>
+<td style="text-align: center;">—</td>
 <td style="text-align: center;">Ya</td>
 <td style="text-align: left;">500 kbps</td>
 </tr>
@@ -509,7 +509,7 @@ dicoba dengan ECU Megasquirt asli.</p>
 </ul>
 <p>Di dash, pilih protokol <strong>Megasquirt</strong>.</p>
 <h2 id="ecumaster-emu-black">ECUMASTER EMU Black<a class="headerlink" href="#ecumaster-emu-black" title="Permanent link">&para;</a></h2>
-<p><strong>Untuk Racedash Pro dan Racedash Basic M2, M3, C1.</strong> Di Racedash Pro, pilih
+<p><strong>Untuk Racedash Pro dan Racedash Basic M2.</strong> Di Racedash Pro, pilih
 protokol <strong>ECUMASTER</strong>. Racedash Basic memakai firmware <strong>ECUMASTER</strong>; kalau splash dash
 menampilkan ECU lain, ganti lewat DashTune: <strong>Update Firmware</strong> → <strong>Flash
 protokol lain</strong> → <strong>ECUMASTER</strong>.</p>
@@ -521,7 +521,7 @@ protokol lain</strong> → <strong>ECUMASTER</strong>.</p>
 <p>EMU Black bisa diatur ke 500 kbps, tetapi dash membaca profil ini <strong>hanya pada
 1 Mbps</strong>. Kalau ECU Anda terlanjur diatur 500 kbps, kembalikan ke 1 Mbps.</p>
 <h2 id="link-g4-g4x-g5">Link G4+ / G4X / G5<a class="headerlink" href="#link-g4-g4x-g5" title="Permanent link">&para;</a></h2>
-<p><strong>Untuk Racedash Pro dan Racedash Basic M2, M3, C1.</strong> Di Racedash Pro, pilih
+<p><strong>Untuk Racedash Pro dan Racedash Basic M2.</strong> Di Racedash Pro, pilih
 protokol <strong>Link</strong>. Racedash Basic memakai firmware <strong>Link</strong>; kalau splash dash
 menampilkan ECU lain, ganti lewat DashTune: <strong>Update Firmware</strong> → <strong>Flash
 protokol lain</strong> → <strong>Link</strong>.</p>
@@ -537,8 +537,8 @@ dipastikan justru mobilnya memang mendukung: hanya <strong>OBD-II di atas CAN
 muncul bergantung pada PID yang dijawab mobil Anda.</p>
 <p>Baca <a href="../mazduino-racedash-pro/#batasan-obd-ii">batasan OBD-II</a> sebelum
 mengandalkan mode ini.</p>
-<p>Pada Racedash Basic, OBD-II bisa dipilih di M2, M3, dan C1, tetapi tidak
-di M1.</p>
+<p>OBD-II hanya tersedia di Racedash Pro. Racedash Basic belum punya firmware
+OBD-II.</p>
 <h2 id="speeduino">Speeduino<a class="headerlink" href="#speeduino" title="Permanent link">&para;</a></h2>
 <p>Speeduino tidak punya CAN, jadi sambungannya lewat <strong>serial</strong>: pin TX/RX dash
 ke secondary serial Speeduino, dengan ground yang sama.</p>
