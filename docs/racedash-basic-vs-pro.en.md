@@ -20,7 +20,7 @@ DashTune over **Bluetooth**, and get firmware updates from DashTune.
 | Touchscreen | No | Yes |
 | Setup | DashTune (Bluetooth) | On-screen menu and DashTune (Bluetooth) |
 | Look | Built-in Classic theme, more themes installed from DashTune | Built-in templates and themes from the Theme Store in DashTune |
-| ECU choice | M2, M3, C1: picked in DashTune. M1: as ordered | Picked in the on-screen menu or DashTune |
+| ECU choice | Set by the firmware you ordered, changeable through DashTune (Flash a different protocol) | Picked in the on-screen menu or DashTune |
 | RPM shift light (LEDs) | RPM bar, on models with an LED strip | Per-LED setup, Shift RPM per gear, flash at the rev limiter, turn signals on the bar |
 | Switch Panel (CAN buttons on screen) | — | Yes, including a START button for Standalone ECU |
 | On-screen alarms | — | Yes |
@@ -48,10 +48,10 @@ DashTune over **Bluetooth**, and get firmware updates from DashTune.
 | M-Link ([CAN IO Extender](can-io-extender.md)) | — | Yes |
 | Custom (your own CAN data map) | Yes | — |
 
-On **Racedash Pro** and **Racedash Basic M2, M3, C1**, just pick the ECU from
-the menu, with no firmware change. **Racedash M1** runs firmware for the ECU
-you ordered; if the car gets a different ECU, the firmware can be changed from
-DashTune without sending the dash back. Speeduino uses its own Speeduino
+On **Racedash Pro**, just pick the ECU from the menu, with no firmware change.
+**Racedash Basic** runs firmware for the ECU you ordered; if the car gets a
+different ECU, the firmware can be changed from DashTune without sending the
+dash back. Speeduino uses its own Speeduino
 firmware because it connects over serial.
 
 What must be enabled on each ECU is covered in

@@ -33,9 +33,9 @@ Langsung ke [Pengaturan lewat DashTune](#pengaturan-lewat-dashtune).
 - **Tema**: tema Classic bawaan, dan tema lain dari **Galeri tema** di
   DashTune, lengkap dengan background-nya
 - **ECU**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II, dan
-  Speeduino (Serial), plus **Custom** untuk peta data CAN sendiri. Di M2, M3,
-  dan C1 tipe ECU dipilih dari DashTune; M1 memakai firmware untuk ECU sesuai
-  pesanan. Lihat [Protokol CAN](#5-protokol-can)
+  Speeduino (Serial), plus **Custom** untuk peta data CAN sendiri. Protokol ECU
+  mengikuti firmware sesuai pesanan, dan bisa diganti dari DashTune tanpa
+  mengirim dash balik. Lihat [Protokol CAN](#5-protokol-can)
 - **LED RPM** pada dash yang punya strip LED: RPM mulai menyala, Shift RPM,
   kecerahan, empat pola bar, dan tes LED
 - **Reset pabrik** dari DashTune
@@ -198,15 +198,25 @@ mengikuti tema yang aktif: panel yang tidak dipakai tema itu dikelompokkan di
 
 ### 5. Protokol CAN
 
-Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya.
+Menu ini menunjukkan protokol ECU yang dibaca dash dan bitrate CAN-nya. Pada
+Racedash Basic, protokol ECU ditentukan oleh firmware sesuai pesanan. Karena
+itu, di sini hanya tampil ECU tersebut dan **Custom**, dengan catatan "Dash ini
+dibuat untuk satu ECU". Bitrate mengikuti protokolnya, misalnya Link 1000 kbps
+dan rusEFI 500 kbps.
 
-- **M2, M3, dan C1** — pilih ECU langsung di sini: Haltech, rusEFI, MaxxECU,
-  OBD-II, aRacer, ECUMASTER, Link, atau **Custom**. Tidak perlu ganti firmware.
-- **M1** — firmware dibuat untuk satu ECU sesuai pesanan, jadi di sini hanya
-  protokol ECU itu dan **Custom** yang bisa dipilih. Kalau ECU di mobil diganti
-  merek, dash tidak perlu dikirim balik: buka
-  [Update Firmware](#7-update-firmware) dan pilih **Flash protokol lain**.
-  DashTune akan meminta konfirmasi sebelum mem-flash.
+![Protokol CAN dan Update Firmware di DashTune pada dash dengan firmware Link](img/dash/dashtune-basic-can-protocol.png)
+
+Protokol yang dipakai dash juga terlihat di:
+
+- **Layar splash** saat dash baru menyala, di pojok kanan bawah, misalnya
+  **LINK** atau **RUSEFI**
+- Kartu **Protokol ECU** di [Update Firmware](#7-update-firmware): "Dash ini
+  memakai build …"
+
+Kalau ECU di mobil berbeda dari firmware dash, atau mobil ganti ECU, dash tidak
+perlu dikirim balik: buka [Update Firmware](#7-update-firmware), pilih **Flash
+protokol lain**, lalu pilih ECU-nya. DashTune akan meminta konfirmasi sebelum
+mem-flash. Mengganti protokol tanpa ganti firmware hanya ada di Racedash Pro.
 
 **Custom** dipakai untuk ECU yang tidak ada di daftar, dengan peta data CAN
 yang diatur sendiri.

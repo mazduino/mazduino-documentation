@@ -20,7 +20,7 @@ DashTune lewat **Bluetooth**, dan menerima update firmware dari DashTune.
 | Layar sentuh | Tidak | Ya |
 | Pengaturan | DashTune (Bluetooth) | Menu di layar dan DashTune (Bluetooth) |
 | Tampilan | Tema Classic bawaan, tema lain dipasang dari DashTune | Template bawaan dan tema dari Theme Store di DashTune |
-| Pilihan ECU | M2, M3, C1: dipilih dari DashTune. M1: sesuai pesanan | Dipilih dari menu di layar atau DashTune |
+| Pilihan ECU | Sesuai firmware pesanan, bisa diganti lewat DashTune (Flash protokol lain) | Dipilih dari menu di layar atau DashTune |
 | RPM shift light (LED) | Bar RPM, pada model yang punya strip LED | Atur tiap LED, Shift RPM per gigi, kedip di limiter, lampu sein di bar |
 | Switch Panel (tombol CAN di layar) | — | Ya, termasuk tombol START untuk Standalone ECU |
 | Alarm di layar | — | Ya |
@@ -48,10 +48,10 @@ DashTune lewat **Bluetooth**, dan menerima update firmware dari DashTune.
 | M-Link ([CAN IO Extender](can-io-extender.md)) | — | Ya |
 | Custom (peta data CAN sendiri) | Ya | — |
 
-Pada **Racedash Pro** dan **Racedash Basic M2, M3, C1**, ECU cukup dipilih dari
-menu, tanpa ganti firmware. **Racedash M1** memakai firmware untuk ECU sesuai
-pesanan; kalau ECU di mobil diganti merek, firmware-nya bisa diganti dari
-DashTune tanpa mengirim dash kembali. Speeduino memakai firmware Speeduino
+Pada **Racedash Pro**, ECU cukup dipilih dari menu, tanpa ganti firmware.
+**Racedash Basic** memakai firmware untuk ECU sesuai pesanan; kalau ECU di
+mobil diganti merek, firmware-nya bisa diganti dari DashTune tanpa mengirim
+dash kembali. Speeduino memakai firmware Speeduino
 tersendiri karena sambungannya serial.
 
 Apa yang harus diaktifkan di sisi ECU dibahas di

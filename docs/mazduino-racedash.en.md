@@ -33,9 +33,9 @@ Go straight to [Setting Up with DashTune](#setting-up-with-dashtune).
 - **Themes**: the built-in Classic theme, plus more from the **theme gallery**
   in DashTune, with their backgrounds
 - **ECUs**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II and
-  Speeduino (Serial), plus **Custom** for your own CAN data map. On the M2, M3
-  and C1 the ECU type is picked in DashTune; the M1 runs firmware for the ECU
-  you ordered. See [CAN Protocol](#5-can-protocol)
+  Speeduino (Serial), plus **Custom** for your own CAN data map. The ECU
+  protocol follows the firmware you ordered, and can be changed from DashTune
+  without sending the dash back. See [CAN Protocol](#5-can-protocol)
 - **RPM LEDs** on dashes with an LED strip: start RPM, Shift RPM, brightness,
   four bar patterns, and an LED test
 - **Factory reset** from DashTune
@@ -199,15 +199,26 @@ this theme**.
 
 ### 5. CAN Protocol
 
-This menu shows the ECU protocol the dash reads and its CAN bitrate.
+This menu shows the ECU protocol the dash reads and its CAN bitrate. On
+Racedash Basic the ECU protocol is set by the firmware you ordered, so this
+menu shows only that ECU and **Custom**, with a note that the dash was made for
+one ECU. The bitrate follows the protocol, for example 1000 kbps for Link and
+500 kbps for rusEFI.
 
-- **M2, M3 and C1**: pick the ECU right here: Haltech, rusEFI, MaxxECU,
-  OBD-II, aRacer, ECUMASTER, Link or **Custom**. No firmware change needed.
-- **M1**: the firmware is built for one ECU as ordered, so only that ECU's
-  protocol and **Custom** can be picked here. If the car gets a different ECU,
-  the dash does not need to be sent back: open
-  [Update Firmware](#7-update-firmware) and pick **Flash a different protocol**.
-  DashTune asks for confirmation before flashing.
+![CAN Protocol and Update Firmware in DashTune on a dash with Link firmware](img/dash/dashtune-basic-can-protocol.png)
+
+You can also see the dash's protocol on:
+
+- The **splash screen** right after power-on, bottom-right corner, for example
+  **LINK** or **RUSEFI**
+- The **ECU Protocol** card in [Update Firmware](#7-update-firmware): "This
+  dash runs the … build"
+
+If the car's ECU does not match the dash firmware, or the car gets a different
+ECU, the dash does not need to be sent back: open
+[Update Firmware](#7-update-firmware), pick **Flash a different protocol**,
+then pick the ECU. DashTune asks for confirmation before flashing. Changing the
+protocol without changing firmware is a Racedash Pro feature.
 
 **Custom** is for ECUs that are not on the list, with a CAN data map you set up
 yourself.

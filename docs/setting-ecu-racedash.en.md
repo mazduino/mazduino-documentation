@@ -37,11 +37,10 @@ read with the rusEFI profile will not give correct data.
 | Speeduino | Yes | Yes | Serial 115200 |
 
 On **Racedash Pro**, the ECU type is selected from DashTune or the on-screen
-menu without changing firmware. On **Racedash Basic M2, M3 and C1**, the ECU
-type is also picked in DashTune (the **CAN Protocol** menu) without changing
-firmware. On **Racedash M1**, the ECU type is tied to the firmware for your
-order; changing it means flashing another protocol's firmware through
-DashTune (**Flash another protocol**). Speeduino uses its own Speeduino
+menu without changing firmware. On **Racedash Basic** (M1, M2, M3, C1), the
+ECU type is tied to the firmware for your order; changing it means flashing
+another protocol's firmware through DashTune (**Update Firmware** → **Flash a
+different protocol**), without sending the dash back. Speeduino uses its own Speeduino
 firmware, because it connects over serial.
 
 ---
@@ -124,8 +123,10 @@ On the dash, pick the **Megasquirt** protocol.
 
 ## ECUMASTER EMU Black
 
-**For Racedash Pro and Racedash Basic M2, M3, C1.** On the dash, pick the
-**ECUMASTER** protocol.
+**For Racedash Pro and Racedash Basic M2, M3, C1.** On Racedash Pro, pick the
+**ECUMASTER** protocol. Racedash Basic needs the **ECUMASTER** firmware; if the dash
+splash shows another ECU, change it in DashTune: **Update Firmware** → **Flash
+a different protocol** → **ECUMASTER**.
 
 - **CAN speed:** **1 Mbps**, the EMU Black default
 - **What must be enabled on the ECU:** "EMU stream" with **base ID `0x600`**
@@ -136,8 +137,10 @@ EMU Black can be set to 500 kbps, but the dash reads this profile **only at
 
 ## Link G4+ / G4X / G5
 
-**For Racedash Pro and Racedash Basic M2, M3, C1.** On the dash, pick the
-**Link** protocol.
+**For Racedash Pro and Racedash Basic M2, M3, C1.** On Racedash Pro, pick the
+**Link** protocol. Racedash Basic needs the **Link** firmware; if the dash
+splash shows another ECU, change it in DashTune: **Update Firmware** → **Flash
+a different protocol** → **Link**.
 
 - **CAN speed:** **1 Mbps**
 - **What must be enabled on the ECU:** the **Generic Dash** stream in PCLink

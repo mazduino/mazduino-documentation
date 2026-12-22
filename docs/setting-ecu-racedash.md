@@ -38,10 +38,10 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.
 | Speeduino | Ya | Ya | Serial 115200 |
 
 Pada **Racedash Pro**, tipe ECU dipilih dari DashTune atau menu di layar tanpa
-ganti firmware. Pada **Racedash Basic M2, M3, dan C1**, tipe ECU juga dipilih
-dari DashTune (menu **Protokol CAN**) tanpa ganti firmware. Pada **Racedash
-M1**, tipe ECU melekat pada firmware sesuai pesanan; menggantinya berarti
-mem-flash firmware protokol lain lewat DashTune (**Flash protokol lain**).
+ganti firmware. Pada **Racedash Basic** (M1, M2, M3, C1), tipe ECU melekat
+pada firmware sesuai pesanan; menggantinya berarti mem-flash firmware protokol
+lain lewat DashTune (**Update Firmware** → **Flash protokol lain**), tanpa
+mengirim dash balik.
 Speeduino memakai firmware Speeduino tersendiri, karena sambungannya serial.
 
 ---
@@ -124,8 +124,10 @@ Di dash, pilih protokol **Megasquirt**.
 
 ## ECUMASTER EMU Black
 
-**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di dash, pilih protokol
-**ECUMASTER**.
+**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di Racedash Pro, pilih
+protokol **ECUMASTER**. Racedash Basic memakai firmware **ECUMASTER**; kalau splash dash
+menampilkan ECU lain, ganti lewat DashTune: **Update Firmware** → **Flash
+protokol lain** → **ECUMASTER**.
 
 - **Kecepatan CAN:** **1 Mbps** — nilai bawaan EMU Black
 - **Yang harus aktif di ECU:** "EMU stream" dengan **base ID `0x600`** (bawaan
@@ -136,8 +138,10 @@ EMU Black bisa diatur ke 500 kbps, tetapi dash membaca profil ini **hanya pada
 
 ## Link G4+ / G4X / G5
 
-**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di dash, pilih protokol
-**Link**.
+**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di Racedash Pro, pilih
+protokol **Link**. Racedash Basic memakai firmware **Link**; kalau splash dash
+menampilkan ECU lain, ganti lewat DashTune: **Update Firmware** → **Flash
+protokol lain** → **Link**.
 
 - **Kecepatan CAN:** **1 Mbps**
 - **Yang harus aktif di ECU:** stream **Generic Dash** di PCLink dengan **CAN ID
