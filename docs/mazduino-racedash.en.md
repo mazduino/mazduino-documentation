@@ -32,8 +32,8 @@ Go straight to [Setting Up with DashTune](#setting-up-with-dashtune).
   firmware updates. The phone does not have to join the dash WiFi
 - **Themes**: the built-in Classic theme, plus more from the **theme gallery**
   in DashTune, with their backgrounds
-- **ECUs**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II and
-  Speeduino (Serial), plus **Custom** for your own CAN data map. The ECU
+- **ECUs**: rusEFI, Haltech, MaxxECU, aRacer and Speeduino (Serial), ECUMASTER
+  and Link (M2 only), plus **Custom** for your own CAN data map. The ECU
   protocol follows the firmware you ordered, and can be changed from DashTune
   without sending the dash back. See [CAN Protocol](#5-can-protocol)
 - **RPM LEDs** on dashes with an LED strip: start RPM, Shift RPM, brightness,

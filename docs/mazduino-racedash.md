@@ -32,8 +32,8 @@ Langsung ke [Pengaturan lewat DashTune](#pengaturan-lewat-dashtune).
   update firmware. HP tidak perlu tersambung ke WiFi dash
 - **Tema**: tema Classic bawaan, dan tema lain dari **Galeri tema** di
   DashTune, lengkap dengan background-nya
-- **ECU**: rusEFI, Haltech, MaxxECU, ECUMASTER, Link, aRacer, OBD-II, dan
-  Speeduino (Serial), plus **Custom** untuk peta data CAN sendiri. Protokol ECU
+- **ECU**: rusEFI, Haltech, MaxxECU, aRacer, dan Speeduino (Serial), ECUMASTER
+  dan Link (khusus M2), plus **Custom** untuk peta data CAN sendiri. Protokol ECU
   mengikuti firmware sesuai pesanan, dan bisa diganti dari DashTune tanpa
   mengirim dash balik. Lihat [Protokol CAN](#5-protokol-can)
 - **LED RPM** pada dash yang punya strip LED: RPM mulai menyala, Shift RPM,

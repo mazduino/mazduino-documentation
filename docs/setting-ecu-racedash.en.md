@@ -31,9 +31,9 @@ read with the rusEFI profile will not give correct data.
 | MaxxECU | Yes | Yes | 500 kbps |
 | aRacer | Yes | Yes (firmware 2026-11-30 or newer) | **250 kbps** |
 | Megasquirt | — | Yes (experimental, firmware 2026-11-30 or newer) | 500 kbps |
-| ECUMASTER EMU Black | Yes (M2, M3, C1) | Yes | **1 Mbps** |
-| Link G4+/G4X/G5 | Yes (M2, M3, C1) | Yes | **1 Mbps** |
-| OBD-II (stock ECU) | Yes (M2, M3, C1) | Yes | 500 kbps |
+| ECUMASTER EMU Black | Yes (M2) | Yes | **1 Mbps** |
+| Link G4+/G4X/G5 | Yes (M2) | Yes | **1 Mbps** |
+| OBD-II (stock ECU) | — | Yes | 500 kbps |
 | Speeduino | Yes | Yes | Serial 115200 |
 
 On **Racedash Pro**, the ECU type is selected from DashTune or the on-screen
@@ -123,7 +123,7 @@ On the dash, pick the **Megasquirt** protocol.
 
 ## ECUMASTER EMU Black
 
-**For Racedash Pro and Racedash Basic M2, M3, C1.** On Racedash Pro, pick the
+**For Racedash Pro and Racedash Basic M2.** On Racedash Pro, pick the
 **ECUMASTER** protocol. Racedash Basic needs the **ECUMASTER** firmware; if the dash
 splash shows another ECU, change it in DashTune: **Update Firmware** → **Flash
 a different protocol** → **ECUMASTER**.
@@ -137,7 +137,7 @@ EMU Black can be set to 500 kbps, but the dash reads this profile **only at
 
 ## Link G4+ / G4X / G5
 
-**For Racedash Pro and Racedash Basic M2, M3, C1.** On Racedash Pro, pick the
+**For Racedash Pro and Racedash Basic M2.** On Racedash Pro, pick the
 **Link** protocol. Racedash Basic needs the **Link** firmware; if the dash
 splash shows another ECU, change it in DashTune: **Update Firmware** → **Flash
 a different protocol** → **Link**.
@@ -157,8 +157,8 @@ shows up depends on which PIDs your car answers.
 Read the [OBD-II limitations](mazduino-racedash-pro.md#obd-ii-limitations) before
 relying on this mode.
 
-On Racedash Basic, OBD-II can be picked on the M2, M3 and C1, but not on
-the M1.
+OBD-II is only available on Racedash Pro. Racedash Basic has no OBD-II
+firmware yet.
 
 ## Speeduino
 

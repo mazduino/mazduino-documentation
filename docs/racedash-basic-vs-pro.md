@@ -39,11 +39,11 @@ DashTune lewat **Bluetooth**, dan menerima update firmware dari DashTune.
 | rusEFI / Mazduino | Ya | Ya |
 | Haltech Elite / Nexus | Ya | Ya |
 | MaxxECU | Ya | Ya |
-| ECUMASTER EMU Black | M2, M3, C1 | Ya |
-| Link G4+ / G4X / G5 | M2, M3, C1 | Ya |
+| ECUMASTER EMU Black | M2 | Ya |
+| Link G4+ / G4X / G5 | M2 | Ya |
 | aRacer Super X | Ya | Ya |
 | Speeduino (Serial) | Ya | Ya |
-| OBD-II (ECU standar mobil) | M2, M3, C1 | Ya |
+| OBD-II (ECU standar mobil) | — | Ya |
 | Megasquirt 3 / MS2-Extra | — | Ya (eksperimental) |
 | M-Link ([CAN IO Extender](can-io-extender.md)) | — | Ya |
 | Custom (peta data CAN sendiri) | Ya | — |

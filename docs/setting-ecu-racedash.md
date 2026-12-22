@@ -32,9 +32,9 @@ yang dibaca dengan profil rusEFI tidak akan menghasilkan data yang benar.
 | MaxxECU | Ya | Ya | 500 kbps |
 | aRacer | Ya | Ya (firmware 2026-11-30 atau lebih baru) | **250 kbps** |
 | Megasquirt | — | Ya (eksperimental, firmware 2026-11-30 atau lebih baru) | 500 kbps |
-| ECUMASTER EMU Black | Ya (M2, M3, C1) | Ya | **1 Mbps** |
-| Link G4+/G4X/G5 | Ya (M2, M3, C1) | Ya | **1 Mbps** |
-| OBD-II (ECU standar) | Ya (M2, M3, C1) | Ya | 500 kbps |
+| ECUMASTER EMU Black | Ya (M2) | Ya | **1 Mbps** |
+| Link G4+/G4X/G5 | Ya (M2) | Ya | **1 Mbps** |
+| OBD-II (ECU standar) | — | Ya | 500 kbps |
 | Speeduino | Ya | Ya | Serial 115200 |
 
 Pada **Racedash Pro**, tipe ECU dipilih dari DashTune atau menu di layar tanpa
@@ -124,7 +124,7 @@ Di dash, pilih protokol **Megasquirt**.
 
 ## ECUMASTER EMU Black
 
-**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di Racedash Pro, pilih
+**Untuk Racedash Pro dan Racedash Basic M2.** Di Racedash Pro, pilih
 protokol **ECUMASTER**. Racedash Basic memakai firmware **ECUMASTER**; kalau splash dash
 menampilkan ECU lain, ganti lewat DashTune: **Update Firmware** → **Flash
 protokol lain** → **ECUMASTER**.
@@ -138,7 +138,7 @@ EMU Black bisa diatur ke 500 kbps, tetapi dash membaca profil ini **hanya pada
 
 ## Link G4+ / G4X / G5
 
-**Untuk Racedash Pro dan Racedash Basic M2, M3, C1.** Di Racedash Pro, pilih
+**Untuk Racedash Pro dan Racedash Basic M2.** Di Racedash Pro, pilih
 protokol **Link**. Racedash Basic memakai firmware **Link**; kalau splash dash
 menampilkan ECU lain, ganti lewat DashTune: **Update Firmware** → **Flash
 protokol lain** → **Link**.
@@ -157,8 +157,8 @@ muncul bergantung pada PID yang dijawab mobil Anda.
 Baca [batasan OBD-II](mazduino-racedash-pro.md#batasan-obd-ii) sebelum
 mengandalkan mode ini.
 
-Pada Racedash Basic, OBD-II bisa dipilih di M2, M3, dan C1, tetapi tidak
-di M1.
+OBD-II hanya tersedia di Racedash Pro. Racedash Basic belum punya firmware
+OBD-II.
 
 ## Speeduino
 
