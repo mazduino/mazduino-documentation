@@ -49,6 +49,55 @@
                 <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
                 </li>
               </ul>
+              <p class="caption"><span class="caption-text">Panduan Start</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-pertama/">Start Pertama</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-persiapan/">1. Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-sambungkan-ecu/">2. Sambungkan ECU</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-data-mesin/">3. Data Mesin dan Trigger</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >4. Kalibrasi Sensor</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor/">Urutan Kalibrasi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-analog-board/">Setelan Analog Board</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tegangan-aki/">Tegangan Aki</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-clt-iat/">CLT dan IAT</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tps/">TPS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-etb/">Throttle Elektronik (ETB)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-map/">MAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-wideband/">Wideband</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor-tambahan/">Sensor Tambahan</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-injector-coil-kipas/">5. Injector, Coil, dan Kipas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-tes-output/">6. Tes Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-trigger-timing/">7. Cek Trigger dan Timing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-cranking/">8. Setting Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-mesin/">9. Start Mesin</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-setelah-hidup/">10. Setelah Mesin Hidup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-troubleshooting/">Troubleshooting Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-aksesori/">AC dan Aksesori</a>
+                  </li>
+              </ul>
               <p class="caption"><span class="caption-text">ECU</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
@@ -378,7 +427,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-setup/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
   <h1 id="menu-setup">Menu Setup<a class="headerlink" href="#menu-setup" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Setup</strong> berisi pengaturan dasar yang diisi sebelum mesin pertama kali dihidupkan: data mesin, trigger, limiter dan proteksi, output relay, kipas radiator, AC, dan lampu check engine. Menu ini ada di tombol <strong>Setup</strong> pada baris menu atas TunerStudio.</p>
 <p>Untuk unit <strong>Plug and Play</strong>, sebagian besar pengaturan ini sudah diisi oleh basemap; biasanya cukup menyesuaikan nilai yang berbeda di mesin Anda. Untuk unit <strong>wire-in</strong> atau kit, periksa setiap dialog di halaman ini sebelum start pertama.</p>
@@ -437,7 +486,7 @@
 </tr>
 <tr>
 <td><a href="#air-conditioning"><strong>Air Conditioning</strong></a></td>
-<td>Input tombol AC, relay kompresor, batas operasi, tambahan idle</td>
+<td>Input AC request, relay kompresor, batas operasi, tambahan idle</td>
 </tr>
 <tr>
 <td><a href="#check-engine-light"><strong>Check Engine Light</strong></a></td>
@@ -1002,7 +1051,7 @@
 <p><img alt="Air Conditioning" src="../img/tunerstudio/setup-air-conditioning.jpg" /></p>
 <h3 id="input-dan-output">Input dan Output<a class="headerlink" href="#input-dan-output" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>A/C switch</strong>: input tombol AC dari kabin, sudah terisi sesuai board. <strong>NONE</strong> = ECU tidak membaca tombol AC, kecuali dikendalikan cara lain seperti Lua.</li>
+<li><strong>A/C switch</strong>: input sinyal <strong>AC request</strong>, sudah terisi sesuai board. Sinyal ini datang dari thermostat AC, bukan langsung dari tombol AC di dashboard, jadi ON/OFF mengikuti suhu kabin. <strong>NONE</strong> = ECU tidak membaca AC request, kecuali dikendalikan cara lain seperti Lua.</li>
 <li><strong>A/C switch mode</strong>: mode input sesuai wiring tombol.</li>
 <li><strong>A/C Relay</strong> / <strong>A/C Relay Mode</strong>: output relay kompresor. Mode biarkan default.</li>
 </ul>
@@ -1017,7 +1066,7 @@
 <tbody>
 <tr>
 <td><strong>A/C compressor delay</strong></td>
-<td>Jeda dari tombol AC sampai kompresor masuk, supaya udara idle bertambah lebih dulu. 0,3-0,5 detik sudah cukup; jeda lebih lama membuat RPM sempat naik sebelum kompresor masuk. 0 = langsung.</td>
+<td>Jeda dari AC request sampai kompresor masuk, supaya udara idle bertambah lebih dulu. 0,3-0,5 detik sudah cukup; jeda lebih lama membuat RPM sempat naik sebelum kompresor masuk. 0 = langsung.</td>
 </tr>
 <tr>
 <td><strong>Max RPM</strong></td>
@@ -1041,7 +1090,7 @@
 </tr>
 <tr>
 <td><strong>A/C Idle fuel adder</strong></td>
-<td>Tambahan bahan bakar saat idle selama tombol AC menyala. Hanya aktif kalau Fuel strategy = <strong>Alpha-N</strong> (abu-abu di screenshot karena project memakai Speed Density). Lihat <a href="#mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N</a>.</td>
+<td>Tambahan bahan bakar saat idle selama AC request menyala. Hanya aktif kalau Fuel strategy = <strong>Alpha-N</strong> (abu-abu di screenshot karena project memakai Speed Density). Lihat <a href="#mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N</a>.</td>
 </tr>
 <tr>
 <td><strong>RPM low threshold</strong></td>
@@ -1059,9 +1108,9 @@
 </table>
 <p>Alternator yang dikendalikan ECU juga punya <strong>A/C duty adder</strong>, lihat <a href="#battery-and-alternator">Battery and Alternator</a>.</p>
 <h3 id="ac-tidak-menyala-cek-ini">AC Tidak Menyala? Cek Ini<a class="headerlink" href="#ac-tidak-menyala-cek-ini" title="Permanent link">&para;</a></h3>
-<p>Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Tekan tombol AC dan lihat yang menyala:</p>
+<p>Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Nyalakan AC dan lihat yang menyala:</p>
 <ul>
-<li><strong>m_acEnabled</strong> = No: ECU tidak membaca tombol AC. Cek <strong>A/C switch</strong> dan <strong>switch mode</strong>.</li>
+<li><strong>m_acEnabled</strong> = No: ECU tidak menerima AC request. Cek <strong>A/C switch</strong>, <strong>switch mode</strong>, dan kabel dari thermostat AC. Saat kabin sudah dingin, AC request memang mati.</li>
 <li><strong>engineTooSlow</strong> / <strong>engineTooFast</strong>: RPM di luar <strong>RPM low threshold</strong> / <strong>Max RPM</strong>.</li>
 <li><strong>engineTooHot</strong> / <strong>noClt</strong>: CLT di atas <strong>Max CLT</strong>, atau sensor CLT error.</li>
 <li><strong>tpsTooHigh</strong>: TPS di atas <strong>Max TPS</strong>.</li>
@@ -1097,7 +1146,7 @@
 <p>Buka <strong>Setup → Air Conditioning → A/C Idle fuel adder</strong> (firmware Nightly 9 November 2026 atau lebih baru, semua board):</p>
 <ul>
 <li>Bahan bakar ditambah sebesar nilai ini (%) tepat saat ECU menambah udara dari A/C Idle adder: saat idle, saat taper setelah start, dan saat coasting kalau tabel coasting dipakai.</li>
-<li>Mulai bersamaan dengan tombol AC, jadi bahan bakar sudah bertambah sebelum kompresor masuk.</li>
+<li>Mulai bersamaan dengan AC request, jadi bahan bakar sudah bertambah sebelum kompresor masuk.</li>
 <li>Saat gas dibuka, ECU tidak menambah udara AC, jadi bahan bakar juga tidak ditambah. Tambahan beban saat jalan sudah tertutup tabel VE karena pengemudi membuka gas lebih dalam.</li>
 <li>Mulai dari 5-10%. Rekam log saat AC menyala setelah STFT stabil, lalu pindahkan sisa koreksi STFT idle ke nilai ini. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.</li>
 <li>Biarkan 0 kalau idle diatur lewat throttle elektronik (ETB), karena TPS sudah melihat udara itu.</li>
@@ -1134,7 +1183,7 @@ end
 <li>Posisi katup idle (IAC)</li>
 <li>AFR atau lambda</li>
 <li>Koreksi timing idle</li>
-<li>Status tombol AC dan relay kompresor</li>
+<li>Status AC request dan relay kompresor</li>
 <li>Koreksi STFT</li>
 </ul>
 <p>Jika AFR naik (kurus) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).</p>

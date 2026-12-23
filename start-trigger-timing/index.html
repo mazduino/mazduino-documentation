@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/start-trigger-timing/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>7. Cek Trigger dan Timing - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "7. Cek Trigger dan Timing";
+        var mkdocs_page_input_path = "start-trigger-timing.md";
+        var mkdocs_page_url = "/start-trigger-timing/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Panduan Start</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../start-pertama/">Start Pertama</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-persiapan/">1. Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-sambungkan-ecu/">2. Sambungkan ECU</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-data-mesin/">3. Data Mesin dan Trigger</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >4. Kalibrasi Sensor</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor/">Urutan Kalibrasi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-analog-board/">Setelan Analog Board</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tegangan-aki/">Tegangan Aki</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-clt-iat/">CLT dan IAT</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tps/">TPS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-etb/">Throttle Elektronik (ETB)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-map/">MAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-wideband/">Wideband</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor-tambahan/">Sensor Tambahan</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-injector-coil-kipas/">5. Injector, Coil, dan Kipas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-tes-output/">6. Tes Output</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">7. Cek Trigger dan Timing</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#tidak-ada-tanda-timing-di-pulley">Tidak ada tanda timing di pulley?</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-cranking/">8. Setting Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-mesin/">9. Start Mesin</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-setelah-hidup/">10. Setelah Mesin Hidup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-troubleshooting/">Troubleshooting Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-aksesori/">AC dan Aksesori</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">WBO Mazduino di Berbagai ECU</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Panduan Start</li>
+      <li class="breadcrumb-item active">7. Cek Trigger dan Timing</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/start-trigger-timing/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
+  <h1 id="cek-trigger-dan-timing">Cek Trigger dan Timing<a class="headerlink" href="#cek-trigger-dan-timing" title="Permanent link">&para;</a></h1>
+<p>Langkah ini memastikan ECU bisa membaca putaran mesin dan menembakkan busi di
+sudut yang benar, sebelum ada bensin yang masuk.</p>
+<ol>
+<li>Cabut soket injector atau matikan pompa bensin.</li>
+<li>Starter mesin selama beberapa detik sambil melihat software.</li>
+<li>Pastikan:<ul>
+<li><strong>RPM terbaca</strong> dan stabil selama starter.</li>
+<li><strong>Trigger sinkron</strong>, dan jumlah trigger error tidak terus bertambah.</li>
+</ul>
+</li>
+</ol>
+<p><img alt="Trigger Logger" src="../img/mazduino-tuner/trigger-logger.png" /></p>
+<p>Di Mazduino Tuner, <a href="../mazduino-tuner-diagnostik/#trigger-logger">Trigger Logger</a>
+menampilkan pola roda yang terbaca. <strong>Detected wheel</strong> harus sama dengan
+<strong>Trigger setting</strong>.</p>
+<p>RPM 0 atau tidak sinkron? Lihat <a href="../start-troubleshooting/">Troubleshooting</a>. Jangan
+lanjut sebelum trigger benar.</p>
+<p><strong>Cek timing kasar saat starter:</strong></p>
+<ol>
+<li>Buka <strong>Ignition → Ignition hardware</strong>, set <strong>Timing Mode</strong> = <strong>fixed</strong> dan
+   <strong>Fixed Timing</strong> = 10°. Burn.</li>
+<li>Pasang timing light di kabel busi silinder 1, starter mesin, dan arahkan ke
+   tanda timing di pulley.</li>
+<li>Kalau tanda tidak di 10° BTDC, ubah <strong>Trigger Angle Advance</strong> sampai pas.</li>
+<li>Biarkan <strong>Timing Mode</strong> = <strong>fixed</strong> dulu. Timing dicek lagi setelah mesin
+   hidup di <a href="../start-setelah-hidup/">Setelah Mesin Hidup</a>.</li>
+</ol>
+<p>Fixed Timing berlaku juga saat starter, jadi busi menembak tepat di sudut
+yang diisi. Putaran mesin saat starter belum rata, jadi hasilnya baru kasar.
+Tujuannya memastikan busi menembak di dekat TDC, supaya mesin bisa hidup.</p>
+<h2 id="tidak-ada-tanda-timing-di-pulley">Tidak ada tanda timing di pulley?<a class="headerlink" href="#tidak-ada-tanda-timing-di-pulley" title="Permanent link">&para;</a></h2>
+<p>Buat tanda TDC sendiri:</p>
+<ol>
+<li>Lepas busi silinder 1.</li>
+<li>Putar mesin dengan tangan, searah putaran normal, sampai piston silinder 1
+   di posisi paling atas (TDC). Cek dengan memasukkan obeng panjang lewat
+   lubang busi: saat piston naik, obeng ikut terdorong naik. TDC adalah posisi
+   obeng paling tinggi.</li>
+<li>Beri tanda dengan spidol atau cat, segaris di pulley dan di cover mesin.
+   Tanda ini adalah <strong>0°</strong>.</li>
+<li>Pasang lagi busi, lalu cek timing dengan <strong>Fixed Timing</strong> = <strong>0°</strong>, bukan
+   10°. Ubah <strong>Trigger Angle Advance</strong> sampai tanda di pulley segaris dengan
+   tanda di cover mesin.</li>
+</ol>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../start-tes-output/" class="btn btn-neutral float-left" title="6. Tes Output"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../start-cranking/" class="btn btn-neutral float-right" title="8. Setting Cranking">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../start-tes-output/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../start-cranking/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -49,6 +49,55 @@
                 <li class="toctree-l1"><a class="reference internal" href="../">Quick Start</a>
                 </li>
               </ul>
+              <p class="caption"><span class="caption-text">First Start Guide</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-pertama/">First Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-persiapan/">1. Preparation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-sambungkan-ecu/">2. Connect the ECU</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-data-mesin/">3. Engine Data and Trigger</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >4. Sensor Calibration</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor/">Calibration Order</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-analog-board/">Board Analog Settings</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tegangan-aki/">Battery Voltage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-clt-iat/">CLT and IAT</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tps/">TPS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-etb/">Electronic Throttle (ETB)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-map/">MAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-wideband/">Wideband</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor-tambahan/">Extra Sensors</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-injector-coil-kipas/">5. Injectors, Coils and Fans</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-tes-output/">6. Output Test</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-trigger-timing/">7. Trigger and Timing Check</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-cranking/">8. Cranking Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-mesin/">9. Starting the Engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-setelah-hidup/">10. After the Engine Runs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-troubleshooting/">First Start Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-aksesori/">AC and Accessories</a>
+                  </li>
+              </ul>
               <p class="caption"><span class="caption-text">ECU</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
@@ -378,7 +427,7 @@
     <a href="../../tunerstudio-setup/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 19:02:36 UTC">December 1, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 09:01:24 UTC">December 23, 2026</span></em></p>
   <h1 id="setup-menu">Setup Menu<a class="headerlink" href="#setup-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Setup</strong> menu holds the basic settings to fill in before the first engine start: engine data, trigger, limiters and protection, relay outputs, radiator fans, AC and the check engine light. It is the <strong>Setup</strong> button in the TunerStudio top menu bar.</p>
 <p>On <strong>Plug and Play</strong> units most of these settings come filled in by the basemap; usually you only adjust what differs on your engine. On <strong>wire-in</strong> or kit units, go through every dialog on this page before the first start.</p>
@@ -437,7 +486,7 @@
 </tr>
 <tr>
 <td><a href="#air-conditioning"><strong>Air Conditioning</strong></a></td>
-<td>AC button input, compressor relay, operating limits, idle compensation</td>
+<td>AC request input, compressor relay, operating limits, idle compensation</td>
 </tr>
 <tr>
 <td><a href="#check-engine-light"><strong>Check Engine Light</strong></a></td>
@@ -1002,7 +1051,7 @@
 <p><img alt="Air Conditioning" src="../../img/tunerstudio/setup-air-conditioning.jpg" /></p>
 <h3 id="input-and-output">Input and Output<a class="headerlink" href="#input-and-output" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>A/C switch</strong>: AC button input from the cabin, preset per board. <strong>NONE</strong> = the ECU does not read the AC button, unless something else such as Lua controls it.</li>
+<li><strong>A/C switch</strong>: input for the <strong>AC request</strong> signal, preset per board. This signal comes from the AC thermostat, not straight from the AC button on the dashboard, so it turns on and off with the cabin temperature. <strong>NONE</strong> = the ECU does not read the AC request, unless something else such as Lua controls it.</li>
 <li><strong>A/C switch mode</strong>: input mode to match the button wiring.</li>
 <li><strong>A/C Relay</strong> / <strong>A/C Relay Mode</strong>: compressor relay output. Leave the mode at default.</li>
 </ul>
@@ -1017,7 +1066,7 @@
 <tbody>
 <tr>
 <td><strong>A/C compressor delay</strong></td>
-<td>Delay from the AC button to compressor engagement, so idle air rises first. 0.3-0.5 seconds is enough; a longer delay lets RPM rise before the compressor engages. 0 = immediately.</td>
+<td>Delay from the AC request to compressor engagement, so idle air rises first. 0.3-0.5 seconds is enough; a longer delay lets RPM rise before the compressor engages. 0 = immediately.</td>
 </tr>
 <tr>
 <td><strong>Max RPM</strong></td>
@@ -1041,7 +1090,7 @@
 </tr>
 <tr>
 <td><strong>A/C Idle fuel adder</strong></td>
-<td>Extra fuel at idle while the AC button is on. Only active when Fuel strategy = <strong>Alpha-N</strong> (grey in the screenshot because the project uses Speed Density). See <a href="#mesin-alpha-n-tanpa-sensor-map">Alpha-N Engines</a>.</td>
+<td>Extra fuel at idle while the AC request is on. Only active when Fuel strategy = <strong>Alpha-N</strong> (grey in the screenshot because the project uses Speed Density). See <a href="#mesin-alpha-n-tanpa-sensor-map">Alpha-N Engines</a>.</td>
 </tr>
 <tr>
 <td><strong>RPM low threshold</strong></td>
@@ -1059,9 +1108,9 @@
 </table>
 <p>An ECU-controlled alternator also has an <strong>A/C duty adder</strong>, see <a href="#battery-and-alternator">Battery and Alternator</a>.</p>
 <h3 id="ac-does-not-engage-check-this">AC Does Not Engage? Check This<a class="headerlink" href="#ac-does-not-engage-check-this" title="Permanent link">&para;</a></h3>
-<p>The indicators on the right of the dialog show why the compressor does not engage. Press the AC button and see what lights up:</p>
+<p>The indicators on the right of the dialog show why the compressor does not engage. Turn the AC on and see what lights up:</p>
 <ul>
-<li><strong>m_acEnabled</strong> = No: the ECU does not see the AC button. Check <strong>A/C switch</strong> and <strong>switch mode</strong>.</li>
+<li><strong>m_acEnabled</strong> = No: the ECU does not get an AC request. Check <strong>A/C switch</strong>, <strong>switch mode</strong> and the wire from the AC thermostat. Once the cabin is cold, the AC request is off on purpose.</li>
 <li><strong>engineTooSlow</strong> / <strong>engineTooFast</strong>: RPM outside <strong>RPM low threshold</strong> / <strong>Max RPM</strong>.</li>
 <li><strong>engineTooHot</strong> / <strong>noClt</strong>: CLT above <strong>Max CLT</strong>, or the CLT sensor fails.</li>
 <li><strong>tpsTooHigh</strong>: TPS above <strong>Max TPS</strong>.</li>
@@ -1098,7 +1147,7 @@
 <p>Open <strong>Setup → Air Conditioning → A/C Idle fuel adder</strong> (firmware Nightly 9 November 2026 or newer, all boards):</p>
 <ul>
 <li>Fuel is increased by this value (%) exactly while the ECU adds air from the A/C Idle adder: at idle, during the after-start taper, and while coasting when the coasting table is used.</li>
-<li>It starts together with the AC button, so the fuel is already there before the compressor engages.</li>
+<li>It starts together with the AC request, so the fuel is already there before the compressor engages.</li>
 <li>With the throttle open the ECU adds no AC air, so no fuel is added either. The extra load while driving is already covered by the VE table, because the driver opens the throttle further.</li>
 <li>Start at 5-10%. Record a log with the AC on once STFT has settled, then move the remaining idle STFT correction into this value. The goal is idle STFT about the same with the AC on and off.</li>
 <li>Leave it at 0 when idle runs on the electronic throttle (ETB), because TPS already sees that air.</li>
@@ -1135,7 +1184,7 @@ end
 <li>Idle valve position (IAC)</li>
 <li>AFR or lambda</li>
 <li>Idle timing correction</li>
-<li>AC button and compressor relay state</li>
+<li>AC request and compressor relay state</li>
 <li>STFT correction</li>
 </ul>
 <p>If AFR rises (lean) together with the RPM drop, the cause is too little fuel (step 3). If AFR stays steady but RPM still drops, the cause is air or timing (steps 1 and 2).</p>
