@@ -338,7 +338,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/kalibrasi-analog-board/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:09:00 UTC">23 Desember 2026</span></em></p>
   <h1 id="setelan-analog-board">Setelan Analog Board<a class="headerlink" href="#setelan-analog-board" title="Permanent link">&para;</a></h1>
 <p>Semua sensor analog dibaca lewat setelan ini, jadi cek paling awal.</p>
 <ol>
@@ -361,14 +361,32 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Mazduino LITE</td>
+<td style="text-align: left;">Mazduino LITE v0.3 dan v0.4</td>
+<td style="text-align: left;">1.5165</td>
+<td style="text-align: left;">3.2 V *</td>
+<td style="text-align: left;">2700 Ω</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mazduino LITE v0.1 dan v0.2</td>
 <td style="text-align: left;">1.5165</td>
 <td style="text-align: left;">3.3 V</td>
 <td style="text-align: left;">2700 Ω</td>
 </tr>
 <tr>
-<td style="text-align: left;">Compact 4 Channel</td>
+<td style="text-align: left;">Compact 4 Channel v2.5 dan v3.0</td>
 <td style="text-align: left;">1.56</td>
+<td style="text-align: left;">3.2 V *</td>
+<td style="text-align: left;">2700 Ω</td>
+</tr>
+<tr>
+<td style="text-align: left;">Compact 4 Channel revisi sebelumnya</td>
+<td style="text-align: left;">1.56</td>
+<td style="text-align: left;">3.3 V</td>
+<td style="text-align: left;">2700 Ω</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mini 6 Channel v1.4</td>
+<td style="text-align: left;">1.5165</td>
 <td style="text-align: left;">3.3 V</td>
 <td style="text-align: left;">2700 Ω</td>
 </tr>
@@ -398,6 +416,8 @@
 </tr>
 </tbody>
 </table>
+<p>* Firmware mengisi 3.3 V untuk board ini. Ubah <strong>ADC vRef voltage</strong> ke 3.2 V
+sendiri.</p>
 <p>Varian BIGFUEL memakai nilai yang sama dengan board dasarnya.</p>
 <p>Nilai ini otomatis terisi pada ECU baru atau setelah reset ke bawaan. Tune
 lama tidak ditimpa. Jadi kalau Anda memakai tune dari board lain, misalnya
