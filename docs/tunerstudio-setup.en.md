@@ -21,7 +21,7 @@ On **Plug and Play** units most of these settings come filled in by the basemap;
 | [**Outputs**](#outputs) | Main relay, fuel pump, tachometer, starter, speedometer |
 | [**Cooling Fans**](#cooling-fans) | Radiator fans 1 and 2, on/off or PWM mode |
 | [**Fan 1 / Fan 2 PWM Curve**](#pwm-mode) | Fan duty vs temperature curve, shown once PWM mode is on |
-| [**Air Conditioning**](#air-conditioning) | AC button input, compressor relay, operating limits, idle compensation |
+| [**Air Conditioning**](#air-conditioning) | AC request input, compressor relay, operating limits, idle compensation |
 | [**Check Engine Light**](#check-engine-light) | CEL output, sensor checks, shift light |
 | [**Status LEDs**](#status-leds) | Comms LED and trigger error LED |
 
@@ -363,7 +363,7 @@ Differences from on/off mode:
 
 ### Input and Output
 
-- **A/C switch**: AC button input from the cabin, preset per board. **NONE** = the ECU does not read the AC button, unless something else such as Lua controls it.
+- **A/C switch**: input for the **AC request** signal, preset per board. This signal comes from the AC thermostat, not straight from the AC button on the dashboard, so it turns on and off with the cabin temperature. **NONE** = the ECU does not read the AC request, unless something else such as Lua controls it.
 - **A/C switch mode**: input mode to match the button wiring.
 - **A/C Relay** / **A/C Relay Mode**: compressor relay output. Leave the mode at default.
 
@@ -371,13 +371,13 @@ Differences from on/off mode:
 
 | Field | Description |
 |---|---|
-| **A/C compressor delay** | Delay from the AC button to compressor engagement, so idle air rises first. 0.3-0.5 seconds is enough; a longer delay lets RPM rise before the compressor engages. 0 = immediately. |
+| **A/C compressor delay** | Delay from the AC request to compressor engagement, so idle air rises first. 0.3-0.5 seconds is enough; a longer delay lets RPM rise before the compressor engages. 0 = immediately. |
 | **Max RPM** | AC turns off above this RPM. 0 = not checked. |
 | **Max CLT** | AC turns off above this engine temperature, prevents overheating. 0 = not checked. |
 | **Max TPS** | AC turns off above this throttle opening, for full power when accelerating. 0 = not checked. |
 | **A/C Idle adder** | Extra idle valve opening (%) while AC is active. |
 | **A/C Idle RPM** | Absolute idle target while AC is active (not an addition). |
-| **A/C Idle fuel adder** | Extra fuel at idle while the AC button is on. Only active when Fuel strategy = **Alpha-N** (grey in the screenshot because the project uses Speed Density). See [Alpha-N Engines](#mesin-alpha-n-tanpa-sensor-map). |
+| **A/C Idle fuel adder** | Extra fuel at idle while the AC request is on. Only active when Fuel strategy = **Alpha-N** (grey in the screenshot because the project uses Speed Density). See [Alpha-N Engines](#mesin-alpha-n-tanpa-sensor-map). |
 | **RPM low threshold** | AC turns off below this RPM, prevents stalling. |
 | **Pressure Low disable** / **Pressure High disable** | AC turns off when refrigerant pressure is outside these limits. Needs an AC pressure sensor; fill in from the vehicle AC system specification. |
 | **A/C Pressure Enable Hysteresis** | AC turns back on once pressure is this far back inside the limits. Example: High disable 240 kPa and hysteresis 20, AC turns off at 240 and back on at 220 kPa. |
@@ -386,9 +386,9 @@ An ECU-controlled alternator also has an **A/C duty adder**, see [Battery and Al
 
 ### AC Does Not Engage? Check This
 
-The indicators on the right of the dialog show why the compressor does not engage. Press the AC button and see what lights up:
+The indicators on the right of the dialog show why the compressor does not engage. Turn the AC on and see what lights up:
 
-- **m_acEnabled** = No: the ECU does not see the AC button. Check **A/C switch** and **switch mode**.
+- **m_acEnabled** = No: the ECU does not get an AC request. Check **A/C switch**, **switch mode** and the wire from the AC thermostat. Once the cabin is cold, the AC request is off on purpose.
 - **engineTooSlow** / **engineTooFast**: RPM outside **RPM low threshold** / **Max RPM**.
 - **engineTooHot** / **noClt**: CLT above **Max CLT**, or the CLT sensor fails.
 - **tpsTooHigh**: TPS above **Max TPS**.
@@ -438,7 +438,7 @@ Then enable **Separate idle ignition table** and set **Idle Ignition advance** s
 Open **Setup → Air Conditioning → A/C Idle fuel adder** (firmware Nightly 9 November 2026 or newer, all boards):
 
 - Fuel is increased by this value (%) exactly while the ECU adds air from the A/C Idle adder: at idle, during the after-start taper, and while coasting when the coasting table is used.
-- It starts together with the AC button, so the fuel is already there before the compressor engages.
+- It starts together with the AC request, so the fuel is already there before the compressor engages.
 - With the throttle open the ECU adds no AC air, so no fuel is added either. The extra load while driving is already covered by the VE table, because the driver opens the throttle further.
 - Start at 5-10%. Record a log with the AC on once STFT has settled, then move the remaining idle STFT correction into this value. The goal is idle STFT about the same with the AC on and off.
 - Leave it at 0 when idle runs on the electronic throttle (ETB), because TPS already sees that air.
@@ -486,7 +486,7 @@ Record at hot idle, switching the AC on and off a few times about 10 seconds apa
 - Idle valve position (IAC)
 - AFR or lambda
 - Idle timing correction
-- AC button and compressor relay state
+- AC request and compressor relay state
 - STFT correction
 
 If AFR rises (lean) together with the RPM drop, the cause is too little fuel (step 3). If AFR stays steady but RPM still drops, the cause is air or timing (steps 1 and 2).

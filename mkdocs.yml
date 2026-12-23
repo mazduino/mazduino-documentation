@@ -3,9 +3,29 @@ site_url: https://wiki.mazduino.com
 nav:
   - Unduhan: downloads.md
   - Panduan Cepat: index.md
-  # Grouped by product line rather than one flat list of families: Mazduino
-  # ships more than ECUs now, and an accessories group slots in beside these
-  # two when there is something to put in it.
+  - Panduan Start:
+    - Start Pertama: start-pertama.md
+    - 1. Persiapan: start-persiapan.md
+    - 2. Sambungkan ECU: start-sambungkan-ecu.md
+    - 3. Data Mesin dan Trigger: start-data-mesin.md
+    - 4. Kalibrasi Sensor:
+      - Urutan Kalibrasi: kalibrasi-sensor.md
+      - Setelan Analog Board: kalibrasi-analog-board.md
+      - Tegangan Aki: kalibrasi-tegangan-aki.md
+      - CLT dan IAT: kalibrasi-clt-iat.md
+      - TPS: kalibrasi-tps.md
+      - Throttle Elektronik (ETB): kalibrasi-etb.md
+      - MAP: kalibrasi-map.md
+      - Wideband: kalibrasi-wideband.md
+      - Sensor Tambahan: kalibrasi-sensor-tambahan.md
+    - 5. Injector, Coil, dan Kipas: start-injector-coil-kipas.md
+    - 6. Tes Output: start-tes-output.md
+    - 7. Cek Trigger dan Timing: start-trigger-timing.md
+    - 8. Setting Cranking: start-cranking.md
+    - 9. Start Mesin: start-mesin.md
+    - 10. Setelah Mesin Hidup: start-setelah-hidup.md
+    - Troubleshooting Start: start-troubleshooting.md
+    - AC dan Aksesori: start-aksesori.md
   - ECU:
       - Mazduino LITE:
           - v0.1: mazduino-lite-v0.1.md
@@ -121,6 +141,26 @@ plugins:
           nav_translations:
             Unduhan: Downloads
             Panduan Cepat: Quick Start
+            Panduan Start: First Start Guide
+            Start Pertama: First Start
+            1. Persiapan: 1. Preparation
+            2. Sambungkan ECU: 2. Connect the ECU
+            3. Data Mesin dan Trigger: 3. Engine Data and Trigger
+            4. Kalibrasi Sensor: 4. Sensor Calibration
+            Urutan Kalibrasi: Calibration Order
+            Setelan Analog Board: Board Analog Settings
+            Tegangan Aki: Battery Voltage
+            CLT dan IAT: CLT and IAT
+            Throttle Elektronik (ETB): Electronic Throttle (ETB)
+            Sensor Tambahan: Extra Sensors
+            5. Injector, Coil, dan Kipas: 5. Injectors, Coils and Fans
+            6. Tes Output: 6. Output Test
+            7. Cek Trigger dan Timing: 7. Trigger and Timing Check
+            8. Setting Cranking: 8. Cranking Settings
+            9. Start Mesin: 9. Starting the Engine
+            10. Setelah Mesin Hidup: 10. After the Engine Runs
+            Troubleshooting Start: First Start Troubleshooting
+            AC dan Aksesori: AC and Accessories
             Dash R4 (4" bulat): Dash R4 (4" round)
             Input Tambahan Dash R4: Dash R4 Extra Inputs
             Konfigurasi ECU: ECU Configuration

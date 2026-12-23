@@ -21,7 +21,7 @@ Untuk unit **Plug and Play**, sebagian besar pengaturan ini sudah diisi oleh bas
 | [**Outputs**](#outputs) | Main relay, fuel pump, tachometer, starter, speedometer |
 | [**Cooling Fans**](#cooling-fans) | Kipas radiator 1 dan 2, mode on/off atau PWM |
 | [**Fan 1 / Fan 2 PWM Curve**](#pwm-mode) | Kurva duty kipas terhadap suhu, muncul setelah PWM mode aktif |
-| [**Air Conditioning**](#air-conditioning) | Input tombol AC, relay kompresor, batas operasi, tambahan idle |
+| [**Air Conditioning**](#air-conditioning) | Input AC request, relay kompresor, batas operasi, tambahan idle |
 | [**Check Engine Light**](#check-engine-light) | Output lampu CEL, pemeriksaan sensor, shift light |
 | [**Status LEDs**](#status-leds) | LED komunikasi dan LED error trigger |
 
@@ -363,7 +363,7 @@ Perbedaan dengan mode on/off:
 
 ### Input dan Output
 
-- **A/C switch**: input tombol AC dari kabin, sudah terisi sesuai board. **NONE** = ECU tidak membaca tombol AC, kecuali dikendalikan cara lain seperti Lua.
+- **A/C switch**: input sinyal **AC request**, sudah terisi sesuai board. Sinyal ini datang dari thermostat AC, bukan langsung dari tombol AC di dashboard, jadi ON/OFF mengikuti suhu kabin. **NONE** = ECU tidak membaca AC request, kecuali dikendalikan cara lain seperti Lua.
 - **A/C switch mode**: mode input sesuai wiring tombol.
 - **A/C Relay** / **A/C Relay Mode**: output relay kompresor. Mode biarkan default.
 
@@ -371,13 +371,13 @@ Perbedaan dengan mode on/off:
 
 | Field | Keterangan |
 |---|---|
-| **A/C compressor delay** | Jeda dari tombol AC sampai kompresor masuk, supaya udara idle bertambah lebih dulu. 0,3-0,5 detik sudah cukup; jeda lebih lama membuat RPM sempat naik sebelum kompresor masuk. 0 = langsung. |
+| **A/C compressor delay** | Jeda dari AC request sampai kompresor masuk, supaya udara idle bertambah lebih dulu. 0,3-0,5 detik sudah cukup; jeda lebih lama membuat RPM sempat naik sebelum kompresor masuk. 0 = langsung. |
 | **Max RPM** | AC mati di atas RPM ini. 0 = tidak dicek. |
 | **Max CLT** | AC mati di atas suhu mesin ini, mencegah overheat. 0 = tidak dicek. |
 | **Max TPS** | AC mati di atas bukaan gas ini, supaya tenaga penuh saat akselerasi. 0 = tidak dicek. |
 | **A/C Idle adder** | Tambahan bukaan katup idle (%) saat AC aktif. |
 | **A/C Idle RPM** | Target idle mutlak saat AC aktif (bukan tambahan). |
-| **A/C Idle fuel adder** | Tambahan bahan bakar saat idle selama tombol AC menyala. Hanya aktif kalau Fuel strategy = **Alpha-N** (abu-abu di screenshot karena project memakai Speed Density). Lihat [Mesin Alpha-N](#mesin-alpha-n-tanpa-sensor-map). |
+| **A/C Idle fuel adder** | Tambahan bahan bakar saat idle selama AC request menyala. Hanya aktif kalau Fuel strategy = **Alpha-N** (abu-abu di screenshot karena project memakai Speed Density). Lihat [Mesin Alpha-N](#mesin-alpha-n-tanpa-sensor-map). |
 | **RPM low threshold** | AC mati di bawah RPM ini, mencegah mesin mati. |
 | **Pressure Low disable** / **Pressure High disable** | AC mati kalau tekanan freon di luar batas ini. Butuh sensor tekanan AC; isi sesuai spesifikasi sistem AC kendaraan. |
 | **A/C Pressure Enable Hysteresis** | AC aktif lagi setelah tekanan kembali sebesar nilai ini ke dalam batas. Contoh: High disable 240 kPa dan hysteresis 20, AC mati di 240 dan aktif lagi di 220 kPa. |
@@ -386,9 +386,9 @@ Alternator yang dikendalikan ECU juga punya **A/C duty adder**, lihat [Battery a
 
 ### AC Tidak Menyala? Cek Ini
 
-Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Tekan tombol AC dan lihat yang menyala:
+Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Nyalakan AC dan lihat yang menyala:
 
-- **m_acEnabled** = No: ECU tidak membaca tombol AC. Cek **A/C switch** dan **switch mode**.
+- **m_acEnabled** = No: ECU tidak menerima AC request. Cek **A/C switch**, **switch mode**, dan kabel dari thermostat AC. Saat kabin sudah dingin, AC request memang mati.
 - **engineTooSlow** / **engineTooFast**: RPM di luar **RPM low threshold** / **Max RPM**.
 - **engineTooHot** / **noClt**: CLT di atas **Max CLT**, atau sensor CLT error.
 - **tpsTooHigh**: TPS di atas **Max TPS**.
@@ -436,7 +436,7 @@ Lalu aktifkan **Separate idle ignition table** dan isi **Idle Ignition advance**
 Buka **Setup → Air Conditioning → A/C Idle fuel adder** (firmware Nightly 9 November 2026 atau lebih baru, semua board):
 
 - Bahan bakar ditambah sebesar nilai ini (%) tepat saat ECU menambah udara dari A/C Idle adder: saat idle, saat taper setelah start, dan saat coasting kalau tabel coasting dipakai.
-- Mulai bersamaan dengan tombol AC, jadi bahan bakar sudah bertambah sebelum kompresor masuk.
+- Mulai bersamaan dengan AC request, jadi bahan bakar sudah bertambah sebelum kompresor masuk.
 - Saat gas dibuka, ECU tidak menambah udara AC, jadi bahan bakar juga tidak ditambah. Tambahan beban saat jalan sudah tertutup tabel VE karena pengemudi membuka gas lebih dalam.
 - Mulai dari 5-10%. Rekam log saat AC menyala setelah STFT stabil, lalu pindahkan sisa koreksi STFT idle ke nilai ini. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.
 - Biarkan 0 kalau idle diatur lewat throttle elektronik (ETB), karena TPS sudah melihat udara itu.
@@ -484,7 +484,7 @@ Rekam di idle saat mesin panas, nyalakan dan matikan AC beberapa kali dengan jed
 - Posisi katup idle (IAC)
 - AFR atau lambda
 - Koreksi timing idle
-- Status tombol AC dan relay kompresor
+- Status AC request dan relay kompresor
 - Koreksi STFT
 
 Jika AFR naik (kurus) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).
