@@ -13,12 +13,18 @@ Semua sensor analog dibaca lewat setelan ini, jadi cek paling awal.
 
 | Board | Analog divider ratio | ADC vRef | Pull-up CLT/IAT |
 | :-- | :-- | :-- | :-- |
-| Mazduino LITE | 1.5165 | 3.3 V | 2700 Ω |
-| Compact 4 Channel | 1.56 | 3.3 V | 2700 Ω |
+| Mazduino LITE v0.3 dan v0.4 | 1.5165 | 3.2 V * | 2700 Ω |
+| Mazduino LITE v0.1 dan v0.2 | 1.5165 | 3.3 V | 2700 Ω |
+| Compact 4 Channel v2.5 dan v3.0 | 1.56 | 3.2 V * | 2700 Ω |
+| Compact 4 Channel revisi sebelumnya | 1.56 | 3.3 V | 2700 Ω |
+| Mini 6 Channel v1.4 | 1.5165 | 3.3 V | 2700 Ω |
 | Mini 6 Channel v1.3E | 1.56 | 3.3 V | 2700 Ω |
 | Mini 6 Channel v1.3D dan sebelumnya | 1.5165 | 3.3 V | 2700 Ω |
 | Mazduino Core | 1.5165 | 3.3 V | 2700 Ω |
 | Mega100 dan Mega100-512 | 1.5165 | 3.3 V | 2700 Ω |
+
+\* Firmware mengisi 3.3 V untuk board ini. Ubah **ADC vRef voltage** ke 3.2 V
+sendiri.
 
 Varian BIGFUEL memakai nilai yang sama dengan board dasarnya.
 
