@@ -203,6 +203,8 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#7-update-firmware">7. Update Firmware</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#switch-panel">Switch Panel</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#8-info-and-factory-reset">8. Info and Factory reset</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#ask-dina">Ask Dina</a>
@@ -378,7 +380,7 @@
     <a href="../../mazduino-racedash/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 07:41:31 UTC">December 22, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 19, 2026 11:28:00 UTC">December 19, 2026</span></em></p>
   <h1 id="mazduino-racedash-basic">Mazduino Racedash Basic<a class="headerlink" href="#mazduino-racedash-basic" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Racedash Basic is a compact digital dash display (3.5" and 4") that
@@ -673,10 +675,18 @@ splash, background, themes and settings are kept.</p>
 and the app is not closed until the update finishes. An update cut off
 halfway can leave the dash unable to start.</p>
 </blockquote>
+<h3 id="switch-panel">Switch Panel<a class="headerlink" href="#switch-panel" title="Permanent link">&para;</a></h3>
+<p>The <strong>Switch Panel</strong> card lets you make switches that send CAN commands to the
+ECU, then turn them on and off from your phone. Each switch keeps its state
+even after the dash is switched off. It needs dash firmware 1.8.5 or newer
+and the latest DashTune. There is no Switch Panel on Speeduino dashes or while
+the ECU protocol is OBD-II. Examples are in
+<a href="../racedash-switch-panel-ecu/">Switch Panel for ECU Features</a>.</p>
 <h3 id="8-info-and-factory-reset">8. Info and Factory reset<a class="headerlink" href="#8-info-and-factory-reset" title="Permanent link">&para;</a></h3>
-<p>The <strong>Info</strong> card shows the dash's firmware version and ECU protocol. Inside it
-is <strong>Factory reset</strong>: every setting goes back to default and the dash restarts.
-Installed themes, the splash and the background are kept.</p>
+<p>The <strong>Info</strong> card shows how the dash is doing (battery voltage, temperature,
+memory, storage, uptime), the firmware version and the ECU protocol. At the
+bottom is <strong>Factory reset</strong>: every setting goes back to default and the dash
+restarts. Installed themes, the splash and the background are kept.</p>
 <h3 id="ask-dina">Ask Dina<a class="headerlink" href="#ask-dina" title="Permanent link">&para;</a></h3>
 <p>The <strong>Ask Dina</strong> button on Home opens the assistant inside DashTune. Ask
 anything about installing and setting up the dash, for example "why is RPM not

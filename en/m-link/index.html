@@ -236,6 +236,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#settings-in-dashtune">Settings in DashTune</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#filling-a-curve-from-the-live-reading">Filling a curve from the live reading</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#dash-gauges-from-clt-and-fuel">Dash gauges from CLT and FUEL</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#gps-and-imu-on-the-dash">GPS and IMU on the dash</a>
@@ -387,7 +389,7 @@
     <a href="../../m-link/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 06:29:07 UTC">December 16, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 19, 2026 11:28:00 UTC">December 19, 2026</span></em></p>
   <h1 id="mlink-extra-input">MLink Extra Input<a class="headerlink" href="#mlink-extra-input" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="MLink Extra Input, GPS variant, with its GPS antenna" src="../../img/mlink/m-link-gps-kit.jpg" /></p>
@@ -850,6 +852,13 @@ dash supports MLink.</p>
 <li><strong>Firmware update</strong> and <strong>Restart M-Link</strong>.</li>
 </ul>
 <p><img alt="CLT curve in ohms in DashTune" src="../../img/mlink/dashtune-en-curve-clt.png" width="260" /></p>
+<h4 id="filling-a-curve-from-the-live-reading">Filling a curve from the live reading<a class="headerlink" href="#filling-a-curve-from-the-live-reading" title="Permanent link">&para;</a></h4>
+<p>The curve editor shows the sender or input reading right now (<strong>Reading
+now</strong>). Put the sender at a known point (empty tank, full tank or a set
+temperature), tap the <strong>Use the reading now</strong> arrow on a row, then type its
+value. Repeat for the next point. <strong>Sender open</strong> means nothing is connected
+to that pin or the wire is broken. This needs the latest Racedash Pro
+firmware.</p>
 <p>The M-Link screen also opens from <strong>Custom Channels → Module presets → M-Link</strong>
 (DashTune 1.2.34).</p>
 <h3 id="dash-gauges-from-clt-and-fuel">Dash gauges from CLT and FUEL<a class="headerlink" href="#dash-gauges-from-clt-and-fuel" title="Permanent link">&para;</a></h3>

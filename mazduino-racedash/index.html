@@ -203,6 +203,8 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#7-update-firmware">7. Update Firmware</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#switch-panel">Switch Panel</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#8-info-dan-reset-pabrik">8. Info dan Reset pabrik</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#tanya-dina">Tanya Dina</a>
@@ -378,7 +380,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-racedash/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 Desember 2026 07:41:31 UTC">22 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 Desember 2026 11:28:00 UTC">19 Desember 2026</span></em></p>
   <h1 id="mazduino-racedash-basic">Mazduino Racedash Basic<a class="headerlink" href="#mazduino-racedash-basic" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Racedash Basic adalah dash display digital ringkas (3.5" dan 4") yang
@@ -673,10 +675,18 @@ splash, background, tema, dan pengaturan tetap tersimpan.</p>
 dash tidak terputus dan aplikasi tidak ditutup sampai proses selesai. Update
 yang terputus di tengah jalan bisa membuat dash gagal menyala.</p>
 </blockquote>
+<h3 id="switch-panel">Switch Panel<a class="headerlink" href="#switch-panel" title="Permanent link">&para;</a></h3>
+<p>Kartu <strong>Switch Panel</strong> dipakai untuk membuat switch yang mengirim perintah CAN
+ke ECU, lalu menyalakan dan mematikannya dari HP. Status tiap switch tetap
+tersimpan walau dash dimatikan. Butuh firmware dash 1.8.5 ke atas dan
+DashTune versi terbaru. Switch Panel tidak ada pada dash Speeduino atau saat
+protokol ECU OBD-II. Contoh pemakaiannya ada di
+<a href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>.</p>
 <h3 id="8-info-dan-reset-pabrik">8. Info dan Reset pabrik<a class="headerlink" href="#8-info-dan-reset-pabrik" title="Permanent link">&para;</a></h3>
-<p>Kartu <strong>Info</strong> menampilkan versi firmware dan protokol ECU dash. Di dalamnya
-ada <strong>Reset pabrik</strong>: semua pengaturan kembali ke bawaan, lalu dash menyala
-ulang. Tema yang sudah dipasang, splash, dan background tetap ada.</p>
+<p>Kartu <strong>Info</strong> menampilkan kondisi dash (battery voltage, suhu, memori,
+penyimpanan, uptime), versi firmware, dan protokol ECU. Paling bawah ada
+<strong>Reset pabrik</strong>: semua pengaturan kembali ke bawaan, lalu dash menyala ulang.
+Tema yang sudah dipasang, splash, dan background tetap ada.</p>
 <h3 id="tanya-dina">Tanya Dina<a class="headerlink" href="#tanya-dina" title="Permanent link">&para;</a></h3>
 <p>Tombol <strong>Tanya Dina</strong> di Beranda membuka asisten di dalam DashTune. Tanyakan
 apa saja seputar pemasangan dan pengaturan dash, misalnya "kenapa RPM tidak
