@@ -277,9 +277,9 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#tool-diagnostics-dan-fitur">Tool Diagnostics dan Fitur</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#1-raw-sensor-voltage-signals">1. Raw Sensor Voltage Signals</a>
+    <li class="toctree-l3"><a class="reference internal" href="#1-tegangan-raw-sensor">1. Tegangan Raw Sensor</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#2-built-in-hardware-leds">2. Built-In Hardware LEDs</a>
+    <li class="toctree-l3"><a class="reference internal" href="#2-led-di-board">2. LED di Board</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#3-remote-assistance">3. Remote Assistance</a>
     </li>
@@ -381,7 +381,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-troubleshooting/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 17:16:16 UTC">27 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 17:23:29 UTC">27 Desember 2026</span></em></p>
   <h1 id="troubleshooting-tunerstudio-mazduino">Troubleshooting TunerStudio Mazduino<a class="headerlink" href="#troubleshooting-tunerstudio-mazduino" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Halaman ini berisi masalah yang sering muncul saat memakai ECU Mazduino, beserta gejala, kemungkinan penyebab, dan solusinya.</p>
@@ -557,7 +557,7 @@
 <li>
 <p><strong>Gunakan Diagnostics</strong>:</p>
 </li>
-<li>Monitor raw sensor voltage signals di menu diagnostics</li>
+<li>Pantau <a href="#1-tegangan-raw-sensor">tegangan raw sensor</a> di TunerStudio</li>
 <li>Bandingkan dengan spesifikasi sensor</li>
 <li>
 <p>Verifikasi range voltage sesuai dengan sensor</p>
@@ -694,32 +694,69 @@
 <li>Tutup lalu buka lagi project-nya, kemudian sambungkan ke ECU</li>
 </ol>
 <h2 id="tool-diagnostics-dan-fitur">Tool Diagnostics dan Fitur<a class="headerlink" href="#tool-diagnostics-dan-fitur" title="Permanent link">&para;</a></h2>
-<h3 id="1-raw-sensor-voltage-signals">1. Raw Sensor Voltage Signals<a class="headerlink" href="#1-raw-sensor-voltage-signals" title="Permanent link">&para;</a></h3>
-<p>Gunakan menu diagnostics software Mazduino untuk monitor sinyal voltase real-time dari sensor. Pembacaan ini membantu memvalidasi fungsionalitas sensor dan mendeteksi masalah wiring atau konfigurasi.</p>
-<p><strong>Cara Menggunakan</strong>:</p>
-<ul>
-<li>Buka menu Diagnostics &gt; Sensor Readings</li>
-<li>Monitor voltage readings untuk setiap sensor</li>
-<li>Bandingkan dengan spesifikasi sensor</li>
-<li>Identifikasi sensor yang memberikan reading abnormal</li>
-</ul>
-<h3 id="2-built-in-hardware-leds">2. Built-In Hardware LEDs<a class="headerlink" href="#2-built-in-hardware-leds" title="Permanent link">&para;</a></h3>
-<p>Unit Mazduino tertentu dilengkapi LED onboard yang memberikan feedback visual untuk sistem kritikal seperti power, komunikasi, dan aktivasi output, membantu troubleshooting cepat.</p>
-<p><strong>LED Indicators</strong>:</p>
-<ul>
-<li>
-<p><strong>Power LED</strong>: Menunjukkan ECU mendapat power yang tepat</p>
-</li>
-<li>
-<p><strong>Communication LED</strong>: Mengindikasikan komunikasi dengan TunerStudio</p>
-</li>
-<li>
-<p><strong>Error LED</strong>: Menunjukkan adanya error sistem</p>
-</li>
-<li>
-<p><strong>Activity LED</strong>: Mengindikasikan aktivitas processor</p>
-</li>
-</ul>
+<h3 id="1-tegangan-raw-sensor">1. Tegangan Raw Sensor<a class="headerlink" href="#1-tegangan-raw-sensor" title="Permanent link">&para;</a></h3>
+<p>Tegangan asli dari sensor membantu membedakan masalah wiring dari masalah kalibrasi.</p>
+<ol>
+<li>Di TunerStudio, klik kanan salah satu gauge di dashboard.</li>
+<li>Pilih kategori <strong>Sensors - Raw</strong>, lalu pilih sensornya, misalnya <strong>Raw CLT</strong> atau <strong>Raw TPS 1 Primary</strong>.</li>
+<li>Bandingkan tegangannya dengan datasheet sensor.</li>
+</ol>
+<h3 id="2-led-di-board">2. LED di Board<a class="headerlink" href="#2-led-di-board" title="Permanent link">&para;</a></h3>
+<p>Letak dan jumlah LED berbeda di tiap board.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">LED</th>
+<th style="text-align: left;">Ada di</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Daya</td>
+<td style="text-align: left;">LITE, Compact, Core</td>
+<td style="text-align: left;">Menyala terus selama ECU mendapat daya</td>
+</tr>
+<tr>
+<td style="text-align: left;">Komunikasi</td>
+<td style="text-align: left;">LITE, Compact, Mini 6CH, Core</td>
+<td style="text-align: left;">Lihat tabel di bawah</td>
+</tr>
+<tr>
+<td style="text-align: left;">Running</td>
+<td style="text-align: left;">Core</td>
+<td style="text-align: left;">Menyala terus saat starter, berkedip cepat saat mesin hidup</td>
+</tr>
+<tr>
+<td style="text-align: left;">Critical error</td>
+<td style="text-align: left;">Core</td>
+<td style="text-align: left;">Menyala terus: firmware berhenti karena error serius dan semua output dimatikan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>LED komunikasi</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nyala LED</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tampak menyala terus, agak redup</td>
+<td style="text-align: left;">USB tidak tersambung</td>
+</tr>
+<tr>
+<td style="text-align: left;">Berkedip cepat</td>
+<td style="text-align: left;">USB tersambung</td>
+</tr>
+<tr>
+<td style="text-align: left;">Berkedip pelan, sekali per detik</td>
+<td style="text-align: left;">Perubahan tune sedang menunggu disimpan. Jangan matikan ECU dulu</td>
+</tr>
+</tbody>
+</table>
 <h3 id="3-remote-assistance">3. Remote Assistance<a class="headerlink" href="#3-remote-assistance" title="Permanent link">&para;</a></h3>
 <p>Jika usaha troubleshooting tidak berhasil, Mazduino mendukung remote assistance melalui tool seperti <strong>AnyDesk</strong>. Ini memungkinkan teknisi profesional untuk mendiagnosis dan mengatasi masalah kompleks secara remote.</p>
 <p><strong>Prosedur Remote Assistance</strong>:</p>
