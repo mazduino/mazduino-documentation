@@ -1,13 +1,14 @@
 # Troubleshooting TunerStudio Mazduino
 
 ## Pengantar
-Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi masalah umum yang ditemui selama operasi Mazduino. Setiap masalah mencakup gejala, penyebab potensial, dan solusi yang direkomendasikan untuk memastikan fungsionalitas yang tepat.
+
+Halaman ini berisi masalah yang sering muncul saat memakai ECU Mazduino, beserta gejala, kemungkinan penyebab, dan solusinya.
+
+Mesin belum pernah hidup dengan ECU ini? Ikuti [Start Pertama](start-pertama.md) dan [Troubleshooting Start Pertama](start-troubleshooting.md). Angka sensor salah? Lihat [Kalibrasi Sensor](kalibrasi-sensor.md).
 
 ## Masalah Umum dan Solusi
 
 ### 1. Tidak Ada Sinyal RPM
-
-![No RPM Signal](images/no-rpm-signal.png)
 
 **Gejala**: 
 
@@ -46,8 +47,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
 
 ### 2. Pembacaan Wideband O2 Sensor Tidak Benar
 
-![Wideband O2 Issues](images/wideband-o2-issues.png)
-
 **Gejala**:
 
 - Pembacaan AFR tidak akurat atau tidak ditampilkan
@@ -84,8 +83,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
    - Ganti sensor jika rusak atau terkontaminasi
 
 ### 3. Engine Misfire atau Berjalan Kasar
-
-![Engine Misfire](images/engine-misfire.png)
 
 **Gejala**:
 
@@ -125,8 +122,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
 
 ### 4. Sensor Voltage Keluar dari Range
 
-![Sensor Voltage Out of Range](images/sensor-voltage-range.png)
-
 **Gejala**:
 
 - Warning error sensor dalam diagnostics
@@ -165,8 +160,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
 
 ### 5. Fuel Pressure atau Oil Pressure Alert
 
-![Pressure Alerts](images/pressure-alerts.png)
-
 **Gejala**:
 
 - Warning tekanan rendah
@@ -204,8 +197,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
    - Identifikasi dan perbaiki masalah sistem
 
 ### 6. Throttle Calibration Error
-
-![Throttle Calibration Error](images/throttle-calibration.png)
 
 **Gejala**:
 
@@ -274,8 +265,6 @@ Bagian ini menyediakan panduan komprehensif untuk mengidentifikasi dan mengatasi
 
 ### 1. Raw Sensor Voltage Signals
 
-![Raw Sensor Signals](images/raw-sensor-signals.png)
-
 Gunakan menu diagnostics software Mazduino untuk monitor sinyal voltase real-time dari sensor. Pembacaan ini membantu memvalidasi fungsionalitas sensor dan mendeteksi masalah wiring atau konfigurasi.
 
 **Cara Menggunakan**:
@@ -286,8 +275,6 @@ Gunakan menu diagnostics software Mazduino untuk monitor sinyal voltase real-tim
 - Identifikasi sensor yang memberikan reading abnormal
 
 ### 2. Built-In Hardware LEDs
-
-![Hardware LEDs](images/hardware-leds.png)
 
 Unit Mazduino tertentu dilengkapi LED onboard yang memberikan feedback visual untuk sistem kritikal seperti power, komunikasi, dan aktivasi output, membantu troubleshooting cepat.
 
@@ -303,8 +290,6 @@ Unit Mazduino tertentu dilengkapi LED onboard yang memberikan feedback visual un
 
 ### 3. Remote Assistance
 
-![Remote Assistance](images/remote-assistance.png)
-
 Jika usaha troubleshooting tidak berhasil, Mazduino mendukung remote assistance melalui tool seperti **AnyDesk**. Ini memungkinkan teknisi profesional untuk mendiagnosis dan mengatasi masalah kompleks secara remote.
 
 **Prosedur Remote Assistance**:
@@ -314,27 +299,10 @@ Jika usaha troubleshooting tidak berhasil, Mazduino mendukung remote assistance 
 3. Share AnyDesk ID dengan teknisi
 4. Izinkan akses remote untuk diagnosis dan perbaikan
 
-## Error Codes dan Diagnosis
+## Kode Error
 
-### Common Error Codes
-
-| Error Code | Deskripsi | Solusi |
-|------------|-----------|---------|
-| E001 | TPS Out of Range | Kalibrasi ulang TPS atau ganti sensor |
-| E002 | CLT Sensor Fault | Periksa wiring CLT atau ganti sensor |
-| E003 | MAP Sensor Error | Verifikasi koneksi MAP dan kalibrasi |
-| E004 | RPM Signal Lost | Periksa crank/cam sensor dan wiring |
-| E005 | O2 Sensor Timeout | Verifikasi wideband communication |
-| E006 | Fuel Pressure Low | Periksa sistem fuel dan sensor pressure |
-| E007 | Oil Pressure Low | Inspeksi sistem oli dan sensor |
-| E008 | ETB Calibration Failed | Lakukan kalibrasi ETB dan periksa mechanical |
-
-### Error Code Reset Procedure
-
-1. **Identify Root Cause**: Pastikan masalah yang menyebabkan error sudah diperbaiki
-2. **Clear Errors**: Gunakan menu diagnostics untuk clear error codes
-3. **Verify Fix**: Test sistem untuk memastikan error tidak muncul lagi
-4. **Document**: Catat masalah dan solusi untuk referensi masa depan
+Arti kode error yang dilaporkan ECU dan cara menghapusnya ada di
+[Error Codes](mazduino-tuner-diagnostik.md#error-codes).
 
 ## Preventive Maintenance
 
@@ -367,9 +335,8 @@ Jika usaha troubleshooting tidak berhasil, Mazduino mendukung remote assistance 
 ### General Guidelines
 
 1. **Backup Konfigurasi**: Back up file konfigurasi secara berkala untuk menghindari kehilangan data
-2. **Reset Error Codes**: Gunakan menu diagnostics built-in untuk reset error code setelah mengatasi masalah
-3. **Kontakt Support**: Untuk masalah persistent, hubungi support Mazduino atau gunakan remote assistance untuk bantuan tambahan
-4. **Systematic Approach**: Gunakan pendekatan sistematis untuk troubleshooting dengan available diagnostic tool
+2. **Kontakt Support**: Untuk masalah persistent, hubungi support Mazduino atau gunakan remote assistance untuk bantuan tambahan
+3. **Systematic Approach**: Gunakan pendekatan sistematis untuk troubleshooting dengan available diagnostic tool
 
 ### Safety Considerations
 
