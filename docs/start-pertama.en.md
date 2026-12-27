@@ -2,7 +2,7 @@
 
 This guide takes you from a freshly installed ECU to the first time the engine runs. Follow the steps in order, because each step makes sure the next one is safe.
 
-The menu names below are the same in [Mazduino Tuner](mazduino-tuner-manual.md) and [TunerStudio](tunerstudio-manual.md). Every change only takes effect after you **Burn** it.
+The menu names below are the same in [Mazduino Tuner](mazduino-tuner-manual.md) and [TunerStudio](tunerstudio-manual.md). After changing a setting, press **Burn** to save it. Without Burn, the change is lost when the ECU powers off.
 
 Using a **Plug and Play** ECU with a basemap? Most settings are already filled in. Still follow steps 4, 6 and 7 (sensors, outputs and trigger) to make sure everything is correct on your engine.
 

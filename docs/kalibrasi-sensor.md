@@ -9,7 +9,8 @@ Lakukan kalibrasi dengan **kunci kontak ON dan mesin mati**, ECU tersambung ke
 Nama dialog di halaman-halaman ini sama di kedua software. Di Mazduino Tuner, ketik nama
 dialognya di pencarian menu.
 
-Setiap perubahan baru berlaku setelah di-**Burn**.
+Setelah mengubah setting, tekan **Burn** supaya tersimpan. Tanpa Burn,
+perubahan hilang saat ECU mati.
 
 **Yang perlu disiapkan:** multimeter, termometer, dan datasheet sensor yang
 dipakai (untuk sensor yang tidak ada di daftar preset).
@@ -40,7 +41,7 @@ dibaca lewat setelan ini.
    [pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 3. **Cek preset.** Preset harus sesuai sensor yang terpasang, bukan sensor
    mobil lain.
-4. **Sudah di-Burn?** Perubahan belum berlaku sebelum di-Burn.
+4. **Sudah di-Burn?** Tanpa Burn, perubahan hilang saat ECU mati.
 
 Setelah semua sensor benar, lanjut ke
 [Injector, Coil, dan Kipas](start-injector-coil-kipas.md).

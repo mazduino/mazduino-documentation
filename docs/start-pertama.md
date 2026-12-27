@@ -5,8 +5,8 @@ kali. Ikuti berurutan, karena setiap langkah memastikan langkah berikutnya
 aman.
 
 Nama menu di bawah sama di [Mazduino Tuner](mazduino-tuner-manual.md) dan
-[TunerStudio](tunerstudio-manual.md). Setiap perubahan baru berlaku setelah
-di-**Burn**.
+[TunerStudio](tunerstudio-manual.md). Setelah mengubah setting,
+tekan **Burn** supaya tersimpan. Tanpa Burn, perubahan hilang saat ECU mati.
 
 Memakai ECU **Plug and Play** dengan basemap? Sebagian besar setting sudah
 terisi. Tetap ikuti langkah 4, 6, dan 7 (sensor, output, dan trigger) untuk
