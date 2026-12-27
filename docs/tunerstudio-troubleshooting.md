@@ -149,7 +149,7 @@ Mesin belum pernah hidup dengan ECU ini? Ikuti [Start Pertama](start-pertama.md)
    - Verifikasi tidak ada voltage drop signifikan
 
 3. **Gunakan Diagnostics**:
-   - Monitor raw sensor voltage signals di menu diagnostics
+   - Pantau [tegangan raw sensor](#1-tegangan-raw-sensor) di TunerStudio
    - Bandingkan dengan spesifikasi sensor
    - Verifikasi range voltage sesuai dengan sensor
 
@@ -263,30 +263,32 @@ Mesin belum pernah hidup dengan ECU ini? Ikuti [Start Pertama](start-pertama.md)
 
 ## Tool Diagnostics dan Fitur
 
-### 1. Raw Sensor Voltage Signals
+### 1. Tegangan Raw Sensor
 
-Gunakan menu diagnostics software Mazduino untuk monitor sinyal voltase real-time dari sensor. Pembacaan ini membantu memvalidasi fungsionalitas sensor dan mendeteksi masalah wiring atau konfigurasi.
+Tegangan asli dari sensor membantu membedakan masalah wiring dari masalah kalibrasi.
 
-**Cara Menggunakan**:
+1. Di TunerStudio, klik kanan salah satu gauge di dashboard.
+2. Pilih kategori **Sensors - Raw**, lalu pilih sensornya, misalnya **Raw CLT** atau **Raw TPS 1 Primary**.
+3. Bandingkan tegangannya dengan datasheet sensor.
 
-- Buka menu Diagnostics > Sensor Readings
-- Monitor voltage readings untuk setiap sensor
-- Bandingkan dengan spesifikasi sensor
-- Identifikasi sensor yang memberikan reading abnormal
+### 2. LED di Board
 
-### 2. Built-In Hardware LEDs
+Letak dan jumlah LED berbeda di tiap board.
 
-Unit Mazduino tertentu dilengkapi LED onboard yang memberikan feedback visual untuk sistem kritikal seperti power, komunikasi, dan aktivasi output, membantu troubleshooting cepat.
+| LED | Ada di | Arti |
+| :-- | :-- | :-- |
+| Daya | LITE, Compact, Core | Menyala terus selama ECU mendapat daya |
+| Komunikasi | LITE, Compact, Mini 6CH, Core | Lihat tabel di bawah |
+| Running | Core | Menyala terus saat starter, berkedip cepat saat mesin hidup |
+| Critical error | Core | Menyala terus: firmware berhenti karena error serius dan semua output dimatikan |
 
-**LED Indicators**:
+**LED komunikasi**
 
-- **Power LED**: Menunjukkan ECU mendapat power yang tepat
-
-- **Communication LED**: Mengindikasikan komunikasi dengan TunerStudio
-
-- **Error LED**: Menunjukkan adanya error sistem
-
-- **Activity LED**: Mengindikasikan aktivitas processor
+| Nyala LED | Arti |
+| :-- | :-- |
+| Tampak menyala terus, agak redup | USB tidak tersambung |
+| Berkedip cepat | USB tersambung |
+| Berkedip pelan, sekali per detik | Perubahan tune sedang menunggu disimpan. Jangan matikan ECU dulu |
 
 ### 3. Remote Assistance
 
