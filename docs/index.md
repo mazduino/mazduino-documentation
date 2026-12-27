@@ -8,7 +8,7 @@ perangkat pendukungnya.
 
 | Lini | Isi | Mulai dari |
 | :--- | :--- | :--- |
-| **[ECU](#ecu)** | Engine Control Unit standalone, firmware rusEFI dan Speeduino | [Mazduino LITE](mazduino-lite-v0.3.md) |
+| **[ECU](#ecu)** | Engine Control Unit standalone dengan Mazduino-FW, firmware berbasis rusEFI | [Mazduino LITE](mazduino-lite-v0.3.md) |
 | **[Dash Display](#dash-display)** | Layar digital yang menampilkan data ECU secara real-time | [Racedash](mazduino-racedash.md) |
 | **[Aksesori](#aksesori)** | Modul tambahan di bus CAN: wideband dan input/output tambahan | [WBO CAN Controller](wbo-can-controller.md), [Wideband X1](wideband-x1.md) |
 | **[Software](#software)** | Software tuning ECU dan aplikasi pengaturan dash | [Mazduino Tuner](mazduino-tuner-manual.md) |
@@ -21,10 +21,9 @@ untuk ECU dan untuk dash.
 ## ECU
 
 Engine Control Unit standalone berbasis ARM Cortex, dikonfigurasi lewat
-Mazduino Tuner atau TunerStudio. Mazduino mengembangkan firmware sendiri
-berbasis **rusEFI**, dan itu yang disarankan agar seluruh fitur board terpakai
-optimal. Sebagian board juga dapat menjalankan Speeduino, tetapi
-pengembangannya sudah dihentikan — lihat
+Mazduino Tuner atau TunerStudio. ECU Mazduino memakai **Mazduino-FW**, firmware
+yang dikembangkan Mazduino berbasis **rusEFI** dan kompatibel dengan firmware
+resmi rusEFI. Board target untuk tiap ECU ada di
 [tabel kompatibilitas](downloads.md#tabel-kompatibilitas).
 
 ### Download Firmware ECU
@@ -62,7 +61,7 @@ Solusi ECU compact terbaru untuk engine 4-silinder dengan Wasted Spark builtin I
 - 4 channel injector + 2 channel ignition
 - 168 MHz ARM Cortex-M4 processor
 - Support Hall/Optical dan VR sensors
-- 6 analog inputs + 5 digital inputs
+- 5 analog inputs + 3 digital inputs, ditambah input CKP dan CMP
 - CAN Bus, USB Type-C, Serial communication
 - SD card data logging
 - Konektor Yamaha 33-pin
@@ -94,7 +93,7 @@ Engine Control Unit 4-channel yang kompak, dirancang untuk mesin yang lebih keci
 - 4 channel injeksi
 - Faktor bentuk kompak
 - MCU ARM Cortex-M4 168 MHz
-- Firmware rusEFI; Speeduino teruji di v1
+- Mazduino-FW (berbasis rusEFI)
 
 Firmware rusEFI Mazduino (`mazduino-compact`) mengikuti pin v2.5 dan v2.3. Pada
 v1, v2.1 dan v2.2, pin TPS perlu diubah — lihat
@@ -122,7 +121,7 @@ Engine Control Unit 6-channel berfitur lengkap untuk kontrol injeksi sequential 
 - Operasi sequential penuh
 - MCU ARM Cortex-M4: 168 MHz sampai v1.3, 180 MHz mulai v1.3B
 - Kemampuan I/O yang diperluas
-- Firmware rusEFI; Speeduino hanya sampai v1.3B
+- Mazduino-FW (berbasis rusEFI)
 
 Firmware rusEFI Mazduino (`mazduino-mini6ch`) mengikuti pin v1.3C, v1.3D dan v1.3E. Pada
 revisi sebelumnya, beberapa pin perlu diubah — lihat

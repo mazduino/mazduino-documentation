@@ -6,10 +6,9 @@ Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is 
 
 ![Mazduino LITE ECU](img/lite/mazduino-lite-with-case.jpeg)
 
-> **Firmware**: LITE runs rusEFI, and it can also run **Speeduino**
-> firmware, using the build made for Mazduino Compact rather than a separate
-> build. Both have been tested running. See the
-> [Downloads page](downloads.md#firmware-speeduino).
+> **Firmware**: LITE runs **[Mazduino-FW](https://github.com/mazduino/mazduino-fw)**,
+> Mazduino's firmware based on rusEFI and compatible with the official rusEFI
+> firmware. See the [Downloads page](downloads.md#firmware-ecu).
 
 
 **Changes in v0.3 from v0.2:**
@@ -32,9 +31,9 @@ Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is 
 
 - **VR Support**: Variable Reluctance sensors with a conditioner module (the VR module is optional and not fitted unless chosen at purchase; hall and optical sensors do not need it)
 
-- **Analog Inputs**: 6x (0-5V) for MAP, TPS, IAT, CLT, O2, and a spare
+- **Analog Inputs**: 5x: 3 inputs (0-5V) for MAP, TPS and O2, and 2 temperature sensor inputs for IAT and CLT
 
-- **Digital Inputs**: 5x pullup for AC Switch, VSS, Clutch, and launch control
+- **Digital Inputs**: 3x pullup for AC Switch, VSS and Clutch
 
 - **Sensor Power**: Regulated 5V with internal fuse protection
 
@@ -203,7 +202,6 @@ For advanced users and firmware development:
 | CLT Sensor | PA4 |
 | O2 Sensor | PA1 |
 | Battery/Voltage Reff | PA2 |
-| Analog Spare Input 1 | PB1 |
 | AC Input | PB0 |
 | Clutch Input | PE13 |
 | VSS | PD7 |

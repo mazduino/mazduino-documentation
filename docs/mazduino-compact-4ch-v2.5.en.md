@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact platform, focused on more flexible outputs and more stable signal reading. This version is still intended for rusEFI and Speeduino firmware, and suits fully sequential 4-cylinder or paired 8-cylinder setups.
+The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact platform, focused on more flexible outputs and more stable signal reading. This version runs [Mazduino-FW](https://github.com/mazduino/mazduino-fw), Mazduino's firmware based on rusEFI and compatible with the official rusEFI firmware, and suits fully sequential 4-cylinder or paired 8-cylinder setups.
 
 **v2.5 Updates:**
 
@@ -21,7 +21,7 @@ The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact
 ### Core Features
 - Primary trigger input for hall or optical CKP sensors
 - Secondary trigger input for hall or optical CMP sensors
-- 6 analog inputs (0-5V) for MAP, TPS, IAT, CLT, O2 and 1 spare
+- 6 analog inputs: 4 inputs (0-5V) for MAP, TPS, O2 and 1 spare, and 2 temperature sensor inputs for IAT and CLT
 - Dedicated knock sensor input with conditioning compatible with the official firmware
 - 5V sensor power supply with internal fuse protection
 - 3 pullup digital inputs for AC Switch, VSS and Clutch
@@ -29,7 +29,7 @@ The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact
 
 - 5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan and tacho
 - 4x 12V or 5V outputs for ignition coil signals
-- **2x High Side Switching (12V signal / logic level)** for alternator control, VVT, or additional 12V switching. These outputs only provide a 12V signal and **cannot drive solenoids or inductive loads directly**. Use a relay or an external driver module
+- **2x High Side Switching (12V signal / logic level)**: HS1 on pin 22, and HS2 on pin 21 when the GND/HS2 jumper is set to HS2. Used for alternator control, VVT, or additional 12V switching. These outputs only provide a 12V signal and **cannot drive solenoids or inductive loads directly**. Use a relay or an external driver module
 - 168 MHz ARM Cortex-M4 processor
 - Communication via CANbus, USB Type-C and Serial RX/TX
 - Automotive-grade Yamaha 33-pin connector
@@ -187,7 +187,7 @@ STM32F407VGT6 MCU pin mapping on v2.5:
 | Clock Speed | 168 MHz |
 | Flash Memory | 1MB |
 | RAM | 192KB |
-| Analog Inputs | 6 channels on the 33-pin connector (0-5V), plus 1 spare on header J4 on the board (PA7) that is not wired to the connector |
+| Analog Inputs | 6 channels on the 33-pin connector (4 inputs 0-5V and 2 temperature sensor inputs), plus 1 spare on header J4 on the board (PA7) that is not wired to the connector |
 | Digital Inputs | 5 channels: CKP and CMP (hall/optical trigger), AC Switch, Clutch, VSS |
 | Ignition Outputs | 4 channels (12V/5V) |
 | Low Side MOSFET Outputs | 6 channels (4 Injector + Idle 1 + Idle 2, 3A max) |

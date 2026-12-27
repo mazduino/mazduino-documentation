@@ -6,10 +6,9 @@ Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluar
 
 ![Mazduino LITE ECU](img/lite/mazduino-lite-with-case.jpeg)
 
-> **Firmware**: LITE berjalan dengan rusEFI, dan juga dapat memakai firmware
-> **Speeduino** — memakai build yang dibuat untuk Mazduino Compact, bukan build
-> tersendiri. Keduanya sudah diuji jalan. Lihat
-> [halaman Downloads](downloads.md#firmware-speeduino).
+> **Firmware**: LITE memakai **[Mazduino-FW](https://github.com/mazduino/mazduino-fw)**,
+> firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi
+> rusEFI. Lihat [halaman Downloads](downloads.md#firmware-ecu).
 
 
 **Keunggulan v0.2**: 
@@ -25,9 +24,9 @@ Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluar
 
 - **VR Support**: Variable Reluctance sensors dengan konditioner module (modul VR opsional, tidak terpasang kecuali dipilih saat pembelian; sensor hall/optical tidak memerlukannya)
 
-- **Analog Inputs**: 6x (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan spare
+- **Analog Inputs**: 5x: 3 input 0-5V untuk MAP, TPS, dan O2, serta 2 input sensor suhu untuk IAT dan CLT
 
-- **Digital Inputs**: 5x pullup untuk AC Switch, VSS, Clutch, dan launch control
+- **Digital Inputs**: 3x pullup untuk AC Switch, VSS, dan Clutch
 
 - **Sensor Power**: 5V regulated dengan internal fuse protection
 
@@ -195,7 +194,6 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 | CLT Sensor | PA4 |
 | O2 Sensor | PA1 |
 | Battery/Voltage Reff | PA2 |
-| Analog Spare Input 1 | PB1 |
 | AC Input | PB0 |
 | Clutch Input | PE13 |
 | VSS | PD7 |

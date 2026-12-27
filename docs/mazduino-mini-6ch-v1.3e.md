@@ -32,14 +32,14 @@ Mazduino Mini 6CH v1.3E adalah **versi produksi terbaru** dari lini Mini 6CH. Pi
 ## Fitur Utama
 - Input trigger utama untuk sensor CKP VR, hall atau optical
 - Input trigger kedua untuk sensor CMP VR, hall atau optical
-- 8 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 3 cadangan termasuk input analog khusus untuk TPS2/ETB yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya
+- 8 input analog: 6 input 0-5V untuk MAP, TPS, O2, dan 3 cadangan, serta 2 input sensor suhu untuk IAT dan CLT. Cadangan termasuk input analog khusus untuk TPS2/ETB yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya
 - Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS dan Clutch; tombol launch control memakai Spare Input 3 (pin 40) dengan Pullup Launch
 - 8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - **6x output ignition** dengan Vdrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)
 - **Knock Input**: Satu input sensor knock (PA3)
-- **ETB Support**: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2
+- **ETB Support** (tergantung varian yang dipilih saat pembelian): Kontrol Electronic Throttle Body dengan TPS1 dan TPS2
 - Dukungan untuk Modul VR Conditioner tambahan
 - Dukungan untuk Modul Stepper Idle tambahan (driver A4988 atau DRV8825)
 - **Prosesor 180 MHz ARM Cortex-M4**
@@ -346,8 +346,7 @@ Download software TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downl
 [tunerstudio-dl]: https://www.tunerstudio.com/index.php/downloads
 
 ### Setelan Firmware v1.3E
-- **rusEFI**: Didukung, memakai firmware `mazduino-mini6ch` yang sama dengan v1.3C dan v1.3D
-- **Speeduino**: Tidak didukung pada v1.3E — gunakan rusEFI
+- **[Mazduino-FW](https://github.com/mazduino/mazduino-fw)**: Firmware Mazduino berbasis rusEFI, kompatibel dengan firmware resmi rusEFI. Pakai build `mazduino-mini6ch`, sama dengan v1.3C dan v1.3D
 - **Analog divider ratio** (Analog Input Settings): atur ke **1.56**. Tune dari board v1.3D atau lebih lama memakai 1.516; dengan nilai itu semua sensor analog terbaca sekitar 3% terlalu rendah
 - **Pullup resistor** (CLT sensor dan IAT sensor): **2700** Ω
 - **LED status**: Tiga LED di board dikendalikan firmware: PB7 sebagai **Community Comms LED**, PB6 sebagai **Trigger error LED**, dan PB4 sebagai **Critical error LED**. Semuanya ada di menu **Status LEDs**. Tune baru sudah memakai pin ini. Pada tune lama, pilih **LED 2 v1.3C+ / VVT v1.4 (PB6)** di **Trigger error LED**. Ada di firmware Nightly 2026-12-09 atau yang lebih baru

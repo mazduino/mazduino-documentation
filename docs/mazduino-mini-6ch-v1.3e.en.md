@@ -32,14 +32,14 @@ Mazduino Mini 6CH v1.3E is the **current production version** of the Mini 6CH li
 ## Key Features
 - Primary trigger input for VR, hall or optical CKP sensors
 - Secondary trigger input for VR, hall or optical CMP sensors
-- 8 analog inputs (0-5V) for MAP, TPS, IAT, CLT, O2, and 3 spares, including a dedicated analog input for TPS2/ETB that can be used for a fuel pressure sensor or other sensors
+- 8 analog inputs: 6 inputs (0-5V) for MAP, TPS, O2 and 3 spares, and 2 temperature sensor inputs for IAT and CLT. The spares include a dedicated analog input for TPS2/ETB that can be used for a fuel pressure sensor or other sensors
 - 5V sensor power supply with internal fuse protection
 - 3 pullup digital inputs for AC Switch, VSS and Clutch; a launch control button uses Spare Input 3 (pin 40) with the launch pullup
 - 8x 3A high-current low-side drivers for high-impedance injectors, idle PWM (ISC), Boost, VVT and more
 - 5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan, and tachometer control
 - **6x ignition outputs** with separate Vdrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)
 - **Knock Input**: One knock sensor input (PA3)
-- **ETB Support**: Electronic Throttle Body control with TPS1 and TPS2
+- **ETB Support** (depends on the variant chosen when ordering): Electronic Throttle Body control with TPS1 and TPS2
 - Support for an add-on VR Conditioner Module
 - Support for an add-on Idle Stepper Module (A4988 or DRV8825 driver)
 - **180 MHz ARM Cortex-M4 processor**
@@ -346,8 +346,7 @@ Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstu
 [tunerstudio-dl]: https://www.tunerstudio.com/index.php/downloads
 
 ### v1.3E Firmware Settings
-- **rusEFI**: Supported, using the same `mazduino-mini6ch` firmware as v1.3C and v1.3D
-- **Speeduino**: Not supported on v1.3E — use rusEFI
+- **[Mazduino-FW](https://github.com/mazduino/mazduino-fw)**: Mazduino's firmware based on rusEFI, compatible with the official rusEFI firmware. Use the `mazduino-mini6ch` build, the same as v1.3C and v1.3D
 - **Analog divider ratio** (Analog Input Settings): set to **1.56**. Tunes from v1.3D or older boards use 1.516; with that value every analog sensor reads about 3% low
 - **Pullup resistor** (CLT sensor and IAT sensor): **2700** Ω
 - **Status LEDs**: The firmware drives the three LEDs on the board: PB7 as **Community Comms LED**, PB6 as **Trigger error LED** and PB4 as **Critical error LED**. All of them are in the **Status LEDs** menu. A new tune already uses these pins. On an older tune, pick **LED 2 v1.3C+ / VVT v1.4 (PB6)** in **Trigger error LED**. Available in firmware Nightly 2026-12-09 or newer

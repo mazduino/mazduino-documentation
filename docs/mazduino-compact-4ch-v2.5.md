@@ -2,7 +2,7 @@
 
 ## Gambaran Umum
 
-ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-channel dengan fokus pada peningkatan fleksibilitas output dan kestabilan pembacaan sinyal. Versi ini tetap ditujukan untuk firmware rusEFI dan Speeduino, cocok untuk konfigurasi 4-silinder sequential penuh atau 8-silinder paired.
+ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-channel dengan fokus pada peningkatan fleksibilitas output dan kestabilan pembacaan sinyal. Versi ini memakai [Mazduino-FW](https://github.com/mazduino/mazduino-fw), firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi rusEFI, dan cocok untuk konfigurasi 4-silinder sequential penuh atau 8-silinder paired.
 
 **Pembaruan v2.5:**
 
@@ -21,7 +21,7 @@ ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-ch
 ### Core Features
 - Input trigger utama untuk sensor CKP hall atau optical
 - Input trigger kedua untuk sensor CMP hall atau optical
-- 6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan
+- 6 input analog: 4 input 0-5V untuk MAP, TPS, O2, dan 1 cadangan, serta 2 input sensor suhu untuk IAT dan CLT
 - Input knock sensor khusus dengan conditioning yang kompatibel firmware official
 - Output 5V untuk sensor dengan perlindungan fuse internal
 - 3 input digital pullup untuk AC Switch, VSS, dan Clutch
@@ -29,7 +29,7 @@ ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-ch
 
 - 5x driver low-side arus rendah untuk main relay, fuel pump, AC compressor, fan, dan tacho
 - 4x output 12V atau 5V untuk sinyal koil pengapian
-- **2x High Side Switching (sinyal 12V / logic level)** untuk kontrol alternator, VVT, atau switching 12V tambahan. Output ini hanya menghasilkan sinyal 12V dan **tidak dapat menggerakkan solenoid atau beban induktif secara langsung** — gunakan relay atau modul driver eksternal
+- **2x High Side Switching (sinyal 12V / logic level)**: HS1 di pin 22, dan HS2 di pin 21 jika jumper GND/HS2 diatur ke HS2. Dipakai untuk kontrol alternator, VVT, atau switching 12V tambahan. Output ini hanya menghasilkan sinyal 12V dan **tidak dapat menggerakkan solenoid atau beban induktif secara langsung** — gunakan relay atau modul driver eksternal
 - Prosesor 168 MHz ARM Cortex-M4
 - Komunikasi via CANbus, USB Type-C, dan Serial RX/TX
 - Konektor Yamaha 33-pin otomotif grade
@@ -187,7 +187,7 @@ Pin mapping MCU untuk STM32F407VGT6 pada v2.5:
 | Clock Speed | 168 MHz |
 | Flash Memory | 1MB |
 | RAM | 192KB |
-| Analog Inputs | 6 channels di konektor 33-pin (0-5V), ditambah 1 spare di header J4 pada board (PA7) yang tidak tersambung ke konektor |
+| Analog Inputs | 6 channels di konektor 33-pin (4 input 0-5V dan 2 input sensor suhu), ditambah 1 spare di header J4 pada board (PA7) yang tidak tersambung ke konektor |
 | Digital Inputs | 5 channels: CKP dan CMP (trigger hall/optical), AC Switch, Clutch, VSS |
 | Ignition Outputs | 4 channels (12V/5V) |
 | Low Side MOSFET Outputs | 6 channels (4 Injector + Idle 1 + Idle 2, 3A max) |
