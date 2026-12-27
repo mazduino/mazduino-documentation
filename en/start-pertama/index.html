@@ -15,7 +15,7 @@
       <script>
         // Current page data
         var mkdocs_page_name = "First Start";
-        var mkdocs_page_input_path = "start-pertama.md";
+        var mkdocs_page_input_path = "start-pertama.en.md";
         var mkdocs_page_url = "/en/start-pertama/";
       </script>
     
@@ -53,7 +53,7 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">First Start</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#langkah">Langkah</a>
+    <li class="toctree-l2"><a class="reference internal" href="#steps">Steps</a>
     </li>
     </ul>
                   </li>
@@ -335,85 +335,75 @@
     <a href="../../start-pertama/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <div class="admonition note">
-    <p class="admonition-title">Note</p>
-    <p>This page is not translated yet and is shown in Indonesian.</p>
-  </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
-  <h1 id="start-pertama">Start Pertama<a class="headerlink" href="#start-pertama" title="Permanent link">&para;</a></h1>
-<p>Panduan ini mengantar dari ECU yang baru terpasang sampai mesin hidup pertama
-kali. Ikuti berurutan, karena setiap langkah memastikan langkah berikutnya
-aman.</p>
-<p>Nama menu di bawah sama di <a href="../mazduino-tuner-manual/">Mazduino Tuner</a> dan
-<a href="../tunerstudio-manual/">TunerStudio</a>. Setiap perubahan baru berlaku setelah
-di-<strong>Burn</strong>.</p>
-<p>Memakai ECU <strong>Plug and Play</strong> dengan basemap? Sebagian besar setting sudah
-terisi. Tetap ikuti langkah 4, 6, dan 7 (sensor, output, dan trigger) untuk
-memastikan semuanya benar di mesin Anda.</p>
-<h2 id="langkah">Langkah<a class="headerlink" href="#langkah" title="Permanent link">&para;</a></h2>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 16:57:36 UTC">December 27, 2026</span></em></p>
+  <h1 id="first-start">First Start<a class="headerlink" href="#first-start" title="Permanent link">&para;</a></h1>
+<p>This guide takes you from a freshly installed ECU to the first time the engine runs. Follow the steps in order, because each step makes sure the next one is safe.</p>
+<p>The menu names below are the same in <a href="../mazduino-tuner-manual/">Mazduino Tuner</a> and <a href="../tunerstudio-manual/">TunerStudio</a>. After changing a setting, press <strong>Burn</strong> to save it. Without Burn, the change is lost when the ECU powers off.</p>
+<p>Using a <strong>Plug and Play</strong> ECU with a basemap? Most settings are already filled in. Still follow steps 4, 6 and 7 (sensors, outputs and trigger) to make sure everything is correct on your engine.</p>
+<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">No</th>
-<th style="text-align: left;">Halaman</th>
-<th style="text-align: left;">Isi</th>
+<th style="text-align: left;">Page</th>
+<th style="text-align: left;">Contents</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;"><a href="../start-persiapan/">Persiapan</a></td>
-<td style="text-align: left;">Wiring, firmware, aki, alat</td>
+<td style="text-align: left;"><a href="../start-persiapan/">Preparation</a></td>
+<td style="text-align: left;">Wiring, firmware, battery, tools</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><a href="../start-sambungkan-ecu/">Sambungkan ECU</a></td>
-<td style="text-align: left;">Software tuning tersambung, tune dicadangkan</td>
+<td style="text-align: left;"><a href="../start-sambungkan-ecu/">Connect the ECU</a></td>
+<td style="text-align: left;">Tuning software connected, tune backed up</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;"><a href="../start-data-mesin/">Data Mesin dan Trigger</a></td>
-<td style="text-align: left;">Silinder, firing order, Speed Density atau Alpha-N, trigger</td>
+<td style="text-align: left;"><a href="../start-data-mesin/">Engine Data and Trigger</a></td>
+<td style="text-align: left;">Cylinders, firing order, Speed Density or Alpha-N, trigger</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;"><a href="../kalibrasi-sensor/">Kalibrasi Sensor</a></td>
-<td style="text-align: left;">Semua sensor membaca angka yang benar</td>
+<td style="text-align: left;"><a href="../kalibrasi-sensor/">Sensor Calibration</a></td>
+<td style="text-align: left;">Every sensor shows the correct reading</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;"><a href="../start-injector-coil-kipas/">Injector, Coil, dan Kipas</a></td>
-<td style="text-align: left;">Data injector (cc/min), coil, kipas radiator</td>
+<td style="text-align: left;"><a href="../start-injector-coil-kipas/">Injectors, Coils and Fans</a></td>
+<td style="text-align: left;">Injector data (cc/min), coils, radiator fans</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;"><a href="../start-tes-output/">Tes Output</a></td>
-<td style="text-align: left;">Pompa, injector, coil, dan kipas sesuai kabelnya</td>
+<td style="text-align: left;"><a href="../start-tes-output/">Output Test</a></td>
+<td style="text-align: left;">Pump, injectors, coils and fans match their wiring</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;"><a href="../start-trigger-timing/">Cek Trigger dan Timing</a></td>
-<td style="text-align: left;">RPM sinkron, timing dicek dengan timing light</td>
+<td style="text-align: left;"><a href="../start-trigger-timing/">Trigger and Timing Check</a></td>
+<td style="text-align: left;">RPM in sync, timing checked with a timing light</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;"><a href="../start-cranking/">Setting Cranking</a></td>
-<td style="text-align: left;">Bensin dan timing saat starter</td>
+<td style="text-align: left;"><a href="../start-cranking/">Cranking Settings</a></td>
+<td style="text-align: left;">Fuel and timing while cranking</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
-<td style="text-align: left;"><a href="../start-mesin/">Start Mesin</a></td>
-<td style="text-align: left;">Starter pertama</td>
+<td style="text-align: left;"><a href="../start-mesin/">Starting the Engine</a></td>
+<td style="text-align: left;">First crank</td>
 </tr>
 <tr>
 <td style="text-align: left;">10</td>
-<td style="text-align: left;"><a href="../start-setelah-hidup/">Setelah Mesin Hidup</a></td>
-<td style="text-align: left;">Timing, kebocoran, kipas, idle, VE</td>
+<td style="text-align: left;"><a href="../start-setelah-hidup/">After the Engine Runs</a></td>
+<td style="text-align: left;">Timing, leaks, fans, idle, VE</td>
 </tr>
 </tbody>
 </table>
-<p>Ada masalah? Lihat <a href="../start-troubleshooting/">Troubleshooting</a>.</p>
-<p>Mesin sudah hidup dan stabil? Lanjut ke <a href="../start-aksesori/">AC dan Aksesori</a>.</p>
+<p>Having problems? See <a href="../start-troubleshooting/">Troubleshooting</a>.</p>
+<p>Engine running and stable? Continue to <a href="../start-aksesori/">AC and Accessories</a>.</p>
 
             </div>
           </div><footer>
