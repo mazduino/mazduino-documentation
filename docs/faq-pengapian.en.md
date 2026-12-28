@@ -61,6 +61,11 @@ For the IGBTs on a LITE and the Mazduino IGBT modules, use **5V** as well when
 one output drives one IGBT. If it does not trigger, check the wiring, ground and
 signal. For another maker's igniter, follow its data.
 
+For 4 dumb coils on a LITE, one output drives two IGBTs: use **12V** to be
+safe. You may try 5V first; if a coil does not fire, change it to 12V. Use 12V
+only when no smart coil is on an ignition output, because a 12V signal damages
+a 5V smart coil. Switch the ECU off before you change the jumper.
+
 ## Why do most ECUs have no IGBTs inside?
 
 - **Heat and current.** Coil current can be a few amps up to more than ten. A
@@ -166,6 +171,9 @@ they are smart coils.
 1. Choose the driver:
     - **LITE, IGBT variant**: for 2 dumb wasted spark coils. The **Ground Coil**
       wire must be connected. See
+      [Coils and Ignition Channels](mazduino-lite-v0.3.md#coils-and-ignition-channels).
+    - **4 dumb coils on a LITE**: the **COP only** variant plus an IGBT module,
+      using the ignition signal. See
       [Coils and Ignition Channels](mazduino-lite-v0.3.md#coils-and-ignition-channels).
     - **Other boards**: put an [IGBT 4CH](igbt-4ch.md#wiring) or
       [IGBT 8CH](igbt-8ch.md#wiring) between the ECU and the coils.

@@ -60,9 +60,14 @@ berpasangan.
   kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
   silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
   Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
+- Set jumper **Coil Voltage** ke **12V** supaya aman, karena satu output memicu
+  dua input IGBT sekaligus. Boleh mencoba **5V** dulu; kalau ada coil yang tidak
+  menyala, ubah ke 12V. Matikan ECU sebelum mengubah jumper.
+- **Awas smart coil:** pakai 12V hanya kalau tidak ada smart coil yang
+  tersambung ke output ignition Lite. Smart coil 5V rusak kalau diberi sinyal
+  12V.
+- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`, dan isi dwell sesuai
+  data coil.
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
@@ -221,7 +226,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
 - **IGN1/IGN2 Mode**: solder jumper Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
-  - **v0.1**: **Hanya gunakan Smart Coil** - IGBT tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung
+  - **v0.1**: IGBT internal tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung: output berupa sinyal, untuk smart coil atau modul IGBT eksternal
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 

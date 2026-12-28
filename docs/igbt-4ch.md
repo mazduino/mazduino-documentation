@@ -94,8 +94,16 @@ Ground mesin   ──► kedua pin GND
   menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
   disambung ke dua input: Ignition 1 ke IN1 dan IN4 (silinder 1 & 4), Ignition 2
   ke IN2 dan IN3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
-  Mode** ke `Wasted Spark` di ECU. Pada LITE, jumper **Coil Voltage** harus di
-  **12V**: dengan 5V satu output tidak kuat memicu dua input.
+  Mode** ke `Wasted Spark` di ECU.
+    - Pakai **sinyal** ignition ECU, bukan output coil. Pada LITE berarti varian
+      **COP only** dengan jumper **JP10** dan **JP3** dipasang (v0.1: disambung).
+      Jangan pasang jumper itu pada LITE yang IGBT internalnya terpasang.
+    - Set jumper **Coil Voltage** ke **12V** supaya aman. Boleh mencoba **5V**
+      dulu; kalau ada coil yang tidak menyala, ubah ke 12V. Matikan ECU sebelum
+      mengubah jumper.
+    - **Awas smart coil:** pakai 12V hanya kalau tidak ada smart coil yang
+      tersambung ke output ignition ECU. Smart coil 5V rusak kalau diberi sinyal
+      12V.
 
 ---
 

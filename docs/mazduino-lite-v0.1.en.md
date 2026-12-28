@@ -59,9 +59,13 @@ in wasted spark: each ignition channel fires the two coils of a cylinder pair.
   pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
   cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
   IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
-  drive two IGBT inputs at once; at 5V it cannot.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
+- Set the **Coil Voltage** jumper to **12V** to be safe, because one output
+  drives two IGBT inputs at once. You may try **5V** first; if a coil does not
+  fire, change it to 12V. Switch the ECU off before you change the jumper.
+- **Mind smart coils:** use 12V only when no smart coil is connected to a Lite
+  ignition output. A 5V smart coil is damaged by a 12V signal.
+- In TunerStudio, set **Ignition Mode** to `Wasted Spark`, and set the dwell
+  from the coil's data.
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming
@@ -220,7 +224,7 @@ For advanced users and firmware development:
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
 - **IGN1/IGN2 Mode**: Smart Coil / IGBT bypass solder jumpers (**JP10** for IGN1, **JP3** for IGN2)
-  - **v0.1**: **Use Smart Coil only** - the IGBT cannot be used on v0.1, so both jumpers must be joined
+  - **v0.1**: The internal IGBT cannot be used on v0.1, so both jumpers must be joined: the output is a signal, for smart coils or an external IGBT module
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 

@@ -65,15 +65,23 @@ berpasangan. Karena satu IGBT hanya untuk satu coil, keempat coil perlu IGBT
 eksternal:
 
 - Pakai varian **COP only**, supaya output ignition Lite berupa sinyal, bukan
-  coil dump.
+  coil dump. Jumper **JP10** dan **JP3** dipasang.
+- Jangan pasang jumper itu pada LITE yang IGBT internalnya terpasang, dan jangan
+  sambungkan output coil dari IGBT internal ke modul IGBT. Kalau LITE Anda
+  varian IGBT, tanyakan ke kami dulu.
 - Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
   silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
   kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
   silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
   Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
+- Set jumper **Coil Voltage** ke **12V** supaya aman, karena satu output memicu
+  dua input IGBT sekaligus. Boleh mencoba **5V** dulu; kalau ada coil yang tidak
+  menyala, ubah ke 12V. Matikan ECU sebelum mengubah jumper.
+- **Awas smart coil:** pakai 12V hanya kalau tidak ada smart coil yang
+  tersambung ke output ignition Lite. Smart coil 5V rusak kalau diberi sinyal
+  12V.
+- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`, dan isi dwell sesuai
+  data coil.
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
@@ -242,7 +250,7 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 - **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung. Di board tertulis **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: header 2-pin Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
-  - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil (varian **COP only**)
+  - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil atau modul IGBT eksternal (varian **COP only**)
   - **Jumper dilepas**: coil digerakkan IGBT internal (varian **IGBT**, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT
 
 - **CAN Terminator**: Enable/disable resistor terminator

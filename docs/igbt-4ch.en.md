@@ -96,8 +96,15 @@ Engine ground  ──► both GND pins
   fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
   inputs: Ignition 1 to IN1 and IN4 (cylinders 1 & 4), Ignition 2 to IN2
   and IN3 (cylinders 2 & 3), for firing order 1-3-4-2. Set **Ignition Mode** to
-  `Wasted Spark` in the ECU. On LITE the **Coil Voltage** jumper must be at
-  **12V**: at 5V one output cannot drive two inputs.
+  `Wasted Spark` in the ECU.
+    - Use the ECU's ignition **signal**, not a coil output. On LITE that is the
+      **COP only** variant with the **JP10** and **JP3** jumpers fitted (v0.1:
+      joined). Do not fit those jumpers on a LITE that has its internal IGBTs.
+    - Set the **Coil Voltage** jumper to **12V** to be safe. You may try **5V**
+      first; if a coil does not fire, change it to 12V. Switch the ECU off before
+      you change the jumper.
+    - **Mind smart coils:** use 12V only when no smart coil is connected to an
+      ECU ignition output. A 5V smart coil is damaged by a 12V signal.
 
 ---
 

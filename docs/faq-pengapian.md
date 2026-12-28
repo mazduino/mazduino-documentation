@@ -61,6 +61,11 @@ Untuk IGBT di LITE dan modul IGBT Mazduino, kalau satu output menggerakkan satu
 IGBT, pakai **5V** juga. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
 Igniter merek lain: ikuti datanya.
 
+Untuk 4 dumb coil di LITE, satu output memicu dua IGBT: pakai **12V** supaya
+aman. Boleh mencoba 5V dulu; kalau ada coil yang tidak menyala, ubah ke 12V.
+Pakai 12V hanya kalau tidak ada smart coil di output ignition, karena sinyal
+12V merusak smart coil 5V. Matikan ECU sebelum mengubah jumper.
+
 ## Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?
 
 - **Panas dan arus.** Arus coil bisa beberapa ampere sampai belasan ampere.
@@ -164,6 +169,9 @@ Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.
 1. Pilih drivernya:
     - **LITE varian IGBT**: untuk 2 dumb coil wasted spark. Kabel **Ground
       Coil** wajib dipasang. Lihat
+      [Coil dan Channel Ignition](mazduino-lite-v0.3.md#coil-dan-channel-ignition).
+    - **4 dumb coil di LITE**: LITE varian **COP only** ditambah modul IGBT,
+      memakai sinyal ignition. Lihat
       [Coil dan Channel Ignition](mazduino-lite-v0.3.md#coil-dan-channel-ignition).
     - **Board lain**: pasang [IGBT 4CH](igbt-4ch.md#wiring) atau
       [IGBT 8CH](igbt-8ch.md#wiring) di antara ECU dan coil.

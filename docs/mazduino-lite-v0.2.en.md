@@ -64,15 +64,22 @@ in wasted spark: each ignition channel fires the two coils of a cylinder pair.
 Because one IGBT drives only one coil, all four coils need an external IGBT:
 
 - Use the **COP only** variant, so the Lite ignition outputs carry a signal,
-  not a coil dump.
+  not a coil dump. Fit the **JP10** and **JP3** jumpers.
+- Do not fit those jumpers on a LITE that has its internal IGBTs, and never wire
+  the coil output of an internal IGBT to an IGBT module. If your LITE is the
+  IGBT variant, ask us first.
 - Wire **Ignition 1** to the inputs of two external IGBT channels for the first
   cylinder pair, and **Ignition 2** to the inputs of two channels for the second
   pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
   cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
   IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
-  drive two IGBT inputs at once; at 5V it cannot.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
+- Set the **Coil Voltage** jumper to **12V** to be safe, because one output
+  drives two IGBT inputs at once. You may try **5V** first; if a coil does not
+  fire, change it to 12V. Switch the ECU off before you change the jumper.
+- **Mind smart coils:** use 12V only when no smart coil is connected to a Lite
+  ignition output. A 5V smart coil is damaged by a 12V signal.
+- In TunerStudio, set **Ignition Mode** to `Wasted Spark`, and set the dwell
+  from the coil's data.
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming
@@ -241,7 +248,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 - **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil. The board is marked **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
-  - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils (**COP only** variant)
+  - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils or an external IGBT module (**COP only** variant)
   - **Jumper removed**: the coil is driven by the internal IGBT (**IGBT** variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant
 
 - **CAN Terminator**: Enable/disable the terminator resistor
