@@ -3,6 +3,11 @@
 Halaman ini membantu Anda mengenali coil di mesin, lalu memilih cara
 menyambungnya ke ECU Mazduino.
 
+**Semua coil yang punya ignitor (IGBT) di dalamnya bisa dipakai dengan output
+sinyal ECU Mazduino.** Jadi yang paling penting: cek dulu apakah ignitornya ada
+di dalam coil. Coil seperti ini biasanya punya 3 atau 4 kabel, tetapi
+[jumlah kabel saja bukan bukti](#coil-dengan-3-4-atau-5-pin-pasti-smart-coil).
+
 | Coil Anda | Sambungan ke ECU |
 | :--- | :--- |
 | **Smart coil** (ignitor di dalam coil) | Langsung ke output sinyal ignition ECU |
@@ -76,7 +81,11 @@ Kalau memang harus membeli, pilih **smart coil COP** yang:
 Kalau coil bawaan masih bagus, tidak perlu diganti. Dumb coil dengan modul IGBT
 juga bekerja baik.
 
-Menurut [data teknis yang tersedia](#sumber-dan-bacaan-lanjutan), coil berikut adalah
+**Toyota Avanza** dan **Suzuki Ertiga**: coilnya bisa dipakai dengan ECU
+Mazduino. Tetap cek coil di mobil Anda, karena bisa berbeda antar tahun, dan isi
+dwell dari data coil itu.
+
+Menurut [data teknis yang tersedia](#sumber-dan-bacaan-lanjutan), coil berikut juga
 smart coil. Daftar ini dari data, bukan hasil tes kami:
 
 - **Honda L12, L13, dan L15 non-turbo**, bukan i-DSI (antara lain Jazz, Brio,
@@ -85,7 +94,7 @@ smart coil. Daftar ini dari data, bukan hasil tes kami:
 - **Toyota 1NZ** (Yaris), **1ZZ, dan 2ZZ** (Corolla). Fungsi pin: lihat wiring
   diagram mobil.
 
-Mobil yang tidak ada di daftar bukan berarti tidak bisa. Cek dengan cara di bawah
+Mobil yang tidak disebut di sini bukan berarti tidak bisa. Cek dengan cara di bawah
 ini, karena coil bisa berbeda antar tahun dan varian. Coil pengganti juga belum
 tentu sama dengan coil asli.
 

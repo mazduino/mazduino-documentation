@@ -3,6 +3,11 @@
 This page helps you identify the coils on your engine, then choose how to
 connect them to a Mazduino ECU.
 
+**Every coil with an igniter (IGBT) inside works with the signal outputs of a
+Mazduino ECU.** So the most important step is to check whether the igniter is
+built into the coil. Such coils usually have 3 or 4 wires, but
+[the number of wires alone is no proof](#does-a-coil-with-3-4-or-5-pins-have-to-be-a-smart-coil).
+
 | Your coil | Connection to the ECU |
 | :--- | :--- |
 | **Smart coil** (igniter inside the coil) | Straight to an ECU ignition signal output |
@@ -76,8 +81,12 @@ If you do need to buy coils, choose **smart COP coils** that:
 If your original coils are still good, there is no need to change them. Dumb
 coils with an IGBT module work well too.
 
+**Toyota Avanza** and **Suzuki Ertiga**: their coils work with Mazduino ECUs.
+Still check the coils on your own car, because they can differ by year, and set
+the dwell from the data of that coil.
+
 According to [published technical data](#sources-and-further-reading), these are smart
-coils. The list comes from that data, not from our own tests:
+coils too. The list comes from that data, not from our own tests:
 
 - **Honda L12, L13 and L15 non-turbo**, not i-DSI (Jazz, Brio, City and others),
   and **Honda K20**. Pin 1 = signal, pin 2 = ground to the cylinder head,
@@ -85,7 +94,7 @@ coils. The list comes from that data, not from our own tests:
 - **Toyota 1NZ** (Yaris), **1ZZ and 2ZZ** (Corolla). For the pins, see the car's
   wiring diagram.
 
-A car that is not in the list may still work. Check it as described below,
+A car that is not named here may still work. Check it as described below,
 because coils can differ between years and variants. A replacement coil is not
 always the same as the original either.
 
