@@ -31,6 +31,8 @@ ditulis paling atas.
 - **Ignition Cylinder** masih **NONE**.
 - Mode **Individual Coils** tanpa sensor cam yang sinkron. Coba **Wasted Spark**
   dulu.
+- Jenis coil tidak cocok dengan output ECU, misalnya smart coil di belakang IGBT.
+  Lihat [FAQ Pengapian](faq-pengapian.md).
 
 Detail: [Masalah Pengapian? Cek Ini](tunerstudio-ignition.md#masalah-pengapian-cek-ini).
 

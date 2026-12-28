@@ -21,6 +21,9 @@ jadi tidak wajar saat tuning.
   kalau ada sensor cam dan satu coil per silinder.
 - **Dwell** sesuai spesifikasi coil. Coil COP modern umumnya 2–4 ms.
 
+Belum yakin coil Anda smart coil atau dumb coil? Cek dulu di
+[FAQ Pengapian](faq-pengapian.md).
+
 **Kipas radiator** (**Setup → Cooling Fans**):
 
 - **Output** Fan 1 sesuai pin relay kipas. Fan 2 = NONE kalau tidak dipakai.

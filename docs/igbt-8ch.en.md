@@ -14,7 +14,8 @@ This module suits 5 to 8 cylinder engines with a coil per cylinder (COP). For
 
 Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.
+and must not be wired straight to the coil. See the
+[Ignition FAQ](faq-pengapian.md) for how to tell them apart.
 
 | | |
 | :--- | :--- |

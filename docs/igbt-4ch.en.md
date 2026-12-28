@@ -14,7 +14,8 @@ a coil per cylinder (COP), see the [IGBT 8CH](igbt-8ch.md).
 
 Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.
+and must not be wired straight to the coil. See the
+[Ignition FAQ](faq-pengapian.md) for how to tell them apart.
 
 | | |
 | :--- | :--- |

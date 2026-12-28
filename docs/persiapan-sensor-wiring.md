@@ -96,6 +96,8 @@ Contoh berikut menggambarkan skema sensor dan aktuator dasar untuk mesin **4 sil
 
 Suplai +12V ke masing-masing koil diambil dari relay khusus ignition yang sudah difuse (10A), bukan langsung dari ECU. ECU (IGN1-IGN4) hanya mengeluarkan sinyal switching/trigger ke tiap koil, dan ground koil ditempelkan langsung ke ground engine — bukan ke ground ECU (lihat bagian [Grounding](#grounding)).
 
+Cara ini untuk **smart coil**. Dumb coil butuh modul IGBT di antara ECU dan koil. Lihat [FAQ Pengapian](faq-pengapian.md).
+
 ![Contoh wiring koil pengapian 4 silinder: aki, kunci kontak, relay dengan fuse 10A, ke IGN1-IGN4 dan ground engine](img/manual/wiring-ignition-coil.png)
 
 ### Wiring Injector (4 Silinder)
