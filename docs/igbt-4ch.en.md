@@ -103,7 +103,7 @@ Use the **COP only** variant of the LITE.
 1. Switch the ECU off.
 2. Fit the **JP10** and **JP3** jumpers (v0.1: join them).
 3. Set the **Coil Voltage** jumper to **12V**. You may try **5V** first; if a
-   coil does not fire, change it to 12V.
+   coil does not fire, switch the ECU off, then change it to 12V.
 4. Wire **Ignition 1** to **IN1** and **IN4** (cylinders 1 & 4), and
    **Ignition 2** to **IN2** and **IN3** (cylinders 2 & 3), for firing order
    1-3-4-2.
@@ -111,7 +111,7 @@ Use the **COP only** variant of the LITE.
    from the coil's data.
 
 !!! warning "12V damages a 5V smart coil"
-    Use 12V only when no smart coil is connected to an ECU ignition output.
+    Use 12V only when no 5V smart coil is connected to an ECU ignition output.
 
 !!! warning "LITE IGBT variant"
     Do not fit JP10 and JP3 on a LITE that has its internal IGBTs, and do not wire

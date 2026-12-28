@@ -42,7 +42,7 @@ Beberapa fungsi Mazduino Mini 6CH v1.3 dipilih dengan jumper solder, tanpa mengu
 #### Ignition Vdrive
 - **Fungsi**: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis **Ignition Vdrive** dengan pilihan **5V** dan **12V**
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
-- **Dumb coil**: posisi jumper ada di [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
+- **Dumb coil**: harus lewat modul IGBT ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)

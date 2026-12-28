@@ -89,7 +89,7 @@ Solder jumper di bagian belakang PCB menentukan fungsi beberapa input dan output
 
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
 
-- **Dumb coil**: posisi jumper ada di [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
+- **Dumb coil**: harus lewat modul IGBT ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Ignition Vdrive 5-6 *(sejak v1.3C)*
 - **Fungsi**: Mengatur tegangan sinyal untuk channel **Ignition 5 dan 6**, terpisah dari channel 1-4. Di PCB tertulis **5-6**

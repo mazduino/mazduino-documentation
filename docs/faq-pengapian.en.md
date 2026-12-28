@@ -64,7 +64,7 @@ If a coil does not fire at 5V with one output to one IGBT, check the wiring,
 ground and signal.
 
 !!! warning "12V damages a 5V smart coil"
-    Use 12V only when no smart coil is connected to an ignition output.
+    Use 12V only when no 5V smart coil is connected to an ignition output.
 
 ## Which coils should I buy?
 
@@ -81,8 +81,8 @@ coils with an IGBT module work well too.
 Still check the coils on your own car, because they can differ by year, and set
 the dwell from the data of that coil.
 
-These coils are smart coils too, according to
-[their technical data](#sources-and-further-reading):
+These coils are smart coils according to
+[Haltech data](#sources-and-further-reading):
 
 - **Honda L12, L13 and L15 non-turbo**, not i-DSI (Jazz, Brio, City and others),
   and **Honda K20**. Pin 1 = signal, pin 2 = ground to the cylinder head,

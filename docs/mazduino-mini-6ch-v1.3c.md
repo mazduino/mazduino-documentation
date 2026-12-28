@@ -71,7 +71,7 @@ Beberapa fungsi input dan output diatur dengan jumper solder di bagian belakang 
 #### Ignition Vdrive 1-2-3-4
 - **Fungsi**: Mengatur tegangan sinyal pengapian untuk channel **Ignition 1, 2, 3, 4**. Di PCB tertulis **Ignition Vdrive** dan **1-2-3-4**, dengan pilihan **5V** dan **12V**
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
-- **Dumb coil**: posisi jumper ada di [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
+- **Dumb coil**: harus lewat modul IGBT ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Ignition Vdrive 5-6 *(Baru di v1.3C)*
 - **Fungsi**: Mengatur tegangan sinyal untuk channel **Ignition 5 dan 6**, terpisah dari channel 1-4. Di PCB tertulis **5-6**

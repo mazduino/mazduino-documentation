@@ -91,7 +91,7 @@ Solder jumpers on the back of the PCB set the function of several inputs and out
 
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Dumb coils**: for the jumper position see [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
+- **Dumb coils**: must go through an IGBT module ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Ignition Vdrive 5-6
 - **Function**: Sets the signal voltage for channels **Ignition 5 and 6**, separately from channels 1-4. The PCB is marked **5-6**

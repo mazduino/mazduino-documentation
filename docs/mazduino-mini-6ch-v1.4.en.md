@@ -53,7 +53,7 @@ Board functions are set with solder jumpers, without changing the firmware.
 
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Dumb coils**: for the jumper position see [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
+- **Dumb coils**: must go through an IGBT module ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)

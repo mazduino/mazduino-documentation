@@ -102,7 +102,7 @@ Pakai LITE varian **COP only**.
 1. Matikan ECU.
 2. Pasang jumper **JP10** dan **JP3** (v0.1: sambung).
 3. Set jumper **Coil Voltage** ke **12V**. Boleh mencoba **5V** dulu; kalau ada
-   coil yang tidak menyala, ubah ke 12V.
+   coil yang tidak menyala, matikan ECU, lalu ubah ke 12V.
 4. Sambungkan **Ignition 1** ke **IN1** dan **IN4** (silinder 1 & 4), dan
    **Ignition 2** ke **IN2** dan **IN3** (silinder 2 & 3), untuk firing order
    1-3-4-2.
@@ -110,8 +110,8 @@ Pakai LITE varian **COP only**.
    data coil.
 
 !!! warning "12V merusak smart coil 5V"
-    Pakai 12V hanya kalau tidak ada smart coil yang tersambung ke output ignition
-    ECU.
+    Pakai 12V hanya kalau tidak ada smart coil 5V yang tersambung ke output
+    ignition ECU.
 
 !!! warning "LITE varian IGBT"
     Jangan pasang JP10 dan JP3 pada LITE yang IGBT internalnya terpasang, dan

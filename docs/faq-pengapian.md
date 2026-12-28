@@ -65,7 +65,7 @@ Kalau coil tidak menyala di 5V pada satu output ke satu IGBT, cek kabel, ground,
 dan sinyal.
 
 !!! warning "12V merusak smart coil 5V"
-    Pakai 12V hanya kalau tidak ada smart coil yang tersambung ke output
+    Pakai 12V hanya kalau tidak ada smart coil 5V yang tersambung ke output
     ignition.
 
 ## Coil apa yang sebaiknya saya beli?
@@ -83,8 +83,8 @@ juga bekerja baik.
 Mazduino. Tetap cek coil di mobil Anda, karena bisa berbeda antar tahun, dan isi
 dwell dari data coil itu.
 
-Coil berikut juga smart coil, menurut
-[data teknisnya](#sumber-dan-bacaan-lanjutan):
+Coil berikut smart coil menurut
+[data Haltech](#sumber-dan-bacaan-lanjutan):
 
 - **Honda L12, L13, dan L15 non-turbo**, bukan i-DSI (antara lain Jazz, Brio,
   City), dan **Honda K20**. Pin 1 = sinyal, pin 2 = ground ke kepala silinder,
