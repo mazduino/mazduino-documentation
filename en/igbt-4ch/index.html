@@ -217,6 +217,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -343,7 +345,7 @@
     <a href="../../igbt-4ch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 06:29:08 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:11:19 UTC">December 28, 2026</span></em></p>
   <h1 id="igbt-4ch">IGBT 4CH<a class="headerlink" href="#igbt-4ch" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="IGBT 4CH module with the DTM12 connector and two mounting ears" src="../../img/igbt-4ch/igbt-4ch.jpg" /></p>
@@ -355,7 +357,8 @@ switches the coil negative to ground following that signal (coil dump).</p>
 a coil per cylinder (COP), see the <a href="../igbt-8ch/">IGBT 8CH</a>.</p>
 <p>Mazduino ECU ignition outputs are meant for <strong>smart coils</strong> (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.</p>
+and must not be wired straight to the coil. See the
+<a href="../faq-pengapian/">Ignition FAQ</a> for how to tell them apart.</p>
 <table>
 <thead>
 <tr>
@@ -471,22 +474,26 @@ wire connector latches on both short sides of the connector (left and right).</p
 holes.</p>
 <hr />
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">&para;</a></h2>
-<pre><code>ECU ignition 1 ──► pin 1    pin 12 ──► coil 1 negative
-ECU ignition 2 ──► pin 2    pin 11 ──► coil 2 negative
-ECU ignition 3 ──► pin 3    pin 10 ──► coil 3 negative
-ECU ignition 4 ──► pin 4    pin 9  ──► coil 4 negative
-Engine ground  ──► pin 6 and pin 7
+<pre><code>ECU ignition 1 ──► IN1      OUT1 ──► coil 1 negative
+ECU ignition 2 ──► IN2      OUT2 ──► coil 2 negative
+ECU ignition 3 ──► IN3      OUT3 ──► coil 3 negative
+ECU ignition 4 ──► IN4      OUT4 ──► coil 4 negative
+Engine ground  ──► both GND pins
 
 +12 V from the ignition relay ──► positive of every coil (not through the module)
 </code></pre>
 <ul>
-<li><strong>Signals (pins 1–4).</strong> Connect to the ECU ignition outputs in the ECU's
+<li><strong>Signals (IN1–IN4).</strong> Connect to the ECU ignition outputs in the ECU's
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.</li>
-<li><strong>Outputs (pins 9–12).</strong> Connect to the coil negative wires. The coil current
+<li><strong>Signal voltage.</strong> One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to <strong>5V</strong>. If it does not trigger, check the wiring,
+  ground and signal. For one output to two inputs, see the 2-channel ECU point
+  below.</li>
+<li><strong>Outputs (OUT1–OUT4).</strong> Connect to the coil negative wires. The coil current
   flows through these wires, so use wire larger than the signal wires. See
   <a href="../rekomendasi-ukuran-kabel/">Recommended Wire Sizes</a>.</li>
-<li><strong>Ground (pins 6 and 7).</strong> Connect <strong>both</strong> pins to the same engine ground
+<li><strong>Ground (GND).</strong> Connect <strong>both</strong> pins to the same engine ground
   point as the ECU ground, with wire as large as the output wires. All coil
   current returns to ground through these two pins.</li>
 <li><strong>Coil +12 V</strong> comes straight from the ignition relay to the coil positive.
@@ -495,8 +502,8 @@ Engine ground  ──► pin 6 and pin 7
   the unused channels unconnected.</li>
 <li><strong>An ECU with 2 ignition channels</strong> (for example Mazduino LITE) can still
   fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
-  inputs: Ignition 1 to pins 1 and 4 (cylinders 1 &amp; 4), Ignition 2 to pins 2
-  and 3 (cylinders 2 &amp; 3), for firing order 1-3-4-2. Set <strong>Ignition Mode</strong> to
+  inputs: Ignition 1 to IN1 and IN4 (cylinders 1 &amp; 4), Ignition 2 to IN2
+  and IN3 (cylinders 2 &amp; 3), for firing order 1-3-4-2. Set <strong>Ignition Mode</strong> to
   <code>Wasted Spark</code> in the ECU. On LITE the <strong>Coil Voltage</strong> jumper must be at
   <strong>12V</strong>: at 5V one output cannot drive two inputs.</li>
 </ul>
@@ -509,10 +516,9 @@ Engine ground  ──► pin 6 and pin 7
      this module an inverted mode keeps current flowing through the coil and
      can damage both the coil and the module.</li>
 <li><strong>Ignition Cylinder 1–4</strong>: the ECU ignition output pins wired to module
-     pins 1–4.</li>
-<li><strong>Ignition &gt; Dwell</strong>: set the dwell to the coil's specification. Dumb coils
-   usually need a longer dwell than smart coils. Too long a dwell makes the
-   coil and the module hot.</li>
+     inputs IN1–IN4.</li>
+<li><strong>Ignition &gt; Dwell</strong>: set the dwell to the coil's data. Too long a dwell makes
+   the coil and the module hot.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Test with the engine off first</p>

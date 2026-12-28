@@ -205,6 +205,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -379,7 +381,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-ignition/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 15:39:01 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:11:19 UTC">28 Desember 2026</span></em></p>
   <h1 id="menu-ignition">Menu Ignition<a class="headerlink" href="#menu-ignition" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Ignition</strong> berisi semua pengaturan pengapian: tabel timing, koreksi timing dari suhu, dwell coil, output coil, dan knock control. Menu ini ada di tombol <strong>Ignition</strong> pada baris menu atas TunerStudio.</p>
 <p>Pengaturan trigger (CKP/CMP, Trigger Angle Advance) tidak ada di sini, tapi di menu Setup. Lihat <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. Timing yang benar di tabel tidak ada artinya kalau trigger offset belum dicek dengan timing light.</p>
@@ -487,7 +489,8 @@
 <p>Di screenshot, dwell rata 4.00 ms dan pengali rata 1.00. Itu nilai project contoh, bukan spesifikasi coil Anda.</p>
 <p>Tips:</p>
 <ul>
-<li>Pakai dwell dari spesifikasi coil. Coil COP modern umumnya 2-4 ms di tegangan normal.</li>
+<li>Ikuti data coil. Tanpa data, jangan mulai di 4 ms. Lihat
+  <a href="../faq-pengapian/#berapa-dwell-yang-benar">FAQ Pengapian</a>.</li>
 <li>Kalau dwell harus diturunkan di RPM tinggi, turunkan bertahap dan cek misfire di log.</li>
 <li>Coil terasa sangat panas setelah idle beberapa menit = dwell terlalu panjang.</li>
 </ul>

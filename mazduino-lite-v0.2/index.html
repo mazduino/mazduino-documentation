@@ -255,6 +255,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -382,7 +384,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 20:32:29 UTC">27 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:04:29 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v02">Mazduino LITE v0.2<a class="headerlink" href="#mazduino-lite-v02" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluarga ECU Mazduino LITE. Versi ini dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition, dengan perbaikan signifikan pada IGBT footprint dan penambahan sensor barometer internal.</p>
@@ -444,6 +446,8 @@ rusEFI. Lihat <a href="../downloads/#firmware-ecu">halaman Downloads</a>.</p>
 internal</strong>. Satu IGBT hanya bisa menggerakkan satu dumb coil, jadi IGBT
 internal dipakai untuk <strong>wasted spark dengan 2 coil</strong>: coil dua ujung yang
 memercikkan dua silinder sekaligus.</p>
+<p>Pada varian <strong>IGBT</strong>, set jumper <strong>Coil Voltage</strong> ke <strong>5V</strong>: di sini satu output
+hanya menggerakkan satu IGBT.</p>
 <table>
 <thead>
 <tr>
@@ -476,8 +480,8 @@ eksternal:</p>
 <li>Sambungkan <strong>Ignition 1</strong> ke input dua channel IGBT eksternal untuk pasangan
   silinder pertama, dan <strong>Ignition 2</strong> ke input dua channel untuk pasangan
   kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 &amp; 4 dan silinder 2 &amp; 3. Dengan <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 ke pin 1 dan 4,
-  Ignition 2 ke pin 2 dan 3.</li>
+  silinder 1 &amp; 4 dan silinder 2 &amp; 3. Dengan <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 ke IN1 dan IN4,
+  Ignition 2 ke IN2 dan IN3.</li>
 <li>Set jumper <strong>Coil Voltage</strong> ke <strong>12V</strong>. Dengan 12V satu channel ignition kuat
   memicu dua input IGBT sekaligus; dengan 5V tidak.</li>
 <li>Di TunerStudio, set <strong>Ignition Mode</strong> ke <code>Wasted Spark</code>.</li>
@@ -956,7 +960,7 @@ eksternal:</p>
 <h4 id="top-side-board">Top Side Board<a class="headerlink" href="#top-side-board" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Coil Voltage</strong>: 12V/5V selection (default berdasarkan coil type)</p>
+<p><strong>Coil Voltage</strong>: 12V/5V selection. Cek jumpernya sebelum coil disambung. Di board tertulis <strong>Ignition Vdrive</strong>.</p>
 </li>
 <li>
 <p><strong>IGN1/IGN2 Mode</strong>: header 2-pin Smart Coil / bypass IGBT (<strong>JP10</strong> untuk IGN1, <strong>JP3</strong> untuk IGN2)</p>

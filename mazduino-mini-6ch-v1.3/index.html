@@ -249,6 +249,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -376,7 +378,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:02:39 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -416,7 +418,8 @@
 <ul>
 <li><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis <strong>Ignition Vdrive</strong> dengan pilihan <strong>5V</strong> dan <strong>12V</strong></li>
 <li><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</li>
-<li><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</li>
+<li><strong>Dumb coil lewat modul IGBT Mazduino</strong> (<a href="../igbt-4ch/">IGBT 4CH</a> atau <a href="../igbt-8ch/">IGBT 8CH</a>), satu output ke satu input: tetap di <strong>5V</strong>. Kalau tidak terpicu, cek kabel, ground, dan sinyal</li>
+<li><strong>Dumb coil lewat igniter merek lain</strong>: ikuti data igniter itu</li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
@@ -1030,7 +1033,7 @@
 <h2 id="persyaratan-sistem-pengapian">Persyaratan Sistem Pengapian<a class="headerlink" href="#persyaratan-sistem-pengapian" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Smart coil</strong>: dapat dihubungkan langsung; Ignition Vdrive di 5V (default pabrik)</li>
-<li><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal, misalnya <a href="../igbt-4ch/">IGBT 4CH</a>; mulai dengan Ignition Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu</li>
+<li><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal, misalnya <a href="../igbt-4ch/">IGBT 4CH</a>; Ignition Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya</li>
 </ul>
 <h2 id="file-firmware-konfigurasi">File Firmware &amp; Konfigurasi<a class="headerlink" href="#file-firmware-konfigurasi" title="Permanent link">&para;</a></h2>
 <p><strong><a href="../downloads/">Download firmware dan file konfigurasi</a></strong></p>

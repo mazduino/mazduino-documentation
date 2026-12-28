@@ -227,6 +227,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -353,7 +355,7 @@
     <a href="../../igbt-8ch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 06:37:00 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:11:19 UTC">December 28, 2026</span></em></p>
   <h1 id="igbt-8ch">IGBT 8CH<a class="headerlink" href="#igbt-8ch" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="IGBT 8CH module with the IGN, COIL and GND connectors, labels printed on the case lid" src="../../img/igbt-8ch/igbt-8ch.jpg" /></p>
@@ -365,7 +367,8 @@ switches the coil negative to ground following that signal (coil dump).</p>
 4 cylinders or fewer, see the <a href="../igbt-4ch/">IGBT 4CH</a>.</p>
 <p>Mazduino ECU ignition outputs are meant for <strong>smart coils</strong> (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.</p>
+and must not be wired straight to the coil. See the
+<a href="../faq-pengapian/">Ignition FAQ</a> for how to tell them apart.</p>
 <table>
 <thead>
 <tr>
@@ -576,6 +579,9 @@ GND: pin 1 and pin 2 ──► engine ground
 <li><strong>Signals (IGN).</strong> Wire them to the ECU ignition outputs following
   the ignition order in the ECU, not the cylinder order on the block. The
   firing order is set in the ECU.</li>
+<li><strong>Signal voltage.</strong> One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to <strong>5V</strong>. If it does not trigger, check the wiring,
+  ground and signal.</li>
 <li><strong>Outputs (COIL).</strong> Wire them to the coil negative wires. Coil current
   flows through these wires, so use thicker wire than for the signals. See
   <a href="../rekomendasi-ukuran-kabel/">Recommended Wire Sizes</a>.</li>
@@ -596,9 +602,8 @@ GND: pin 1 and pin 2 ──► engine ground
      damage both the coils and the module.</li>
 <li><strong>Ignition Cylinder 1–8</strong>: the ECU ignition output pins wired to pins
      1–8 of the module's IGN connector.</li>
-<li><strong>Ignition &gt; Dwell</strong>: set the dwell to the coil specification. Dumb coils
-   usually need a longer dwell than smart coils. Too much dwell makes the
-   coils and the module hot.</li>
+<li><strong>Ignition &gt; Dwell</strong>: set the dwell to the coil's data. Too long a dwell makes
+   the coil and the module hot.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Test with the engine off first</p>

@@ -227,6 +227,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -353,7 +355,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/igbt-8ch/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 06:37:00 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:11:19 UTC">28 Desember 2026</span></em></p>
   <h1 id="igbt-8ch">IGBT 8CH<a class="headerlink" href="#igbt-8ch" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Modul IGBT 8CH dengan konektor IGN, COIL, dan GND yang labelnya tercetak di tutup case" src="../img/igbt-8ch/igbt-8ch.jpg" /></p>
@@ -365,7 +367,8 @@ dan memutus negatif coil ke ground sesuai sinyal itu (coil dump).</p>
 (COP). Untuk mesin 4 silinder atau kurang, lihat <a href="../igbt-4ch/">IGBT 4CH</a>.</p>
 <p>Output ignition ECU Mazduino ditujukan untuk <strong>smart coil</strong> (coil dengan
 ignitor terpasang). Untuk dumb coil, output ECU harus lewat modul ini dan tidak
-boleh disambung langsung ke coil.</p>
+boleh disambung langsung ke coil. Cara membedakan keduanya ada di
+<a href="../faq-pengapian/">FAQ Pengapian</a>.</p>
 <table>
 <thead>
 <tr>
@@ -576,6 +579,8 @@ GND: pin 1 dan pin 2 ──► ground mesin
 <li><strong>Sinyal (IGN).</strong> Sambungkan ke output ignition ECU sesuai urutan
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.</li>
+<li><strong>Tegangan sinyal.</strong> Satu output ECU ke satu input modul: set jumper tegangan
+  ignition di ECU ke <strong>5V</strong>. Kalau tidak terpicu, cek kabel, ground, dan sinyal.</li>
 <li><strong>Output (COIL).</strong> Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
   Lihat <a href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>.</li>
@@ -596,9 +601,8 @@ GND: pin 1 dan pin 2 ──► ground mesin
      merusak coil maupun modul.</li>
 <li><strong>Ignition Cylinder 1–8</strong>: pin output ignition ECU yang disambung ke pin
      1–8 konektor IGN modul.</li>
-<li><strong>Ignition &gt; Dwell</strong>: isi dwell sesuai spesifikasi coil. Dumb coil
-   umumnya butuh dwell lebih panjang daripada smart coil. Dwell yang terlalu
-   panjang membuat coil dan modul panas.</li>
+<li><strong>Ignition &gt; Dwell</strong>: isi dwell sesuai data coil. Dwell yang terlalu panjang
+   membuat coil dan modul panas.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Uji dulu dengan mesin mati</p>

@@ -273,6 +273,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -400,7 +402,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3c/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:02:39 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13c">Mazduino Mini 6CH (v1.3C)<a class="headerlink" href="#mazduino-mini-6ch-v13c" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3C adalah versi Mini 6CH yang merupakan perbaikan dari versi v1.3B. Dibangun di sekitar prosesor 32-bit <strong>ARM Cortex-M4 180 MHz</strong>, cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -495,13 +497,14 @@
 <ul>
 <li><strong>Fungsi</strong>: Mengatur tegangan sinyal pengapian untuk channel <strong>Ignition 1, 2, 3, 4</strong>. Di PCB tertulis <strong>Ignition Vdrive</strong> dan <strong>1-2-3-4</strong>, dengan pilihan <strong>5V</strong> dan <strong>12V</strong></li>
 <li><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</li>
-<li><strong>Dumb coil lewat IGBT/igniter</strong>: Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</li>
+<li><strong>Dumb coil lewat modul IGBT Mazduino</strong> (<a href="../igbt-4ch/">IGBT 4CH</a> atau <a href="../igbt-8ch/">IGBT 8CH</a>), satu output ke satu input: tetap di <strong>5V</strong>. Kalau tidak terpicu, cek kabel, ground, dan sinyal</li>
+<li><strong>Dumb coil lewat igniter merek lain</strong>: ikuti data igniter itu</li>
 </ul>
 <h4 id="ignition-vdrive-5-6-baru-di-v13c">Ignition Vdrive 5-6 <em>(Baru di v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-baru-di-v13c" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Fungsi</strong>: Mengatur tegangan sinyal untuk channel <strong>Ignition 5 dan 6</strong>, terpisah dari channel 1-4. Di PCB tertulis <strong>5-6</strong></li>
 <li><strong>Default pabrik</strong>: 5V, sama seperti Vdrive 1-2-3-4</li>
-<li><strong>Mesin 6 silinder</strong>: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti aturan yang sama (5V untuk smart coil, 12V jika IGBT/igniter tidak terpicu)</li>
+<li><strong>Mesin 6 silinder</strong>: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti aturan yang sama (5V untuk smart coil dan modul IGBT Mazduino; igniter lain ikuti datanya)</li>
 <li><strong>Penggunaan Alternatif</strong>: Saat channel 5-6 dipakai sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban</li>
 <li><strong>Lokasi</strong>: Vdrive 1-2-3-4 dan Vdrive 5-6 adalah dua jumper yang <strong>berbeda</strong>, keduanya di bagian bawah PCB (lihat foto jumper). Atur sebelum instalasi final</li>
 </ul>
@@ -1154,7 +1157,7 @@
 <h2 id="persyaratan-sistem-pengapian">Persyaratan Sistem Pengapian<a class="headerlink" href="#persyaratan-sistem-pengapian" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Smart coil</strong>: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)</li>
-<li><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal, misalnya <a href="../igbt-4ch/">IGBT 4CH</a>; mulai dengan Vdrive di 5V, pindahkan ke 12V jika IGBT/igniter tidak terpicu. Vdrive 1-2-3-4 dan 5-6 diatur terpisah</li>
+<li><strong>Dumb coil</strong>: memerlukan IGBT/igniter eksternal, misalnya <a href="../igbt-4ch/">IGBT 4CH</a>; Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya. Vdrive 1-2-3-4 dan 5-6 diatur terpisah</li>
 </ul>
 <h2 id="migrasi-dari-v13b">Migrasi dari v1.3B<a class="headerlink" href="#migrasi-dari-v13b" title="Permanent link">&para;</a></h2>
 <ul>

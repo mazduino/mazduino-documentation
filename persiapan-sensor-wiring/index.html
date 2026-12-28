@@ -237,6 +237,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -363,7 +365,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/persiapan-sensor-wiring/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 11:54:19 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 18:42:44 UTC">28 Desember 2026</span></em></p>
   <h1 id="persiapan-sensor-dan-wiring">Persiapan Sensor dan Wiring<a class="headerlink" href="#persiapan-sensor-dan-wiring" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Sebelum masuk ke konfigurasi TunerStudio, ECU perlu dipasang dengan sensor yang lengkap dan wiring yang benar. Kesalahan wiring adalah penyebab paling umum mesin tidak mau start atau tuning yang tidak stabil, jadi tahap persiapan ini sebaiknya tidak dilewati.</p>
@@ -564,6 +566,7 @@
 </blockquote>
 <h3 id="wiring-koil-pengapian-4-silinder-cop">Wiring Koil Pengapian (4 Silinder COP)<a class="headerlink" href="#wiring-koil-pengapian-4-silinder-cop" title="Permanent link">&para;</a></h3>
 <p>Suplai +12V ke masing-masing koil diambil dari relay khusus ignition yang sudah difuse (10A), bukan langsung dari ECU. ECU (IGN1-IGN4) hanya mengeluarkan sinyal switching/trigger ke tiap koil, dan ground koil ditempelkan langsung ke ground engine — bukan ke ground ECU (lihat bagian <a href="#grounding">Grounding</a>).</p>
+<p>Cara ini untuk <strong>smart coil</strong>. Dumb coil butuh modul IGBT di antara ECU dan koil. Lihat <a href="../faq-pengapian/">FAQ Pengapian</a>.</p>
 <p><img alt="Contoh wiring koil pengapian 4 silinder: aki, kunci kontak, relay dengan fuse 10A, ke IGN1-IGN4 dan ground engine" src="../img/manual/wiring-ignition-coil.png" /></p>
 <h3 id="wiring-injector-4-silinder">Wiring Injector (4 Silinder)<a class="headerlink" href="#wiring-injector-4-silinder" title="Permanent link">&para;</a></h3>
 <p>Suplai +12V ke injector diambil dari relay injector yang sudah difuse (5A per pasang), sedangkan sisi lain injector terhubung ke output low-side ECU (INJ1-INJ4) yang bertindak sebagai ground switching untuk mengaktifkan injector.</p>

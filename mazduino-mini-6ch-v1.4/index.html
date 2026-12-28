@@ -237,6 +237,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -364,7 +366,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.4/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:02:39 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Catatan</strong>: v1.4 sempat diproduksi. Setelah itu lini Mini 6CH kembali ke seri v1.3, karena seri tersebut mendukung modul stepper DRV8825, dan revisinya berlanjut hingga <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, versi produksi terbaru.</p>
@@ -423,8 +425,9 @@
 <p><strong>Default pabrik</strong>: 5V, untuk smart coil (coil dengan driver internal)</p>
 </li>
 <li>
-<p><strong>Dumb coil lewat IGBT/igniter</strong> (misalnya <a href="../igbt-4ch/">IGBT 4CH</a>): Jika IGBT atau igniter tidak terpicu dengan 5V, pindahkan jumper ke 12V</p>
+<p><strong>Dumb coil lewat modul IGBT Mazduino</strong> (<a href="../igbt-4ch/">IGBT 4CH</a> atau <a href="../igbt-8ch/">IGBT 8CH</a>), satu output ke satu input: tetap di <strong>5V</strong>. Kalau tidak terpicu, cek kabel, ground, dan sinyal</p>
 </li>
+<li><strong>Dumb coil lewat igniter merek lain</strong>: ikuti data igniter itu</li>
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>

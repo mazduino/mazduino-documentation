@@ -263,6 +263,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -390,7 +392,7 @@
     <a href="../../mazduino-mini-6ch-v1.3b/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:02:39 UTC">December 28, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B is a revised version of v1.3: a 6-channel Engine Control Unit with a 32-bit <strong>180 MHz ARM Cortex-M4</strong> processor, in a compact form factor suited to 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -449,7 +451,10 @@
 <p><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</p>
 </li>
 <li>
-<p><strong>Dumb coil through an IGBT/igniter</strong> (such as the <a href="../igbt-4ch/">IGBT 4CH</a>): If the IGBT or igniter does not trigger at 5V, move the jumper to 12V</p>
+<p><strong>Dumb coil through a Mazduino IGBT module</strong> (<a href="../igbt-4ch/">IGBT 4CH</a> or <a href="../igbt-8ch/">IGBT 8CH</a>), one output to one input: stay at <strong>5V</strong>. If it does not trigger, check the wiring, ground and signal</p>
+</li>
+<li>
+<p><strong>Dumb coil through another maker's igniter</strong>: follow the data of that igniter</p>
 </li>
 <li>
 <p><strong>Units produced in 2026</strong>: Some v1.3B boards produced from 2026 have <strong>two</strong> Ignition Vdrive jumpers, marked <strong>1-2-3-4</strong> (ignition channels 1-4) and <strong>5-6</strong> (ignition channels 5-6), the same as <a href="../mazduino-mini-6ch-v1.3c/#ignition-vdrive-1-2-3-4">v1.3C</a>. Check the bottom of the PCB. If there are two jumpers, set both by the rules above; on a 6-cylinder engine the 5-6 jumper must be set too</p>

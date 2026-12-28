@@ -205,6 +205,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -379,7 +381,7 @@
     <a href="../../tunerstudio-ignition/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 15:39:01 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:11:19 UTC">December 28, 2026</span></em></p>
   <h1 id="ignition-menu">Ignition Menu<a class="headerlink" href="#ignition-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Ignition</strong> menu holds every spark setting: the timing table, temperature timing corrections, coil dwell, coil outputs and knock control. It is the <strong>Ignition</strong> button in the TunerStudio top menu bar.</p>
 <p>Trigger settings (CKP/CMP, Trigger Angle Advance) are not here but in the Setup menu. See <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. A correct timing table means nothing until the trigger offset has been checked with a timing light.</p>
@@ -487,7 +489,8 @@
 <p>The screenshot shows a flat 4.00 ms dwell and a flat 1.00 multiplier. Those are sample project values, not your coil's specification.</p>
 <p>Tips:</p>
 <ul>
-<li>Use the dwell from the coil's specification. Modern COP coils are usually 2-4 ms at normal voltage.</li>
+<li>Follow the coil's data. Without data, do not start at 4 ms. See the
+  <a href="../faq-pengapian/#what-is-the-right-dwell">Ignition FAQ</a>.</li>
 <li>If dwell has to drop at high RPM, lower it step by step and check the log for misfires.</li>
 <li>A coil that is very hot after a few minutes of idle = dwell too long.</li>
 </ul>

@@ -36,6 +36,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/downloads/"/>
     </url>
     <url>
+        <loc>https://wiki.mazduino.com/faq-pengapian/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/faq-pengapian/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/faq-pengapian/"/>
+    </url>
+    <url>
         <loc>https://wiki.mazduino.com/igbt-4ch/</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
@@ -727,6 +734,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/downloads/"/>
         <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/downloads/"/>
+    </url>
+    <url>
+        <loc>https://wiki.mazduino.com/en/faq-pengapian/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/faq-pengapian/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/faq-pengapian/"/>
     </url>
     <url>
         <loc>https://wiki.mazduino.com/en/igbt-4ch/</loc>

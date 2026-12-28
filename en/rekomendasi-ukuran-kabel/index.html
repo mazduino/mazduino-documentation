@@ -247,6 +247,8 @@
     </li>
     </ul>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -377,7 +379,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:21:39 UTC">9 Desember 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 18:56:28 UTC">28 Desember 2026</span></em></p>
   <h1 id="rekomendasi-ukuran-kabel-harness">Rekomendasi Ukuran Kabel Harness<a class="headerlink" href="#rekomendasi-ukuran-kabel-harness" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Halaman ini berisi rekomendasi ukuran kabel (luas penampang, mm²) untuk setiap pin konektor ECU Mazduino, beserta rekap jumlah kabel yang dibutuhkan tiap ukuran.</p>
@@ -471,7 +473,10 @@
 <p>Jangan mengambil ground ECU dari baut bodi, dudukan mesin, atau titik ground bersama dengan beban lain.</p>
 <hr />
 <h2 id="mazduino-lite-v02-dan-v03-konektor-33-pin">Mazduino LITE v0.2 dan v0.3 (Konektor 33-Pin)<a class="headerlink" href="#mazduino-lite-v02-dan-v03-konektor-33-pin" title="Permanent link">&para;</a></h2>
-<p>Tabel berikut memakai mode <strong>Smart Coil</strong> (jumper JP3/JP4). Untuk mode <strong>IGBT internal</strong>, lihat catatan di kolom paling kanan.</p>
+<p>Tabel berikut memakai mode <strong>Smart Coil</strong> (jumper <strong>JP10</strong> untuk IGN1 dan <strong>JP3</strong>
+untuk IGN2 dipasang). Untuk mode <strong>IGBT internal</strong>, lepas kedua jumper itu dan
+lihat catatan di kolom paling kanan. Jangan pernah memasangnya pada board yang
+IGBT-nya terpasang.</p>
 <table>
 <thead>
 <tr>
@@ -1582,7 +1587,7 @@
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../persiapan-sensor-wiring/" class="btn btn-neutral float-left" title="Preparation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../mazduino-tuner-manual/" class="btn btn-neutral float-right" title="Overview and Installation">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../faq-pengapian/" class="btn btn-neutral float-right" title="Ignition FAQ">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -1608,7 +1613,7 @@
       <span><a href="../persiapan-sensor-wiring/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../mazduino-tuner-manual/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../faq-pengapian/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

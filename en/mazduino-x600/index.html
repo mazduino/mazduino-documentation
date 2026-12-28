@@ -172,6 +172,8 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#shared-lines-jumper-option">Shared Lines (Jumper Option)</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#ignition-voltage-jumpers">Ignition Voltage Jumpers</a>
+    </li>
         </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#io-count-summary">I/O Count Summary</a>
@@ -236,6 +238,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
@@ -364,7 +368,7 @@
     <a href="../../mazduino-x600/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:14:09 UTC">December 28, 2026</span></em></p>
   <h1 id="mazduino-x600">Mazduino X600<a class="headerlink" href="#mazduino-x600" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino X600 is an ECU with an <strong>integrated 4.3 inch display</strong>: <strong>dash and ECU in one unit</strong>, so no separate dash display is needed to monitor engine data in real time. It runs <strong>rusEFI</strong>-based firmware and is configured and tuned with <strong>TunerStudio</strong>.</p>
@@ -588,6 +592,33 @@ P26  P27  P28  P29  P30  P31  P32  P33  P34
 <blockquote>
 <p><strong>Note:</strong> The functions of the pins above are set by the jumper positions. Make sure the jumper configuration matches your wiring and the type of sensor/actuator used. If in doubt, specify the configuration when ordering.</p>
 </blockquote>
+<h3 id="ignition-voltage-jumpers">Ignition Voltage Jumpers<a class="headerlink" href="#ignition-voltage-jumpers" title="Permanent link">&para;</a></h3>
+<p>The ignition signal voltage (5V or 12V) is selected with solder jumpers.
+For X600 boards with the jumpers JP1, JP2 and JP3:</p>
+<table>
+<thead>
+<tr>
+<th>Jumper</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JP1</td>
+<td>IGN1 and IGN2</td>
+</tr>
+<tr>
+<td>JP2</td>
+<td>IGN3 and IGN4</td>
+</tr>
+<tr>
+<td>JP3</td>
+<td>IGN5 and IGN6</td>
+</tr>
+</tbody>
+</table>
+<p>Check the jumper before you connect a coil. For smart coils use 5V, unless the
+coil's data asks for 12V.</p>
 <h2 id="io-count-summary">I/O Count Summary<a class="headerlink" href="#io-count-summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

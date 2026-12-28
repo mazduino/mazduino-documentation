@@ -257,6 +257,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Mazduino Tuner Manual</span></p>
               <ul>
@@ -384,7 +386,7 @@
     <a href="../../mazduino-lite-v0.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 20:32:29 UTC">December 27, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:04:29 UTC">December 28, 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.</p>
@@ -454,6 +456,8 @@ firmware. See the <a href="../downloads/#firmware-ecu">Downloads page</a>.</p>
 internal IGBTs</strong>. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for <strong>wasted spark with 2 coils</strong>: double-ended coils that fire two
 cylinders at once.</p>
+<p>On the <strong>IGBT</strong> variant, set the <strong>Coil Voltage</strong> jumper to <strong>5V</strong>: here each
+output drives only one IGBT.</p>
 <table>
 <thead>
 <tr>
@@ -485,8 +489,8 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:</p>
 <li>Wire <strong>Ignition 1</strong> to the inputs of two external IGBT channels for the first
   cylinder pair, and <strong>Ignition 2</strong> to the inputs of two channels for the second
   pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 &amp; 4 and cylinders 2 &amp; 3. With the <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 to pins 1 and
-  4, Ignition 2 to pins 2 and 3.</li>
+  cylinders 1 &amp; 4 and cylinders 2 &amp; 3. With the <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 to IN1 and
+  IN4, Ignition 2 to IN2 and IN3.</li>
 <li>Set the <strong>Coil Voltage</strong> jumper to <strong>12V</strong>. At 12V one ignition channel can
   drive two IGBT inputs at once; at 5V it cannot.</li>
 <li>In TunerStudio, set <strong>Ignition Mode</strong> to <code>Wasted Spark</code>.</li>
@@ -968,7 +972,7 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:</p>
 <h4 id="top-side-board">Top Side Board<a class="headerlink" href="#top-side-board" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Coil Voltage</strong>: 12V/5V selection (default depends on coil type)</p>
+<p><strong>Coil Voltage</strong>: 12V/5V selection. Check the jumper before you connect a coil. The board is marked <strong>Ignition Vdrive</strong>.</p>
 </li>
 <li>
 <p><strong>IGN1/IGN2 Mode</strong>: 2-pin Smart Coil / IGBT bypass header (<strong>JP10</strong> for IGN1, <strong>JP3</strong> for IGN2)</p>

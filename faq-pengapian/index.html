@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wiki.mazduino.com/faq-pengapian/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>FAQ Pengapian - Mazduino Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/print.css" rel="stylesheet" />
+        <link href="../css/lang-switch.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "FAQ Pengapian";
+        var mkdocs_page_input_path = "faq-pengapian.md";
+        var mkdocs_page_url = "/faq-pengapian/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Mazduino Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../downloads/">Unduhan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Panduan Cepat</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Panduan Start</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-pertama/">Start Pertama</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-persiapan/">1. Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-sambungkan-ecu/">2. Sambungkan ECU</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-data-mesin/">3. Data Mesin dan Trigger</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >4. Kalibrasi Sensor</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor/">Urutan Kalibrasi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-analog-board/">Setelan Analog Board</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tegangan-aki/">Tegangan Aki</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-clt-iat/">CLT dan IAT</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-tps/">TPS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-etb/">Throttle Elektronik (ETB)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-map/">MAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-wideband/">Wideband</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../kalibrasi-sensor-tambahan/">Sensor Tambahan</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-injector-coil-kipas/">5. Injector, Coil, dan Kipas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-tes-output/">6. Tes Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-trigger-timing/">7. Cek Trigger dan Timing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-cranking/">8. Setting Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-mesin/">9. Start Mesin</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-setelah-hidup/">10. Setelah Mesin Hidup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-troubleshooting/">Troubleshooting Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../start-aksesori/">AC dan Aksesori</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ECU</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino LITE</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.1/">v0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.2/">v0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-lite-v0.3/">v0.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Compact 4 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v1/">v1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.1/">v2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.2/">v2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.3/">v2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-compact-4ch-v2.5/">v2.5</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mini 6 Channel</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.0-v1.2/">v1.0-v1.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3/">v1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3b/">v1.3B</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3c/">v1.3C</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3d/">v1.3D</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mini-6ch-v1.4/">v1.4</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev0/">rev0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-core-rev1/">rev1</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Mega100</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-mega100/">v1.3</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino X600</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-x600/">X600 (4.3")</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dash Display</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Mazduino Dash</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-basic-vs-pro/">Basic vs Pro</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash/">Basic / M1, M2, M3, C1 (3.5" & 4")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-racedash-pro/">Pro / M4, M5, M7, M7 Pro (4.3", 5" & 7")</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mazduino-dash-r4/">Dash R4 (4" bulat)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../input-tambahan-dash-r4/">Input Tambahan Dash R4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setting-ecu-racedash/">Konfigurasi ECU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../racedash-switch-panel-ecu/">Switch Panel untuk Fitur ECU</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Aksesori</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../wbo-can-controller/">WBO CAN Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wideband-x1/">Wideband X1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../can-io-extender/">CAN IO Extender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../m-link/">MLink Extra Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-4ch/">IGBT 4CH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../igbt-8ch/">IGBT 8CH</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Sensor dan Wiring</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">FAQ Pengapian</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#apakah-coil-saya-bisa-dipakai">Apakah coil saya bisa dipakai?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya">Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coil-apa-yang-sebaiknya-saya-beli">Coil apa yang sebaiknya saya beli?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#smart-coil-atau-dumb-coil-bagaimana-cara-mengetahuinya">Smart coil atau dumb coil, bagaimana cara mengetahuinya?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#1-lihat-wiring-diagram-mobil">1. Lihat wiring diagram mobil</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2-ukur-dengan-multimeter">2. Ukur dengan multimeter</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coil-dengan-3-4-atau-5-pin-pasti-smart-coil">Coil dengan 3, 4, atau 5 pin pasti smart coil?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coil-saya-dumb-coil-lalu-bagaimana">Coil saya dumb coil, lalu bagaimana?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#berapa-dwell-yang-benar">Berapa dwell yang benar?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sudah-disambung-apa-berikutnya">Sudah disambung, apa berikutnya?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sumber-dan-bacaan-lanjutan">Sumber dan Bacaan Lanjutan</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-manual/">Ringkasan dan Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-interface/">Koneksi dan Tampilan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-tuning/">Mengubah Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-proyek/">Proyek dan File Tune</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-update-firmware/">Update Firmware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-logger/">Logger dan Real Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mazduino-tuner-diagnostik/">Diagnostik</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mazduino-flasher/">Mazduino Flasher</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Manual TunerStudio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-manual/">Ringkasan</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-instalasi/">Instalasi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-konfigurasi/">Konfigurasi Project</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-setup/">Menu Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-fuel-system/">Menu Fuel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-ignition/">Menu Ignition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-cranking/">Menu Cranking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-idle/">Menu Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-advanced/">Menu Advanced</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-sensors/">Menu Sensors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-canbus/">Menu CAN-bus</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-controller/">Menu Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tunerstudio-examples/">Map Switching dan Second Table</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Custom Firmware</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >CAN Input</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-sensor-input/">CAN Sensor Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-analog-input/">CAN Analog Input</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../firmware/can-virtual-input/">CAN Virtual Input (Digital)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-output/">CAN Output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/can-tools/">CAN Monitor dan Test Sender</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/math-channels/">Math Channels (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/user-tables/">User Tables (belum tersedia)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/logic-outputs/">Logic Outputs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-spark-cut/">Spark Cut & Fuel Cut</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/rotational-idle/">Rotational Idle</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/pit-limiter/">Pit Limiter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/analog-multi-switch/">Analog Multi-Switch</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bluetooth/">TunerStudio lewat Bluetooth</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/bigfuel/">Varian BIGFUEL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/fuel-consumption/">Konsumsi Bahan Bakar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../firmware/wbo-ecu/">WBO Mazduino di Berbagai ECU</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">Tentang</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Mazduino Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+          <li class="breadcrumb-item">Sensor dan Wiring</li>
+      <li class="breadcrumb-item active">FAQ Pengapian</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  <div class="lang-switch" role="navigation" aria-label="Language">
+    <span class="lang-current" lang="id">Bahasa Indonesia</span>
+    <a href="../en/faq-pengapian/" hreflang="en" lang="en">English</a>
+  </div>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:02:39 UTC">28 Desember 2026</span></em></p>
+  <h1 id="faq-pengapian">FAQ Pengapian<a class="headerlink" href="#faq-pengapian" title="Permanent link">&para;</a></h1>
+<p>Halaman ini membantu Anda mengenali coil di mesin, lalu memilih cara
+menyambungnya ke ECU Mazduino.</p>
+<p><strong>Semua coil yang punya ignitor (IGBT) di dalamnya bisa dipakai dengan output
+sinyal ECU Mazduino.</strong> Jadi yang paling penting: cek dulu apakah ignitornya ada
+di dalam coil. Coil seperti ini biasanya punya 3 atau 4 kabel, tetapi
+<a href="#coil-dengan-3-4-atau-5-pin-pasti-smart-coil">jumlah kabel saja bukan bukti</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Coil Anda</th>
+<th style="text-align: left;">Sambungan ke ECU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Smart coil</strong> (ignitor di dalam coil)</td>
+<td style="text-align: left;">Langsung ke output sinyal ignition ECU</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dumb coil</strong> (tanpa ignitor)</td>
+<td style="text-align: left;">Lewat modul IGBT. Untuk 2 coil wasted spark bisa juga ke LITE varian IGBT</td>
+</tr>
+<tr>
+<td style="text-align: left;">Belum tahu</td>
+<td style="text-align: left;"><a href="#smart-coil-atau-dumb-coil-bagaimana-cara-mengetahuinya">Kenali dulu</a>, jangan disambung</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Empat hal yang merusak coil atau ECU, atau berbahaya</p>
+<ul>
+<li><strong>Dumb coil langsung ke output sinyal merusak ECU.</strong> Output itu tidak
+  dibuat untuk arus coil, dan coil membalas dengan lonjakan ratusan volt
+  setiap kali arusnya diputus.</li>
+<li><strong>Smart coil di belakang IGBT tidak bekerja.</strong> Smart coil menunggu
+  tegangan sinyal, sedangkan IGBT hanya menghubungkan kabel ke ground.</li>
+<li><strong>Dwell yang salah membakar coil.</strong> Isi dwell sesuai data coil sebelum
+  tes pertama.</li>
+<li><strong>Jangan tes percikan di dekat bensin.</strong> Pastikan tidak ada bocoran atau
+  uap bensin, matikan pompa, dan lepas soket injector.</li>
+</ul>
+</div>
+<hr />
+<h2 id="apakah-coil-saya-bisa-dipakai">Apakah coil saya bisa dipakai?<a class="headerlink" href="#apakah-coil-saya-bisa-dipakai" title="Permanent link">&para;</a></h2>
+<p>Umumnya bisa, selama cara menyambungnya sesuai jenis coil dan dwell-nya
+diketahui. Yang menentukan bukan merek mobilnya, tetapi ada tidaknya
+<strong>ignitor</strong> (saklar arus besar) di dalam coil.</p>
+<p>Output ignition ECU bisa berupa <strong>sinyal</strong> 5V atau 12V, atau <strong>IGBT</strong> yang
+langsung memutus arus coil. Ini yang ada di tiap board:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Board</th>
+<th style="text-align: left;">Output ignition</th>
+<th style="text-align: left;">Boleh langsung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-lite-v0.1/">LITE v0.1</a></td>
+<td style="text-align: left;">2 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;">LITE <a href="../mazduino-lite-v0.2/">v0.2</a> dan <a href="../mazduino-lite-v0.3/">v0.3</a>, <strong>COP only</strong></td>
+<td style="text-align: left;">2 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;">LITE v0.2 dan v0.3, <strong>IGBT</strong></td>
+<td style="text-align: left;">2 IGBT</td>
+<td style="text-align: left;">Dumb coil</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-compact-4ch-v2.5/">Compact 4CH</a></td>
+<td style="text-align: left;">4 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-mini-6ch-v1.3e/">Mini 6CH</a></td>
+<td style="text-align: left;">6 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-core-rev1/">Core</a></td>
+<td style="text-align: left;">6 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-x600/">X600</a></td>
+<td style="text-align: left;">6 sinyal</td>
+<td style="text-align: left;">Smart coil</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../mazduino-mega100/">Mega100</a></td>
+<td style="text-align: left;">Ikut board Speeduino</td>
+<td style="text-align: left;">Ikut board Speeduino</td>
+</tr>
+</tbody>
+</table>
+<p>Pada output sinyal, dumb coil harus lewat modul IGBT. Pada LITE varian IGBT,
+smart coil tidak bisa dipakai, dan satu output hanya untuk satu dumb coil.</p>
+<p>Modulnya: <a href="../igbt-4ch/">IGBT 4CH</a> untuk mesin sampai 4 silinder dan
+<a href="../igbt-8ch/">IGBT 8CH</a> untuk 5 sampai 8 silinder.</p>
+<p>Tegangan sinyal dipilih dengan jumper di board. Untuk smart coil pakai <strong>5V</strong>,
+kecuali data coil meminta 12V. Cek posisi jumper sebelum coil disambung, karena
+level yang salah bisa merusak coil.</p>
+<p>Untuk IGBT di LITE dan modul IGBT Mazduino, kalau satu output menggerakkan satu
+IGBT, pakai <strong>5V</strong> juga. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
+Igniter merek lain: ikuti datanya.</p>
+<h2 id="kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya">Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?<a class="headerlink" href="#kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Panas dan arus.</strong> Arus coil bisa beberapa ampere sampai belasan ampere.
+  Saklar untuk arus itu butuh pembuangan panas.</li>
+<li><strong>Gangguan sinyal.</strong> Arus sebesar itu putus-sambung terus. Lebih baik jalurnya
+  jauh dari bagian ECU yang membaca sensor.</li>
+<li><strong>Mudah diganti.</strong> Kalau driver coil rusak, yang diganti modul atau coilnya,
+  bukan ECU.</li>
+<li><strong>Smart coil tidak membutuhkannya</strong>, karena ignitor sudah ada di coil.</li>
+</ul>
+<p>LITE varian IGBT dibuat untuk satu kebutuhan yang umum: mesin 4 silinder dengan
+2 dumb coil wasted spark.</p>
+<h2 id="coil-apa-yang-sebaiknya-saya-beli">Coil apa yang sebaiknya saya beli?<a class="headerlink" href="#coil-apa-yang-sebaiknya-saya-beli" title="Permanent link">&para;</a></h2>
+<p>Kalau memang harus membeli, pilih <strong>smart coil COP</strong> yang:</p>
+<ul>
+<li>punya data jelas: fungsi setiap pin, tegangan sinyal, dan dwell;</li>
+<li>pas panjang dan dudukannya di lubang busi;</li>
+<li>mudah didapat lagi, lengkap dengan soketnya.</li>
+</ul>
+<p>Kalau coil bawaan masih bagus, tidak perlu diganti. Dumb coil dengan modul IGBT
+juga bekerja baik.</p>
+<p><strong>Toyota Avanza</strong> dan <strong>Suzuki Ertiga</strong>: coilnya bisa dipakai dengan ECU
+Mazduino. Tetap cek coil di mobil Anda, karena bisa berbeda antar tahun, dan isi
+dwell dari data coil itu.</p>
+<p>Menurut <a href="#sumber-dan-bacaan-lanjutan">data teknis yang tersedia</a>, coil berikut juga
+smart coil. Daftar ini dari data, bukan hasil tes kami:</p>
+<ul>
+<li><strong>Honda L12, L13, dan L15 non-turbo</strong>, bukan i-DSI (antara lain Jazz, Brio,
+  City), dan <strong>Honda K20</strong>. Pin 1 = sinyal, pin 2 = ground ke kepala silinder,
+  pin 3 = +12V.</li>
+<li><strong>Toyota 1NZ</strong> (Yaris), <strong>1ZZ, dan 2ZZ</strong> (Corolla). Fungsi pin: lihat wiring
+  diagram mobil.</li>
+</ul>
+<p>Mobil yang tidak disebut di sini bukan berarti tidak bisa. Cek dengan cara di bawah
+ini, karena coil bisa berbeda antar tahun dan varian. Coil pengganti juga belum
+tentu sama dengan coil asli.</p>
+<hr />
+<h2 id="smart-coil-atau-dumb-coil-bagaimana-cara-mengetahuinya">Smart coil atau dumb coil, bagaimana cara mengetahuinya?<a class="headerlink" href="#smart-coil-atau-dumb-coil-bagaimana-cara-mengetahuinya" title="Permanent link">&para;</a></h2>
+<p>Pakai dua cara ini bersama-sama. Kalau hasilnya tidak cocok, jangan disambung
+dulu.</p>
+<h3 id="1-lihat-wiring-diagram-mobil">1. Lihat wiring diagram mobil<a class="headerlink" href="#1-lihat-wiring-diagram-mobil" title="Permanent link">&para;</a></h3>
+<p><strong>Dumb coil</strong>, kalau:</p>
+<ul>
+<li>ada kotak <strong>igniter</strong> atau <strong>power transistor</strong> terpisah di antara ECU dan
+  coil, atau</li>
+<li>coil hanya punya +12V dan satu kabel ke ECU atau ignitor.</li>
+</ul>
+<p><strong>Smart coil</strong>, kalau:</p>
+<ul>
+<li>coil punya +12V, ground, dan kabel sinyal dari ECU, dengan simbol transistor
+  di dalam coil, atau</li>
+<li>coil punya pin <strong>IGT</strong> dan <strong>IGF</strong> (Toyota). IGT adalah sinyal 5V dari ECU.
+  IGF adalah sinyal balik untuk ECU bawaan, tidak dipakai firmware Mazduino.</li>
+</ul>
+<h3 id="2-ukur-dengan-multimeter">2. Ukur dengan multimeter<a class="headerlink" href="#2-ukur-dengan-multimeter" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Matikan kunci kontak dan cabut soket coil.</li>
+<li>Pilih skala ohm terkecil. Tempelkan kedua ujung probe dan catat angkanya,
+   lalu kurangkan dari hasil ukur.</li>
+<li>Ukur antara pin <strong>+12V</strong> dan pin <strong>sinyal</strong> (atau negatif) di coil. Balik
+   probe dan ukur sekali lagi.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Hasil</th>
+<th style="text-align: left;">Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sangat kecil, kira-kira 0,2 sampai beberapa ohm</td>
+<td style="text-align: left;">Dumb coil: yang terukur langsung lilitan primer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tidak tersambung (OL), atau jauh lebih besar</td>
+<td style="text-align: left;">Kemungkinan smart coil: ada ignitor di antaranya</td>
+</tr>
+</tbody>
+</table>
+<p>Hasil OL juga muncul pada dumb coil yang lilitannya putus. Karena itu tetap
+cocokkan dengan wiring diagram.</p>
+<div class="admonition warning">
+<p class="admonition-title">Jangan mencoba-coba dengan 12V</p>
+<p>Jangan memberi 12V ke pin yang fungsinya belum diketahui untuk melihat
+apakah coil memercik. Coil dan ignitornya bisa rusak dalam sekejap.</p>
+</div>
+<h2 id="coil-dengan-3-4-atau-5-pin-pasti-smart-coil">Coil dengan 3, 4, atau 5 pin pasti smart coil?<a class="headerlink" href="#coil-dengan-3-4-atau-5-pin-pasti-smart-coil" title="Permanent link">&para;</a></h2>
+<p><strong>Tidak.</strong> Hanya 2 pin yang memberi jawaban pasti: coil tunggal dengan 2 pin
+adalah dumb coil. Lebih dari itu harus dicek.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Contoh</th>
+<th style="text-align: center;">Pin</th>
+<th style="text-align: left;">Kenapa bukan smart coil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sebagian VW 1.8 Turbo, Nissan S13 dan S14</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Ignitornya terpisah, di luar coil</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sebagian coil pack (satu badan, dua coil)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Dua dumb coil, +12V dipakai bersama</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bosch Motorsport C90i-pro</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Pin tambahan: ground dan sinyal ukur ion</td>
+</tr>
+</tbody>
+</table>
+<p>Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.</p>
+<hr />
+<h2 id="coil-saya-dumb-coil-lalu-bagaimana">Coil saya dumb coil, lalu bagaimana?<a class="headerlink" href="#coil-saya-dumb-coil-lalu-bagaimana" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Pilih drivernya:<ul>
+<li><strong>LITE varian IGBT</strong>: untuk 2 dumb coil wasted spark. Kabel <strong>Ground
+  Coil</strong> wajib dipasang. Lihat
+  <a href="../mazduino-lite-v0.3/#coil-dan-channel-ignition">Coil dan Channel Ignition</a>.</li>
+<li><strong>Board lain</strong>: pasang <a href="../igbt-4ch/#wiring">IGBT 4CH</a> atau
+  <a href="../igbt-8ch/#wiring">IGBT 8CH</a> di antara ECU dan coil.</li>
+<li><strong>Ignitor bawaan mobil</strong> bisa dipakai kalau pinout, tegangan sinyal, dan
+  polaritasnya diketahui. Ada ignitor yang bekerja terbalik: mengisi coil
+  saat sinyalnya rendah.</li>
+</ul>
+</li>
+<li>Biarkan <strong>Ignition Output Mode</strong> di <code>default</code> untuk modul IGBT Mazduino.</li>
+<li>Jangan pasang dua driver berurutan. Output LITE varian IGBT tidak boleh masuk
+   ke modul IGBT lagi.</li>
+</ol>
+<h2 id="berapa-dwell-yang-benar">Berapa dwell yang benar?<a class="headerlink" href="#berapa-dwell-yang-benar" title="Permanent link">&para;</a></h2>
+<p>Ikuti data coil. Nilai awal firmware 4 ms di semua RPM dan tegangan, dan itu
+<strong>belum tentu aman</strong> untuk coil Anda. Contoh dari dua datasheet Bosch:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Coil</th>
+<th style="text-align: center;">Arus maksimal</th>
+<th style="text-align: center;">Dwell untuk mencapainya di 12V</th>
+<th style="text-align: center;">Di 14V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P65-T (smart coil)</td>
+<td style="text-align: center;">7 A</td>
+<td style="text-align: center;">3,94 ms</td>
+<td style="text-align: center;">3,07 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">C90i-pro (dumb coil)</td>
+<td style="text-align: center;">16 A</td>
+<td style="text-align: center;">1,89 ms</td>
+<td style="text-align: center;">1,52 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Saat mesin hidup tegangan sekitar 14V. Dwell 4 ms melewati batas kedua coil,
+dan coil kedua jauh sekali. Angka ini hanya contoh, bukan setelan untuk coil
+lain.</p>
+<ul>
+<li>Tegangan aki naik berarti dwell harus turun. Isi juga kurva koreksi tegangan
+  di <a href="../tunerstudio-ignition/#dwell">Dwell</a>.</li>
+<li>Tidak ada datanya? Cari dulu data coil itu, atau pakai coil yang datanya ada.
+  Coil yang cepat panas berarti dwell terlalu panjang.</li>
+<li>Tombol Spark di <a href="../tunerstudio-controller/#bench-test">Bench Test</a> memakai
+  <strong>On Time</strong> sebagai dwell. Samakan dengan data coil sebelum menekannya,
+  terutama kalau sebelumnya dipakai untuk tes injector.</li>
+</ul>
+<h2 id="sudah-disambung-apa-berikutnya">Sudah disambung, apa berikutnya?<a class="headerlink" href="#sudah-disambung-apa-berikutnya" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Isi setelan coil: <a href="../start-injector-coil-kipas/">Injector, Coil, dan Kipas</a>.</li>
+<li>Tes tiap coil dengan mesin mati: <a href="../start-tes-output/">Tes Output</a>.</li>
+<li>Ground dan +12V coil: <a href="../persiapan-sensor-wiring/#wiring-koil-pengapian-4-silinder-cop">Wiring Koil Pengapian</a>.</li>
+<li>Tidak ada percikan: <a href="../start-troubleshooting/#sinkron-tapi-tidak-ada-percikan">Troubleshooting Start</a>.</li>
+</ul>
+<hr />
+<h2 id="sumber-dan-bacaan-lanjutan">Sumber dan Bacaan Lanjutan<a class="headerlink" href="#sumber-dan-bacaan-lanjutan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://wiki.rusefi.com/FAQ-Ignition/">FAQ Ignition di wiki rusEFI</a>:
+  pembahasan umum untuk semua ECU berbasis rusEFI (bahasa Inggris).</li>
+<li>Datasheet Bosch Motorsport:
+  <a href="https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_68460683_Ignition_Coil_C90i-pro.pdf">C90i-pro</a>
+  dan
+  <a href="https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_68257803_Ignition_Coil_P65-T.pdf">P65-T</a>.</li>
+<li>Data coil dari Haltech:
+  <a href="https://support.haltech.com/portal/en/kb/articles/internal-igniter-or-not">mengenali ignitor di dalam coil</a>,
+  <a href="https://support.haltech.com/portal/en/kb/articles/l-engine">Honda L12 sampai L15</a>,
+  <a href="https://support.haltech.com/portal/en/kb/articles/thomas-te">Honda K20</a>,
+  dan <a href="https://support.haltech.com/portal/en/kb/articles/toyota-coil-on-plug-yaris-zz">Toyota 1NZ/ZZ</a>.</li>
+<li><a href="https://automotivetechinfo.com/wp-content/uploads/2021/07/How-to-Find-Toyota-Ignition-System-Faults-Fast.pdf">Sinyal IGT dan IGF Toyota</a> (PDF).</li>
+</ul>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../rekomendasi-ukuran-kabel/" class="btn btn-neutral float-left" title="Rekomendasi Ukuran Kabel"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../mazduino-tuner-manual/" class="btn btn-neutral float-right" title="Ringkasan dan Instalasi">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../rekomendasi-ukuran-kabel/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../mazduino-tuner-manual/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/external-links.js"></script>
+      <script src="../js/print-details.js"></script>
+      <script src="../js/print-source.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

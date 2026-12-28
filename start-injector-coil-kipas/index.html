@@ -207,6 +207,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
               <ul>
@@ -333,7 +335,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/start-injector-coil-kipas/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:11:19 UTC">28 Desember 2026</span></em></p>
   <h1 id="injector-coil-dan-kipas">Injector, Coil, dan Kipas<a class="headerlink" href="#injector-coil-dan-kipas" title="Permanent link">&para;</a></h1>
 <p><strong>Injector</strong> (<strong>Fuel → Injector Setup</strong>):</p>
 <ul>
@@ -353,8 +355,11 @@ jadi tidak wajar saat tuning.</p>
 <li><strong>Spark</strong> = <strong>enabled</strong>.</li>
 <li><strong>Mode</strong>: <strong>Wasted Spark</strong> kalau tidak ada sensor cam, <strong>Individual Coils</strong>
   kalau ada sensor cam dan satu coil per silinder.</li>
-<li><strong>Dwell</strong> sesuai spesifikasi coil. Coil COP modern umumnya 2–4 ms.</li>
+<li><strong>Dwell</strong>: ikuti data coil. Tanpa data, jangan mulai di 4 ms. Lihat
+  <a href="../faq-pengapian/#berapa-dwell-yang-benar">FAQ Pengapian</a>.</li>
 </ul>
+<p>Belum yakin coil Anda smart coil atau dumb coil? Cek dulu di
+<a href="../faq-pengapian/">FAQ Pengapian</a>.</p>
 <p><strong>Kipas radiator</strong> (<strong>Setup → Cooling Fans</strong>):</p>
 <ul>
 <li><strong>Output</strong> Fan 1 sesuai pin relay kipas. Fan 2 = NONE kalau tidak dipakai.</li>

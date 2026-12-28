@@ -172,6 +172,8 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#jalur-bersama-jumper-option">Jalur Bersama (Jumper Option)</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#jumper-tegangan-ignition">Jumper Tegangan Ignition</a>
+    </li>
         </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#ringkasan-jumlah-io">Ringkasan Jumlah I/O</a>
@@ -236,6 +238,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Manual Mazduino Tuner</span></p>
@@ -364,7 +368,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-x600/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:14:09 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-x600">Mazduino X600<a class="headerlink" href="#mazduino-x600" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino X600 adalah ECU dengan <strong>layar terintegrasi 4.3 inch</strong> — unit <strong>Dash dan ECU menjadi satu</strong>, sehingga tidak memerlukan dash display terpisah untuk memantau data mesin secara real-time. Produk ini berbasis firmware <strong>rusEFI</strong> dan dikonfigurasi/tuning melalui software <strong>TunerStudio</strong>.</p>
@@ -588,6 +592,33 @@ P26  P27  P28  P29  P30  P31  P32  P33  P34
 <blockquote>
 <p><strong>Catatan:</strong> Fungsi pin di atas ditentukan oleh posisi jumper. Pastikan konfigurasi jumper sesuai dengan wiring dan jenis sensor/aktuator yang dipakai. Jika ragu, tentukan konfigurasi saat pemesanan.</p>
 </blockquote>
+<h3 id="jumper-tegangan-ignition">Jumper Tegangan Ignition<a class="headerlink" href="#jumper-tegangan-ignition" title="Permanent link">&para;</a></h3>
+<p>Tegangan sinyal ignition (5V atau 12V) dipilih dengan solder jumper.
+Untuk board X600 dengan jumper JP1, JP2, dan JP3:</p>
+<table>
+<thead>
+<tr>
+<th>Jumper</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JP1</td>
+<td>IGN1 dan IGN2</td>
+</tr>
+<tr>
+<td>JP2</td>
+<td>IGN3 dan IGN4</td>
+</tr>
+<tr>
+<td>JP3</td>
+<td>IGN5 dan IGN6</td>
+</tr>
+</tbody>
+</table>
+<p>Cek jumpernya sebelum coil disambung. Untuk smart coil pakai 5V, kecuali data
+coil meminta 12V.</p>
 <h2 id="ringkasan-jumlah-io">Ringkasan Jumlah I/O<a class="headerlink" href="#ringkasan-jumlah-io" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
