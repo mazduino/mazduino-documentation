@@ -362,10 +362,10 @@
     <a href="../../mazduino-compact-4ch-v2.5/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 21:21:32 UTC">December 9, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 20:32:29 UTC">December 27, 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v25">ECU Mazduino Compact (v2.5)<a class="headerlink" href="#ecu-mazduino-compact-v25" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact platform, focused on more flexible outputs and more stable signal reading. This version is still intended for rusEFI and Speeduino firmware, and suits fully sequential 4-cylinder or paired 8-cylinder setups.</p>
+<p>The Mazduino Compact v2.5 ECU is the latest development of the 4-channel Compact platform, focused on more flexible outputs and more stable signal reading. This version runs <a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a>, Mazduino's firmware based on rusEFI and compatible with the official rusEFI firmware, and suits fully sequential 4-cylinder or paired 8-cylinder setups.</p>
 <p><strong>v2.5 Updates:</strong></p>
 <ul>
 <li>
@@ -387,7 +387,7 @@
 <ul>
 <li>Primary trigger input for hall or optical CKP sensors</li>
 <li>Secondary trigger input for hall or optical CMP sensors</li>
-<li>6 analog inputs (0-5V) for MAP, TPS, IAT, CLT, O2 and 1 spare</li>
+<li>6 analog inputs: 4 inputs (0-5V) for MAP, TPS, O2 and 1 spare, and 2 temperature sensor inputs for IAT and CLT</li>
 <li>Dedicated knock sensor input with conditioning compatible with the official firmware</li>
 <li>5V sensor power supply with internal fuse protection</li>
 <li>3 pullup digital inputs for AC Switch, VSS and Clutch</li>
@@ -398,7 +398,7 @@
 <p>5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan and tacho</p>
 </li>
 <li>4x 12V or 5V outputs for ignition coil signals</li>
-<li><strong>2x High Side Switching (12V signal / logic level)</strong> for alternator control, VVT, or additional 12V switching. These outputs only provide a 12V signal and <strong>cannot drive solenoids or inductive loads directly</strong>. Use a relay or an external driver module</li>
+<li><strong>2x High Side Switching (12V signal / logic level)</strong>: HS1 on pin 22, and HS2 on pin 21 when the GND/HS2 jumper is set to HS2. Used for alternator control, VVT, or additional 12V switching. These outputs only provide a 12V signal and <strong>cannot drive solenoids or inductive loads directly</strong>. Use a relay or an external driver module</li>
 <li>168 MHz ARM Cortex-M4 processor</li>
 <li>Communication via CANbus, USB Type-C and Serial RX/TX</li>
 <li>Automotive-grade Yamaha 33-pin connector</li>
@@ -923,7 +923,7 @@
 </tr>
 <tr>
 <td>Analog Inputs</td>
-<td>6 channels on the 33-pin connector (0-5V), plus 1 spare on header J4 on the board (PA7) that is not wired to the connector</td>
+<td>6 channels on the 33-pin connector (4 inputs 0-5V and 2 temperature sensor inputs), plus 1 spare on header J4 on the board (PA7) that is not wired to the connector</td>
 </tr>
 <tr>
 <td>Digital Inputs</td>

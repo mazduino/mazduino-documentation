@@ -384,16 +384,15 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:54:25 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 20:32:29 UTC">27 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Dibanding v0.2, board ini praktis sama — yang ditambahkan adalah header I2C untuk perangkat tambahan.</p>
 <p><img alt="Mazduino LITE ECU" src="../img/lite/mazduino-lite-with-case.jpeg" /></p>
 <blockquote>
-<p><strong>Firmware</strong>: LITE berjalan dengan rusEFI, dan juga dapat memakai firmware
-<strong>Speeduino</strong> — memakai build yang dibuat untuk Mazduino Compact, bukan build
-tersendiri. Keduanya sudah diuji jalan. Lihat
-<a href="../downloads/#firmware-speeduino">halaman Downloads</a>.</p>
+<p><strong>Firmware</strong>: LITE memakai <strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>,
+firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi
+rusEFI. Lihat <a href="../downloads/#firmware-ecu">halaman Downloads</a>.</p>
 </blockquote>
 <p><strong>Perubahan v0.3 dari v0.2:</strong></p>
 <ul>
@@ -419,10 +418,10 @@ tersendiri. Keduanya sudah diuji jalan. Lihat
 <p><strong>VR Support</strong>: Variable Reluctance sensors dengan konditioner module (modul VR opsional, tidak terpasang kecuali dipilih saat pembelian; sensor hall/optical tidak memerlukannya)</p>
 </li>
 <li>
-<p><strong>Analog Inputs</strong>: 6x (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan spare</p>
+<p><strong>Analog Inputs</strong>: 5x: 3 input 0-5V untuk MAP, TPS, dan O2, serta 2 input sensor suhu untuk IAT dan CLT</p>
 </li>
 <li>
-<p><strong>Digital Inputs</strong>: 5x pullup untuk AC Switch, VSS, Clutch, dan launch control</p>
+<p><strong>Digital Inputs</strong>: 3x pullup untuk AC Switch, VSS, dan Clutch</p>
 </li>
 <li>
 <p><strong>Sensor Power</strong>: 5V regulated dengan internal fuse protection</p>
@@ -847,10 +846,6 @@ eksternal:</p>
 <tr>
 <td>Battery/Voltage Reff</td>
 <td>PA2</td>
-</tr>
-<tr>
-<td>Analog Spare Input 1</td>
-<td>PB1</td>
 </tr>
 <tr>
 <td>AC Input</td>

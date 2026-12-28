@@ -382,16 +382,15 @@
     <a href="../../mazduino-lite-v0.2/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:54:25 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 20:32:29 UTC">December 27, 2026</span></em></p>
   <h1 id="mazduino-lite-v02">Mazduino LITE v0.2<a class="headerlink" href="#mazduino-lite-v02" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.2 is the improved and recommended version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels, with significant improvements to the IGBT footprint and an added internal barometric sensor.</p>
 <p><img alt="Mazduino LITE ECU" src="../../img/lite/mazduino-lite-with-case.jpeg" /></p>
 <blockquote>
-<p><strong>Firmware</strong>: LITE runs rusEFI, and it can also run <strong>Speeduino</strong>
-firmware, using the build made for Mazduino Compact rather than a separate
-build. Both have been tested running. See the
-<a href="../downloads/#firmware-speeduino">Downloads page</a>.</p>
+<p><strong>Firmware</strong>: LITE runs <strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>,
+Mazduino's firmware based on rusEFI and compatible with the official rusEFI
+firmware. See the <a href="../downloads/#firmware-ecu">Downloads page</a>.</p>
 </blockquote>
 <p><strong>v0.2 Advantages</strong>: </p>
 <ul>
@@ -409,10 +408,10 @@ build. Both have been tested running. See the
 <p><strong>VR Support</strong>: Variable Reluctance sensors with a conditioner module (the VR module is optional and not fitted unless chosen at purchase; hall and optical sensors do not need it)</p>
 </li>
 <li>
-<p><strong>Analog Inputs</strong>: 6x (0-5V) for MAP, TPS, IAT, CLT, O2, and a spare</p>
+<p><strong>Analog Inputs</strong>: 5x: 3 inputs (0-5V) for MAP, TPS and O2, and 2 temperature sensor inputs for IAT and CLT</p>
 </li>
 <li>
-<p><strong>Digital Inputs</strong>: 5x pullup for AC Switch, VSS, Clutch, and launch control</p>
+<p><strong>Digital Inputs</strong>: 3x pullup for AC Switch, VSS and Clutch</p>
 </li>
 <li>
 <p><strong>Sensor Power</strong>: Regulated 5V with internal fuse protection</p>
@@ -833,10 +832,6 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:</p>
 <tr>
 <td>Battery/Voltage Reff</td>
 <td>PA2</td>
-</tr>
-<tr>
-<td>Analog Spare Input 1</td>
-<td>PB1</td>
 </tr>
 <tr>
 <td>AC Input</td>

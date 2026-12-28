@@ -394,7 +394,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 Desember 2026 07:37:14 UTC">22 Desember 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 20:32:29 UTC">27 Desember 2026</span></em></p>
   <h1 id="dokumentasi-mazduino">Dokumentasi Mazduino<a class="headerlink" href="#dokumentasi-mazduino" title="Permanent link">&para;</a></h1>
 <p>Selamat datang di dokumentasi resmi Mazduino. Mazduino membuat perangkat
 manajemen mesin standalone open-source berbasis mikrokontroler ARM Cortex beserta
@@ -411,7 +411,7 @@ perangkat pendukungnya.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><a href="#ecu">ECU</a></strong></td>
-<td style="text-align: left;">Engine Control Unit standalone, firmware rusEFI dan Speeduino</td>
+<td style="text-align: left;">Engine Control Unit standalone dengan Mazduino-FW, firmware berbasis rusEFI</td>
 <td style="text-align: left;"><a href="mazduino-lite-v0.3/">Mazduino LITE</a></td>
 </tr>
 <tr>
@@ -436,10 +436,9 @@ untuk ECU dan untuk dash.</p>
 <hr />
 <h2 id="ecu">ECU<a class="headerlink" href="#ecu" title="Permanent link">&para;</a></h2>
 <p>Engine Control Unit standalone berbasis ARM Cortex, dikonfigurasi lewat
-Mazduino Tuner atau TunerStudio. Mazduino mengembangkan firmware sendiri
-berbasis <strong>rusEFI</strong>, dan itu yang disarankan agar seluruh fitur board terpakai
-optimal. Sebagian board juga dapat menjalankan Speeduino, tetapi
-pengembangannya sudah dihentikan — lihat
+Mazduino Tuner atau TunerStudio. ECU Mazduino memakai <strong>Mazduino-FW</strong>, firmware
+yang dikembangkan Mazduino berbasis <strong>rusEFI</strong> dan kompatibel dengan firmware
+resmi rusEFI. Board target untuk tiap ECU ada di
 <a href="downloads/#tabel-kompatibilitas">tabel kompatibilitas</a>.</p>
 <h3 id="download-firmware-ecu">Download Firmware ECU<a class="headerlink" href="#download-firmware-ecu" title="Permanent link">&para;</a></h3>
 <blockquote>
@@ -471,7 +470,7 @@ Mazduino Flasher — lihat halaman dash masing-masing.</p>
 <li>4 channel injector + 2 channel ignition</li>
 <li>168 MHz ARM Cortex-M4 processor</li>
 <li>Support Hall/Optical dan VR sensors</li>
-<li>6 analog inputs + 5 digital inputs</li>
+<li>5 analog inputs + 3 digital inputs, ditambah input CKP dan CMP</li>
 <li>CAN Bus, USB Type-C, Serial communication</li>
 <li>SD card data logging</li>
 <li>Konektor Yamaha 33-pin</li>
@@ -507,7 +506,7 @@ Mazduino Flasher — lihat halaman dash masing-masing.</p>
 <li>4 channel injeksi</li>
 <li>Faktor bentuk kompak</li>
 <li>MCU ARM Cortex-M4 168 MHz</li>
-<li>Firmware rusEFI; Speeduino teruji di v1</li>
+<li>Mazduino-FW (berbasis rusEFI)</li>
 </ul>
 <p>Firmware rusEFI Mazduino (<code>mazduino-compact</code>) mengikuti pin v2.5 dan v2.3. Pada
 v1, v2.1 dan v2.2, pin TPS perlu diubah — lihat
@@ -542,7 +541,7 @@ v1, v2.1 dan v2.2, pin TPS perlu diubah — lihat
 <li>Operasi sequential penuh</li>
 <li>MCU ARM Cortex-M4: 168 MHz sampai v1.3, 180 MHz mulai v1.3B</li>
 <li>Kemampuan I/O yang diperluas</li>
-<li>Firmware rusEFI; Speeduino hanya sampai v1.3B</li>
+<li>Mazduino-FW (berbasis rusEFI)</li>
 </ul>
 <p>Firmware rusEFI Mazduino (<code>mazduino-mini6ch</code>) mengikuti pin v1.3C, v1.3D dan v1.3E. Pada
 revisi sebelumnya, beberapa pin perlu diubah — lihat

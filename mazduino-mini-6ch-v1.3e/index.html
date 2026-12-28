@@ -412,7 +412,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3e/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 20:32:29 UTC">27 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E adalah <strong>versi produksi terbaru</strong> dari lini Mini 6CH. Pinout konektor dan pemetaan pin MCU sama dengan v1.3D; yang berubah adalah setelan input analog dan sensor suhu, serta soket driver stepper. Board kompak ini memakai prosesor 32-bit <strong>ARM Cortex-M4 180 MHz</strong> dan cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -455,14 +455,14 @@
 <ul>
 <li>Input trigger utama untuk sensor CKP VR, hall atau optical</li>
 <li>Input trigger kedua untuk sensor CMP VR, hall atau optical</li>
-<li>8 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 3 cadangan termasuk input analog khusus untuk TPS2/ETB yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya</li>
+<li>8 input analog: 6 input 0-5V untuk MAP, TPS, O2, dan 3 cadangan, serta 2 input sensor suhu untuk IAT dan CLT. Cadangan termasuk input analog khusus untuk TPS2/ETB yang dapat digunakan untuk sensor tekanan bahan bakar atau sensor lainnya</li>
 <li>Output 5V untuk sensor dengan perlindungan fuse internal</li>
 <li>3 input digital pullup untuk AC Switch, VSS dan Clutch; tombol launch control memakai Spare Input 3 (pin 40) dengan Pullup Launch</li>
 <li>8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya</li>
 <li>5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer</li>
 <li><strong>6x output ignition</strong> dengan Vdrive terpisah untuk channel 1-4 dan channel 5-6 (masing-masing dapat dikonfigurasi 5V atau 12V)</li>
 <li><strong>Knock Input</strong>: Satu input sensor knock (PA3)</li>
-<li><strong>ETB Support</strong>: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2</li>
+<li><strong>ETB Support</strong> (tergantung varian yang dipilih saat pembelian): Kontrol Electronic Throttle Body dengan TPS1 dan TPS2</li>
 <li>Dukungan untuk Modul VR Conditioner tambahan</li>
 <li>Dukungan untuk Modul Stepper Idle tambahan (driver A4988 atau DRV8825)</li>
 <li><strong>Prosesor 180 MHz ARM Cortex-M4</strong></li>
@@ -1265,8 +1265,7 @@
 <p><img alt="TunerStudio" src="../img/manual/ts-download-page-overview.png" /></p>
 <h3 id="setelan-firmware-v13e">Setelan Firmware v1.3E<a class="headerlink" href="#setelan-firmware-v13e" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>rusEFI</strong>: Didukung, memakai firmware <code>mazduino-mini6ch</code> yang sama dengan v1.3C dan v1.3D</li>
-<li><strong>Speeduino</strong>: Tidak didukung pada v1.3E — gunakan rusEFI</li>
+<li><strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>: Firmware Mazduino berbasis rusEFI, kompatibel dengan firmware resmi rusEFI. Pakai build <code>mazduino-mini6ch</code>, sama dengan v1.3C dan v1.3D</li>
 <li><strong>Analog divider ratio</strong> (Analog Input Settings): atur ke <strong>1.56</strong>. Tune dari board v1.3D atau lebih lama memakai 1.516; dengan nilai itu semua sensor analog terbaca sekitar 3% terlalu rendah</li>
 <li><strong>Pullup resistor</strong> (CLT sensor dan IAT sensor): <strong>2700</strong> Ω</li>
 <li><strong>LED status</strong>: Tiga LED di board dikendalikan firmware: PB7 sebagai <strong>Community Comms LED</strong>, PB6 sebagai <strong>Trigger error LED</strong>, dan PB4 sebagai <strong>Critical error LED</strong>. Semuanya ada di menu <strong>Status LEDs</strong>. Tune baru sudah memakai pin ini. Pada tune lama, pilih <strong>LED 2 v1.3C+ / VVT v1.4 (PB6)</strong> di <strong>Trigger error LED</strong>. Ada di firmware Nightly 2026-12-09 atau yang lebih baru</li>

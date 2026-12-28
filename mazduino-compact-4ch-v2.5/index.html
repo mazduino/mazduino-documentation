@@ -362,10 +362,10 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-compact-4ch-v2.5/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 Desember 2026 20:32:29 UTC">27 Desember 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v25">ECU Mazduino Compact (v2.5)<a class="headerlink" href="#ecu-mazduino-compact-v25" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
-<p>ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-channel dengan fokus pada peningkatan fleksibilitas output dan kestabilan pembacaan sinyal. Versi ini tetap ditujukan untuk firmware rusEFI dan Speeduino, cocok untuk konfigurasi 4-silinder sequential penuh atau 8-silinder paired.</p>
+<p>ECU Mazduino Compact v2.5 adalah pengembangan terbaru dari platform Compact 4-channel dengan fokus pada peningkatan fleksibilitas output dan kestabilan pembacaan sinyal. Versi ini memakai <a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a>, firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi rusEFI, dan cocok untuk konfigurasi 4-silinder sequential penuh atau 8-silinder paired.</p>
 <p><strong>Pembaruan v2.5:</strong></p>
 <ul>
 <li>
@@ -387,7 +387,7 @@
 <ul>
 <li>Input trigger utama untuk sensor CKP hall atau optical</li>
 <li>Input trigger kedua untuk sensor CMP hall atau optical</li>
-<li>6 input analog (0-5V) untuk MAP, TPS, IAT, CLT, O2, dan 1 cadangan</li>
+<li>6 input analog: 4 input 0-5V untuk MAP, TPS, O2, dan 1 cadangan, serta 2 input sensor suhu untuk IAT dan CLT</li>
 <li>Input knock sensor khusus dengan conditioning yang kompatibel firmware official</li>
 <li>Output 5V untuk sensor dengan perlindungan fuse internal</li>
 <li>3 input digital pullup untuk AC Switch, VSS, dan Clutch</li>
@@ -398,7 +398,7 @@
 <p>5x driver low-side arus rendah untuk main relay, fuel pump, AC compressor, fan, dan tacho</p>
 </li>
 <li>4x output 12V atau 5V untuk sinyal koil pengapian</li>
-<li><strong>2x High Side Switching (sinyal 12V / logic level)</strong> untuk kontrol alternator, VVT, atau switching 12V tambahan. Output ini hanya menghasilkan sinyal 12V dan <strong>tidak dapat menggerakkan solenoid atau beban induktif secara langsung</strong> — gunakan relay atau modul driver eksternal</li>
+<li><strong>2x High Side Switching (sinyal 12V / logic level)</strong>: HS1 di pin 22, dan HS2 di pin 21 jika jumper GND/HS2 diatur ke HS2. Dipakai untuk kontrol alternator, VVT, atau switching 12V tambahan. Output ini hanya menghasilkan sinyal 12V dan <strong>tidak dapat menggerakkan solenoid atau beban induktif secara langsung</strong> — gunakan relay atau modul driver eksternal</li>
 <li>Prosesor 168 MHz ARM Cortex-M4</li>
 <li>Komunikasi via CANbus, USB Type-C, dan Serial RX/TX</li>
 <li>Konektor Yamaha 33-pin otomotif grade</li>
@@ -923,7 +923,7 @@
 </tr>
 <tr>
 <td>Analog Inputs</td>
-<td>6 channels di konektor 33-pin (0-5V), ditambah 1 spare di header J4 pada board (PA7) yang tidak tersambung ke konektor</td>
+<td>6 channels di konektor 33-pin (4 input 0-5V dan 2 input sensor suhu), ditambah 1 spare di header J4 pada board (PA7) yang tidak tersambung ke konektor</td>
 </tr>
 <tr>
 <td>Digital Inputs</td>

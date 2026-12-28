@@ -412,7 +412,7 @@
     <a href="../../mazduino-mini-6ch-v1.3e/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 20:32:29 UTC">December 27, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E is the <strong>current production version</strong> of the Mini 6CH line. The connector pinout and MCU pin mapping are the same as v1.3D; what changed are the analog input and temperature sensor settings, and the stepper driver socket. This compact board uses a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor and suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -455,14 +455,14 @@
 <ul>
 <li>Primary trigger input for VR, hall or optical CKP sensors</li>
 <li>Secondary trigger input for VR, hall or optical CMP sensors</li>
-<li>8 analog inputs (0-5V) for MAP, TPS, IAT, CLT, O2, and 3 spares, including a dedicated analog input for TPS2/ETB that can be used for a fuel pressure sensor or other sensors</li>
+<li>8 analog inputs: 6 inputs (0-5V) for MAP, TPS, O2 and 3 spares, and 2 temperature sensor inputs for IAT and CLT. The spares include a dedicated analog input for TPS2/ETB that can be used for a fuel pressure sensor or other sensors</li>
 <li>5V sensor power supply with internal fuse protection</li>
 <li>3 pullup digital inputs for AC Switch, VSS and Clutch; a launch control button uses Spare Input 3 (pin 40) with the launch pullup</li>
 <li>8x 3A high-current low-side drivers for high-impedance injectors, idle PWM (ISC), Boost, VVT and more</li>
 <li>5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan, and tachometer control</li>
 <li><strong>6x ignition outputs</strong> with separate Vdrive for channels 1-4 and channels 5-6 (each configurable for 5V or 12V)</li>
 <li><strong>Knock Input</strong>: One knock sensor input (PA3)</li>
-<li><strong>ETB Support</strong>: Electronic Throttle Body control with TPS1 and TPS2</li>
+<li><strong>ETB Support</strong> (depends on the variant chosen when ordering): Electronic Throttle Body control with TPS1 and TPS2</li>
 <li>Support for an add-on VR Conditioner Module</li>
 <li>Support for an add-on Idle Stepper Module (A4988 or DRV8825 driver)</li>
 <li><strong>180 MHz ARM Cortex-M4 processor</strong></li>
@@ -1265,8 +1265,7 @@
 <p><img alt="TunerStudio" src="../../img/manual/ts-download-page-overview.png" /></p>
 <h3 id="v13e-firmware-settings">v1.3E Firmware Settings<a class="headerlink" href="#v13e-firmware-settings" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>rusEFI</strong>: Supported, using the same <code>mazduino-mini6ch</code> firmware as v1.3C and v1.3D</li>
-<li><strong>Speeduino</strong>: Not supported on v1.3E — use rusEFI</li>
+<li><strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>: Mazduino's firmware based on rusEFI, compatible with the official rusEFI firmware. Use the <code>mazduino-mini6ch</code> build, the same as v1.3C and v1.3D</li>
 <li><strong>Analog divider ratio</strong> (Analog Input Settings): set to <strong>1.56</strong>. Tunes from v1.3D or older boards use 1.516; with that value every analog sensor reads about 3% low</li>
 <li><strong>Pullup resistor</strong> (CLT sensor and IAT sensor): <strong>2700</strong> Ω</li>
 <li><strong>Status LEDs</strong>: The firmware drives the three LEDs on the board: PB7 as <strong>Community Comms LED</strong>, PB6 as <strong>Trigger error LED</strong> and PB4 as <strong>Critical error LED</strong>. All of them are in the <strong>Status LEDs</strong> menu. A new tune already uses these pins. On an older tune, pick <strong>LED 2 v1.3C+ / VVT v1.4 (PB6)</strong> in <strong>Trigger error LED</strong>. Available in firmware Nightly 2026-12-09 or newer</li>
