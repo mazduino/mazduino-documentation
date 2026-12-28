@@ -52,7 +52,8 @@ flash ada di **[halaman Downloads](downloads.md)**, atau update langsung dari
 
 #### Mazduino LITE
 
-Solusi ECU compact terbaru untuk engine 4-silinder dengan Wasted Spark builtin IGBT dan fitur modern.
+Solusi ECU compact terbaru untuk engine 4-silinder dengan wasted spark. IGBT internal tersedia sebagai varian
+pada v0.2 dan v0.3.
 
 ![Mazduino LITE](img/lite/mazduino-lite-with-case.jpeg)
 
@@ -277,7 +278,7 @@ Modul tambahan yang terhubung ke bus CAN yang sama dengan ECU dan dash.
 - **[Tentang](about.md)** - Informasi lengkap tentang proyek Mazduino
 
 ### Dokumentasi Hardware — ECU
-- **[LITE v0.1](mazduino-lite-v0.1.md)**, **[v0.2](mazduino-lite-v0.2.md)**, **[v0.3](mazduino-lite-v0.3.md)** - ECU 4-silinder dengan IGBT builtin dan konektor Yamaha 33-pin
+- **[LITE v0.1](mazduino-lite-v0.1.md)**, **[v0.2](mazduino-lite-v0.2.md)**, **[v0.3](mazduino-lite-v0.3.md)** - ECU 4-silinder dengan konektor Yamaha 33-pin; v0.2 dan v0.3 tersedia dalam varian IGBT internal
 - **[Compact 4CH v1](mazduino-compact-4ch-v1.md)** - Spesifikasi dan wiring untuk v1
 - **[Compact 4CH v2.1](mazduino-compact-4ch-v2.1.md)** - Dengan knock sensor dan konektor Yamaha
 - **[Compact 4CH v2.2](mazduino-compact-4ch-v2.2.md)** - Dengan high side switching

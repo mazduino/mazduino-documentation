@@ -14,7 +14,8 @@ a coil per cylinder (COP), see the [IGBT 8CH](igbt-8ch.md).
 
 Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.
+and must not be wired straight to the coil. See the
+[Ignition FAQ](faq-pengapian.md) for how to tell them apart.
 
 | | |
 | :--- | :--- |
@@ -65,22 +66,26 @@ holes.
 ## Wiring
 
 ```
-ECU ignition 1 ──► pin 1    pin 12 ──► coil 1 negative
-ECU ignition 2 ──► pin 2    pin 11 ──► coil 2 negative
-ECU ignition 3 ──► pin 3    pin 10 ──► coil 3 negative
-ECU ignition 4 ──► pin 4    pin 9  ──► coil 4 negative
-Engine ground  ──► pin 6 and pin 7
+ECU ignition 1 ──► IN1      OUT1 ──► coil 1 negative
+ECU ignition 2 ──► IN2      OUT2 ──► coil 2 negative
+ECU ignition 3 ──► IN3      OUT3 ──► coil 3 negative
+ECU ignition 4 ──► IN4      OUT4 ──► coil 4 negative
+Engine ground  ──► both GND pins
 
 +12 V from the ignition relay ──► positive of every coil (not through the module)
 ```
 
-- **Signals (pins 1–4).** Connect to the ECU ignition outputs in the ECU's
+- **Signals (IN1–IN4).** Connect to the ECU ignition outputs in the ECU's
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.
-- **Outputs (pins 9–12).** Connect to the coil negative wires. The coil current
+- **Signal voltage.** One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
+  ground and signal. For one output to two inputs, see the 2-channel ECU point
+  below.
+- **Outputs (OUT1–OUT4).** Connect to the coil negative wires. The coil current
   flows through these wires, so use wire larger than the signal wires. See
   [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).
-- **Ground (pins 6 and 7).** Connect **both** pins to the same engine ground
+- **Ground (GND).** Connect **both** pins to the same engine ground
   point as the ECU ground, with wire as large as the output wires. All coil
   current returns to ground through these two pins.
 - **Coil +12 V** comes straight from the ignition relay to the coil positive.
@@ -89,8 +94,8 @@ Engine ground  ──► pin 6 and pin 7
   the unused channels unconnected.
 - **An ECU with 2 ignition channels** (for example Mazduino LITE) can still
   fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
-  inputs: Ignition 1 to pins 1 and 4 (cylinders 1 & 4), Ignition 2 to pins 2
-  and 3 (cylinders 2 & 3), for firing order 1-3-4-2. Set **Ignition Mode** to
+  inputs: Ignition 1 to IN1 and IN4 (cylinders 1 & 4), Ignition 2 to IN2
+  and IN3 (cylinders 2 & 3), for firing order 1-3-4-2. Set **Ignition Mode** to
   `Wasted Spark` in the ECU. On LITE the **Coil Voltage** jumper must be at
   **12V**: at 5V one output cannot drive two inputs.
 
@@ -105,10 +110,9 @@ In TunerStudio (or Mazduino Tuner):
      this module an inverted mode keeps current flowing through the coil and
      can damage both the coil and the module.
    - **Ignition Cylinder 1–4**: the ECU ignition output pins wired to module
-     pins 1–4.
-2. **Ignition > Dwell**: set the dwell to the coil's specification. Dumb coils
-   usually need a longer dwell than smart coils. Too long a dwell makes the
-   coil and the module hot.
+     inputs IN1–IN4.
+2. **Ignition > Dwell**: set the dwell to the coil's data. Too long a dwell makes
+   the coil and the module hot.
 
 !!! warning "Test with the engine off first"
     Before starting the engine, use the ECU's coil test to check that each

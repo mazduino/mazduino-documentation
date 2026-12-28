@@ -14,7 +14,8 @@ This module suits 5 to 8 cylinder engines with a coil per cylinder (COP). For
 
 Mazduino ECU ignition outputs are meant for **smart coils** (coils with a
 built-in igniter). For dumb coils, the ECU output must go through this module
-and must not be wired straight to the coil.
+and must not be wired straight to the coil. See the
+[Ignition FAQ](faq-pengapian.md) for how to tell them apart.
 
 | | |
 | :--- | :--- |
@@ -118,6 +119,9 @@ GND: pin 1 and pin 2 ──► engine ground
 - **Signals (IGN).** Wire them to the ECU ignition outputs following
   the ignition order in the ECU, not the cylinder order on the block. The
   firing order is set in the ECU.
+- **Signal voltage.** One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
+  ground and signal.
 - **Outputs (COIL).** Wire them to the coil negative wires. Coil current
   flows through these wires, so use thicker wire than for the signals. See
   [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).
@@ -140,9 +144,8 @@ In TunerStudio (or Mazduino Tuner):
      damage both the coils and the module.
    - **Ignition Cylinder 1–8**: the ECU ignition output pins wired to pins
      1–8 of the module's IGN connector.
-2. **Ignition > Dwell**: set the dwell to the coil specification. Dumb coils
-   usually need a longer dwell than smart coils. Too much dwell makes the
-   coils and the module hot.
+2. **Ignition > Dwell**: set the dwell to the coil's data. Too long a dwell makes
+   the coil and the module hot.
 
 !!! warning "Test with the engine off first"
     Before starting the engine, use the ECU coil test to make sure each

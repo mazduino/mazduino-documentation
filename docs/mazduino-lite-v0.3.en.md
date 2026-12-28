@@ -57,6 +57,9 @@ internal IGBTs**. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for **wasted spark with 2 coils**: double-ended coils that fire two
 cylinders at once.
 
+On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**: here each
+output drives only one IGBT.
+
 | Coils | What you need |
 | :--- | :--- |
 | 2 wasted spark dumb coils | **IGBT** variant (internal IGBTs) |
@@ -72,8 +75,8 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:
 - Wire **Ignition 1** to the inputs of two external IGBT channels for the first
   cylinder pair, and **Ignition 2** to the inputs of two channels for the second
   pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to pins 1 and
-  4, Ignition 2 to pins 2 and 3.
+  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
+  IN4, Ignition 2 to IN2 and IN3.
 - Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
   drive two IGBT inputs at once; at 5V it cannot.
 - In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
@@ -244,7 +247,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 **IMPORTANT**: The jumper configuration must be correct before power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default depends on coil type)
+- **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil. The board is marked **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
   - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils (**COP only** variant)

@@ -14,7 +14,8 @@ coil per silinder (COP), lihat [IGBT 8CH](igbt-8ch.md).
 
 Output ignition ECU Mazduino ditujukan untuk **smart coil** (coil dengan
 ignitor terpasang). Untuk dumb coil, output ECU harus lewat modul ini dan tidak
-boleh disambung langsung ke coil.
+boleh disambung langsung ke coil. Cara membedakan keduanya ada di
+[FAQ Pengapian](faq-pengapian.md).
 
 | | |
 | :--- | :--- |
@@ -64,22 +65,25 @@ Nomor pin juga tercetak di muka konektor, di sebelah lubang terminal.
 ## Wiring
 
 ```
-ECU ignition 1 ──► pin 1    pin 12 ──► negatif coil 1
-ECU ignition 2 ──► pin 2    pin 11 ──► negatif coil 2
-ECU ignition 3 ──► pin 3    pin 10 ──► negatif coil 3
-ECU ignition 4 ──► pin 4    pin 9  ──► negatif coil 4
-Ground mesin   ──► pin 6 dan pin 7
+ECU ignition 1 ──► IN1      OUT1 ──► negatif coil 1
+ECU ignition 2 ──► IN2      OUT2 ──► negatif coil 2
+ECU ignition 3 ──► IN3      OUT3 ──► negatif coil 3
+ECU ignition 4 ──► IN4      OUT4 ──► negatif coil 4
+Ground mesin   ──► kedua pin GND
 
 +12 V dari relay ignition ──► positif semua coil (tidak lewat modul)
 ```
 
-- **Sinyal (pin 1–4).** Sambungkan ke output ignition ECU sesuai urutan
+- **Sinyal (IN1–IN4).** Sambungkan ke output ignition ECU sesuai urutan
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.
-- **Output (pin 9–12).** Sambungkan ke kabel negatif coil. Arus coil mengalir
+- **Tegangan sinyal.** Satu output ECU ke satu input modul: set jumper tegangan
+  ignition di ECU ke **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
+  Untuk satu output ke dua input, lihat poin ECU 2 channel di bawah.
+- **Output (OUT1–OUT4).** Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
   Lihat [Rekomendasi Ukuran Kabel](rekomendasi-ukuran-kabel.md).
-- **Ground (pin 6 dan 7).** Sambungkan **kedua** pin ke titik ground mesin yang
+- **Ground (GND).** Sambungkan **kedua** pin ke titik ground mesin yang
   sama dengan ground ECU, dengan kabel sebesar kabel output. Seluruh arus coil
   kembali ke ground lewat dua pin ini.
 - **+12 V coil** diambil langsung dari relay ignition ke positif coil. Modul ini
@@ -88,8 +92,8 @@ Ground mesin   ──► pin 6 dan pin 7
   yang tidak dipakai biarkan kosong.
 - **ECU dengan 2 channel ignition** (misalnya Mazduino LITE) tetap bisa
   menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
-  disambung ke dua input: Ignition 1 ke pin 1 dan 4 (silinder 1 & 4), Ignition 2
-  ke pin 2 dan 3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
+  disambung ke dua input: Ignition 1 ke IN1 dan IN4 (silinder 1 & 4), Ignition 2
+  ke IN2 dan IN3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
   Mode** ke `Wasted Spark` di ECU. Pada LITE, jumper **Coil Voltage** harus di
   **12V**: dengan 5V satu output tidak kuat memicu dua input.
 
@@ -103,11 +107,10 @@ Di TunerStudio (atau Mazduino Tuner):
    - **Ignition Output Mode**: `default`. Jangan pakai mode `inverted`:
      dengan modul ini mode inverted membuat coil terus dialiri arus dan bisa
      merusak coil maupun modul.
-   - **Ignition Cylinder 1–4**: pin output ignition ECU yang disambung ke pin
-     1–4 modul.
-2. **Ignition > Dwell**: isi dwell sesuai spesifikasi coil. Dumb coil
-   umumnya butuh dwell lebih panjang daripada smart coil. Dwell yang terlalu
-   panjang membuat coil dan modul panas.
+   - **Ignition Cylinder 1–4**: pin output ignition ECU yang disambung ke
+     IN1–IN4 modul.
+2. **Ignition > Dwell**: isi dwell sesuai data coil. Dwell yang terlalu panjang
+   membuat coil dan modul panas.
 
 !!! warning "Uji dulu dengan mesin mati"
     Sebelum menyalakan mesin, pakai fitur test coil di ECU untuk memastikan

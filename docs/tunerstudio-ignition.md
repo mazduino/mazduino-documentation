@@ -99,7 +99,8 @@ Di screenshot, dwell rata 4.00 ms dan pengali rata 1.00. Itu nilai project conto
 
 Tips:
 
-- Pakai dwell dari spesifikasi coil. Coil COP modern umumnya 2-4 ms di tegangan normal.
+- Ikuti data coil. Tanpa data, jangan mulai di 4 ms. Lihat
+  [FAQ Pengapian](faq-pengapian.md#berapa-dwell-yang-benar).
 - Kalau dwell harus diturunkan di RPM tinggi, turunkan bertahap dan cek misfire di log.
 - Coil terasa sangat panas setelah idle beberapa menit = dwell terlalu panjang.
 

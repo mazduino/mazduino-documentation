@@ -71,6 +71,7 @@ nav:
   - Sensor dan Wiring: 
     - Persiapan: persiapan-sensor-wiring.md
     - Rekomendasi Ukuran Kabel: rekomendasi-ukuran-kabel.md
+    - FAQ Pengapian: faq-pengapian.md
   - Manual Mazduino Tuner:
     - Ringkasan dan Instalasi: mazduino-tuner-manual.md
     - Koneksi dan Tampilan: mazduino-tuner-interface.md
@@ -169,6 +170,7 @@ plugins:
             Sensor dan Wiring: Sensors and Wiring
             Persiapan: Preparation
             Rekomendasi Ukuran Kabel: Wire Size Guide
+            FAQ Pengapian: Ignition FAQ
             Manual Mazduino Tuner: Mazduino Tuner Manual
             Ringkasan dan Instalasi: Overview and Installation
             Koneksi dan Tampilan: Connection and Layout

@@ -14,7 +14,8 @@ Modul ini cocok untuk mesin 5 sampai 8 silinder dengan coil per silinder
 
 Output ignition ECU Mazduino ditujukan untuk **smart coil** (coil dengan
 ignitor terpasang). Untuk dumb coil, output ECU harus lewat modul ini dan tidak
-boleh disambung langsung ke coil.
+boleh disambung langsung ke coil. Cara membedakan keduanya ada di
+[FAQ Pengapian](faq-pengapian.md).
 
 | | |
 | :--- | :--- |
@@ -118,6 +119,8 @@ GND: pin 1 dan pin 2 ──► ground mesin
 - **Sinyal (IGN).** Sambungkan ke output ignition ECU sesuai urutan
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.
+- **Tegangan sinyal.** Satu output ECU ke satu input modul: set jumper tegangan
+  ignition di ECU ke **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
 - **Output (COIL).** Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
   Lihat [Rekomendasi Ukuran Kabel](rekomendasi-ukuran-kabel.md).
@@ -140,9 +143,8 @@ Di TunerStudio (atau Mazduino Tuner):
      merusak coil maupun modul.
    - **Ignition Cylinder 1–8**: pin output ignition ECU yang disambung ke pin
      1–8 konektor IGN modul.
-2. **Ignition > Dwell**: isi dwell sesuai spesifikasi coil. Dumb coil
-   umumnya butuh dwell lebih panjang daripada smart coil. Dwell yang terlalu
-   panjang membuat coil dan modul panas.
+2. **Ignition > Dwell**: isi dwell sesuai data coil. Dwell yang terlalu panjang
+   membuat coil dan modul panas.
 
 !!! warning "Uji dulu dengan mesin mati"
     Sebelum menyalakan mesin, pakai fitur test coil di ECU untuk memastikan

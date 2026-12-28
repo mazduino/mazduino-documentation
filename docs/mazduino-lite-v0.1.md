@@ -58,8 +58,8 @@ berpasangan.
 - Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
   silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
   kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke pin 1 dan 4,
-  Ignition 2 ke pin 2 dan 3.
+  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
+  Ignition 2 ke IN2 dan IN3.
 - Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
   memicu dua input IGBT sekaligus; dengan 5V tidak.
 - Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
@@ -211,7 +211,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 **PENTING**: Konfigurasi jumper harus benar sebelum power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default berdasarkan coil type)
+- **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung.
 
 - **CAN Terminator**: Enable/disable resistor terminator
 

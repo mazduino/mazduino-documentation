@@ -11,9 +11,10 @@ output ada di grup **Diagnostics**.
 2. **Injector:** cabut dulu soket injector atau matikan pompa, supaya bensin
    tidak menyemprot. Tekan **Injector #1** dan pastikan yang berbunyi klik
    memang injector silinder 1. Ulangi untuk setiap silinder.
-3. **Coil:** lepas busi silinder 1, pasang lagi ke coil, tempelkan ke body
-   mesin. Tekan **Spark #1** dan lihat percikannya. Ulangi untuk setiap
-   silinder.
+3. **Coil:** sebelum mulai, cabut semua soket injector, matikan pompa,
+   pastikan tidak ada uap bensin, dan isi **On Time** sesuai data coil. Lalu
+   lepas busi silinder 1, pasang lagi ke coil, tempelkan ke body mesin. Tekan
+   **Spark #1** dan lihat percikannya. Ulangi untuk setiap silinder.
 4. **Kipas radiator:** buka **Setup → Cooling Fans**, tekan **Test Fan 1**
    (dan **Test Fan 2** kalau ada). Kipas harus berputar.
 5. **Relay lain** (katup idle): tes dari tombolnya masing-masing.
