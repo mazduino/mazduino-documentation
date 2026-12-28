@@ -176,6 +176,8 @@ they are smart coils.
 3. Never put two drivers in a row. The outputs of a LITE with IGBTs must not go
    into an IGBT module.
 
+<a id="berapa-dwell-yang-benar"></a>
+
 ## What is the right dwell?
 
 Follow the coil's data. The firmware starts with 4 ms at every RPM and voltage,

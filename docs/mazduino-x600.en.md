@@ -92,7 +92,8 @@ Some pins have two functions, selected with a **jumper**. The jumper configurati
 
 ### Ignition Voltage Jumpers
 
-The ignition signal voltage (5V or 12V) is selected with solder jumpers:
+The ignition signal voltage (5V or 12V) is selected with solder jumpers.
+For X600 boards with the jumpers JP1, JP2 and JP3:
 
 | Jumper | Outputs |
 |--------|---------|

@@ -92,7 +92,8 @@ Beberapa pin memiliki fungsi ganda yang dipilih melalui **jumper**. Konfigurasi 
 
 ### Jumper Tegangan Ignition
 
-Tegangan sinyal ignition (5V atau 12V) dipilih dengan solder jumper:
+Tegangan sinyal ignition (5V atau 12V) dipilih dengan solder jumper.
+Untuk board X600 dengan jumper JP1, JP2, dan JP3:
 
 | Jumper | Output |
 |--------|--------|
