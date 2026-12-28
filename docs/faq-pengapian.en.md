@@ -11,7 +11,7 @@ built into the coil. Such coils usually have 3 or 4 wires, but
 | Your coil | Connection to the ECU |
 | :--- | :--- |
 | **Smart coil** (igniter inside the coil) | Straight to an ECU ignition signal output |
-| **Dumb coil** (no igniter) | Through an IGBT module, or to a LITE with IGBTs |
+| **Dumb coil** (no igniter) | Through an IGBT module. For 2 wasted spark coils, a LITE with IGBTs also works |
 | Not sure | [Identify it first](#smart-coil-or-dumb-coil-how-do-i-find-out), do not connect it |
 
 !!! warning "Four things that destroy coils or the ECU, or are dangerous"
@@ -59,7 +59,7 @@ coil, because the wrong level can damage it.
 
 ## Why do most ECUs have no IGBTs inside?
 
-- **Heat and current.** Coil current can be a few amps up to well over ten. A
+- **Heat and current.** Coil current can be a few amps up to more than ten. A
   switch for that current needs cooling.
 - **Interference.** That current is switched on and off all the time. Its path
   is better kept away from the parts of the ECU that read the sensors.
@@ -148,8 +148,8 @@ coil. Anything more has to be checked.
 
 | Example | Pins | Why it is not a smart coil |
 | :--- | :---: | :--- |
-| VW 1.8 Turbo, Nissan S13 and S14 | 3 | Third pin is ground, igniter is separate |
-| Subaru coil pack | 3 | Two dumb coils sharing +12V |
+| Some VW 1.8 Turbo, Nissan S13 and S14 | 3 | The igniter is separate, outside the coil |
+| Some coil packs (one body, two coils) | 3 | Two dumb coils sharing +12V |
 | Bosch Motorsport C90i-pro | 4 | Extra pins: ground and ion signal |
 
 On the other hand, the Honda coils in the list above also have 3 pins, and
@@ -183,7 +183,8 @@ datasheets:
 | P65-T (smart coil) | 7 A | 3.94 ms | 3.07 ms |
 | C90i-pro (dumb coil) | 16 A | 1.89 ms | 1.52 ms |
 
-At 4 ms the second coil is already far past its limit. These numbers are only
+With the engine running the voltage is around 14V. A 4 ms dwell is over the
+limit of both coils, far over for the second one. These numbers are only
 examples, not settings for other coils.
 
 - When battery voltage goes up, the dwell has to go down. Fill in the voltage

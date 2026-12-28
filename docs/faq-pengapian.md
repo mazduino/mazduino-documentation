@@ -11,7 +11,7 @@ di dalam coil. Coil seperti ini biasanya punya 3 atau 4 kabel, tetapi
 | Coil Anda | Sambungan ke ECU |
 | :--- | :--- |
 | **Smart coil** (ignitor di dalam coil) | Langsung ke output sinyal ignition ECU |
-| **Dumb coil** (tanpa ignitor) | Lewat modul IGBT, atau ke Mazduino LITE varian IGBT |
+| **Dumb coil** (tanpa ignitor) | Lewat modul IGBT. Untuk 2 coil wasted spark bisa juga ke LITE varian IGBT |
 | Belum tahu | [Kenali dulu](#smart-coil-atau-dumb-coil-bagaimana-cara-mengetahuinya), jangan disambung |
 
 !!! warning "Empat hal yang merusak coil atau ECU, atau berbahaya"
@@ -111,7 +111,7 @@ dulu.
 
 - ada kotak **igniter** atau **power transistor** terpisah di antara ECU dan
   coil, atau
-- coil hanya punya +12V dan satu kabel ke ECU atau igniter.
+- coil hanya punya +12V dan satu kabel ke ECU atau ignitor.
 
 **Smart coil**, kalau:
 
@@ -147,8 +147,8 @@ adalah dumb coil. Lebih dari itu harus dicek.
 
 | Contoh | Pin | Kenapa bukan smart coil |
 | :--- | :---: | :--- |
-| VW 1.8 Turbo, Nissan S13 dan S14 | 3 | Pin ketiga ground, ignitor terpisah |
-| Coil pack Subaru | 3 | Dua dumb coil, +12V dipakai bersama |
+| Sebagian VW 1.8 Turbo, Nissan S13 dan S14 | 3 | Ignitornya terpisah, di luar coil |
+| Sebagian coil pack (satu badan, dua coil) | 3 | Dua dumb coil, +12V dipakai bersama |
 | Bosch Motorsport C90i-pro | 4 | Pin tambahan: ground dan sinyal ukur ion |
 
 Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.
@@ -163,8 +163,8 @@ Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.
       [Coil dan Channel Ignition](mazduino-lite-v0.3.md#coil-dan-channel-ignition).
     - **Board lain**: pasang [IGBT 4CH](igbt-4ch.md#wiring) atau
       [IGBT 8CH](igbt-8ch.md#wiring) di antara ECU dan coil.
-    - **Igniter bawaan mobil** bisa dipakai kalau pinout, tegangan sinyal, dan
-      polaritasnya diketahui. Ada igniter yang bekerja terbalik: mengisi coil
+    - **Ignitor bawaan mobil** bisa dipakai kalau pinout, tegangan sinyal, dan
+      polaritasnya diketahui. Ada ignitor yang bekerja terbalik: mengisi coil
       saat sinyalnya rendah.
 2. Biarkan **Ignition Output Mode** di `default` untuk modul IGBT Mazduino.
 3. Jangan pasang dua driver berurutan. Output LITE varian IGBT tidak boleh masuk
@@ -180,8 +180,9 @@ Ikuti data coil. Nilai awal firmware 4 ms di semua RPM dan tegangan, dan itu
 | P65-T (smart coil) | 7 A | 3,94 ms | 3,07 ms |
 | C90i-pro (dumb coil) | 16 A | 1,89 ms | 1,52 ms |
 
-Dengan dwell 4 ms, coil kedua sudah jauh melewati batasnya. Angka ini hanya
-contoh, bukan setelan untuk coil lain.
+Saat mesin hidup tegangan sekitar 14V. Dwell 4 ms melewati batas kedua coil,
+dan coil kedua jauh sekali. Angka ini hanya contoh, bukan setelan untuk coil
+lain.
 
 - Tegangan aki naik berarti dwell harus turun. Isi juga kurva koreksi tegangan
   di [Dwell](tunerstudio-ignition.md#dwell).
@@ -209,7 +210,7 @@ contoh, bukan setelan untuk coil lain.
   dan
   [P65-T](https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_68257803_Ignition_Coil_P65-T.pdf).
 - Data coil dari Haltech:
-  [mengenali igniter di dalam coil](https://support.haltech.com/portal/en/kb/articles/internal-igniter-or-not),
+  [mengenali ignitor di dalam coil](https://support.haltech.com/portal/en/kb/articles/internal-igniter-or-not),
   [Honda L12 sampai L15](https://support.haltech.com/portal/en/kb/articles/l-engine),
   [Honda K20](https://support.haltech.com/portal/en/kb/articles/thomas-te),
   dan [Toyota 1NZ/ZZ](https://support.haltech.com/portal/en/kb/articles/toyota-coil-on-plug-yaris-zz).
