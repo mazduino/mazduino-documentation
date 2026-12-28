@@ -245,7 +245,7 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 **PENTING**: Konfigurasi jumper harus benar sebelum power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default berdasarkan coil type)
+- **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung. Di board tertulis **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: header 2-pin Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
   - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil (varian **COP only**)

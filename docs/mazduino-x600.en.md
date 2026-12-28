@@ -90,6 +90,19 @@ Some pins have two functions, selected with a **jumper**. The jumper configurati
 
 > **Note:** The functions of the pins above are set by the jumper positions. Make sure the jumper configuration matches your wiring and the type of sensor/actuator used. If in doubt, specify the configuration when ordering.
 
+### Ignition Voltage Jumpers
+
+The ignition signal voltage (5V or 12V) is selected with solder jumpers:
+
+| Jumper | Outputs |
+|--------|---------|
+| JP1 | IGN1 and IGN2 |
+| JP2 | IGN3 and IGN4 |
+| JP3 | IGN5 and IGN6 |
+
+Check the jumper before you connect a coil. For smart coils use 5V, unless the
+coil's data asks for 12V.
+
 ## I/O Count Summary
 
 | Group | Count | Description |

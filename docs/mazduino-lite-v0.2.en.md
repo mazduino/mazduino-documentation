@@ -235,7 +235,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 **IMPORTANT**: The jumper configuration must be correct before power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default depends on coil type)
+- **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil. The board is marked **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
   - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils (**COP only** variant)

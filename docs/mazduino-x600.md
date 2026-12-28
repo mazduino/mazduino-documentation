@@ -90,6 +90,19 @@ Beberapa pin memiliki fungsi ganda yang dipilih melalui **jumper**. Konfigurasi 
 
 > **Catatan:** Fungsi pin di atas ditentukan oleh posisi jumper. Pastikan konfigurasi jumper sesuai dengan wiring dan jenis sensor/aktuator yang dipakai. Jika ragu, tentukan konfigurasi saat pemesanan.
 
+### Jumper Tegangan Ignition
+
+Tegangan sinyal ignition (5V atau 12V) dipilih dengan solder jumper:
+
+| Jumper | Output |
+|--------|--------|
+| JP1 | IGN1 dan IGN2 |
+| JP2 | IGN3 dan IGN4 |
+| JP3 | IGN5 dan IGN6 |
+
+Cek jumpernya sebelum coil disambung. Untuk smart coil pakai 5V, kecuali data
+coil meminta 12V.
+
 ## Ringkasan Jumlah I/O
 
 | Kelompok | Jumlah | Keterangan |

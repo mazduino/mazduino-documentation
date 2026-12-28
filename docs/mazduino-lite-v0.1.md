@@ -211,7 +211,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 **PENTING**: Konfigurasi jumper harus benar sebelum power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default berdasarkan coil type)
+- **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung.
 
 - **CAN Terminator**: Enable/disable resistor terminator
 

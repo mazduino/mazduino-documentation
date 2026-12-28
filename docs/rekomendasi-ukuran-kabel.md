@@ -61,7 +61,10 @@ Jangan mengambil ground ECU dari baut bodi, dudukan mesin, atau titik ground ber
 
 ## Mazduino LITE v0.2 dan v0.3 (Konektor 33-Pin)
 
-Tabel berikut memakai mode **Smart Coil** (jumper JP3/JP4). Untuk mode **IGBT internal**, lihat catatan di kolom paling kanan.
+Tabel berikut memakai mode **Smart Coil** (jumper **JP10** untuk IGN1 dan **JP3**
+untuk IGN2 dipasang). Untuk mode **IGBT internal**, lepas kedua jumper itu dan
+lihat catatan di kolom paling kanan. Jangan pernah memasangnya pada board yang
+IGBT-nya terpasang.
 
 | Pin | Fungsi | Ukuran Kabel | Catatan |
 |-----|--------|--------------|---------|

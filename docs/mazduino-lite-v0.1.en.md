@@ -210,7 +210,7 @@ For advanced users and firmware development:
 **IMPORTANT**: The jumper configuration must be correct before power-up!
 
 #### Top Side Board
-- **Coil Voltage**: 12V/5V selection (default depends on coil type)
+- **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil.
 
 - **CAN Terminator**: Enable/disable the terminator resistor
 
