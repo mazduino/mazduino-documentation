@@ -50,6 +50,9 @@ internal IGBTs**. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for **wasted spark with 2 coils**: double-ended coils that fire two
 cylinders at once.
 
+On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**: here each
+output drives only one IGBT.
+
 | Coils | What you need |
 | :--- | :--- |
 | 2 wasted spark dumb coils | **IGBT** variant (internal IGBTs) |

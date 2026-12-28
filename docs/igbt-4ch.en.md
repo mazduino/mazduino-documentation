@@ -78,6 +78,10 @@ Engine ground  ──► pin 6 and pin 7
 - **Signals (pins 1–4).** Connect to the ECU ignition outputs in the ECU's
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.
+- **Signal voltage.** One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
+  ground and signal. For one output to two inputs, see the 2-channel ECU point
+  below.
 - **Outputs (pins 9–12).** Connect to the coil negative wires. The coil current
   flows through these wires, so use wire larger than the signal wires. See
   [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).

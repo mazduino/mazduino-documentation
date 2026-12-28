@@ -119,6 +119,9 @@ GND: pin 1 and pin 2 ──► engine ground
 - **Signals (IGN).** Wire them to the ECU ignition outputs following
   the ignition order in the ECU, not the cylinder order on the block. The
   firing order is set in the ECU.
+- **Signal voltage.** One ECU output to one module input: set the ignition
+  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
+  ground and signal.
 - **Outputs (COIL).** Wire them to the coil negative wires. Coil current
   flows through these wires, so use thicker wire than for the signals. See
   [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).

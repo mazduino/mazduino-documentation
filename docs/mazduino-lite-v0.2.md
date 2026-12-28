@@ -50,6 +50,9 @@ internal**. Satu IGBT hanya bisa menggerakkan satu dumb coil, jadi IGBT
 internal dipakai untuk **wasted spark dengan 2 coil**: coil dua ujung yang
 memercikkan dua silinder sekaligus.
 
+Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**: di sini satu output
+hanya menggerakkan satu IGBT.
+
 | Coil | Yang dibutuhkan |
 | :--- | :--- |
 | 2 dumb coil wasted spark | Varian **IGBT** (IGBT internal) |

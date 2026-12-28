@@ -57,6 +57,10 @@ Tegangan sinyal dipilih dengan jumper di board. Untuk smart coil pakai **5V**,
 kecuali data coil meminta 12V. Cek posisi jumper sebelum coil disambung, karena
 level yang salah bisa merusak coil.
 
+Untuk IGBT di LITE dan modul IGBT Mazduino, kalau satu output menggerakkan satu
+IGBT, pakai **5V** juga. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
+Igniter merek lain: ikuti datanya.
+
 ## Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?
 
 - **Panas dan arus.** Arus coil bisa beberapa ampere sampai belasan ampere.

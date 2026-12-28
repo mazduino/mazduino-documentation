@@ -57,6 +57,10 @@ A jumper on the board selects the signal voltage. For smart coils use **5V**,
 unless the coil's data asks for 12V. Check the jumper before you connect the
 coil, because the wrong level can damage it.
 
+For the IGBTs on a LITE and the Mazduino IGBT modules, use **5V** as well when
+one output drives one IGBT. If it does not trigger, check the wiring, ground and
+signal. For another maker's igniter, follow its data.
+
 ## Why do most ECUs have no IGBTs inside?
 
 - **Heat and current.** Coil current can be a few amps up to more than ten. A
