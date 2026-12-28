@@ -99,7 +99,8 @@ The screenshot shows a flat 4.00 ms dwell and a flat 1.00 multiplier. Those are 
 
 Tips:
 
-- Use the dwell from the coil's specification. Modern COP coils are usually 2-4 ms at normal voltage.
+- Follow the coil's data. Without data, do not start at 4 ms. See the
+  [Ignition FAQ](faq-pengapian.md#what-is-the-right-dwell).
 - If dwell has to drop at high RPM, lower it step by step and check the log for misfires.
 - A coil that is very hot after a few minutes of idle = dwell too long.
 
