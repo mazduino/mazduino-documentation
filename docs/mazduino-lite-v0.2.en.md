@@ -50,8 +50,11 @@ internal IGBTs**. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for **wasted spark with 2 coils**: double-ended coils that fire two
 cylinders at once.
 
-On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**: here each
-output drives only one IGBT.
+On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**. If a coil
+does not fire, check the wiring, ground and signal.
+
+!!! warning "JP10 and JP3 on the IGBT variant"
+    Do not fit the JP10 and JP3 jumpers on a LITE that has its internal IGBTs.
 
 | Coils | What you need |
 | :--- | :--- |
@@ -59,20 +62,8 @@ output drives only one IGBT.
 | 4 dumb coils, one per cylinder | **COP only** variant + a 4-channel external IGBT, such as the [IGBT 4CH](igbt-4ch.md) |
 | Smart coils | **COP only** variant, coils wired directly |
 
-**4 dumb coils on 2 ignition channels** still works. The ECU fires the coils
-in wasted spark: each ignition channel fires the two coils of a cylinder pair.
-Because one IGBT drives only one coil, all four coils need an external IGBT:
-
-- Use the **COP only** variant, so the Lite ignition outputs carry a signal,
-  not a coil dump.
-- Wire **Ignition 1** to the inputs of two external IGBT channels for the first
-  cylinder pair, and **Ignition 2** to the inputs of two channels for the second
-  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
-  IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
-  drive two IGBT inputs at once; at 5V it cannot.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
+**4 dumb coils** can run on the **COP only** variant with a 4-channel IGBT module: follow
+[4 dumb coils with a LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming
@@ -241,7 +232,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 - **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil. The board is marked **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
-  - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils (**COP only** variant)
+  - **Jumper fitted**: passes the ignition signal to the connector on a board without IGBTs (**COP only** variant), for smart coils or an external IGBT module
   - **Jumper removed**: the coil is driven by the internal IGBT (**IGBT** variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant
 
 - **CAN Terminator**: Enable/disable the terminator resistor

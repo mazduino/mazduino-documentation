@@ -51,17 +51,8 @@ IGBT, such as the [IGBT 4CH](igbt-4ch.md). One IGBT channel can drive only one c
 | 2 wasted spark dumb coils | External IGBT, 2 channels used |
 | 4 dumb coils, one per cylinder | 4-channel external IGBT |
 
-**4 dumb coils on 2 ignition channels** still works. The ECU fires the coils
-in wasted spark: each ignition channel fires the two coils of a cylinder pair.
-
-- Wire **Ignition 1** to the inputs of two external IGBT channels for the first
-  cylinder pair, and **Ignition 2** to the inputs of two channels for the second
-  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
-  IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V**. At 12V one ignition channel can
-  drive two IGBT inputs at once; at 5V it cannot.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`.
+**4 dumb coils** can run on v0.1 with a 4-channel IGBT module: follow
+[4 dumb coils with a LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming
@@ -220,7 +211,7 @@ For advanced users and firmware development:
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
 - **IGN1/IGN2 Mode**: Smart Coil / IGBT bypass solder jumpers (**JP10** for IGN1, **JP3** for IGN2)
-  - **v0.1**: **Use Smart Coil only** - the IGBT cannot be used on v0.1, so both jumpers must be joined
+  - **v0.1**: The internal IGBT cannot be used on v0.1, so both jumpers must be joined: the output is a signal, for smart coils or an external IGBT module
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 

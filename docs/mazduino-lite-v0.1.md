@@ -51,18 +51,8 @@ misalnya [IGBT 4CH](igbt-4ch.md). Satu channel IGBT hanya bisa menggerakkan satu
 | 2 dumb coil wasted spark | IGBT eksternal, 2 channel dipakai |
 | 4 dumb coil, satu per silinder | IGBT eksternal 4 channel |
 
-**4 dumb coil dengan 2 channel ignition** tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan.
-
-- Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
+**4 dumb coil** bisa dijalankan dengan LITE v0.1 dan modul IGBT 4 channel:
+ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
@@ -221,7 +211,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 - **Tacho Signal**: 5V/12V output selection (default 12V)
 
 - **IGN1/IGN2 Mode**: solder jumper Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
-  - **v0.1**: **Hanya gunakan Smart Coil** - IGBT tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung
+  - **v0.1**: IGBT internal tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung: output berupa sinyal, untuk smart coil atau modul IGBT eksternal
 
 - **VR1/Hall, VR2/Hall**: Input type selection
 

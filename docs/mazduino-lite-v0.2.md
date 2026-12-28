@@ -50,8 +50,11 @@ internal**. Satu IGBT hanya bisa menggerakkan satu dumb coil, jadi IGBT
 internal dipakai untuk **wasted spark dengan 2 coil**: coil dua ujung yang
 memercikkan dua silinder sekaligus.
 
-Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**: di sini satu output
-hanya menggerakkan satu IGBT.
+Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**. Kalau coil tidak
+menyala, cek kabel, ground, dan sinyal.
+
+!!! warning "JP10 dan JP3 pada varian IGBT"
+    Jangan pasang jumper JP10 dan JP3 pada LITE yang IGBT internalnya terpasang.
 
 | Coil | Yang dibutuhkan |
 | :--- | :--- |
@@ -59,21 +62,8 @@ hanya menggerakkan satu IGBT.
 | 4 dumb coil, satu per silinder | Varian **COP only** + IGBT eksternal 4 channel, misalnya [IGBT 4CH](igbt-4ch.md) |
 | Smart coil | Varian **COP only**, coil disambung langsung |
 
-**4 dumb coil dengan 2 channel ignition** tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan. Karena satu IGBT hanya untuk satu coil, keempat coil perlu IGBT
-eksternal:
-
-- Pakai varian **COP only**, supaya output ignition Lite berupa sinyal, bukan
-  coil dump.
-- Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V**. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`.
+**4 dumb coil** bisa dijalankan dengan LITE varian **COP only** dan modul IGBT 4 channel:
+ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
@@ -242,7 +232,7 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 - **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung. Di board tertulis **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: header 2-pin Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
-  - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil (varian **COP only**)
+  - **Jumper dipasang**: meneruskan sinyal ignition ke konektor pada board tanpa IGBT (varian **COP only**), untuk smart coil atau modul IGBT eksternal
   - **Jumper dilepas**: coil digerakkan IGBT internal (varian **IGBT**, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT
 
 - **CAN Terminator**: Enable/disable resistor terminator

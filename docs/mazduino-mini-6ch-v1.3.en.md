@@ -42,8 +42,7 @@ Several functions of the Mazduino Mini 6CH v1.3 are selected with solder jumpers
 #### Ignition Vdrive
 - **Function**: Sets the ignition signal voltage for all ignition channels. The PCB is marked **Ignition Vdrive** with the options **5V** and **12V**
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
-- **Dumb coil through a Mazduino IGBT module** ([IGBT 4CH](igbt-4ch.md) or [IGBT 8CH](igbt-8ch.md)), one output to one input: stay at **5V**. If it does not trigger, check the wiring, ground and signal
-- **Dumb coil through another maker's igniter**: follow the data of that igniter
+- **Dumb coils**: must go through an IGBT module ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)
@@ -261,7 +260,7 @@ On 4-cylinder engines, Injectors 5 and 6 can be used as spare high-current outpu
 
 ## Ignition System Requirements
 - **Smart coils**: can be connected directly; Ignition Vdrive at 5V (factory default)
-- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); keep Ignition Vdrive at 5V for a Mazduino IGBT module with one output per input (if it does not trigger, check the wiring, ground and signal); for another maker's igniter follow its data
+- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 ## Firmware & Configuration Files
 **[Download firmware and configuration files](downloads.md)**

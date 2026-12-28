@@ -53,8 +53,7 @@ Board functions are set with solder jumpers, without changing the firmware.
 
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Dumb coil through a Mazduino IGBT module** ([IGBT 4CH](igbt-4ch.md) or [IGBT 8CH](igbt-8ch.md)), one output to one input: stay at **5V**. If it does not trigger, check the wiring, ground and signal
-- **Dumb coil through another maker's igniter**: follow the data of that igniter
+- **Dumb coils**: must go through an IGBT module ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
 - **Knock Mode**: Knock sensor input for engine knock detection (default)

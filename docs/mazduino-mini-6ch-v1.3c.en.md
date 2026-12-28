@@ -71,13 +71,12 @@ Several input and output functions are set with solder jumpers on the back of th
 #### Ignition Vdrive 1-2-3-4
 - **Function**: Sets the ignition signal voltage for channels **Ignition 1, 2, 3, 4**. The PCB is marked **Ignition Vdrive** and **1-2-3-4**, with the options **5V** and **12V**
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
-- **Dumb coil through a Mazduino IGBT module** ([IGBT 4CH](igbt-4ch.md) or [IGBT 8CH](igbt-8ch.md)), one output to one input: stay at **5V**. If it does not trigger, check the wiring, ground and signal
-- **Dumb coil through another maker's igniter**: follow the data of that igniter
+- **Dumb coils**: must go through an IGBT module ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Ignition Vdrive 5-6 *(New in v1.3C)*
 - **Function**: Sets the signal voltage for channels **Ignition 5 and 6**, separately from channels 1-4. The PCB is marked **5-6**
 - **Factory default**: 5V, the same as Vdrive 1-2-3-4
-- **6-cylinder engines**: Set both Vdrive jumpers for your coils; the same rule applies to both (5V for smart coils and Mazduino IGBT modules; for other igniters follow their data)
+- **6-cylinder engines**: Set both Vdrive jumpers for your coils; both follow [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition)
 - **Alternative Use**: When channels 5-6 are used as switching control, match the voltage (5V or 12V) to the load
 - **Location**: Vdrive 1-2-3-4 and Vdrive 5-6 are two **different** jumpers, both on the bottom of the PCB (see jumper photo). Set them before final installation
 
@@ -316,7 +315,7 @@ Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstu
 
 ## Ignition System Requirements
 - **Smart coils**: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)
-- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); keep Vdrive at 5V for a Mazduino IGBT module with one output per input (if it does not trigger, check the wiring, ground and signal); for another maker's igniter follow its data. Vdrive 1-2-3-4 and 5-6 are set separately
+- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md). Jumper position: [Ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition). Vdrive 1-2-3-4 and 5-6 are set separately
 
 ## Migrating from v1.3B
 - **TPS**: Update to **PA6** (from PA3) — must be changed in the firmware configuration

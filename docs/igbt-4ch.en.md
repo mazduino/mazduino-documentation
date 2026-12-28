@@ -79,9 +79,8 @@ Engine ground  ──► both GND pins
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.
 - **Signal voltage.** One ECU output to one module input: set the ignition
-  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
-  ground and signal. For one output to two inputs, see the 2-channel ECU point
-  below.
+  voltage jumper on the ECU to **5V**. If a coil does not fire, check the wiring,
+  ground and signal.
 - **Outputs (OUT1–OUT4).** Connect to the coil negative wires. The coil current
   flows through these wires, so use wire larger than the signal wires. See
   [Recommended Wire Sizes](rekomendasi-ukuran-kabel.md).
@@ -92,12 +91,32 @@ Engine ground  ──► both GND pins
   This module does not carry +12 V to the coils.
 - For a **wasted spark** engine with two coils, use only two channels. Leave
   the unused channels unconnected.
-- **An ECU with 2 ignition channels** (for example Mazduino LITE) can still
-  fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
-  inputs: Ignition 1 to IN1 and IN4 (cylinders 1 & 4), Ignition 2 to IN2
-  and IN3 (cylinders 2 & 3), for firing order 1-3-4-2. Set **Ignition Mode** to
-  `Wasted Spark` in the ECU. On LITE the **Coil Voltage** jumper must be at
-  **12V**: at 5V one output cannot drive two inputs.
+- **4 dumb coils with a Mazduino LITE**: follow the
+  [steps below](#4-dumb-coil-dengan-lite).
+
+<a id="4-dumb-coil-dengan-lite"></a>
+
+### 4 dumb coils with a LITE
+
+Use the **COP only** variant of the LITE.
+
+1. Switch the ECU off.
+2. Fit the **JP10** and **JP3** jumpers (v0.1: join them).
+3. Set the **Coil Voltage** jumper to **12V**. You may try **5V** first; if a
+   coil does not fire, switch the ECU off, then change it to 12V.
+4. Wire **Ignition 1** to **IN1** and **IN4** (cylinders 1 & 4), and
+   **Ignition 2** to **IN2** and **IN3** (cylinders 2 & 3), for firing order
+   1-3-4-2.
+5. In TunerStudio set **Ignition Mode** to `Wasted Spark`, then set the dwell
+   from the coil's data.
+
+!!! warning "12V damages a 5V smart coil"
+    Use 12V only when no 5V smart coil is connected to an ECU ignition output.
+
+!!! warning "LITE IGBT variant"
+    Do not fit JP10 and JP3 on a LITE that has its internal IGBTs, and do not wire
+    its coil outputs to this module. If your LITE is the IGBT variant, ask us
+    first.
 
 ---
 

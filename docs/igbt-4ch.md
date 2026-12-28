@@ -78,8 +78,8 @@ Ground mesin   ──► kedua pin GND
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.
 - **Tegangan sinyal.** Satu output ECU ke satu input modul: set jumper tegangan
-  ignition di ECU ke **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
-  Untuk satu output ke dua input, lihat poin ECU 2 channel di bawah.
+  ignition di ECU ke **5V**. Kalau coil tidak menyala, cek kabel, ground, dan
+  sinyal.
 - **Output (OUT1–OUT4).** Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
   Lihat [Rekomendasi Ukuran Kabel](rekomendasi-ukuran-kabel.md).
@@ -90,12 +90,33 @@ Ground mesin   ──► kedua pin GND
   tidak menyalurkan +12 V ke coil.
 - Untuk mesin **wasted spark** dengan dua coil, pakai dua channel saja. Channel
   yang tidak dipakai biarkan kosong.
-- **ECU dengan 2 channel ignition** (misalnya Mazduino LITE) tetap bisa
-  menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
-  disambung ke dua input: Ignition 1 ke IN1 dan IN4 (silinder 1 & 4), Ignition 2
-  ke IN2 dan IN3 (silinder 2 & 3), untuk firing order 1-3-4-2. Set **Ignition
-  Mode** ke `Wasted Spark` di ECU. Pada LITE, jumper **Coil Voltage** harus di
-  **12V**: dengan 5V satu output tidak kuat memicu dua input.
+- **4 dumb coil dengan Mazduino LITE**: ikuti
+  [langkah di bawah](#4-dumb-coil-dengan-lite).
+
+<a id="4-dumb-coil-dengan-lite"></a>
+
+### 4 dumb coil dengan LITE
+
+Pakai LITE varian **COP only**.
+
+1. Matikan ECU.
+2. Pasang jumper **JP10** dan **JP3** (v0.1: sambung).
+3. Set jumper **Coil Voltage** ke **12V**. Boleh mencoba **5V** dulu; kalau ada
+   coil yang tidak menyala, matikan ECU, lalu ubah ke 12V.
+4. Sambungkan **Ignition 1** ke **IN1** dan **IN4** (silinder 1 & 4), dan
+   **Ignition 2** ke **IN2** dan **IN3** (silinder 2 & 3), untuk firing order
+   1-3-4-2.
+5. Di TunerStudio set **Ignition Mode** ke `Wasted Spark`, lalu isi dwell sesuai
+   data coil.
+
+!!! warning "12V merusak smart coil 5V"
+    Pakai 12V hanya kalau tidak ada smart coil 5V yang tersambung ke output
+    ignition ECU.
+
+!!! warning "LITE varian IGBT"
+    Jangan pasang JP10 dan JP3 pada LITE yang IGBT internalnya terpasang, dan
+    jangan sambungkan output coilnya ke modul ini. Kalau LITE Anda varian IGBT,
+    tanyakan ke kami dulu.
 
 ---
 
