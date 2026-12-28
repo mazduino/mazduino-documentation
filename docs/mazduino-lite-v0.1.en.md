@@ -51,21 +51,8 @@ IGBT, such as the [IGBT 4CH](igbt-4ch.md). One IGBT channel can drive only one c
 | 2 wasted spark dumb coils | External IGBT, 2 channels used |
 | 4 dumb coils, one per cylinder | 4-channel external IGBT |
 
-**4 dumb coils on 2 ignition channels** still works. The ECU fires the coils
-in wasted spark: each ignition channel fires the two coils of a cylinder pair.
-
-- Wire **Ignition 1** to the inputs of two external IGBT channels for the first
-  cylinder pair, and **Ignition 2** to the inputs of two channels for the second
-  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
-  IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V** to be safe, because one output
-  drives two IGBT inputs at once. You may try **5V** first; if a coil does not
-  fire, change it to 12V. Switch the ECU off before you change the jumper.
-- **Mind smart coils:** use 12V only when no smart coil is connected to a Lite
-  ignition output. A 5V smart coil is damaged by a 12V signal.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`, and set the dwell
-  from the coil's data.
+**4 dumb coils** can run on v0.1 with a 4-channel IGBT module: follow
+[4 dumb coils with a LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming

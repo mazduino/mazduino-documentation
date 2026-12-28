@@ -57,8 +57,11 @@ internal IGBTs**. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for **wasted spark with 2 coils**: double-ended coils that fire two
 cylinders at once.
 
-On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**: here each
-output drives only one IGBT, and 5V is usually enough.
+On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**. If a coil
+does not fire, check the wiring, ground and signal.
+
+!!! warning "JP10 and JP3 on the IGBT variant"
+    Do not fit the JP10 and JP3 jumpers on a LITE that has its internal IGBTs.
 
 | Coils | What you need |
 | :--- | :--- |
@@ -66,27 +69,8 @@ output drives only one IGBT, and 5V is usually enough.
 | 4 dumb coils, one per cylinder | **COP only** variant + a 4-channel external IGBT, such as the [IGBT 4CH](igbt-4ch.md) |
 | Smart coils | **COP only** variant, coils wired directly |
 
-**4 dumb coils on 2 ignition channels** still works. The ECU fires the coils
-in wasted spark: each ignition channel fires the two coils of a cylinder pair.
-Because one IGBT drives only one coil, all four coils need an external IGBT:
-
-- Use the **COP only** variant, so the Lite ignition outputs carry a signal,
-  not a coil dump. Fit the **JP10** and **JP3** jumpers.
-- Do not fit those jumpers on a LITE that has its internal IGBTs, and never wire
-  the coil output of an internal IGBT to an IGBT module. If your LITE is the
-  IGBT variant, ask us first.
-- Wire **Ignition 1** to the inputs of two external IGBT channels for the first
-  cylinder pair, and **Ignition 2** to the inputs of two channels for the second
-  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 & 4 and cylinders 2 & 3. With the [IGBT 4CH](igbt-4ch.md): Ignition 1 to IN1 and
-  IN4, Ignition 2 to IN2 and IN3.
-- Set the **Coil Voltage** jumper to **12V** to be safe, because one output
-  drives two IGBT inputs at once. You may try **5V** first; if a coil does not
-  fire, change it to 12V. Switch the ECU off before you change the jumper.
-- **Mind smart coils:** use 12V only when no smart coil is connected to a Lite
-  ignition output. A 5V smart coil is damaged by a 12V signal.
-- In TunerStudio, set **Ignition Mode** to `Wasted Spark`, and set the dwell
-  from the coil's data.
+**4 dumb coils** can run on the **COP only** variant with a 4-channel IGBT module: follow
+[4 dumb coils with a LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Communication
 - **USB Type-C**: Modern connector for tuning and programming

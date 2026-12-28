@@ -71,13 +71,12 @@ Beberapa fungsi input dan output diatur dengan jumper solder di bagian belakang 
 #### Ignition Vdrive 1-2-3-4
 - **Fungsi**: Mengatur tegangan sinyal pengapian untuk channel **Ignition 1, 2, 3, 4**. Di PCB tertulis **Ignition Vdrive** dan **1-2-3-4**, dengan pilihan **5V** dan **12V**
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
-- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal
-- **Dumb coil lewat igniter merek lain**: ikuti data igniter itu
+- **Dumb coil**: posisi jumper ada di [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Ignition Vdrive 5-6 *(Baru di v1.3C)*
 - **Fungsi**: Mengatur tegangan sinyal untuk channel **Ignition 5 dan 6**, terpisah dari channel 1-4. Di PCB tertulis **5-6**
 - **Default pabrik**: 5V, sama seperti Vdrive 1-2-3-4
-- **Mesin 6 silinder**: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti aturan yang sama (5V untuk smart coil dan modul IGBT Mazduino; igniter lain ikuti datanya)
+- **Mesin 6 silinder**: Atur kedua jumper Vdrive sesuai coil; keduanya mengikuti [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 - **Penggunaan Alternatif**: Saat channel 5-6 dipakai sebagai switching control, sesuaikan tegangan (5V atau 12V) dengan kebutuhan beban
 - **Lokasi**: Vdrive 1-2-3-4 dan Vdrive 5-6 adalah dua jumper yang **berbeda**, keduanya di bagian bawah PCB (lihat foto jumper). Atur sebelum instalasi final
 
@@ -316,7 +315,7 @@ Download software TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downl
 
 ## Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)
-- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input, biasanya cukup (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
+- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition). Vdrive 1-2-3-4 dan 5-6 diatur terpisah
 
 ## Migrasi dari v1.3B
 - **TPS**: Update ke **PA6** (dari PA3) — wajib diubah di konfigurasi firmware

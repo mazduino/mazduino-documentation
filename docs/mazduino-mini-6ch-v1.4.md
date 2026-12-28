@@ -53,8 +53,7 @@ Fungsi board disesuaikan dengan jumper solder, tanpa mengubah firmware.
 
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
 
-- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal
-- **Dumb coil lewat igniter merek lain**: ikuti data igniter itu
+- **Dumb coil**: posisi jumper ada di [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
 - **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)

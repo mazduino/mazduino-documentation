@@ -50,8 +50,11 @@ internal**. Satu IGBT hanya bisa menggerakkan satu dumb coil, jadi IGBT
 internal dipakai untuk **wasted spark dengan 2 coil**: coil dua ujung yang
 memercikkan dua silinder sekaligus.
 
-Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**: di sini satu output
-hanya menggerakkan satu IGBT, dan 5V biasanya cukup.
+Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**. Kalau coil tidak
+menyala, cek kabel, ground, dan sinyal.
+
+!!! warning "JP10 dan JP3 pada varian IGBT"
+    Jangan pasang jumper JP10 dan JP3 pada LITE yang IGBT internalnya terpasang.
 
 | Coil | Yang dibutuhkan |
 | :--- | :--- |
@@ -59,29 +62,8 @@ hanya menggerakkan satu IGBT, dan 5V biasanya cukup.
 | 4 dumb coil, satu per silinder | Varian **COP only** + IGBT eksternal 4 channel, misalnya [IGBT 4CH](igbt-4ch.md) |
 | Smart coil | Varian **COP only**, coil disambung langsung |
 
-**4 dumb coil dengan 2 channel ignition** tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan. Karena satu IGBT hanya untuk satu coil, keempat coil perlu IGBT
-eksternal:
-
-- Pakai varian **COP only**, supaya output ignition Lite berupa sinyal, bukan
-  coil dump. Jumper **JP10** dan **JP3** dipasang.
-- Jangan pasang jumper itu pada LITE yang IGBT internalnya terpasang, dan jangan
-  sambungkan output coil dari IGBT internal ke modul IGBT. Kalau LITE Anda
-  varian IGBT, tanyakan ke kami dulu.
-- Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V** supaya aman, karena satu output memicu
-  dua input IGBT sekaligus. Boleh mencoba **5V** dulu; kalau ada coil yang tidak
-  menyala, ubah ke 12V. Matikan ECU sebelum mengubah jumper.
-- **Awas smart coil:** pakai 12V hanya kalau tidak ada smart coil yang
-  tersambung ke output ignition Lite. Smart coil 5V rusak kalau diberi sinyal
-  12V.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`, dan isi dwell sesuai
-  data coil.
+**4 dumb coil** bisa dijalankan dengan LITE varian **COP only** dan modul IGBT 4 channel:
+ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming

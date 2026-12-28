@@ -51,23 +51,8 @@ misalnya [IGBT 4CH](igbt-4ch.md). Satu channel IGBT hanya bisa menggerakkan satu
 | 2 dumb coil wasted spark | IGBT eksternal, 2 channel dipakai |
 | 4 dumb coil, satu per silinder | IGBT eksternal 4 channel |
 
-**4 dumb coil dengan 2 channel ignition** tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan.
-
-- Sambungkan **Ignition 1** ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan **Ignition 2** ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 & 4 dan silinder 2 & 3. Dengan [IGBT 4CH](igbt-4ch.md): Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.
-- Set jumper **Coil Voltage** ke **12V** supaya aman, karena satu output memicu
-  dua input IGBT sekaligus. Boleh mencoba **5V** dulu; kalau ada coil yang tidak
-  menyala, ubah ke 12V. Matikan ECU sebelum mengubah jumper.
-- **Awas smart coil:** pakai 12V hanya kalau tidak ada smart coil yang
-  tersambung ke output ignition Lite. Smart coil 5V rusak kalau diberi sinyal
-  12V.
-- Di TunerStudio, set **Ignition Mode** ke `Wasted Spark`, dan isi dwell sesuai
-  data coil.
+**4 dumb coil** bisa dijalankan dengan LITE v0.1 dan modul IGBT 4 channel:
+ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 
 ### Komunikasi
 - **USB Type-C**: Modern connector untuk tuning dan programming
