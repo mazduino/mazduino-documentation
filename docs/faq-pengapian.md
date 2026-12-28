@@ -58,7 +58,7 @@ kecuali data coil meminta 12V. Cek posisi jumper sebelum coil disambung, karena
 level yang salah bisa merusak coil.
 
 Untuk IGBT di LITE dan modul IGBT Mazduino, kalau satu output menggerakkan satu
-IGBT, pakai **5V** juga. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
+IGBT, pakai **5V** juga, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
 Igniter merek lain: ikuti datanya.
 
 Untuk 4 dumb coil di LITE, satu output memicu dua IGBT: pakai **12V** supaya

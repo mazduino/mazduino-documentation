@@ -42,7 +42,7 @@ Beberapa fungsi Mazduino Mini 6CH v1.3 dipilih dengan jumper solder, tanpa mengu
 #### Ignition Vdrive
 - **Fungsi**: Mengatur tegangan sinyal pengapian untuk semua channel ignition. Di PCB tertulis **Ignition Vdrive** dengan pilihan **5V** dan **12V**
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
-- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal
+- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal
 - **Dumb coil lewat igniter merek lain**: ikuti data igniter itu
 
 #### Knock/PC13 Input Selection
@@ -261,7 +261,7 @@ Pada mesin 4-silinder, Injector 5 dan 6 dapat dipakai sebagai output arus tinggi
 
 ## Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung; Ignition Vdrive di 5V (default pabrik)
-- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); Ignition Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya
+- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); Ignition Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input, biasanya cukup (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya
 
 ## File Firmware & Konfigurasi
 **[Download firmware dan file konfigurasi](downloads.md)**

@@ -58,7 +58,7 @@ unless the coil's data asks for 12V. Check the jumper before you connect the
 coil, because the wrong level can damage it.
 
 For the IGBTs on a LITE and the Mazduino IGBT modules, use **5V** as well when
-one output drives one IGBT. If it does not trigger, check the wiring, ground and
+one output drives one IGBT; that is usually enough. If it does not trigger, check the wiring, ground and
 signal. For another maker's igniter, follow its data.
 
 For 4 dumb coils on a LITE, one output drives two IGBTs: use **12V** to be

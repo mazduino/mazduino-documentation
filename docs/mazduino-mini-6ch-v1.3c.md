@@ -71,7 +71,7 @@ Beberapa fungsi input dan output diatur dengan jumper solder di bagian belakang 
 #### Ignition Vdrive 1-2-3-4
 - **Fungsi**: Mengatur tegangan sinyal pengapian untuk channel **Ignition 1, 2, 3, 4**. Di PCB tertulis **Ignition Vdrive** dan **1-2-3-4**, dengan pilihan **5V** dan **12V**
 - **Default pabrik**: 5V, untuk smart coil (coil dengan driver internal)
-- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal
+- **Dumb coil lewat modul IGBT Mazduino** ([IGBT 4CH](igbt-4ch.md) atau [IGBT 8CH](igbt-8ch.md)), satu output ke satu input: tetap di **5V**, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal
 - **Dumb coil lewat igniter merek lain**: ikuti data igniter itu
 
 #### Ignition Vdrive 5-6 *(Baru di v1.3C)*
@@ -316,7 +316,7 @@ Download software TunerStudio (versi 3.3.01 atau lebih baru): [TunerStudio Downl
 
 ## Persyaratan Sistem Pengapian
 - **Smart coil**: dapat dihubungkan langsung; Vdrive 1-2-3-4 dan Vdrive 5-6 di 5V (default pabrik)
-- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
+- **Dumb coil**: memerlukan IGBT/igniter eksternal, misalnya [IGBT 4CH](igbt-4ch.md); Vdrive tetap di 5V untuk modul IGBT Mazduino dengan satu output per input, biasanya cukup (kalau tidak terpicu, cek kabel, ground, dan sinyal); untuk igniter merek lain ikuti datanya. Vdrive 1-2-3-4 dan 5-6 diatur terpisah
 
 ## Migrasi dari v1.3B
 - **TPS**: Update ke **PA6** (dari PA3) — wajib diubah di konfigurasi firmware

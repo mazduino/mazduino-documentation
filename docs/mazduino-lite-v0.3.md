@@ -58,7 +58,7 @@ internal dipakai untuk **wasted spark dengan 2 coil**: coil dua ujung yang
 memercikkan dua silinder sekaligus.
 
 Pada varian **IGBT**, set jumper **Coil Voltage** ke **5V**: di sini satu output
-hanya menggerakkan satu IGBT.
+hanya menggerakkan satu IGBT, dan 5V biasanya cukup.
 
 | Coil | Yang dibutuhkan |
 | :--- | :--- |
@@ -259,7 +259,7 @@ Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jik
 - **Coil Voltage**: 12V/5V selection. Cek jumpernya sebelum coil disambung. Di board tertulis **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: header 2-pin Smart Coil / bypass IGBT (**JP10** untuk IGN1, **JP3** untuk IGN2)
-  - **Jumper dipasang**: output coil melewati (bypass) IGBT, untuk smart coil atau modul IGBT eksternal (varian **COP only**)
+  - **Jumper dipasang**: meneruskan sinyal ignition ke konektor pada board tanpa IGBT (varian **COP only**), untuk smart coil atau modul IGBT eksternal
   - **Jumper dilepas**: coil digerakkan IGBT internal (varian **IGBT**, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT
 
 - **CAN Terminator**: Enable/disable resistor terminator

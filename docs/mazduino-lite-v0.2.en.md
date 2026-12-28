@@ -51,7 +51,7 @@ are for **wasted spark with 2 coils**: double-ended coils that fire two
 cylinders at once.
 
 On the **IGBT** variant, set the **Coil Voltage** jumper to **5V**: here each
-output drives only one IGBT.
+output drives only one IGBT, and 5V is usually enough.
 
 | Coils | What you need |
 | :--- | :--- |
@@ -248,7 +248,7 @@ The barometer is optional and only fitted when chosen at purchase. When it is fi
 - **Coil Voltage**: 12V/5V selection. Check the jumper before you connect a coil. The board is marked **Ignition Vdrive**.
 
 - **IGN1/IGN2 Mode**: 2-pin Smart Coil / IGBT bypass header (**JP10** for IGN1, **JP3** for IGN2)
-  - **Jumper fitted**: the coil output bypasses the IGBT, for smart coils or an external IGBT module (**COP only** variant)
+  - **Jumper fitted**: passes the ignition signal to the connector on a board without IGBTs (**COP only** variant), for smart coils or an external IGBT module
   - **Jumper removed**: the coil is driven by the internal IGBT (**IGBT** variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant
 
 - **CAN Terminator**: Enable/disable the terminator resistor

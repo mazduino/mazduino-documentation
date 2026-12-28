@@ -89,7 +89,7 @@ Solder jumpers on the back of the PCB set the function of several inputs and out
 
 - **Factory default**: 5V, for smart coils (coils with a built-in driver)
 
-- **Dumb coil through a Mazduino IGBT module** ([IGBT 4CH](igbt-4ch.md) or [IGBT 8CH](igbt-8ch.md)), one output to one input: stay at **5V**. If it does not trigger, check the wiring, ground and signal
+- **Dumb coil through a Mazduino IGBT module** ([IGBT 4CH](igbt-4ch.md) or [IGBT 8CH](igbt-8ch.md)), one output to one input: stay at **5V**, which is usually enough. If it does not trigger, check the wiring, ground and signal
 - **Dumb coil through another maker's igniter**: follow the data of that igniter
 
 #### Ignition Vdrive 5-6 *(since v1.3C)*
@@ -367,7 +367,7 @@ Download TunerStudio (version 3.3.01 or newer): [TunerStudio Downloads][tunerstu
 ### Ignition System Requirements
 - **Smart coils**: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)
 
-- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); keep Vdrive at 5V for a Mazduino IGBT module with one output per input (if it does not trigger, check the wiring, ground and signal); for another maker's igniter follow its data. Vdrive 1-2-3-4 and 5-6 are set separately
+- **Dumb coils**: need an external IGBT/igniter, such as the [IGBT 4CH](igbt-4ch.md); keep Vdrive at 5V for a Mazduino IGBT module with one output per input, which is usually enough (if it does not trigger, check the wiring, ground and signal); for another maker's igniter follow its data. Vdrive 1-2-3-4 and 5-6 are set separately
 
 ### Migrating from v1.3C
 - **Firmware/Tune**: Nothing needs to change — the connector pinout and MCU pin mapping are identical

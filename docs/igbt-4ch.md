@@ -78,7 +78,7 @@ Ground mesin   ──► kedua pin GND
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.
 - **Tegangan sinyal.** Satu output ECU ke satu input modul: set jumper tegangan
-  ignition di ECU ke **5V**. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
+  ignition di ECU ke **5V**, biasanya cukup. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
   Untuk satu output ke dua input, lihat poin ECU 2 channel di bawah.
 - **Output (OUT1–OUT4).** Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.

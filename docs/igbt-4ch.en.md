@@ -79,7 +79,7 @@ Engine ground  ──► both GND pins
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.
 - **Signal voltage.** One ECU output to one module input: set the ignition
-  voltage jumper on the ECU to **5V**. If it does not trigger, check the wiring,
+  voltage jumper on the ECU to **5V**, which is usually enough. If it does not trigger, check the wiring,
   ground and signal. For one output to two inputs, see the 2-channel ECU point
   below.
 - **Outputs (OUT1–OUT4).** Connect to the coil negative wires. The coil current
