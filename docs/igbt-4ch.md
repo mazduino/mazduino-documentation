@@ -109,9 +109,8 @@ Di TunerStudio (atau Mazduino Tuner):
      merusak coil maupun modul.
    - **Ignition Cylinder 1–4**: pin output ignition ECU yang disambung ke
      IN1–IN4 modul.
-2. **Ignition > Dwell**: isi dwell sesuai spesifikasi coil. Dumb coil
-   umumnya butuh dwell lebih panjang daripada smart coil. Dwell yang terlalu
-   panjang membuat coil dan modul panas.
+2. **Ignition > Dwell**: isi dwell sesuai data coil. Dwell yang terlalu panjang
+   membuat coil dan modul panas.
 
 !!! warning "Uji dulu dengan mesin mati"
     Sebelum menyalakan mesin, pakai fitur test coil di ECU untuk memastikan

@@ -144,9 +144,8 @@ In TunerStudio (or Mazduino Tuner):
      damage both the coils and the module.
    - **Ignition Cylinder 1–8**: the ECU ignition output pins wired to pins
      1–8 of the module's IGN connector.
-2. **Ignition > Dwell**: set the dwell to the coil specification. Dumb coils
-   usually need a longer dwell than smart coils. Too much dwell makes the
-   coils and the module hot.
+2. **Ignition > Dwell**: set the dwell to the coil's data. Too long a dwell makes
+   the coil and the module hot.
 
 !!! warning "Test with the engine off first"
     Before starting the engine, use the ECU coil test to make sure each
