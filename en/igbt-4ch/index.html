@@ -201,6 +201,10 @@
     <li class="toctree-l2"><a class="reference internal" href="#dtm12-connector">DTM12 Connector</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#wiring">Wiring</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#4-dumb-coils-with-a-lite">4 dumb coils with a LITE</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#mazduino-ecu-settings">Mazduino ECU Settings</a>
     </li>
@@ -345,7 +349,7 @@
     <a href="../../igbt-4ch/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:11:19 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:56:11 UTC">December 28, 2026</span></em></p>
   <h1 id="igbt-4ch">IGBT 4CH<a class="headerlink" href="#igbt-4ch" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><img alt="IGBT 4CH module with the DTM12 connector and two mounting ears" src="../../img/igbt-4ch/igbt-4ch.jpg" /></p>
@@ -487,9 +491,8 @@ Engine ground  ──► both GND pins
   ignition order, not the cylinder order on the engine block. The firing order
   is set in the ECU.</li>
 <li><strong>Signal voltage.</strong> One ECU output to one module input: set the ignition
-  voltage jumper on the ECU to <strong>5V</strong>. If it does not trigger, check the wiring,
-  ground and signal. For one output to two inputs, see the 2-channel ECU point
-  below.</li>
+  voltage jumper on the ECU to <strong>5V</strong>. If a coil does not fire, check the wiring,
+  ground and signal.</li>
 <li><strong>Outputs (OUT1–OUT4).</strong> Connect to the coil negative wires. The coil current
   flows through these wires, so use wire larger than the signal wires. See
   <a href="../rekomendasi-ukuran-kabel/">Recommended Wire Sizes</a>.</li>
@@ -500,13 +503,33 @@ Engine ground  ──► both GND pins
   This module does not carry +12 V to the coils.</li>
 <li>For a <strong>wasted spark</strong> engine with two coils, use only two channels. Leave
   the unused channels unconnected.</li>
-<li><strong>An ECU with 2 ignition channels</strong> (for example Mazduino LITE) can still
-  fire 4 dumb coils in wasted spark. One ECU ignition output is wired to two
-  inputs: Ignition 1 to IN1 and IN4 (cylinders 1 &amp; 4), Ignition 2 to IN2
-  and IN3 (cylinders 2 &amp; 3), for firing order 1-3-4-2. Set <strong>Ignition Mode</strong> to
-  <code>Wasted Spark</code> in the ECU. On LITE the <strong>Coil Voltage</strong> jumper must be at
-  <strong>12V</strong>: at 5V one output cannot drive two inputs.</li>
+<li><strong>4 dumb coils with a Mazduino LITE</strong>: follow the
+  <a href="#4-dumb-coil-dengan-lite">steps below</a>.</li>
 </ul>
+<p><a id="4-dumb-coil-dengan-lite"></a></p>
+<h3 id="4-dumb-coils-with-a-lite">4 dumb coils with a LITE<a class="headerlink" href="#4-dumb-coils-with-a-lite" title="Permanent link">&para;</a></h3>
+<p>Use the <strong>COP only</strong> variant of the LITE.</p>
+<ol>
+<li>Switch the ECU off.</li>
+<li>Fit the <strong>JP10</strong> and <strong>JP3</strong> jumpers (v0.1: join them).</li>
+<li>Set the <strong>Coil Voltage</strong> jumper to <strong>12V</strong>. You may try <strong>5V</strong> first; if a
+   coil does not fire, switch the ECU off, then change it to 12V.</li>
+<li>Wire <strong>Ignition 1</strong> to <strong>IN1</strong> and <strong>IN4</strong> (cylinders 1 &amp; 4), and
+   <strong>Ignition 2</strong> to <strong>IN2</strong> and <strong>IN3</strong> (cylinders 2 &amp; 3), for firing order
+   1-3-4-2.</li>
+<li>In TunerStudio set <strong>Ignition Mode</strong> to <code>Wasted Spark</code>, then set the dwell
+   from the coil's data.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">12V damages a 5V smart coil</p>
+<p>Use 12V only when no 5V smart coil is connected to an ECU ignition output.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">LITE IGBT variant</p>
+<p>Do not fit JP10 and JP3 on a LITE that has its internal IGBTs, and do not wire
+its coil outputs to this module. If your LITE is the IGBT variant, ask us
+first.</p>
+</div>
 <hr />
 <h2 id="mazduino-ecu-settings">Mazduino ECU Settings<a class="headerlink" href="#mazduino-ecu-settings" title="Permanent link">&para;</a></h2>
 <p>In TunerStudio (or Mazduino Tuner):</p>

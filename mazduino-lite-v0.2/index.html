@@ -384,7 +384,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:04:29 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:52:17 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v02">Mazduino LITE v0.2<a class="headerlink" href="#mazduino-lite-v02" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluarga ECU Mazduino LITE. Versi ini dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition, dengan perbaikan signifikan pada IGBT footprint dan penambahan sensor barometer internal.</p>
@@ -446,8 +446,12 @@ rusEFI. Lihat <a href="../downloads/#firmware-ecu">halaman Downloads</a>.</p>
 internal</strong>. Satu IGBT hanya bisa menggerakkan satu dumb coil, jadi IGBT
 internal dipakai untuk <strong>wasted spark dengan 2 coil</strong>: coil dua ujung yang
 memercikkan dua silinder sekaligus.</p>
-<p>Pada varian <strong>IGBT</strong>, set jumper <strong>Coil Voltage</strong> ke <strong>5V</strong>: di sini satu output
-hanya menggerakkan satu IGBT.</p>
+<p>Pada varian <strong>IGBT</strong>, set jumper <strong>Coil Voltage</strong> ke <strong>5V</strong>. Kalau coil tidak
+menyala, cek kabel, ground, dan sinyal.</p>
+<div class="admonition warning">
+<p class="admonition-title">JP10 dan JP3 pada varian IGBT</p>
+<p>Jangan pasang jumper JP10 dan JP3 pada LITE yang IGBT internalnya terpasang.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -470,22 +474,8 @@ hanya menggerakkan satu IGBT.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>4 dumb coil dengan 2 channel ignition</strong> tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan. Karena satu IGBT hanya untuk satu coil, keempat coil perlu IGBT
-eksternal:</p>
-<ul>
-<li>Pakai varian <strong>COP only</strong>, supaya output ignition Lite berupa sinyal, bukan
-  coil dump.</li>
-<li>Sambungkan <strong>Ignition 1</strong> ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan <strong>Ignition 2</strong> ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 &amp; 4 dan silinder 2 &amp; 3. Dengan <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.</li>
-<li>Set jumper <strong>Coil Voltage</strong> ke <strong>12V</strong>. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.</li>
-<li>Di TunerStudio, set <strong>Ignition Mode</strong> ke <code>Wasted Spark</code>.</li>
-</ul>
+<p><strong>4 dumb coil</strong> bisa dijalankan dengan LITE varian <strong>COP only</strong> dan modul IGBT 4 channel:
+ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>.</p>
 <h3 id="komunikasi">Komunikasi<a class="headerlink" href="#komunikasi" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
@@ -965,7 +955,7 @@ eksternal:</p>
 <li>
 <p><strong>IGN1/IGN2 Mode</strong>: header 2-pin Smart Coil / bypass IGBT (<strong>JP10</strong> untuk IGN1, <strong>JP3</strong> untuk IGN2)</p>
 </li>
-<li><strong>Jumper dipasang</strong>: output coil melewati (bypass) IGBT, untuk smart coil (varian <strong>COP only</strong>)</li>
+<li><strong>Jumper dipasang</strong>: meneruskan sinyal ignition ke konektor pada board tanpa IGBT (varian <strong>COP only</strong>), untuk smart coil atau modul IGBT eksternal</li>
 <li>
 <p><strong>Jumper dilepas</strong>: coil digerakkan IGBT internal (varian <strong>IGBT</strong>, footprint D2Pak / TO-263). Jangan pasang jumper ini pada varian IGBT</p>
 </li>

@@ -386,7 +386,7 @@
     <a href="../../mazduino-lite-v0.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:04:29 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:52:17 UTC">December 28, 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.</p>
@@ -456,8 +456,12 @@ firmware. See the <a href="../downloads/#firmware-ecu">Downloads page</a>.</p>
 internal IGBTs</strong>. One IGBT can drive only one dumb coil, so the internal IGBTs
 are for <strong>wasted spark with 2 coils</strong>: double-ended coils that fire two
 cylinders at once.</p>
-<p>On the <strong>IGBT</strong> variant, set the <strong>Coil Voltage</strong> jumper to <strong>5V</strong>: here each
-output drives only one IGBT.</p>
+<p>On the <strong>IGBT</strong> variant, set the <strong>Coil Voltage</strong> jumper to <strong>5V</strong>. If a coil
+does not fire, check the wiring, ground and signal.</p>
+<div class="admonition warning">
+<p class="admonition-title">JP10 and JP3 on the IGBT variant</p>
+<p>Do not fit the JP10 and JP3 jumpers on a LITE that has its internal IGBTs.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -480,21 +484,8 @@ output drives only one IGBT.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>4 dumb coils on 2 ignition channels</strong> still works. The ECU fires the coils
-in wasted spark: each ignition channel fires the two coils of a cylinder pair.
-Because one IGBT drives only one coil, all four coils need an external IGBT:</p>
-<ul>
-<li>Use the <strong>COP only</strong> variant, so the Lite ignition outputs carry a signal,
-  not a coil dump.</li>
-<li>Wire <strong>Ignition 1</strong> to the inputs of two external IGBT channels for the first
-  cylinder pair, and <strong>Ignition 2</strong> to the inputs of two channels for the second
-  pair. On a 4-cylinder engine with firing order 1-3-4-2 the pairs are
-  cylinders 1 &amp; 4 and cylinders 2 &amp; 3. With the <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 to IN1 and
-  IN4, Ignition 2 to IN2 and IN3.</li>
-<li>Set the <strong>Coil Voltage</strong> jumper to <strong>12V</strong>. At 12V one ignition channel can
-  drive two IGBT inputs at once; at 5V it cannot.</li>
-<li>In TunerStudio, set <strong>Ignition Mode</strong> to <code>Wasted Spark</code>.</li>
-</ul>
+<p><strong>4 dumb coils</strong> can run on the <strong>COP only</strong> variant with a 4-channel IGBT module: follow
+<a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coils with a LITE</a>.</p>
 <h3 id="communication">Communication<a class="headerlink" href="#communication" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
@@ -977,7 +968,7 @@ Because one IGBT drives only one coil, all four coils need an external IGBT:</p>
 <li>
 <p><strong>IGN1/IGN2 Mode</strong>: 2-pin Smart Coil / IGBT bypass header (<strong>JP10</strong> for IGN1, <strong>JP3</strong> for IGN2)</p>
 </li>
-<li><strong>Jumper fitted</strong>: the coil output bypasses the IGBT, for smart coils (<strong>COP only</strong> variant)</li>
+<li><strong>Jumper fitted</strong>: passes the ignition signal to the connector on a board without IGBTs (<strong>COP only</strong> variant), for smart coils or an external IGBT module</li>
 <li>
 <p><strong>Jumper removed</strong>: the coil is driven by the internal IGBT (<strong>IGBT</strong> variant, D2Pak / TO-263 footprint). Do not fit this jumper on the IGBT variant</p>
 </li>

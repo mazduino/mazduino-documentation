@@ -374,7 +374,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.1/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:04:29 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:52:17 UTC">28 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v01">Mazduino LITE v0.1<a class="headerlink" href="#mazduino-lite-v01" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.1 adalah varian pertama dari keluarga ECU Mazduino LITE yang dirancang khusus untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Versi ini ideal untuk setup <strong>Coil On Plug</strong> atau aplikasi dengan <strong>IGBT Eksternal</strong>.</p>
@@ -452,19 +452,8 @@ misalnya <a href="../igbt-4ch/">IGBT 4CH</a>. Satu channel IGBT hanya bisa mengg
 </tr>
 </tbody>
 </table>
-<p><strong>4 dumb coil dengan 2 channel ignition</strong> tetap bisa. ECU menyalakan coil secara
-wasted spark: setiap channel ignition menyalakan dua coil yang silindernya
-berpasangan.</p>
-<ul>
-<li>Sambungkan <strong>Ignition 1</strong> ke input dua channel IGBT eksternal untuk pasangan
-  silinder pertama, dan <strong>Ignition 2</strong> ke input dua channel untuk pasangan
-  kedua. Pada mesin 4 silinder dengan firing order 1-3-4-2, pasangannya
-  silinder 1 &amp; 4 dan silinder 2 &amp; 3. Dengan <a href="../igbt-4ch/">IGBT 4CH</a>: Ignition 1 ke IN1 dan IN4,
-  Ignition 2 ke IN2 dan IN3.</li>
-<li>Set jumper <strong>Coil Voltage</strong> ke <strong>12V</strong>. Dengan 12V satu channel ignition kuat
-  memicu dua input IGBT sekaligus; dengan 5V tidak.</li>
-<li>Di TunerStudio, set <strong>Ignition Mode</strong> ke <code>Wasted Spark</code>.</li>
-</ul>
+<p><strong>4 dumb coil</strong> bisa dijalankan dengan LITE v0.1 dan modul IGBT 4 channel:
+ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>.</p>
 <h3 id="komunikasi">Komunikasi<a class="headerlink" href="#komunikasi" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
@@ -934,7 +923,7 @@ berpasangan.</p>
 <p><strong>IGN1/IGN2 Mode</strong>: solder jumper Smart Coil / bypass IGBT (<strong>JP10</strong> untuk IGN1, <strong>JP3</strong> untuk IGN2)</p>
 </li>
 <li>
-<p><strong>v0.1</strong>: <strong>Hanya gunakan Smart Coil</strong> - IGBT tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung</p>
+<p><strong>v0.1</strong>: IGBT internal tidak bisa dipakai di v0.1, jadi kedua jumper ini harus disambung: output berupa sinyal, untuk smart coil atau modul IGBT eksternal</p>
 </li>
 <li>
 <p><strong>VR1/Hall, VR2/Hall</strong>: Input type selection</p>

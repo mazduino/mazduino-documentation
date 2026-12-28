@@ -416,7 +416,7 @@
     <a href="../../mazduino-mini-6ch-v1.3d/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:02:39 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:56:11 UTC">December 28, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13d">Mazduino Mini 6CH (v1.3D)<a class="headerlink" href="#mazduino-mini-6ch-v13d" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3D is the Mini 6CH version before <a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a>, the current production version. Functionally this board is exactly the same as v1.3C — what changed are the analog sensor readings and the CAN termination. This compact board uses a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor and suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -546,9 +546,8 @@
 <p><strong>Factory default</strong>: 5V, for smart coils (coils with a built-in driver)</p>
 </li>
 <li>
-<p><strong>Dumb coil through a Mazduino IGBT module</strong> (<a href="../igbt-4ch/">IGBT 4CH</a> or <a href="../igbt-8ch/">IGBT 8CH</a>), one output to one input: stay at <strong>5V</strong>. If it does not trigger, check the wiring, ground and signal</p>
+<p><strong>Dumb coils</strong>: must go through an IGBT module (<a href="../igbt-4ch/">IGBT 4CH</a>, <a href="../igbt-8ch/">IGBT 8CH</a>). Jumper position: <a href="../faq-pengapian/#jumper-tegangan-ignition">Ignition voltage jumper</a></p>
 </li>
-<li><strong>Dumb coil through another maker's igniter</strong>: follow the data of that igniter</li>
 </ul>
 <h4 id="ignition-vdrive-5-6-since-v13c">Ignition Vdrive 5-6 <em>(since v1.3C)</em><a class="headerlink" href="#ignition-vdrive-5-6-since-v13c" title="Permanent link">&para;</a></h4>
 <ul>
@@ -559,7 +558,7 @@
 <p><strong>Factory default</strong>: 5V, the same as Vdrive 1-2-3-4</p>
 </li>
 <li>
-<p><strong>6-cylinder engines</strong>: Set both Vdrive jumpers for your coils; the same rule applies to both (5V for smart coils and Mazduino IGBT modules; for other igniters follow their data)</p>
+<p><strong>6-cylinder engines</strong>: Set both Vdrive jumpers for your coils; both follow <a href="../faq-pengapian/#jumper-tegangan-ignition">Ignition voltage jumper</a></p>
 </li>
 <li>
 <p><strong>Alternative Use</strong>: When channels 5-6 are used as switching control, match the voltage (5V or 12V) to the load</p>
@@ -1277,7 +1276,7 @@
 <p><strong>Smart coils</strong>: can be connected directly; Vdrive 1-2-3-4 and Vdrive 5-6 at 5V (factory default)</p>
 </li>
 <li>
-<p><strong>Dumb coils</strong>: need an external IGBT/igniter, such as the <a href="../igbt-4ch/">IGBT 4CH</a>; keep Vdrive at 5V for a Mazduino IGBT module with one output per input (if it does not trigger, check the wiring, ground and signal); for another maker's igniter follow its data. Vdrive 1-2-3-4 and 5-6 are set separately</p>
+<p><strong>Dumb coils</strong>: need an external IGBT/igniter, such as the <a href="../igbt-4ch/">IGBT 4CH</a>. Jumper position: <a href="../faq-pengapian/#jumper-tegangan-ignition">Ignition voltage jumper</a>. Vdrive 1-2-3-4 and 5-6 are set separately</p>
 </li>
 </ul>
 <h3 id="migrating-from-v13c">Migrating from v1.3C<a class="headerlink" href="#migrating-from-v13c" title="Permanent link">&para;</a></h3>

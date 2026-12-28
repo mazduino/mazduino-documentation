@@ -201,6 +201,10 @@
     <li class="toctree-l2"><a class="reference internal" href="#konektor-dtm12">Konektor DTM12</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#wiring">Wiring</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#setting-di-ecu-mazduino">Setting di ECU Mazduino</a>
     </li>
@@ -345,7 +349,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/igbt-4ch/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:11:19 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:56:11 UTC">28 Desember 2026</span></em></p>
   <h1 id="igbt-4ch">IGBT 4CH<a class="headerlink" href="#igbt-4ch" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p><img alt="Modul IGBT 4CH dengan konektor DTM12 dan dua kuping baut" src="../img/igbt-4ch/igbt-4ch.jpg" /></p>
@@ -486,8 +490,8 @@ Ground mesin   ──► kedua pin GND
   ignition di ECU, bukan urutan silinder di blok mesin. Firing order diatur di
   ECU.</li>
 <li><strong>Tegangan sinyal.</strong> Satu output ECU ke satu input modul: set jumper tegangan
-  ignition di ECU ke <strong>5V</strong>. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
-  Untuk satu output ke dua input, lihat poin ECU 2 channel di bawah.</li>
+  ignition di ECU ke <strong>5V</strong>. Kalau coil tidak menyala, cek kabel, ground, dan
+  sinyal.</li>
 <li><strong>Output (OUT1–OUT4).</strong> Sambungkan ke kabel negatif coil. Arus coil mengalir
   lewat kabel ini, jadi pakai kabel yang lebih besar daripada kabel sinyal.
   Lihat <a href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>.</li>
@@ -498,13 +502,34 @@ Ground mesin   ──► kedua pin GND
   tidak menyalurkan +12 V ke coil.</li>
 <li>Untuk mesin <strong>wasted spark</strong> dengan dua coil, pakai dua channel saja. Channel
   yang tidak dipakai biarkan kosong.</li>
-<li><strong>ECU dengan 2 channel ignition</strong> (misalnya Mazduino LITE) tetap bisa
-  menyalakan 4 dumb coil secara wasted spark. Satu output ignition ECU
-  disambung ke dua input: Ignition 1 ke IN1 dan IN4 (silinder 1 &amp; 4), Ignition 2
-  ke IN2 dan IN3 (silinder 2 &amp; 3), untuk firing order 1-3-4-2. Set <strong>Ignition
-  Mode</strong> ke <code>Wasted Spark</code> di ECU. Pada LITE, jumper <strong>Coil Voltage</strong> harus di
-  <strong>12V</strong>: dengan 5V satu output tidak kuat memicu dua input.</li>
+<li><strong>4 dumb coil dengan Mazduino LITE</strong>: ikuti
+  <a href="#4-dumb-coil-dengan-lite">langkah di bawah</a>.</li>
 </ul>
+<p><a id="4-dumb-coil-dengan-lite"></a></p>
+<h3 id="4-dumb-coil-dengan-lite">4 dumb coil dengan LITE<a class="headerlink" href="#4-dumb-coil-dengan-lite" title="Permanent link">&para;</a></h3>
+<p>Pakai LITE varian <strong>COP only</strong>.</p>
+<ol>
+<li>Matikan ECU.</li>
+<li>Pasang jumper <strong>JP10</strong> dan <strong>JP3</strong> (v0.1: sambung).</li>
+<li>Set jumper <strong>Coil Voltage</strong> ke <strong>12V</strong>. Boleh mencoba <strong>5V</strong> dulu; kalau ada
+   coil yang tidak menyala, matikan ECU, lalu ubah ke 12V.</li>
+<li>Sambungkan <strong>Ignition 1</strong> ke <strong>IN1</strong> dan <strong>IN4</strong> (silinder 1 &amp; 4), dan
+   <strong>Ignition 2</strong> ke <strong>IN2</strong> dan <strong>IN3</strong> (silinder 2 &amp; 3), untuk firing order
+   1-3-4-2.</li>
+<li>Di TunerStudio set <strong>Ignition Mode</strong> ke <code>Wasted Spark</code>, lalu isi dwell sesuai
+   data coil.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">12V merusak smart coil 5V</p>
+<p>Pakai 12V hanya kalau tidak ada smart coil 5V yang tersambung ke output
+ignition ECU.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">LITE varian IGBT</p>
+<p>Jangan pasang JP10 dan JP3 pada LITE yang IGBT internalnya terpasang, dan
+jangan sambungkan output coilnya ke modul ini. Kalau LITE Anda varian IGBT,
+tanyakan ke kami dulu.</p>
+</div>
 <hr />
 <h2 id="setting-di-ecu-mazduino">Setting di ECU Mazduino<a class="headerlink" href="#setting-di-ecu-mazduino" title="Permanent link">&para;</a></h2>
 <p>Di TunerStudio (atau Mazduino Tuner):</p>

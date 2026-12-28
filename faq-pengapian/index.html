@@ -209,7 +209,7 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#apakah-coil-saya-bisa-dipakai">Apakah coil saya bisa dipakai?</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya">Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?</a>
+    <li class="toctree-l2"><a class="reference internal" href="#jumper-tegangan-ignition">Jumper tegangan ignition</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#coil-apa-yang-sebaiknya-saya-beli">Coil apa yang sebaiknya saya beli?</a>
     </li>
@@ -359,13 +359,13 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/faq-pengapian/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 19:02:39 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:56:11 UTC">28 Desember 2026</span></em></p>
   <h1 id="faq-pengapian">FAQ Pengapian<a class="headerlink" href="#faq-pengapian" title="Permanent link">&para;</a></h1>
 <p>Halaman ini membantu Anda mengenali coil di mesin, lalu memilih cara
 menyambungnya ke ECU Mazduino.</p>
 <p><strong>Semua coil yang punya ignitor (IGBT) di dalamnya bisa dipakai dengan output
-sinyal ECU Mazduino.</strong> Jadi yang paling penting: cek dulu apakah ignitornya ada
-di dalam coil. Coil seperti ini biasanya punya 3 atau 4 kabel, tetapi
+sinyal ECU Mazduino.</strong> Cek dulu apakah ignitornya ada di dalam coil. Coil
+seperti ini biasanya punya 3 atau 4 kabel, tetapi
 <a href="#coil-dengan-3-4-atau-5-pin-pasti-smart-coil">jumlah kabel saja bukan bukti</a>.</p>
 <table>
 <thead>
@@ -405,11 +405,8 @@ di dalam coil. Coil seperti ini biasanya punya 3 atau 4 kabel, tetapi
 </div>
 <hr />
 <h2 id="apakah-coil-saya-bisa-dipakai">Apakah coil saya bisa dipakai?<a class="headerlink" href="#apakah-coil-saya-bisa-dipakai" title="Permanent link">&para;</a></h2>
-<p>Umumnya bisa, selama cara menyambungnya sesuai jenis coil dan dwell-nya
-diketahui. Yang menentukan bukan merek mobilnya, tetapi ada tidaknya
-<strong>ignitor</strong> (saklar arus besar) di dalam coil.</p>
-<p>Output ignition ECU bisa berupa <strong>sinyal</strong> 5V atau 12V, atau <strong>IGBT</strong> yang
-langsung memutus arus coil. Ini yang ada di tiap board:</p>
+<p>Bisa, kalau cara menyambungnya sesuai jenis coil dan dwell-nya diketahui.
+Output ignition tiap board:</p>
 <table>
 <thead>
 <tr>
@@ -461,28 +458,46 @@ langsung memutus arus coil. Ini yang ada di tiap board:</p>
 </tr>
 </tbody>
 </table>
-<p>Pada output sinyal, dumb coil harus lewat modul IGBT. Pada LITE varian IGBT,
-smart coil tidak bisa dipakai, dan satu output hanya untuk satu dumb coil.</p>
-<p>Modulnya: <a href="../igbt-4ch/">IGBT 4CH</a> untuk mesin sampai 4 silinder dan
-<a href="../igbt-8ch/">IGBT 8CH</a> untuk 5 sampai 8 silinder.</p>
-<p>Tegangan sinyal dipilih dengan jumper di board. Untuk smart coil pakai <strong>5V</strong>,
-kecuali data coil meminta 12V. Cek posisi jumper sebelum coil disambung, karena
-level yang salah bisa merusak coil.</p>
-<p>Untuk IGBT di LITE dan modul IGBT Mazduino, kalau satu output menggerakkan satu
-IGBT, pakai <strong>5V</strong> juga. Kalau tidak terpicu, cek kabel, ground, dan sinyal.
-Igniter merek lain: ikuti datanya.</p>
-<h2 id="kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya">Kenapa kebanyakan ECU tidak punya IGBT di dalamnya?<a class="headerlink" href="#kenapa-kebanyakan-ecu-tidak-punya-igbt-di-dalamnya" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Panas dan arus.</strong> Arus coil bisa beberapa ampere sampai belasan ampere.
-  Saklar untuk arus itu butuh pembuangan panas.</li>
-<li><strong>Gangguan sinyal.</strong> Arus sebesar itu putus-sambung terus. Lebih baik jalurnya
-  jauh dari bagian ECU yang membaca sensor.</li>
-<li><strong>Mudah diganti.</strong> Kalau driver coil rusak, yang diganti modul atau coilnya,
-  bukan ECU.</li>
-<li><strong>Smart coil tidak membutuhkannya</strong>, karena ignitor sudah ada di coil.</li>
-</ul>
-<p>LITE varian IGBT dibuat untuk satu kebutuhan yang umum: mesin 4 silinder dengan
-2 dumb coil wasted spark.</p>
+<p>Pada output sinyal, dumb coil harus lewat modul IGBT:
+<a href="../igbt-4ch/">IGBT 4CH</a> untuk mesin sampai 4 silinder, atau
+<a href="../igbt-8ch/">IGBT 8CH</a> untuk 5 sampai 8 silinder. Pada LITE varian IGBT, smart
+coil tidak bisa dipakai, dan satu output hanya untuk satu dumb coil.</p>
+<p><a id="jumper-tegangan-ignition"></a></p>
+<h2 id="jumper-tegangan-ignition">Jumper tegangan ignition<a class="headerlink" href="#jumper-tegangan-ignition" title="Permanent link">&para;</a></h2>
+<p>Matikan ECU, lalu set jumper sebelum coil disambung.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Yang tersambung ke output ignition</th>
+<th style="text-align: left;">Jumper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Smart coil</td>
+<td style="text-align: left;"><strong>5V</strong>, kecuali data coil meminta 12V</td>
+</tr>
+<tr>
+<td style="text-align: left;">Satu output ke satu IGBT (LITE varian IGBT atau modul IGBT Mazduino)</td>
+<td style="text-align: left;"><strong>5V</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Satu output ke dua input modul (<a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>)</td>
+<td style="text-align: left;"><strong>12V</strong>. Boleh mencoba 5V dulu; kalau ada coil yang tidak menyala, ubah ke 12V</td>
+</tr>
+<tr>
+<td style="text-align: left;">Igniter merek lain</td>
+<td style="text-align: left;">Sesuai data igniter</td>
+</tr>
+</tbody>
+</table>
+<p>Kalau coil tidak menyala di 5V pada satu output ke satu IGBT, cek kabel, ground,
+dan sinyal.</p>
+<div class="admonition warning">
+<p class="admonition-title">12V merusak smart coil 5V</p>
+<p>Pakai 12V hanya kalau tidak ada smart coil 5V yang tersambung ke output
+ignition.</p>
+</div>
 <h2 id="coil-apa-yang-sebaiknya-saya-beli">Coil apa yang sebaiknya saya beli?<a class="headerlink" href="#coil-apa-yang-sebaiknya-saya-beli" title="Permanent link">&para;</a></h2>
 <p>Kalau memang harus membeli, pilih <strong>smart coil COP</strong> yang:</p>
 <ul>
@@ -495,8 +510,8 @@ juga bekerja baik.</p>
 <p><strong>Toyota Avanza</strong> dan <strong>Suzuki Ertiga</strong>: coilnya bisa dipakai dengan ECU
 Mazduino. Tetap cek coil di mobil Anda, karena bisa berbeda antar tahun, dan isi
 dwell dari data coil itu.</p>
-<p>Menurut <a href="#sumber-dan-bacaan-lanjutan">data teknis yang tersedia</a>, coil berikut juga
-smart coil. Daftar ini dari data, bukan hasil tes kami:</p>
+<p>Coil berikut smart coil menurut
+<a href="#sumber-dan-bacaan-lanjutan">data Haltech</a>:</p>
 <ul>
 <li><strong>Honda L12, L13, dan L15 non-turbo</strong>, bukan i-DSI (antara lain Jazz, Brio,
   City), dan <strong>Honda K20</strong>. Pin 1 = sinyal, pin 2 = ground ke kepala silinder,
@@ -595,6 +610,8 @@ adalah dumb coil. Lebih dari itu harus dicek.</p>
 <li><strong>LITE varian IGBT</strong>: untuk 2 dumb coil wasted spark. Kabel <strong>Ground
   Coil</strong> wajib dipasang. Lihat
   <a href="../mazduino-lite-v0.3/#coil-dan-channel-ignition">Coil dan Channel Ignition</a>.</li>
+<li><strong>4 dumb coil di LITE</strong>: ikuti
+  <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>.</li>
 <li><strong>Board lain</strong>: pasang <a href="../igbt-4ch/#wiring">IGBT 4CH</a> atau
   <a href="../igbt-8ch/#wiring">IGBT 8CH</a> di antara ECU dan coil.</li>
 <li><strong>Ignitor bawaan mobil</strong> bisa dipakai kalau pinout, tegangan sinyal, dan
@@ -607,8 +624,8 @@ adalah dumb coil. Lebih dari itu harus dicek.</p>
    ke modul IGBT lagi.</li>
 </ol>
 <h2 id="berapa-dwell-yang-benar">Berapa dwell yang benar?<a class="headerlink" href="#berapa-dwell-yang-benar" title="Permanent link">&para;</a></h2>
-<p>Ikuti data coil. Nilai awal firmware 4 ms di semua RPM dan tegangan, dan itu
-<strong>belum tentu aman</strong> untuk coil Anda. Contoh dari dua datasheet Bosch:</p>
+<p>Isi dwell sesuai data coil sebelum tes pertama. Nilai awal firmware, 4 ms,
+<strong>belum tentu aman</strong>. Contoh dari datasheet Bosch:</p>
 <table>
 <thead>
 <tr>
@@ -633,9 +650,8 @@ adalah dumb coil. Lebih dari itu harus dicek.</p>
 </tr>
 </tbody>
 </table>
-<p>Saat mesin hidup tegangan sekitar 14V. Dwell 4 ms melewati batas kedua coil,
-dan coil kedua jauh sekali. Angka ini hanya contoh, bukan setelan untuk coil
-lain.</p>
+<p>Angka ini hanya berlaku untuk dua coil tersebut. Mesin hidup bekerja di sekitar
+14V.</p>
 <ul>
 <li>Tegangan aki naik berarti dwell harus turun. Isi juga kurva koreksi tegangan
   di <a href="../tunerstudio-ignition/#dwell">Dwell</a>.</li>

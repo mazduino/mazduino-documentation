@@ -209,7 +209,7 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#will-my-coil-work">Will my coil work?</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#why-do-most-ecus-have-no-igbts-inside">Why do most ECUs have no IGBTs inside?</a>
+    <li class="toctree-l2"><a class="reference internal" href="#ignition-voltage-jumper">Ignition voltage jumper</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#which-coils-should-i-buy">Which coils should I buy?</a>
     </li>
@@ -359,13 +359,12 @@
     <a href="../../faq-pengapian/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:14:09 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:56:11 UTC">December 28, 2026</span></em></p>
   <h1 id="ignition-faq">Ignition FAQ<a class="headerlink" href="#ignition-faq" title="Permanent link">&para;</a></h1>
 <p>This page helps you identify the coils on your engine, then choose how to
 connect them to a Mazduino ECU.</p>
 <p><strong>Every coil with an igniter (IGBT) inside works with the signal outputs of a
-Mazduino ECU.</strong> So the most important step is to check whether the igniter is
-built into the coil. Such coils usually have 3 or 4 wires, but
+Mazduino ECU.</strong> First check whether the igniter is built into the coil. Such coils usually have 3 or 4 wires, but
 <a href="#does-a-coil-with-3-4-or-5-pins-have-to-be-a-smart-coil">the number of wires alone is no proof</a>.</p>
 <table>
 <thead>
@@ -405,11 +404,8 @@ built into the coil. Such coils usually have 3 or 4 wires, but
 </div>
 <hr />
 <h2 id="will-my-coil-work">Will my coil work?<a class="headerlink" href="#will-my-coil-work" title="Permanent link">&para;</a></h2>
-<p>Usually yes, as long as it is connected the way its type needs and its dwell is
-known. What matters is not the make of the car but whether there is an
-<strong>igniter</strong> (a high-current switch) inside the coil.</p>
-<p>An ECU ignition output is either a 5V or 12V <strong>signal</strong>, or an <strong>IGBT</strong> that
-switches the coil current itself. This is what each board has:</p>
+<p>Yes, if it is connected the way its type needs and its dwell is known. The
+ignition outputs of each board:</p>
 <table>
 <thead>
 <tr>
@@ -461,28 +457,45 @@ switches the coil current itself. This is what each board has:</p>
 </tr>
 </tbody>
 </table>
-<p>On signal outputs, dumb coils must go through an IGBT module. The IGBT variant
-of the LITE cannot run smart coils, and each output drives only one dumb coil.</p>
-<p>The modules are <a href="../igbt-4ch/">IGBT 4CH</a> for engines with up to 4 cylinders and
-<a href="../igbt-8ch/">IGBT 8CH</a> for 5 to 8 cylinders.</p>
-<p>A jumper on the board selects the signal voltage. For smart coils use <strong>5V</strong>,
-unless the coil's data asks for 12V. Check the jumper before you connect the
-coil, because the wrong level can damage it.</p>
-<p>For the IGBTs on a LITE and the Mazduino IGBT modules, use <strong>5V</strong> as well when
-one output drives one IGBT. If it does not trigger, check the wiring, ground and
-signal. For another maker's igniter, follow its data.</p>
-<h2 id="why-do-most-ecus-have-no-igbts-inside">Why do most ECUs have no IGBTs inside?<a class="headerlink" href="#why-do-most-ecus-have-no-igbts-inside" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Heat and current.</strong> Coil current can be a few amps up to more than ten. A
-  switch for that current needs cooling.</li>
-<li><strong>Interference.</strong> That current is switched on and off all the time. Its path
-  is better kept away from the parts of the ECU that read the sensors.</li>
-<li><strong>Easy to replace.</strong> If a coil driver fails, you replace the module or the
-  coil, not the ECU.</li>
-<li><strong>Smart coils do not need them</strong>, because the igniter is already in the coil.</li>
-</ul>
-<p>The IGBT variant of the LITE is made for one common case: a 4-cylinder engine
-with 2 dumb wasted spark coils.</p>
+<p>On signal outputs, dumb coils must go through an IGBT module:
+<a href="../igbt-4ch/">IGBT 4CH</a> for engines with up to 4 cylinders, or
+<a href="../igbt-8ch/">IGBT 8CH</a> for 5 to 8 cylinders. The IGBT variant of the LITE cannot
+run smart coils, and each output drives only one dumb coil.</p>
+<p><a id="jumper-tegangan-ignition"></a></p>
+<h2 id="ignition-voltage-jumper">Ignition voltage jumper<a class="headerlink" href="#ignition-voltage-jumper" title="Permanent link">&para;</a></h2>
+<p>Switch the ECU off, then set the jumper before you connect the coils.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Connected to the ignition output</th>
+<th style="text-align: left;">Jumper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Smart coil</td>
+<td style="text-align: left;"><strong>5V</strong>, unless the coil's data asks for 12V</td>
+</tr>
+<tr>
+<td style="text-align: left;">One output to one IGBT (LITE IGBT variant or Mazduino IGBT module)</td>
+<td style="text-align: left;"><strong>5V</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">One output to two module inputs (<a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coils with a LITE</a>)</td>
+<td style="text-align: left;"><strong>12V</strong>. You may try 5V first; if a coil does not fire, change it to 12V</td>
+</tr>
+<tr>
+<td style="text-align: left;">Another maker's igniter</td>
+<td style="text-align: left;">As its data says</td>
+</tr>
+</tbody>
+</table>
+<p>If a coil does not fire at 5V with one output to one IGBT, check the wiring,
+ground and signal.</p>
+<div class="admonition warning">
+<p class="admonition-title">12V damages a 5V smart coil</p>
+<p>Use 12V only when no 5V smart coil is connected to an ignition output.</p>
+</div>
 <h2 id="which-coils-should-i-buy">Which coils should I buy?<a class="headerlink" href="#which-coils-should-i-buy" title="Permanent link">&para;</a></h2>
 <p>If you do need to buy coils, choose <strong>smart COP coils</strong> that:</p>
 <ul>
@@ -495,8 +508,8 @@ coils with an IGBT module work well too.</p>
 <p><strong>Toyota Avanza</strong> and <strong>Suzuki Ertiga</strong>: their coils work with Mazduino ECUs.
 Still check the coils on your own car, because they can differ by year, and set
 the dwell from the data of that coil.</p>
-<p>According to <a href="#sources-and-further-reading">published technical data</a>, these are smart
-coils too. The list comes from that data, not from our own tests:</p>
+<p>These coils are smart coils according to
+<a href="#sources-and-further-reading">Haltech data</a>:</p>
 <ul>
 <li><strong>Honda L12, L13 and L15 non-turbo</strong>, not i-DSI (Jazz, Brio, City and others),
   and <strong>Honda K20</strong>. Pin 1 = signal, pin 2 = ground to the cylinder head,
@@ -597,6 +610,8 @@ they are smart coils.</p>
 <li><strong>LITE, IGBT variant</strong>: for 2 dumb wasted spark coils. The <strong>Ground Coil</strong>
   wire must be connected. See
   <a href="../mazduino-lite-v0.3/#coils-and-ignition-channels">Coils and Ignition Channels</a>.</li>
+<li><strong>4 dumb coils on a LITE</strong>: follow
+  <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coils with a LITE</a>.</li>
 <li><strong>Other boards</strong>: put an <a href="../igbt-4ch/#wiring">IGBT 4CH</a> or
   <a href="../igbt-8ch/#wiring">IGBT 8CH</a> between the ECU and the coils.</li>
 <li><strong>The car's own igniter</strong> can be used if its pinout, signal voltage and
@@ -610,8 +625,8 @@ they are smart coils.</p>
 </ol>
 <p><a id="berapa-dwell-yang-benar"></a></p>
 <h2 id="what-is-the-right-dwell">What is the right dwell?<a class="headerlink" href="#what-is-the-right-dwell" title="Permanent link">&para;</a></h2>
-<p>Follow the coil's data. The firmware starts with 4 ms at every RPM and voltage,
-and that is <strong>not necessarily safe</strong> for your coil. Two examples from Bosch
+<p>Set the dwell from the coil's data before the first test. The firmware's
+starting value of 4 ms is <strong>not necessarily safe</strong>. Examples from Bosch
 datasheets:</p>
 <table>
 <thead>
@@ -637,9 +652,8 @@ datasheets:</p>
 </tr>
 </tbody>
 </table>
-<p>With the engine running the voltage is around 14V. A 4 ms dwell is over the
-limit of both coils, far over for the second one. These numbers are only
-examples, not settings for other coils.</p>
+<p>These numbers apply to these two coils only. A running engine works at around
+14V.</p>
 <ul>
 <li>When battery voltage goes up, the dwell has to go down. Fill in the voltage
   correction curve in <a href="../tunerstudio-ignition/#dwell">Dwell</a> as well.</li>
