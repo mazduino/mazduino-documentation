@@ -42,7 +42,9 @@ Coil ini **smart coil**, jadi tidak perlu modul IGBT. Output
 ignition ECU Mazduino bawaannya **5V**, jadi aman kecuali
 [jumper](faq-pengapian.md#jumper-tegangan-ignition) pernah diubah.
 
-## TPS Great Corolla
+<a id="tps-great-corolla"></a>
+
+## TPS Great Corolla (4 pin)
 
 ![Konektor TPS Great Corolla](img/pinout/tps-great-corolla.jpg)
 
@@ -55,8 +57,30 @@ Pengunci di **atas**.
 | 3 | Tidak dipakai | - |
 | 4 (kanan) | 5V | Referensi 5V dari ECU |
 
-Mobil lain bisa memakai konektor yang sama, tetapi pinnya harus diukur dulu.
+Untuk mesin Toyota 4A-FE dan 5A-FE.
+
+Ada sensor dengan sinyal di pin 3. Setelah tersambung, injak gas pelan-pelan:
+TPS harus naik halus. Kalau melompat dari 0 ke 100%, pindahkan kabel sinyal ke
+pin 3.
+
 Setelah tersambung, lakukan [Kalibrasi TPS](kalibrasi-tps.md).
+
+## TPS Toyota (3 pin)
+
+![Konektor TPS Toyota 3 pin](img/pinout/tps-toyota-3pin.jpg)
+
+Pengunci di **atas**.
+
+| Pin | Fungsi | Sambungkan ke |
+|---|---|---|
+| 1 (kiri) | 5V | Referensi 5V dari ECU |
+| 2 (tengah) | GND | Ground sensor di ECU |
+| 3 (kanan) | SIG | Input TPS di ECU |
+
+Nomor pin tercetak di belakang konektor.
+
+Cocok untuk Corolla 1NZ-FE, 2NZ-FE, 1ZZ-FE dan 3ZZ-FE. Mesin Toyota lain bisa
+berbeda, misalnya 2ZZ-GE dan 3RZ-FE, jadi ukur dulu.
 
 ## MAP Toyota
 
