@@ -91,6 +91,18 @@ An 8x8 table with the same idea as the CLT one, but the X axis is intake air tem
 
 Dwell is how long the coil charges before it fires. Too short gives a weak spark and misfires at high RPM or high load. Too long heats up the coil and its driver until they fail.
 
+!!! note "Dwell can be changed in TunerStudio"
+    The dwell that comes with the firmware is a base map, a starting value. Set it
+    to the data of your coil:
+
+    1. Make sure the battery voltage in TunerStudio matches a multimeter. If it
+       differs, [calibrate it first](kalibrasi-tegangan-aki.md).
+    2. Running dwell: **Ignition → Dwell → Dwell time base**.
+    3. Battery voltage correction: **Ignition → Dwell → Dwell voltage
+       correction**.
+    4. Cranking dwell: **Cranking → Cranking settings → Fixed Cranking Dwell**.
+       The battery voltage correction does not apply to it.
+
 **Dwell time base** (top curve): dwell in ms against RPM, 8 points.
 
 **Dwell voltage correction** (bottom curve): dwell multiplier against battery voltage. 1.00 = no correction. At low voltage (for example while cranking) the coil needs longer to charge, so the multiplier goes above 1.00. At high voltage it goes below 1.00 so the coil does not overheat.
