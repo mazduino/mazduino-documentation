@@ -209,6 +209,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#coil-honda-k20-k24">Coil Honda K20 / K24</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#coil-suzuki-swift-ertiga">Coil Suzuki Swift / Ertiga</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#tps-great-corolla">TPS Great Corolla</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#map-toyota">MAP Toyota</a>
@@ -349,7 +351,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/pinout-konektor-sensor/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:07:47 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:28:55 UTC">29 Desember 2026</span></em></p>
   <h1 id="pinout-konektor-sensor">Pinout Konektor Sensor<a class="headerlink" href="#pinout-konektor-sensor" title="Permanent link">&para;</a></h1>
 <p>Foto menunjukkan <strong>konektor di sisi harness, dilihat dari depan</strong>. Nomor pin
 dihitung dari kiri. Samakan dulu posisi pengunci.</p>
@@ -384,13 +386,46 @@ TPS atau MAP, keduanya memakai 5V.</p>
 <tr>
 <td>Kanan (sisi pengunci)</td>
 <td>SIG</td>
-<td>Output ignition ECU (bukan LITE varian IGBT)</td>
+<td>Output ignition ECU, sinyal 5V (bukan LITE varian IGBT)</td>
 </tr>
 </tbody>
 </table>
 <p>Nomor pin berbeda antar sumber, jadi ikuti posisi pengunci di foto.</p>
-<p>Coil ini <strong>smart coil</strong>, jadi tidak perlu modul IGBT. Sebelum disambung, cek
-<a href="../faq-pengapian/#jumper-tegangan-ignition">jumper tegangan ignition</a>.</p>
+<p>Coil ini <strong>smart coil</strong>, jadi tidak perlu modul IGBT. Output
+ignition ECU Mazduino bawaannya <strong>5V</strong>, jadi aman kecuali
+<a href="../faq-pengapian/#jumper-tegangan-ignition">jumper</a> pernah diubah.</p>
+<h2 id="coil-suzuki-swift-ertiga">Coil Suzuki Swift / Ertiga<a class="headerlink" href="#coil-suzuki-swift-ertiga" title="Permanent link">&para;</a></h2>
+<p><img alt="Konektor coil Suzuki Swift/Ertiga" src="../img/pinout/coil-suzuki-swift-ertiga.jpg" /></p>
+<p>Pengunci di <strong>atas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Fungsi</th>
+<th>Sambungkan ke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiri</td>
+<td>12V</td>
+<td>12V dari relay ignition berfuse</td>
+</tr>
+<tr>
+<td>Tengah</td>
+<td>GND</td>
+<td>Ground mesin</td>
+</tr>
+<tr>
+<td>Kanan</td>
+<td>SIG</td>
+<td>Output ignition ECU, sinyal 5V (bukan LITE varian IGBT)</td>
+</tr>
+</tbody>
+</table>
+<p>Coil ini <strong>smart coil</strong>, jadi tidak perlu modul IGBT. Output
+ignition ECU Mazduino bawaannya <strong>5V</strong>, jadi aman kecuali
+<a href="../faq-pengapian/#jumper-tegangan-ignition">jumper</a> pernah diubah.</p>
 <h2 id="tps-great-corolla">TPS Great Corolla<a class="headerlink" href="#tps-great-corolla" title="Permanent link">&para;</a></h2>
 <p><img alt="Konektor TPS Great Corolla" src="../img/pinout/tps-great-corolla.jpg" /></p>
 <p>Pengunci di <strong>atas</strong>.</p>
