@@ -72,6 +72,8 @@ tune before every update.
 <a id="nightly-2026-12-29-2"></a>
 
 !!! warning "Mega100 with Mazduino Tuner 0.1.0-alpha.3: careful with Restore"
+    **Install [Mazduino Tuner 0.1.0-alpha.4](https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4) first, then update the firmware.** It no longer changes sensor pins to `INVALID`. The button choices by firmware date below still apply. With old firmware from before 2026-08-20, check the sensor pins in alpha.4 too: they hold the Speeduino v0.4 defaults.
+
     - **Old firmware 2026-08-20 or newer:** choose **Keep what the ECU has now**.
     - **Old firmware before 2026-08-20:** choose **Restore the tune from before the update**, do not start the engine, then [choose the sensor pins again](mazduino-mega100.md#mazduino-tuner-alpha3).
 

@@ -255,6 +255,8 @@ TunerStudio shows pins by their MCU pin name, for example D12 = `PA8` and A1 = `
 <a id="mazduino-tuner-alpha3"></a>
 
 !!! warning "Mazduino Tuner 0.1.0-alpha.3: careful with Restore"
+    **Install [Mazduino Tuner 0.1.0-alpha.4](https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4) first, then update the firmware.** It no longer changes sensor pins to `INVALID`. The button choices by firmware date below still apply. With old firmware from before 2026-08-20, check the sensor pins in alpha.4 too: they hold the Speeduino v0.4 defaults.
+
     - **Old firmware 2026-08-20 or newer:** choose **Keep what the ECU has now**.
     - **Old firmware before 2026-08-20:** choose **Restore the tune from before the update**, do not start the engine, then choose the sensor pins again.
 
@@ -268,7 +270,7 @@ TunerStudio shows pins by their MCU pin name, for example D12 = `PA8` and A1 = `
     The highlighted button, **Send the Mazduino Tuner tune to the ECU**, does the
     same as Restore.
 
-    Restore and Send set the sensor pins to `INVALID` and save them at once.
+    In alpha.3, Restore and Send set the sensor pins to `INVALID` and save them at once.
     After using either one:
 
     1. Do not start the engine.

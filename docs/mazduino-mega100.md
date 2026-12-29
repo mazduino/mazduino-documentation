@@ -253,6 +253,8 @@ TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = `PA8` dan A1 = `
 <a id="mazduino-tuner-alpha3"></a>
 
 !!! warning "Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore"
+    **Pasang [Mazduino Tuner 0.1.0-alpha.4](https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4) dulu, baru update firmware.** Versi itu tidak lagi mengubah pin sensor menjadi `INVALID`. Pilihan tombol menurut tanggal firmware di bawah tetap berlaku. Dengan firmware lama sebelum 2026-08-20, cek juga pin sensor di alpha.4: isinya pin bawaan Speeduino v0.4.
+
     - **Firmware lama 2026-08-20 atau lebih baru:** pilih **Keep what the ECU has now** (**Pakai isi ECU sekarang**).
     - **Firmware lama sebelum 2026-08-20:** pilih **Restore the tune from before the update** (**Pulihkan tune sebelum update**), jangan hidupkan mesin, lalu pilih ulang pin sensor.
 
@@ -266,7 +268,7 @@ TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = `PA8` dan A1 = `
     Tombol yang tersorot, **Send the Mazduino Tuner tune to
     the ECU** (**Kirim tune Mazduino Tuner ke ECU**), sama dengan Restore.
 
-    Restore dan Send membuat pin sensor menjadi `INVALID` dan langsung
+    Di alpha.3, Restore dan Send membuat pin sensor menjadi `INVALID` dan langsung
     menyimpannya. Setelah memakai salah satunya:
 
     1. Jangan hidupkan mesin.
