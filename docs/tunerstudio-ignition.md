@@ -96,21 +96,42 @@ Dwell adalah lama coil diisi sebelum spark. Terlalu pendek membuat spark lemah d
     data coil Anda:
 
     1. Pastikan tegangan aki di TunerStudio sama dengan multimeter. Kalau beda,
-       [kalibrasi dulu](kalibrasi-tegangan-aki.md).
+       [kalibrasi dulu](kalibrasi-tegangan-aki.md). Di Mini 6CH v1.0–v1.3,
+       pilih dulu pin tegangan aki (**vBatt ADC input**).
     2. Dwell saat mesin jalan: **Ignition → Dwell → Dwell time base**.
     3. Koreksi tegangan aki: **Ignition → Dwell → Dwell voltage correction**.
     4. Dwell saat cranking: **Cranking → Cranking settings → Fixed Cranking
        Dwell**. Nilai ini tidak kena koreksi tegangan aki.
 
+!!! info "Nilai bawaan mulai Nightly 2026-12-29-2"
+    Tune baru atau tune yang di-reset di [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2)
+    berisi:
+
+    - Dwell saat mesin jalan: **3 ms** pada 14 V.
+    - Dwell saat cranking: **4 ms**.
+    - Koreksi tegangan aki:
+
+    | Tegangan aki | 8 V | 9 V | 10 V | 11 V | 12 V | 13 V | 14 V | 15 V |
+    |---|---|---|---|---|---|---|---|---|
+    | Pengali | 1,60 | 1,46 | 1,34 | 1,24 | 1,14 | 1,06 | 1,00 | 0,92 |
+    | Dwell jalan (ms) | 4,80 | 4,38 | 4,02 | 3,72 | 3,42 | 3,18 | 3,00 | 2,76 |
+
+    Tune yang sudah disimpan tetap memakai nilainya sendiri.
+
+!!! warning "Isi dwell sesuai data coil"
+    Nilai bawaan belum tentu aman untuk coil Anda. Isi dwell sesuai data coil
+    sebelum tes pertama. Kalau tegangan aki tidak terbaca atau salah, dwell
+    jalan bisa mencapai 4,8 ms.
+
 **Dwell time base** (kurva atas): dwell dalam ms terhadap RPM, 8 titik.
 
 **Dwell voltage correction** (kurva bawah): pengali dwell terhadap tegangan aki. 1.00 = tanpa koreksi. Saat tegangan rendah (misalnya saat cranking) coil butuh waktu lebih lama untuk terisi, jadi pengali di atas 1.00. Saat tegangan tinggi, pengali di bawah 1.00 supaya coil tidak terlalu panas.
 
-Di screenshot, dwell rata 4.00 ms dan pengali rata 1.00. Itu nilai project contoh, bukan spesifikasi coil Anda.
+Nilai di screenshot berasal dari project contoh, bukan nilai bawaan dan bukan spesifikasi coil Anda.
 
 Tips:
 
-- Ikuti data coil. Tanpa data, jangan mulai di 4 ms. Lihat
+- Ikuti data coil. Tanpa data, jangan mulai dengan nilai bawaan. Lihat
   [FAQ Pengapian](faq-pengapian.md#berapa-dwell-yang-benar).
 - Kalau dwell harus diturunkan di RPM tinggi, turunkan bertahap dan cek misfire di log.
 - Coil terasa sangat panas setelah idle beberapa menit = dwell terlalu panjang.

@@ -12,6 +12,10 @@ Cara lain tanpa Mazduino Tuner: [Update Firmware dengan Mazduino Flasher](mazdui
 - Tune saat ini otomatis disimpan sebagai `.msq` sebelum update, di
   `%APPDATA%\MazduinoTuner\Firmware backups`. Tetap disarankan menyimpan proyek `.mdt` sendiri.
 
+!!! warning "Firmware lebih lama dari 2026-08-20"
+    Update mengembalikan tune ke nilai bawaan. Ikuti
+    [langkah untuk firmware lama](mazduino-flasher.md#tune-firmware-lama).
+
 ## Langkah Update
 
 1. Hubungkan ECU dan klik **Connect**.

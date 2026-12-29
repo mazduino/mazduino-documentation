@@ -96,22 +96,43 @@ Dwell is how long the coil charges before it fires. Too short gives a weak spark
     to the data of your coil:
 
     1. Make sure the battery voltage in TunerStudio matches a multimeter. If it
-       differs, [calibrate it first](kalibrasi-tegangan-aki.md).
+       differs, [calibrate it first](kalibrasi-tegangan-aki.md). On Mini 6CH
+       v1.0–v1.3, pick the battery voltage pin first (**vBatt ADC input**).
     2. Running dwell: **Ignition → Dwell → Dwell time base**.
     3. Battery voltage correction: **Ignition → Dwell → Dwell voltage
        correction**.
     4. Cranking dwell: **Cranking → Cranking settings → Fixed Cranking Dwell**.
        The battery voltage correction does not apply to it.
 
+!!! info "Defaults from Nightly 2026-12-29-2 on"
+    A new or reset tune on [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2)
+    holds:
+
+    - Running dwell: **3 ms** at 14 V.
+    - Cranking dwell: **4 ms**.
+    - Battery voltage correction:
+
+    | Battery voltage | 8 V | 9 V | 10 V | 11 V | 12 V | 13 V | 14 V | 15 V |
+    |---|---|---|---|---|---|---|---|---|
+    | Multiplier | 1.60 | 1.46 | 1.34 | 1.24 | 1.14 | 1.06 | 1.00 | 0.92 |
+    | Running dwell (ms) | 4.80 | 4.38 | 4.02 | 3.72 | 3.42 | 3.18 | 3.00 | 2.76 |
+
+    A saved tune keeps its own values.
+
+!!! warning "Set the dwell to your coil's data"
+    The defaults are not necessarily safe for your coil. Set the dwell from the
+    coil's data before the first test. If the battery voltage is not read or is
+    wrong, the running dwell can reach 4.8 ms.
+
 **Dwell time base** (top curve): dwell in ms against RPM, 8 points.
 
 **Dwell voltage correction** (bottom curve): dwell multiplier against battery voltage. 1.00 = no correction. At low voltage (for example while cranking) the coil needs longer to charge, so the multiplier goes above 1.00. At high voltage it goes below 1.00 so the coil does not overheat.
 
-The screenshot shows a flat 4.00 ms dwell and a flat 1.00 multiplier. Those are sample project values, not your coil's specification.
+The values in the screenshot come from a sample project. They are not the defaults and not your coil's specification.
 
 Tips:
 
-- Follow the coil's data. Without data, do not start at 4 ms. See the
+- Follow the coil's data. Without data, do not start with the defaults. See the
   [Ignition FAQ](faq-pengapian.md#what-is-the-right-dwell).
 - If dwell has to drop at high RPM, lower it step by step and check the log for misfires.
 - A coil that is very hot after a few minutes of idle = dwell too long.

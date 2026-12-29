@@ -174,8 +174,9 @@ they are smart coils.
 
 ## What is the right dwell?
 
-Set the dwell from the coil's data before the first test. The firmware's
-starting value of 4 ms is **not necessarily safe**.
+Set the dwell from the coil's data before the first test. From
+[Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2) on, the firmware defaults are 3 ms running and 4 ms
+cranking. They are **not necessarily safe** for your coil.
 
 The dwell that comes with the firmware is a base map and can be
 [changed in TunerStudio](tunerstudio-ignition.md#dwell). Examples from Bosch
