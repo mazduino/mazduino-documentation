@@ -173,7 +173,11 @@ Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.
 ## Berapa dwell yang benar?
 
 Isi dwell sesuai data coil sebelum tes pertama. Nilai awal firmware, 4 ms,
-**belum tentu aman**. Contoh dari datasheet Bosch:
+**belum tentu aman**.
+
+Dwell bawaan firmware adalah base map dan bisa
+[diubah di TunerStudio](tunerstudio-ignition.md#dwell). Contoh dari datasheet
+Bosch:
 
 | Coil | Arus maksimal | Dwell untuk mencapainya di 12V | Di 14V |
 | :--- | :---: | :---: | :---: |

@@ -91,6 +91,17 @@ Tabel 8x8 yang sama konsepnya dengan CLT, tapi sumbu X = suhu udara masuk (IAT).
 
 Dwell adalah lama coil diisi sebelum spark. Terlalu pendek membuat spark lemah dan misfire di RPM tinggi atau beban tinggi. Terlalu panjang membuat coil dan driver panas, sampai rusak.
 
+!!! note "Dwell bisa diubah di TunerStudio"
+    Dwell bawaan firmware adalah base map, yaitu nilai awal. Sesuaikan dengan
+    data coil Anda:
+
+    1. Pastikan tegangan aki di TunerStudio sama dengan multimeter. Kalau beda,
+       [kalibrasi dulu](kalibrasi-tegangan-aki.md).
+    2. Dwell saat mesin jalan: **Ignition → Dwell → Dwell time base**.
+    3. Koreksi tegangan aki: **Ignition → Dwell → Dwell voltage correction**.
+    4. Dwell saat cranking: **Cranking → Cranking settings → Fixed Cranking
+       Dwell**. Nilai ini tidak kena koreksi tegangan aki.
+
 **Dwell time base** (kurva atas): dwell dalam ms terhadap RPM, 8 titik.
 
 **Dwell voltage correction** (kurva bawah): pengali dwell terhadap tegangan aki. 1.00 = tanpa koreksi. Saat tegangan rendah (misalnya saat cranking) coil butuh waktu lebih lama untuk terisi, jadi pengali di atas 1.00. Saat tegangan tinggi, pengali di bawah 1.00 supaya coil tidak terlalu panas.

@@ -175,7 +175,10 @@ they are smart coils.
 ## What is the right dwell?
 
 Set the dwell from the coil's data before the first test. The firmware's
-starting value of 4 ms is **not necessarily safe**. Examples from Bosch
+starting value of 4 ms is **not necessarily safe**.
+
+The dwell that comes with the firmware is a base map and can be
+[changed in TunerStudio](tunerstudio-ignition.md#dwell). Examples from Bosch
 datasheets:
 
 | Coil | Maximum current | Dwell to reach it at 12V | At 14V |
