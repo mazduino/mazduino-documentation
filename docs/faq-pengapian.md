@@ -87,8 +87,11 @@ Coil berikut smart coil menurut
 [data Haltech](#sumber-dan-bacaan-lanjutan):
 
 - **Honda L12, L13, dan L15 non-turbo**, bukan i-DSI (antara lain Jazz, Brio,
-  City), dan **Honda K20**. Pin 1 = sinyal, pin 2 = ground ke kepala silinder,
-  pin 3 = +12V.
+  City). Pin 1 = sinyal, pin 2 = ground ke kepala silinder, pin 3 = +12V.
+  Nomor pin ini versi Haltech, jadi ukur dulu posisinya.
+- **Honda K20**. Sinyal = pin di sisi pengunci, ground ke kepala silinder = pin
+  tengah, +12V = pin di sisi bulat. Lihat
+  [foto konektornya](pinout-konektor-sensor.md#coil-honda-k20-k24).
 - **Toyota 1NZ** (Yaris), **1ZZ, dan 2ZZ** (Corolla). Fungsi pin: lihat wiring
   diagram mobil.
 

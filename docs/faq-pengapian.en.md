@@ -84,9 +84,12 @@ the dwell from the data of that coil.
 These coils are smart coils according to
 [Haltech data](#sources-and-further-reading):
 
-- **Honda L12, L13 and L15 non-turbo**, not i-DSI (Jazz, Brio, City and others),
-  and **Honda K20**. Pin 1 = signal, pin 2 = ground to the cylinder head,
-  pin 3 = +12V.
+- **Honda L12, L13 and L15 non-turbo**, not i-DSI (Jazz, Brio, City and others).
+  Pin 1 = signal, pin 2 = ground to the cylinder head, pin 3 = +12V. These are
+  Haltech's pin numbers, so measure the positions first.
+- **Honda K20**. Signal = the pin on the latch side, ground to the cylinder
+  head = the middle pin, +12V = the pin on the round side. See the
+  [connector photo](pinout-konektor-sensor.md#coil-honda-k20-k24).
 - **Toyota 1NZ** (Yaris), **1ZZ and 2ZZ** (Corolla). For the pins, see the car's
   wiring diagram.
 

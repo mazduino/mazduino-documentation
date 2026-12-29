@@ -16,11 +16,11 @@ Pengunci di **kanan**.
 
 | Pin | Fungsi | Sambungkan ke |
 |---|---|---|
-| 1 (kiri) | 12V | 12V dari relay ignition berfuse |
-| 2 (tengah) | GND | Ground mesin |
-| 3 (kanan) | SIG | Output ignition ECU (bukan LITE varian IGBT) |
+| Kiri (sisi bulat) | 12V | 12V dari relay ignition berfuse |
+| Tengah | GND | Ground mesin |
+| Kanan (sisi pengunci) | SIG | Output ignition ECU (bukan LITE varian IGBT) |
 
-Nomor pin dihitung dari kiri foto. Di FAQ Pengapian urutannya terbalik (pin 1 = sinyal, pin 3 = 12V), jadi ikuti posisi di foto.
+Nomor pin berbeda antar sumber, jadi ikuti posisi pengunci di foto.
 
 Coil ini **smart coil**, jadi tidak perlu modul IGBT. Sebelum disambung, cek
 [jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition).
