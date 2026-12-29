@@ -5,6 +5,21 @@ BOOT0 dan tanpa software lain.
 
 Cara lain tanpa Mazduino Tuner: [Update Firmware dengan Mazduino Flasher](mazduino-flasher.md).
 
+!!! warning "Mega100 dengan Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore"
+    - **Firmware lama 2026-08-20 atau lebih baru:** pilih **Keep what the ECU has now** (**Pakai isi ECU sekarang**).
+    - **Firmware lama sebelum 2026-08-20:** pilih **Restore the tune from before the update** (**Pulihkan tune sebelum update**), jangan hidupkan mesin, lalu [pilih ulang pin sensor](mazduino-mega100.md#mazduino-tuner-alpha3).
+
+    Kalau muncul dialog **The tunes in Mazduino Tuner and in the ECU are not the
+    same** (juga saat membuka proyek lama), salin file proyek dulu, karena **Use
+    the ECU tune** (**Pakai tune ECU**) menimpa file proyek dengan isi ECU. Lalu:
+
+    - Firmware lama 2026-08-20 atau lebih baru, atau tune sudah dikembalikan dengan Restore: pilih **Use the ECU tune** (**Pakai tune ECU**).
+    - Firmware lama sebelum 2026-08-20 dan tune belum dikembalikan: pilih **Send the Mazduino Tuner tune to the ECU** (**Kirim tune Mazduino Tuner ke ECU**), jangan hidupkan mesin, lalu pilih ulang pin sensor.
+
+    Tombol **Send the Mazduino Tuner tune to the ECU**
+    (**Kirim tune Mazduino Tuner ke ECU**) sama dengan Restore. Kalau sudah
+    telanjur, jangan hidupkan mesin dan ikuti [langkah perbaikan](mazduino-mega100.md#mazduino-tuner-alpha3).
+
 ## Sebelum Mulai
 
 - **Mesin harus mati.** Update ditolak jika RPM terbaca.

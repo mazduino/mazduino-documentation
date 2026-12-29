@@ -2,6 +2,8 @@
 
 ![TPS](img/tunerstudio/sensors-tps.jpg)
 
+Pin konektor TPS: [Pinout Konektor Sensor](pinout-konektor-sensor.md#tps-great-corolla).
+
 1. Buka **Sensors → TPS**.
 2. Lepas pedal gas, tekan **Grab Closed Throttle voltage**.
 3. Injak pedal sampai penuh, tekan **Grab Fully Opened Throttle voltage**.

@@ -252,6 +252,50 @@ TunerStudio shows pins by their MCU pin name, for example D12 = `PA8` and A1 = `
 
 ### Sensor Pins Shown as INVALID
 
+<a id="mazduino-tuner-alpha3"></a>
+
+!!! warning "Mazduino Tuner 0.1.0-alpha.3: careful with Restore"
+    - **Old firmware 2026-08-20 or newer:** choose **Keep what the ECU has now**.
+    - **Old firmware before 2026-08-20:** choose **Restore the tune from before the update**, do not start the engine, then choose the sensor pins again.
+
+    If the dialog **The tunes in Mazduino Tuner and in the ECU are not the same**
+    appears (also when you open an old project), copy the project file first,
+    because **Use the ECU tune** overwrites it with what the ECU holds. Then:
+
+    - Old firmware 2026-08-20 or newer, or the tune is already back through Restore: choose **Use the ECU tune**.
+    - Old firmware before 2026-08-20 and the tune is not back yet: choose **Send the Mazduino Tuner tune to the ECU**, do not start the engine, then choose the sensor pins again.
+
+    The highlighted button, **Send the Mazduino Tuner tune to the ECU**, does the
+    same as Restore.
+
+    Restore and Send set the sensor pins to `INVALID` and save them at once.
+    After using either one:
+
+    1. Do not start the engine.
+    2. Choose the pins again for your Speeduino board:
+
+        | Input | Speeduino v0.4 | UA4C |
+        |---|---|---|
+        | CLT | `PA1` | `PA4` |
+        | IAT | `PA0` | `PA5` |
+        | MAP | `PA3` | `PA0` |
+        | TPS | `PA2` | `PA3` |
+        | Battery voltage | `PA4` | `PA2` |
+        | AFR | `PB0` | `PA1` |
+        | AFR 2 | - | `PB1` |
+        | Barometer | `PA5` | `PA7` |
+        | Launch (if used) | `PB8` | `PE14` |
+
+        Also choose again any other sensor or switch you added yourself.
+
+        Other boards: the [Speeduino pins](#speeduino-board-pin-presets) button in
+        TunerStudio sets **all** pins, outputs and trigger too, and saves at once.
+        If you have changed pins yourself, choose them from the
+        [pin table](#tabel-pin).
+    3. Burn.
+    4. Turn the ECU off and on, then check CLT, IAT, MAP, TPS and battery voltage
+       before you start the engine.
+
 In firmware before [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2), the sensor pins (CLT, IAT, MAP, TPS and others) were shown as `INVALID`. From that release on they show the MCU pin name. Do this:
 
 1. Save your tune as a new file.

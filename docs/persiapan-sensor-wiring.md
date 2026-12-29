@@ -23,6 +23,8 @@ Contoh wiring dasar untuk sensor analog — ground sensor, IAT, CLT, TPS, refere
 
 ![Contoh wiring sensor analog: GND, IAT, CLT, TPS, VRef 5V, O2, dan external MAP](img/manual/wiring-analog-sensor.png)
 
+Foto pin konektor beberapa mobil ada di [Pinout Konektor Sensor](pinout-konektor-sensor.md).
+
 ## Prinsip Wiring yang Benar
 
 ### Grounding
