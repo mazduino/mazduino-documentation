@@ -79,7 +79,8 @@ coils with an IGBT module work well too.
 
 **Toyota Avanza** and **Suzuki Ertiga**: their coils work with Mazduino ECUs.
 Still check the coils on your own car, because they can differ by year, and set
-the dwell from the data of that coil.
+the dwell from the data of that coil. See the
+[Ertiga coil connector photo](pinout-konektor-sensor.md#coil-suzuki-swift-ertiga).
 
 These coils are smart coils according to
 [Haltech data](#sources-and-further-reading):

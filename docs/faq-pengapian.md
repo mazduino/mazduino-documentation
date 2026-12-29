@@ -81,7 +81,8 @@ juga bekerja baik.
 
 **Toyota Avanza** dan **Suzuki Ertiga**: coilnya bisa dipakai dengan ECU
 Mazduino. Tetap cek coil di mobil Anda, karena bisa berbeda antar tahun, dan isi
-dwell dari data coil itu.
+dwell dari data coil itu. Lihat
+[foto konektor coil Ertiga](pinout-konektor-sensor.md#coil-suzuki-swift-ertiga).
 
 Coil berikut smart coil menurut
 [data Haltech](#sumber-dan-bacaan-lanjutan):
