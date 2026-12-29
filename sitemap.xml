@@ -358,6 +358,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/persiapan-sensor-wiring/"/>
     </url>
     <url>
+        <loc>https://wiki.mazduino.com/pinout-konektor-sensor/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/pinout-konektor-sensor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/pinout-konektor-sensor/"/>
+    </url>
+    <url>
         <loc>https://wiki.mazduino.com/racedash-basic-vs-pro/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -1063,6 +1070,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/persiapan-sensor-wiring/"/>
         <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/persiapan-sensor-wiring/"/>
+    </url>
+    <url>
+        <loc>https://wiki.mazduino.com/en/pinout-konektor-sensor/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/pinout-konektor-sensor/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/pinout-konektor-sensor/"/>
     </url>
     <url>
         <loc>https://wiki.mazduino.com/en/racedash-basic-vs-pro/</loc>

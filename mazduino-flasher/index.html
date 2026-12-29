@@ -205,6 +205,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pinout-konektor-sensor/">Pinout Konektor Sensor</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
@@ -358,7 +360,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-flasher/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:49:43 UTC">29 Desember 2026</span></em></p>
   <h1 id="update-firmware-dengan-mazduino-flasher">Update Firmware dengan Mazduino Flasher<a class="headerlink" href="#update-firmware-dengan-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> adalah aplikasi desktop untuk mengupdate firmware ECU Mazduino, dash Racedash, dan CAN IO Extender. Untuk ECU, aplikasi ini memasukkan ECU ke mode update sendiri, jadi tidak perlu jumper BOOT0, tidak perlu membuka case, dan tidak perlu software lain.</p>
 <p>Cara lain untuk update firmware ECU adalah lewat <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Pakai salah satu saja.</p>
@@ -421,6 +423,23 @@ ke nilai bawaan. Simpan tune ke file sebelum update.</p>
 tune sebelum setiap update.</p>
 <h2 id="langkah-update-ecu">Langkah Update ECU<a class="headerlink" href="#langkah-update-ecu" title="Permanent link">&para;</a></h2>
 <p><a id="nightly-2026-12-29-2"></a></p>
+<div class="admonition warning">
+<p class="admonition-title">Mega100 dengan Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore</p>
+<ul>
+<li><strong>Firmware lama 2026-08-20 atau lebih baru:</strong> pilih <strong>Keep what the ECU has now</strong> (<strong>Pakai isi ECU sekarang</strong>).</li>
+<li><strong>Firmware lama sebelum 2026-08-20:</strong> pilih <strong>Restore the tune from before the update</strong> (<strong>Pulihkan tune sebelum update</strong>), jangan hidupkan mesin, lalu <a href="../mazduino-mega100/#mazduino-tuner-alpha3">pilih ulang pin sensor</a>.</li>
+</ul>
+<p>Kalau muncul dialog <strong>The tunes in Mazduino Tuner and in the ECU are not the
+same</strong> (juga saat membuka proyek lama), salin file proyek dulu, karena <strong>Use
+the ECU tune</strong> (<strong>Pakai tune ECU</strong>) menimpa file proyek dengan isi ECU. Lalu:</p>
+<ul>
+<li>Firmware lama 2026-08-20 atau lebih baru, atau tune sudah dikembalikan dengan Restore: pilih <strong>Use the ECU tune</strong> (<strong>Pakai tune ECU</strong>).</li>
+<li>Firmware lama sebelum 2026-08-20 dan tune belum dikembalikan: pilih <strong>Send the Mazduino Tuner tune to the ECU</strong> (<strong>Kirim tune Mazduino Tuner ke ECU</strong>), jangan hidupkan mesin, lalu pilih ulang pin sensor.</li>
+</ul>
+<p>Tombol <strong>Send the Mazduino Tuner tune to the ECU</strong>
+(<strong>Kirim tune Mazduino Tuner ke ECU</strong>) sama dengan Restore. Kalau sudah
+telanjur, jangan hidupkan mesin dan ikuti <a href="../mazduino-mega100/#mazduino-tuner-alpha3">langkah perbaikan</a>.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Ada dua rilis tanggal 29 Desember 2026</p>
 <p>Pakai yang berakhiran <strong>-2</strong>:

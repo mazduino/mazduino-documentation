@@ -263,6 +263,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Persiapan</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pinout-konektor-sensor/">Pinout Konektor Sensor</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Rekomendasi Ukuran Kabel</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">FAQ Pengapian</a>
@@ -394,7 +396,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mega100/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:49:43 UTC">29 Desember 2026</span></em></p>
   <h1 id="mazduino-mega100">Mazduino Mega100<a class="headerlink" href="#mazduino-mega100" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mega100 adalah board MCU <strong>STM32F407</strong> dengan ukuran dan header yang sama dengan Arduino Mega 2560. Board ini dipasang di soket Arduino Mega pada board Speeduino, menggantikan Arduino Mega, sehingga board Speeduino yang sudah ada bisa menjalankan firmware <strong>rusEFI Mazduino</strong>.</p>
@@ -958,6 +960,97 @@ atau valve idle di pin ini akan ikut aktif.</p>
 <h2 id="tabel-pin-arduino-mega-ke-pin-mcu">Tabel Pin Arduino Mega ke Pin MCU<a class="headerlink" href="#tabel-pin-arduino-mega-ke-pin-mcu" title="Permanent link">&para;</a></h2>
 <p>TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = <code>PA8</code> dan A1 = <code>PA1</code>. Pakai tabel ini saat mengubah pin secara manual.</p>
 <h3 id="pin-sensor-tertulis-invalid">Pin Sensor Tertulis INVALID<a class="headerlink" href="#pin-sensor-tertulis-invalid" title="Permanent link">&para;</a></h3>
+<p><a id="mazduino-tuner-alpha3"></a></p>
+<div class="admonition warning">
+<p class="admonition-title">Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore</p>
+<ul>
+<li><strong>Firmware lama 2026-08-20 atau lebih baru:</strong> pilih <strong>Keep what the ECU has now</strong> (<strong>Pakai isi ECU sekarang</strong>).</li>
+<li><strong>Firmware lama sebelum 2026-08-20:</strong> pilih <strong>Restore the tune from before the update</strong> (<strong>Pulihkan tune sebelum update</strong>), jangan hidupkan mesin, lalu pilih ulang pin sensor.</li>
+</ul>
+<p>Kalau muncul dialog <strong>The tunes in Mazduino Tuner and in the ECU are not the
+same</strong> (juga saat membuka proyek lama), salin file proyek dulu, karena <strong>Use
+the ECU tune</strong> (<strong>Pakai tune ECU</strong>) menimpa file proyek dengan isi ECU. Lalu:</p>
+<ul>
+<li>Firmware lama 2026-08-20 atau lebih baru, atau tune sudah dikembalikan dengan Restore: pilih <strong>Use the ECU tune</strong> (<strong>Pakai tune ECU</strong>).</li>
+<li>Firmware lama sebelum 2026-08-20 dan tune belum dikembalikan: pilih <strong>Send the Mazduino Tuner tune to the ECU</strong> (<strong>Kirim tune Mazduino Tuner ke ECU</strong>), jangan hidupkan mesin, lalu pilih ulang pin sensor.</li>
+</ul>
+<p>Tombol yang tersorot, <strong>Send the Mazduino Tuner tune to
+the ECU</strong> (<strong>Kirim tune Mazduino Tuner ke ECU</strong>), sama dengan Restore.</p>
+<p>Restore dan Send membuat pin sensor menjadi <code>INVALID</code> dan langsung
+menyimpannya. Setelah memakai salah satunya:</p>
+<ol>
+<li>Jangan hidupkan mesin.</li>
+<li>
+<p>Pilih ulang pin sesuai board Speeduino Anda:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Speeduino v0.4</th>
+<th>UA4C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLT</td>
+<td><code>PA1</code></td>
+<td><code>PA4</code></td>
+</tr>
+<tr>
+<td>IAT</td>
+<td><code>PA0</code></td>
+<td><code>PA5</code></td>
+</tr>
+<tr>
+<td>MAP</td>
+<td><code>PA3</code></td>
+<td><code>PA0</code></td>
+</tr>
+<tr>
+<td>TPS</td>
+<td><code>PA2</code></td>
+<td><code>PA3</code></td>
+</tr>
+<tr>
+<td>Tegangan aki</td>
+<td><code>PA4</code></td>
+<td><code>PA2</code></td>
+</tr>
+<tr>
+<td>AFR</td>
+<td><code>PB0</code></td>
+<td><code>PA1</code></td>
+</tr>
+<tr>
+<td>AFR 2</td>
+<td>-</td>
+<td><code>PB1</code></td>
+</tr>
+<tr>
+<td>Barometer</td>
+<td><code>PA5</code></td>
+<td><code>PA7</code></td>
+</tr>
+<tr>
+<td>Launch (kalau dipakai)</td>
+<td><code>PB8</code></td>
+<td><code>PE14</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pilih ulang juga sensor dan switch lain yang Anda pasang sendiri.</p>
+<p>Board lain: tombol <a href="#preset-pin-board-speeduino">Speeduino pins</a> di
+TunerStudio mengisi <strong>semua</strong> pin, termasuk output dan trigger, dan
+langsung menyimpannya. Kalau Anda pernah mengubah pin sendiri, pilih pin
+dari <a href="#tabel-pin">tabel pin</a>.</p>
+</li>
+<li>
+<p>Burn.</p>
+</li>
+<li>Matikan dan nyalakan ECU, lalu cek CLT, IAT, MAP, TPS dan tegangan aki
+   sebelum menghidupkan mesin.</li>
+</ol>
+</div>
 <p>Pada firmware sebelum <a href="../mazduino-flasher/#nightly-2026-12-29-2">Nightly 2026-12-29-2</a>, pin sensor (CLT, IAT, MAP, TPS dan lainnya) tertulis <code>INVALID</code>. Mulai rilis itu pin tersebut tampil dengan nama pin MCU. Lakukan:</p>
 <ol>
 <li>Simpan tune Anda sebagai file baru.</li>

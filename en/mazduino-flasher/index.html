@@ -205,6 +205,8 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../persiapan-sensor-wiring/">Preparation</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pinout-konektor-sensor/">Sensor Connector Pinouts</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rekomendasi-ukuran-kabel/">Wire Size Guide</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../faq-pengapian/">Ignition FAQ</a>
@@ -358,7 +360,7 @@
     <a href="../../mazduino-flasher/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:11:49 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:49:43 UTC">December 29, 2026</span></em></p>
   <h1 id="updating-firmware-with-mazduino-flasher">Updating Firmware with Mazduino Flasher<a class="headerlink" href="#updating-firmware-with-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> is a desktop app for updating the firmware on Mazduino ECUs, Racedash dashes and the CAN IO Extender. For an ECU, it puts the ECU into update mode by itself, so there is no BOOT0 jumper to set, no case to open and no other software to install.</p>
 <p>The other way to update ECU firmware is through <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Use either one.</p>
@@ -424,6 +426,23 @@ tune to the defaults. Save the tune to a file before the update.</p>
 tune before every update.</p>
 <h2 id="updating-an-ecu">Updating an ECU<a class="headerlink" href="#updating-an-ecu" title="Permanent link">&para;</a></h2>
 <p><a id="nightly-2026-12-29-2"></a></p>
+<div class="admonition warning">
+<p class="admonition-title">Mega100 with Mazduino Tuner 0.1.0-alpha.3: careful with Restore</p>
+<ul>
+<li><strong>Old firmware 2026-08-20 or newer:</strong> choose <strong>Keep what the ECU has now</strong>.</li>
+<li><strong>Old firmware before 2026-08-20:</strong> choose <strong>Restore the tune from before the update</strong>, do not start the engine, then <a href="../mazduino-mega100/#mazduino-tuner-alpha3">choose the sensor pins again</a>.</li>
+</ul>
+<p>If the dialog <strong>The tunes in Mazduino Tuner and in the ECU are not the same</strong>
+appears (also when you open an old project), copy the project file first,
+because <strong>Use the ECU tune</strong> overwrites it with what the ECU holds. Then:</p>
+<ul>
+<li>Old firmware 2026-08-20 or newer, or the tune is already back through Restore: choose <strong>Use the ECU tune</strong>.</li>
+<li>Old firmware before 2026-08-20 and the tune is not back yet: choose <strong>Send the Mazduino Tuner tune to the ECU</strong>, do not start the engine, then choose the sensor pins again.</li>
+</ul>
+<p>The <strong>Send the Mazduino Tuner tune to the ECU</strong> button does the same as
+Restore. If you already pressed it, do not start the engine and follow
+<a href="../mazduino-mega100/#mazduino-tuner-alpha3">the repair steps</a>.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">There are two releases of 29 December 2026</p>
 <p>Use the one ending in <strong>-2</strong>:
