@@ -18,12 +18,29 @@ Pengunci di **kanan**.
 |---|---|---|
 | Kiri (sisi bulat) | 12V | 12V dari relay ignition berfuse |
 | Tengah | GND | Ground mesin |
-| Kanan (sisi pengunci) | SIG | Output ignition ECU (bukan LITE varian IGBT) |
+| Kanan (sisi pengunci) | SIG | Output ignition ECU, sinyal 5V (bukan LITE varian IGBT) |
 
 Nomor pin berbeda antar sumber, jadi ikuti posisi pengunci di foto.
 
-Coil ini **smart coil**, jadi tidak perlu modul IGBT. Sebelum disambung, cek
-[jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition).
+Coil ini **smart coil**, jadi tidak perlu modul IGBT. Output
+ignition ECU Mazduino bawaannya **5V**, jadi aman kecuali
+[jumper](faq-pengapian.md#jumper-tegangan-ignition) pernah diubah.
+
+## Coil Suzuki Swift / Ertiga
+
+![Konektor coil Suzuki Swift/Ertiga](img/pinout/coil-suzuki-swift-ertiga.jpg)
+
+Pengunci di **atas**.
+
+| Pin | Fungsi | Sambungkan ke |
+|---|---|---|
+| Kiri | 12V | 12V dari relay ignition berfuse |
+| Tengah | GND | Ground mesin |
+| Kanan | SIG | Output ignition ECU, sinyal 5V (bukan LITE varian IGBT) |
+
+Coil ini **smart coil**, jadi tidak perlu modul IGBT. Output
+ignition ECU Mazduino bawaannya **5V**, jadi aman kecuali
+[jumper](faq-pengapian.md#jumper-tegangan-ignition) pernah diubah.
 
 ## TPS Great Corolla
 

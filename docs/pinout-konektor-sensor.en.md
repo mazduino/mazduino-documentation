@@ -20,12 +20,31 @@ Latch on the **right**.
 |---|---|---|
 | Left (round side) | 12V | 12V from a fused ignition relay |
 | Middle | GND | Engine ground |
-| Right (latch side) | SIG | ECU ignition output (not the LITE IGBT variant) |
+| Right (latch side) | SIG | ECU ignition output, 5V signal (not the LITE IGBT variant) |
 
 Pin numbers differ between sources, so follow the latch position in the photo.
 
-This is a **smart coil**, so no IGBT module is needed. Before connecting, check
-the [ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition).
+This is a **smart coil**, so no IGBT module is needed. The
+ignition output of a Mazduino ECU is **5V** by default, so it is safe unless
+[the jumper](faq-pengapian.md#jumper-tegangan-ignition) was changed.
+
+<a id="coil-suzuki-swift-ertiga"></a>
+
+## Suzuki Swift / Ertiga Coil
+
+![Suzuki Swift/Ertiga coil connector](img/pinout/coil-suzuki-swift-ertiga.jpg)
+
+Latch on **top**.
+
+| Pin | Function | Connect to |
+|---|---|---|
+| Left | 12V | 12V from a fused ignition relay |
+| Middle | GND | Engine ground |
+| Right | SIG | ECU ignition output, 5V signal (not the LITE IGBT variant) |
+
+This is a **smart coil**, so no IGBT module is needed. The
+ignition output of a Mazduino ECU is **5V** by default, so it is safe unless
+[the jumper](faq-pengapian.md#jumper-tegangan-ignition) was changed.
 
 <a id="tps-great-corolla"></a>
 
