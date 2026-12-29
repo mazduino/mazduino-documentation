@@ -250,6 +250,50 @@ TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = `PA8` dan A1 = `
 
 ### Pin Sensor Tertulis INVALID
 
+<a id="mazduino-tuner-alpha3"></a>
+
+!!! warning "Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore"
+    - **Firmware lama 2026-08-20 atau lebih baru:** pilih **Keep what the ECU has now** (**Pakai isi ECU sekarang**).
+    - **Firmware lama sebelum 2026-08-20:** pilih **Restore the tune from before the update** (**Pulihkan tune sebelum update**), jangan hidupkan mesin, lalu pilih ulang pin sensor.
+
+    Kalau muncul dialog **The tunes in Mazduino Tuner and in the ECU are not the
+    same** (juga saat membuka proyek lama), salin file proyek dulu, karena **Use
+    the ECU tune** (**Pakai tune ECU**) menimpa file proyek dengan isi ECU. Lalu:
+
+    - Firmware lama 2026-08-20 atau lebih baru, atau tune sudah dikembalikan dengan Restore: pilih **Use the ECU tune** (**Pakai tune ECU**).
+    - Firmware lama sebelum 2026-08-20 dan tune belum dikembalikan: pilih **Send the Mazduino Tuner tune to the ECU** (**Kirim tune Mazduino Tuner ke ECU**), jangan hidupkan mesin, lalu pilih ulang pin sensor.
+
+    Tombol yang tersorot, **Send the Mazduino Tuner tune to
+    the ECU** (**Kirim tune Mazduino Tuner ke ECU**), sama dengan Restore.
+
+    Restore dan Send membuat pin sensor menjadi `INVALID` dan langsung
+    menyimpannya. Setelah memakai salah satunya:
+
+    1. Jangan hidupkan mesin.
+    2. Pilih ulang pin sesuai board Speeduino Anda:
+
+        | Input | Speeduino v0.4 | UA4C |
+        |---|---|---|
+        | CLT | `PA1` | `PA4` |
+        | IAT | `PA0` | `PA5` |
+        | MAP | `PA3` | `PA0` |
+        | TPS | `PA2` | `PA3` |
+        | Tegangan aki | `PA4` | `PA2` |
+        | AFR | `PB0` | `PA1` |
+        | AFR 2 | - | `PB1` |
+        | Barometer | `PA5` | `PA7` |
+        | Launch (kalau dipakai) | `PB8` | `PE14` |
+
+        Pilih ulang juga sensor dan switch lain yang Anda pasang sendiri.
+
+        Board lain: tombol [Speeduino pins](#preset-pin-board-speeduino) di
+        TunerStudio mengisi **semua** pin, termasuk output dan trigger, dan
+        langsung menyimpannya. Kalau Anda pernah mengubah pin sendiri, pilih pin
+        dari [tabel pin](#tabel-pin).
+    3. Burn.
+    4. Matikan dan nyalakan ECU, lalu cek CLT, IAT, MAP, TPS dan tegangan aki
+       sebelum menghidupkan mesin.
+
 Pada firmware sebelum [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2), pin sensor (CLT, IAT, MAP, TPS dan lainnya) tertulis `INVALID`. Mulai rilis itu pin tersebut tampil dengan nama pin MCU. Lakukan:
 
 1. Simpan tune Anda sebagai file baru.

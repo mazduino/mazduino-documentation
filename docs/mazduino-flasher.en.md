@@ -71,6 +71,21 @@ tune before every update.
 
 <a id="nightly-2026-12-29-2"></a>
 
+!!! warning "Mega100 with Mazduino Tuner 0.1.0-alpha.3: careful with Restore"
+    - **Old firmware 2026-08-20 or newer:** choose **Keep what the ECU has now**.
+    - **Old firmware before 2026-08-20:** choose **Restore the tune from before the update**, do not start the engine, then [choose the sensor pins again](mazduino-mega100.md#mazduino-tuner-alpha3).
+
+    If the dialog **The tunes in Mazduino Tuner and in the ECU are not the same**
+    appears (also when you open an old project), copy the project file first,
+    because **Use the ECU tune** overwrites it with what the ECU holds. Then:
+
+    - Old firmware 2026-08-20 or newer, or the tune is already back through Restore: choose **Use the ECU tune**.
+    - Old firmware before 2026-08-20 and the tune is not back yet: choose **Send the Mazduino Tuner tune to the ECU**, do not start the engine, then choose the sensor pins again.
+
+    The **Send the Mazduino Tuner tune to the ECU** button does the same as
+    Restore. If you already pressed it, do not start the engine and follow
+    [the repair steps](mazduino-mega100.md#mazduino-tuner-alpha3).
+
 !!! info "There are two releases of 29 December 2026"
     Use the one ending in **-2**:
     [Nightly 2026-12-29-2](https://github.com/mazduino/mazduino-fw/releases/tag/2026-12-29-2),
