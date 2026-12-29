@@ -35,7 +35,46 @@ There is nothing else to install. Everything needed to write firmware is inside 
 - Save the ECU's tune first (an `.msq` file from TunerStudio or a project from Mazduino Tuner). Mazduino Flasher only writes firmware and does not save the tune.
 - Firmware for the wrong board leaves the ECU dead until it is reflashed by hand in update mode. Make sure **Board** matches your ECU.
 
+<a id="tune-firmware-lama"></a>
+
+### ECU Firmware Older than 2026-08-20
+
+!!! warning "The tune in the ECU goes back to the defaults"
+    If the firmware on the ECU is older than 2026-08-20, an update returns the
+    tune to the defaults. Save the tune to a file before the update.
+
+Check the firmware date in the signature, for example `master.2026.08.20` =
+20 August 2026:
+
+- **Mazduino Tuner**: shown at the top right while the ECU is connected.
+- **Mazduino Flasher**: click **Read** and look at the **built** date.
+- **TunerStudio**: the `signature` line in the
+  [`projectCfg/mainController.ini`](downloads.md#file-ini-per-versi-firmware)
+  file.
+
+Updating from an older firmware:
+
+1. Save the tune to a file: an `.msq` from TunerStudio, or a project from
+   Mazduino Tuner.
+2. Update the firmware.
+3. Use the `.ini` file of the new firmware, then load your tune again. If you
+   update from Mazduino Tuner, choose
+   **Restore the tune from before the update**.
+4. Check the injectors, coils, trigger, sensors, dwell and pins.
+5. Burn.
+6. Only then start the engine.
+
+Firmware 2026-08-20 or newer: the tune stays through an update. Still save the
+tune before every update.
+
 ## Updating an ECU
+
+<a id="nightly-2026-12-29-2"></a>
+
+!!! info "There are two releases of 29 December 2026"
+    Use the one ending in **-2**:
+    [Nightly 2026-12-29-2](https://github.com/mazduino/mazduino-fw/releases/tag/2026-12-29-2),
+    not `2026-12-29`.
 
 1. Select the **ECU** tab at the top.
 2. Connect the ECU to the Mac with a USB cable. Within a few seconds it shows up under **Serial port**. Only Mazduino ECUs are listed there.

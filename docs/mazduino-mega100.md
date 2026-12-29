@@ -64,10 +64,14 @@ Skematik v1.3 yang dipakai halaman ini adalah versi tanpa buffer.
 
 Label di sisi belakang board menunjukkan nama pin header dan pin STM32-nya.
 
+!!! warning "Label D18 dan D19 di board tertukar"
+    Pakai **D18 = PD4** dan **D19 = PD3**.
+
 Semua header Arduino Mega (D0–D53, A0–A15, power) ada di posisi yang sama dengan Arduino Mega 2560. Beberapa pin berbeda:
 
 - **D21** dan **D46** tidak tersambung ke MCU.
-- **D43** juga menyalakan LED status board (PB7). Pin ini tidak dipakai preset.
+- **D43** (PB7) dipakai LED status board. Jangan sambungkan apa pun, lihat
+  [LED Status](#led-status).
 - **A0–A15** hanya input. Karena lewat buffer, pin analog tidak bisa dipakai sebagai output.
 - Pada header 10-pin di sisi D8–D13, posisi **SDA** dan **SCL** membawa **CANH** dan **CANL**, dan posisi **AREF** tidak tersambung. Pastikan board Speeduino tidak menyambungkan apa pun ke pin SDA/SCL di header itu.
 
@@ -90,8 +94,29 @@ CANH dan CANL tersedia di header 2-pin **J11** (pin 1 CANL, pin 2 CANH), dan jug
 |----------|--------|
 | RESET | Restart MCU |
 | BOOT | Tahan saat reset atau saat USB dicolok untuk masuk mode DFU |
-| LED power | Menyala saat ada suplai 5V |
-| LED status | Indikator error di PB7 (D43) |
+| LED power (atas) | Menyala saat ada suplai 5V |
+| LED status (bawah, **Signal**) | Menunjukkan keadaan firmware, lihat di bawah |
+
+### LED Status
+
+| LED **Signal** | Arti |
+|---|---|
+| Menyala terus | Berjalan normal |
+| Mati | Ada critical error, atau firmware tidak berjalan |
+
+LED ini tidak berkedip.
+
+!!! warning "Jangan sambungkan apa pun ke D43"
+    D43 aktif saat critical error, dan sesaat setiap kali ECU dinyalakan. Coil
+    atau valve idle di pin ini akan ikut aktif.
+
+Cek board Speeduino Anda:
+
+| Board Speeduino | Pakai D43 untuk | Yang dilakukan |
+|---|---|---|
+| 01-05 MX5 PNP | Coil 2 | Tidak ada preset untuk board ini. Jangan sambungkan coil ke D43. |
+| DIY-EFI CORE4 v1.0 | Kabel kedua valve idle 2 kabel | Lepas kabel itu dari valve. Preset membiarkan pin ini kosong, tetapi kabelnya tetap tersambung di board. |
+| v0.2, v0.4, BMW PnP | Reset control | Tidak ada. Fungsi ini tidak dipakai. |
 
 ## Memasang di Board Speeduino
 
@@ -106,6 +131,8 @@ CANH dan CANL tersedia di header 2-pin **J11** (pin 1 CANL, pin 2 CANH), dan jug
 Pin injektor, coil, trigger, sensor dan output berbeda antar board Speeduino. Firmware menyediakan preset untuk mengisi semuanya sekaligus.
 
 Di TunerStudio, buka **Controller → Base Tunes**, lalu tekan tombol **Speeduino pins** yang sesuai board Anda. Tersedia preset untuk Speeduino v0.2, v0.3, v0.4, 96-97 MX5 PNP, NA6 MX5 PNP, UA4C, dan beberapa board Speeduino lain. Daftar lengkapnya terlihat di menu tersebut.
+
+TunerStudio menampilkan pin dengan nama pin MCU, bukan nomor pin Arduino Mega. Contoh: D12 tampil sebagai `PA8`. Lihat [Tabel Pin Arduino Mega ke Pin MCU](#tabel-pin).
 
 Setelah tombol ditekan, ECU langsung menyimpan pin baru. Sambungkan ulang TunerStudio supaya nilai baru terbaca, lalu matikan dan nyalakan ECU.
 
@@ -126,7 +153,7 @@ Firmware baru memakai preset **Speeduino v0.4** sebagai bawaan.
 
 ## Contoh Pin Mapping
 
-Dua contoh hasil preset. Pin header adalah nomor pin di header Arduino Mega, dan pin STM32 adalah nama yang tampil di TunerStudio.
+Dua contoh hasil preset. Pin header adalah nomor pin di header Arduino Mega, dan pin STM32 adalah nama yang tampil di TunerStudio. Daftar semua pin ada di [Tabel Pin Arduino Mega ke Pin MCU](#tabel-pin), misalnya D12 = `PA8`.
 
 ### Speeduino v0.4
 
@@ -215,9 +242,29 @@ Software knock membaca pin **PA3**, yaitu **A3** di header Mega. Pada preset yan
 
 Firmware `mazduino-mega100` memakai slot microSD di board untuk data logging. Firmware `mazduino-mega100-512` tidak punya SD card logging.
 
-## Tabel Pin Header ke STM32
+<a id="tabel-pin"></a>
 
-Di TunerStudio, pin ditampilkan dengan nama pin STM32. Tabel ini dipakai saat mengubah pin secara manual.
+## Tabel Pin Arduino Mega ke Pin MCU
+
+TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = `PA8` dan A1 = `PA1`. Pakai tabel ini saat mengubah pin secara manual.
+
+### Pin Sensor Tertulis INVALID
+
+Pada firmware sebelum [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2), pin sensor (CLT, IAT, MAP, TPS dan lainnya) tertulis `INVALID`. Mulai rilis itu pin tersebut tampil dengan nama pin MCU. Lakukan:
+
+1. Simpan tune Anda sebagai file baru.
+2. Update firmware, lalu pakai file `.ini` dari firmware yang sama.
+3. Kalau aplikasi menanyakan tune mana yang dipakai, pilih nilai yang ada di ECU.
+   Kalau firmware lama Anda dari sebelum 2026-08-20,
+   [muat kembali tune Anda](mazduino-flasher.md#tune-firmware-lama).
+4. Cek pin sensor dan input switch sesuai board Speeduino Anda. Pilih ulang pin yang masih `INVALID` dengan nama pin MCU dari tabel, misalnya A1 = `PA1`.
+
+!!! warning "File `.msq` dari sebelum Nightly 2026-12-29-2"
+    File itu tidak menyimpan pin MAP, CLT, IAT, TPS, tegangan aki, AFR,
+    barometer dan switch launch. Setelah memuatnya, cek pin tersebut dan pilih
+    ulang dari [tabel pin](#tabel-pin) kalau salah, sebelum mesin dihidupkan.
+    Output dan trigger termuat sendiri. Update firmware biasa dari firmware
+    2026-08-20 atau lebih baru mempertahankan semua setelan.
 
 ### Pin Digital
 

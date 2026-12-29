@@ -172,8 +172,9 @@ Sebaliknya, coil Honda di daftar sebelumnya juga 3 pin, dan itu smart coil.
 
 ## Berapa dwell yang benar?
 
-Isi dwell sesuai data coil sebelum tes pertama. Nilai awal firmware, 4 ms,
-**belum tentu aman**.
+Isi dwell sesuai data coil sebelum tes pertama. Mulai
+[Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2), nilai bawaan firmware adalah 3 ms saat jalan dan 4 ms saat
+cranking. Nilai ini **belum tentu aman** untuk coil Anda.
 
 Dwell bawaan firmware adalah base map dan bisa
 [diubah di TunerStudio](tunerstudio-ignition.md#dwell). Contoh dari datasheet

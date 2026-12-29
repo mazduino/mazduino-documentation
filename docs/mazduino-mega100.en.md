@@ -64,10 +64,14 @@ The v1.3 schematic used for this page is the unbuffered version.
 
 The labels on the back of the board show each header pin name and its STM32 pin.
 
+!!! warning "The D18 and D19 labels on the board are swapped"
+    Use **D18 = PD4** and **D19 = PD3**.
+
 All Arduino Mega headers (D0–D53, A0–A15, power) are in the same positions as on the Arduino Mega 2560. Some pins differ:
 
 - **D21** and **D46** are not connected to the MCU.
-- **D43** also drives the board status LED (PB7). The presets do not use this pin.
+- **D43** (PB7) is used by the board status LED. Connect nothing to it, see
+  [Status LED](#led-status).
 - **A0–A15** are inputs only. Because they go through a buffer, the analog pins cannot be used as outputs.
 - On the 10-pin header next to D8–D13, the **SDA** and **SCL** positions carry **CANH** and **CANL**, and the **AREF** position is not connected. Make sure the Speeduino board does not connect anything to the SDA/SCL pins on that header.
 
@@ -90,8 +94,31 @@ CANH and CANL are available on the 2-pin header **J11** (pin 1 CANL, pin 2 CANH)
 |----------|--------|
 | RESET | Restarts the MCU |
 | BOOT | Hold during reset or while plugging in USB to enter DFU mode |
-| Power LED | On when 5V supply is present |
-| Status LED | Error indicator on PB7 (D43) |
+| Power LED (upper) | On when 5V supply is present |
+| Status LED (lower, **Signal**) | Shows the state of the firmware, see below |
+
+<a id="led-status"></a>
+
+### Status LED
+
+| **Signal** LED | Meaning |
+|---|---|
+| On all the time | Running normally |
+| Off | A critical error, or the firmware is not running |
+
+This LED does not blink.
+
+!!! warning "Connect nothing to D43"
+    D43 switches on at a critical error, and for a moment every time the ECU
+    starts. A coil or idle valve on this pin would switch on too.
+
+Check your Speeduino board:
+
+| Speeduino board | Uses D43 for | What to do |
+|---|---|---|
+| 01-05 MX5 PNP | Coil 2 | There is no preset for this board. Do not connect the coil to D43. |
+| DIY-EFI CORE4 v1.0 | Second wire of a two-wire idle valve | Leave that wire off the valve. The preset leaves the pin empty, but the wire is still connected on the board. |
+| v0.2, v0.4, BMW PnP | Reset control | Nothing. This function is not used. |
 
 ## Installing on a Speeduino Board
 
@@ -106,6 +133,8 @@ CANH and CANL are available on the 2-pin header **J11** (pin 1 CANL, pin 2 CANH)
 Injector, coil, trigger, sensor and output pins differ between Speeduino boards. The firmware provides presets that fill them all in at once.
 
 In TunerStudio, open **Controller → Base Tunes**, then press the **Speeduino pins** button that matches your board. Presets are available for Speeduino v0.2, v0.3, v0.4, 96-97 MX5 PNP, NA6 MX5 PNP, UA4C, and several other Speeduino boards. The full list is shown in that menu.
+
+TunerStudio shows pins by their MCU pin name, not the Arduino Mega pin number. For example, D12 shows as `PA8`. See the [Arduino Mega Pin to MCU Pin Table](#tabel-pin).
 
 When the button is pressed, the ECU saves the new pins immediately. Reconnect TunerStudio so it reads the new values, then turn the ECU off and on again.
 
@@ -126,7 +155,7 @@ New firmware uses the **Speeduino v0.4** preset as the default.
 
 ## Pin Mapping Examples
 
-Two examples of preset results. The header pin is the pin number on the Arduino Mega header, and the STM32 pin is the name shown in TunerStudio.
+Two examples of preset results. The header pin is the pin number on the Arduino Mega header, and the STM32 pin is the name shown in TunerStudio. All pins are in the [Arduino Mega Pin to MCU Pin Table](#tabel-pin), for example D12 = `PA8`.
 
 ### Speeduino v0.4
 
@@ -215,9 +244,29 @@ Software knock reads pin **PA3**, which is **A3** on the Mega header. On presets
 
 The `mazduino-mega100` firmware uses the on-board microSD slot for data logging. The `mazduino-mega100-512` firmware has no SD card logging.
 
-## Header to STM32 Pin Table
+<a id="tabel-pin"></a>
 
-TunerStudio shows pins by their STM32 pin name. Use this table when changing pins manually.
+## Arduino Mega Pin to MCU Pin Table
+
+TunerStudio shows pins by their MCU pin name, for example D12 = `PA8` and A1 = `PA1`. Use this table when changing pins manually.
+
+### Sensor Pins Shown as INVALID
+
+In firmware before [Nightly 2026-12-29-2](mazduino-flasher.md#nightly-2026-12-29-2), the sensor pins (CLT, IAT, MAP, TPS and others) were shown as `INVALID`. From that release on they show the MCU pin name. Do this:
+
+1. Save your tune as a new file.
+2. Update the firmware, then use the `.ini` file of the same firmware.
+3. If the application asks which tune to use, pick the values in the ECU. If
+   your old firmware is from before 2026-08-20,
+   [load your tune again](mazduino-flasher.md#tune-firmware-lama).
+4. Check the sensor and switch input pins against your Speeduino board. Pick again any pin that still shows `INVALID`, using the MCU pin name from the table, for example A1 = `PA1`.
+
+!!! warning "`.msq` files from before Nightly 2026-12-29-2"
+    Such a file does not hold the pins of MAP, CLT, IAT, TPS, battery voltage,
+    AFR, barometer and the launch switch. After loading it, check those pins and
+    choose them again from the [pin table](#tabel-pin) if they are wrong, before
+    you start the engine. Outputs and trigger load by themselves. A normal
+    firmware update from firmware 2026-08-20 or newer keeps all settings.
 
 ### Digital Pins
 

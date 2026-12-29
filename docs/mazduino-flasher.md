@@ -34,7 +34,43 @@ Tidak ada software lain yang perlu dipasang. Semua alat untuk menulis firmware s
 - Simpan tune ECU dulu (file `.msq` dari TunerStudio atau proyek dari Mazduino Tuner). Mazduino Flasher hanya menulis firmware dan tidak menyimpan tune.
 - Firmware untuk board yang salah membuat ECU mati sampai di-flash ulang secara manual dalam mode update. Pastikan **Board** sesuai dengan ECU Anda.
 
+<a id="tune-firmware-lama"></a>
+
+### Firmware ECU Lebih Lama dari 2026-08-20
+
+!!! warning "Tune di ECU kembali ke nilai bawaan"
+    Kalau firmware di ECU lebih lama dari 2026-08-20, update mengembalikan tune
+    ke nilai bawaan. Simpan tune ke file sebelum update.
+
+Cek tanggal firmware di signature, misalnya `master.2026.08.20` = 20 Agustus
+2026:
+
+- **Mazduino Tuner**: tertulis di kanan atas saat ECU terhubung.
+- **Mazduino Flasher**: klik **Read**, lihat tanggal **built**.
+- **TunerStudio**: baris `signature` di file
+  [`projectCfg/mainController.ini`](downloads.md#file-ini-per-versi-firmware).
+
+Update dari firmware yang lebih lama:
+
+1. Simpan tune ke file: `.msq` dari TunerStudio, atau proyek dari Mazduino Tuner.
+2. Update firmware.
+3. Pakai file `.ini` firmware baru, lalu muat kembali tune Anda. Kalau update
+   lewat Mazduino Tuner, pilih **Restore the tune from before the update**.
+4. Cek injector, coil, trigger, sensor, dwell, dan pin.
+5. Burn.
+6. Baru hidupkan mesin.
+
+Firmware 2026-08-20 atau lebih baru: tune tetap ada saat di-update. Tetap simpan
+tune sebelum setiap update.
+
 ## Langkah Update ECU
+
+<a id="nightly-2026-12-29-2"></a>
+
+!!! info "Ada dua rilis tanggal 29 Desember 2026"
+    Pakai yang berakhiran **-2**:
+    [Nightly 2026-12-29-2](https://github.com/mazduino/mazduino-fw/releases/tag/2026-12-29-2),
+    bukan `2026-12-29`.
 
 1. Pilih tab **ECU** di bagian atas.
 2. Hubungkan ECU ke Mac dengan kabel USB. Dalam beberapa detik ECU muncul di **Serial port**. Hanya ECU Mazduino yang ditampilkan di daftar ini.

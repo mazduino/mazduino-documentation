@@ -19,7 +19,8 @@ jadi tidak wajar saat tuning.
 - **Spark** = **enabled**.
 - **Mode**: **Wasted Spark** kalau tidak ada sensor cam, **Individual Coils**
   kalau ada sensor cam dan satu coil per silinder.
-- **Dwell**: ikuti data coil. Tanpa data, jangan mulai di 4 ms. Lihat
+- **Dwell**: ikuti data coil. Tanpa data, jangan mulai dengan nilai
+  bawaan. Lihat
   [FAQ Pengapian](faq-pengapian.md#berapa-dwell-yang-benar).
 
 Belum yakin coil Anda smart coil atau dumb coil? Cek dulu di
