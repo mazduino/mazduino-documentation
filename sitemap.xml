@@ -127,6 +127,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/kalibrasi-wideband/"/>
     </url>
     <url>
+        <loc>https://wiki.mazduino.com/kirim-data-log/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/kirim-data-log/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/kirim-data-log/"/>
+    </url>
+    <url>
         <loc>https://wiki.mazduino.com/m-link/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -825,6 +832,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/kalibrasi-wideband/"/>
         <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/kalibrasi-wideband/"/>
+    </url>
+    <url>
+        <loc>https://wiki.mazduino.com/en/kirim-data-log/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wiki.mazduino.com/en/kirim-data-log/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wiki.mazduino.com/kirim-data-log/"/>
     </url>
     <url>
         <loc>https://wiki.mazduino.com/en/m-link/</loc>
