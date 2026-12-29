@@ -396,7 +396,7 @@
     <a href="../../mazduino-mega100/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:49:43 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 19:02:27 UTC">December 29, 2026</span></em></p>
   <h1 id="mazduino-mega100">Mazduino Mega100<a class="headerlink" href="#mazduino-mega100" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Mega100 is an <strong>STM32F407</strong> MCU board with the same size and headers as the Arduino Mega 2560. It plugs into the Arduino Mega socket on a Speeduino board in place of the Arduino Mega, so an existing Speeduino board can run the <strong>rusEFI Mazduino</strong> firmware.</p>
@@ -964,6 +964,7 @@ starts. A coil or idle valve on this pin would switch on too.</p>
 <p><a id="mazduino-tuner-alpha3"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">Mazduino Tuner 0.1.0-alpha.3: careful with Restore</p>
+<p><strong>Install <a href="https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4">Mazduino Tuner 0.1.0-alpha.4</a> first, then update the firmware.</strong> It no longer changes sensor pins to <code>INVALID</code>. The button choices by firmware date below still apply. With old firmware from before 2026-08-20, check the sensor pins in alpha.4 too: they hold the Speeduino v0.4 defaults.</p>
 <ul>
 <li><strong>Old firmware 2026-08-20 or newer:</strong> choose <strong>Keep what the ECU has now</strong>.</li>
 <li><strong>Old firmware before 2026-08-20:</strong> choose <strong>Restore the tune from before the update</strong>, do not start the engine, then choose the sensor pins again.</li>
@@ -977,7 +978,7 @@ because <strong>Use the ECU tune</strong> overwrites it with what the ECU holds.
 </ul>
 <p>The highlighted button, <strong>Send the Mazduino Tuner tune to the ECU</strong>, does the
 same as Restore.</p>
-<p>Restore and Send set the sensor pins to <code>INVALID</code> and save them at once.
+<p>In alpha.3, Restore and Send set the sensor pins to <code>INVALID</code> and save them at once.
 After using either one:</p>
 <ol>
 <li>Do not start the engine.</li>

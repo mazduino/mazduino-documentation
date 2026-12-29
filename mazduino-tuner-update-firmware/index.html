@@ -347,13 +347,14 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-tuner-update-firmware/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:49:43 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:02:27 UTC">29 Desember 2026</span></em></p>
   <h1 id="update-firmware-dengan-mazduino-tuner">Update Firmware dengan Mazduino Tuner<a class="headerlink" href="#update-firmware-dengan-mazduino-tuner" title="Permanent link">&para;</a></h1>
 <p>Firmware ECU Mazduino bisa diupdate langsung dari Mazduino Tuner lewat kabel USB, tanpa jumper
 BOOT0 dan tanpa software lain.</p>
 <p>Cara lain tanpa Mazduino Tuner: <a href="../mazduino-flasher/">Update Firmware dengan Mazduino Flasher</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Mega100 dengan Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore</p>
+<p><strong>Pasang <a href="https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4">Mazduino Tuner 0.1.0-alpha.4</a> dulu, baru update firmware.</strong> Versi itu tidak lagi mengubah pin sensor menjadi <code>INVALID</code>. Pilihan tombol menurut tanggal firmware di bawah tetap berlaku. Dengan firmware lama sebelum 2026-08-20, cek juga pin sensor di alpha.4: isinya pin bawaan Speeduino v0.4.</p>
 <ul>
 <li><strong>Firmware lama 2026-08-20 atau lebih baru:</strong> pilih <strong>Keep what the ECU has now</strong> (<strong>Pakai isi ECU sekarang</strong>).</li>
 <li><strong>Firmware lama sebelum 2026-08-20:</strong> pilih <strong>Restore the tune from before the update</strong> (<strong>Pulihkan tune sebelum update</strong>), jangan hidupkan mesin, lalu <a href="../mazduino-mega100/#mazduino-tuner-alpha3">pilih ulang pin sensor</a>.</li>

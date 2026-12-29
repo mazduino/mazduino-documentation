@@ -396,7 +396,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mega100/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:49:43 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:02:27 UTC">29 Desember 2026</span></em></p>
   <h1 id="mazduino-mega100">Mazduino Mega100<a class="headerlink" href="#mazduino-mega100" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mega100 adalah board MCU <strong>STM32F407</strong> dengan ukuran dan header yang sama dengan Arduino Mega 2560. Board ini dipasang di soket Arduino Mega pada board Speeduino, menggantikan Arduino Mega, sehingga board Speeduino yang sudah ada bisa menjalankan firmware <strong>rusEFI Mazduino</strong>.</p>
@@ -963,6 +963,7 @@ atau valve idle di pin ini akan ikut aktif.</p>
 <p><a id="mazduino-tuner-alpha3"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">Mazduino Tuner 0.1.0-alpha.3: hati-hati dengan Restore</p>
+<p><strong>Pasang <a href="https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4">Mazduino Tuner 0.1.0-alpha.4</a> dulu, baru update firmware.</strong> Versi itu tidak lagi mengubah pin sensor menjadi <code>INVALID</code>. Pilihan tombol menurut tanggal firmware di bawah tetap berlaku. Dengan firmware lama sebelum 2026-08-20, cek juga pin sensor di alpha.4: isinya pin bawaan Speeduino v0.4.</p>
 <ul>
 <li><strong>Firmware lama 2026-08-20 atau lebih baru:</strong> pilih <strong>Keep what the ECU has now</strong> (<strong>Pakai isi ECU sekarang</strong>).</li>
 <li><strong>Firmware lama sebelum 2026-08-20:</strong> pilih <strong>Restore the tune from before the update</strong> (<strong>Pulihkan tune sebelum update</strong>), jangan hidupkan mesin, lalu pilih ulang pin sensor.</li>
@@ -976,7 +977,7 @@ the ECU tune</strong> (<strong>Pakai tune ECU</strong>) menimpa file proyek deng
 </ul>
 <p>Tombol yang tersorot, <strong>Send the Mazduino Tuner tune to
 the ECU</strong> (<strong>Kirim tune Mazduino Tuner ke ECU</strong>), sama dengan Restore.</p>
-<p>Restore dan Send membuat pin sensor menjadi <code>INVALID</code> dan langsung
+<p>Di alpha.3, Restore dan Send membuat pin sensor menjadi <code>INVALID</code> dan langsung
 menyimpannya. Setelah memakai salah satunya:</p>
 <ol>
 <li>Jangan hidupkan mesin.</li>

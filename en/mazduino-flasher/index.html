@@ -360,7 +360,7 @@
     <a href="../../mazduino-flasher/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:49:43 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 19:02:27 UTC">December 29, 2026</span></em></p>
   <h1 id="updating-firmware-with-mazduino-flasher">Updating Firmware with Mazduino Flasher<a class="headerlink" href="#updating-firmware-with-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> is a desktop app for updating the firmware on Mazduino ECUs, Racedash dashes and the CAN IO Extender. For an ECU, it puts the ECU into update mode by itself, so there is no BOOT0 jumper to set, no case to open and no other software to install.</p>
 <p>The other way to update ECU firmware is through <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Use either one.</p>
@@ -428,6 +428,7 @@ tune before every update.</p>
 <p><a id="nightly-2026-12-29-2"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">Mega100 with Mazduino Tuner 0.1.0-alpha.3: careful with Restore</p>
+<p><strong>Install <a href="https://github.com/mazduino/mazduino-tuner/releases/tag/v0.1.0-alpha.4">Mazduino Tuner 0.1.0-alpha.4</a> first, then update the firmware.</strong> It no longer changes sensor pins to <code>INVALID</code>. The button choices by firmware date below still apply. With old firmware from before 2026-08-20, check the sensor pins in alpha.4 too: they hold the Speeduino v0.4 defaults.</p>
 <ul>
 <li><strong>Old firmware 2026-08-20 or newer:</strong> choose <strong>Keep what the ECU has now</strong>.</li>
 <li><strong>Old firmware before 2026-08-20:</strong> choose <strong>Restore the tune from before the update</strong>, do not start the engine, then <a href="../mazduino-mega100/#mazduino-tuner-alpha3">choose the sensor pins again</a>.</li>
