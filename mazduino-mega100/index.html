@@ -174,6 +174,8 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#tombol-dan-led">Tombol dan LED</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#led-status">LED Status</a>
+    </li>
         </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#memasang-di-board-speeduino">Memasang di Board Speeduino</a>
@@ -198,8 +200,10 @@
     </li>
         </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#tabel-pin-header-ke-stm32">Tabel Pin Header ke STM32</a>
+    <li class="toctree-l3"><a class="reference internal" href="#tabel-pin-arduino-mega-ke-pin-mcu">Tabel Pin Arduino Mega ke Pin MCU</a>
         <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#pin-sensor-tertulis-invalid">Pin Sensor Tertulis INVALID</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#pin-digital">Pin Digital</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#pin-analog">Pin Analog</a>
@@ -390,7 +394,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mega100/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 November 2026 05:53:24 UTC">21 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
   <h1 id="mazduino-mega100">Mazduino Mega100<a class="headerlink" href="#mazduino-mega100" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mega100 adalah board MCU <strong>STM32F407</strong> dengan ukuran dan header yang sama dengan Arduino Mega 2560. Board ini dipasang di soket Arduino Mega pada board Speeduino, menggantikan Arduino Mega, sehingga board Speeduino yang sudah ada bisa menjalankan firmware <strong>rusEFI Mazduino</strong>.</p>
@@ -473,10 +477,15 @@
 <h3 id="header-arduino-mega">Header Arduino Mega<a class="headerlink" href="#header-arduino-mega" title="Permanent link">&para;</a></h3>
 <p><img alt="Mazduino Mega100 tampak belakang dengan label pin" src="../img/mega100/mega100-back.jpeg" /></p>
 <p>Label di sisi belakang board menunjukkan nama pin header dan pin STM32-nya.</p>
+<div class="admonition warning">
+<p class="admonition-title">Label D18 dan D19 di board tertukar</p>
+<p>Pakai <strong>D18 = PD4</strong> dan <strong>D19 = PD3</strong>.</p>
+</div>
 <p>Semua header Arduino Mega (D0–D53, A0–A15, power) ada di posisi yang sama dengan Arduino Mega 2560. Beberapa pin berbeda:</p>
 <ul>
 <li><strong>D21</strong> dan <strong>D46</strong> tidak tersambung ke MCU.</li>
-<li><strong>D43</strong> juga menyalakan LED status board (PB7). Pin ini tidak dipakai preset.</li>
+<li><strong>D43</strong> (PB7) dipakai LED status board. Jangan sambungkan apa pun, lihat
+  <a href="#led-status">LED Status</a>.</li>
 <li><strong>A0–A15</strong> hanya input. Karena lewat buffer, pin analog tidak bisa dipakai sebagai output.</li>
 <li>Pada header 10-pin di sisi D8–D13, posisi <strong>SDA</strong> dan <strong>SCL</strong> membawa <strong>CANH</strong> dan <strong>CANL</strong>, dan posisi <strong>AREF</strong> tidak tersambung. Pastikan board Speeduino tidak menyambungkan apa pun ke pin SDA/SCL di header itu.</li>
 </ul>
@@ -527,12 +536,64 @@
 <td>Tahan saat reset atau saat USB dicolok untuk masuk mode DFU</td>
 </tr>
 <tr>
-<td>LED power</td>
+<td>LED power (atas)</td>
 <td>Menyala saat ada suplai 5V</td>
 </tr>
 <tr>
-<td>LED status</td>
-<td>Indikator error di PB7 (D43)</td>
+<td>LED status (bawah, <strong>Signal</strong>)</td>
+<td>Menunjukkan keadaan firmware, lihat di bawah</td>
+</tr>
+</tbody>
+</table>
+<h3 id="led-status">LED Status<a class="headerlink" href="#led-status" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>LED <strong>Signal</strong></th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menyala terus</td>
+<td>Berjalan normal</td>
+</tr>
+<tr>
+<td>Mati</td>
+<td>Ada critical error, atau firmware tidak berjalan</td>
+</tr>
+</tbody>
+</table>
+<p>LED ini tidak berkedip.</p>
+<div class="admonition warning">
+<p class="admonition-title">Jangan sambungkan apa pun ke D43</p>
+<p>D43 aktif saat critical error, dan sesaat setiap kali ECU dinyalakan. Coil
+atau valve idle di pin ini akan ikut aktif.</p>
+</div>
+<p>Cek board Speeduino Anda:</p>
+<table>
+<thead>
+<tr>
+<th>Board Speeduino</th>
+<th>Pakai D43 untuk</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-05 MX5 PNP</td>
+<td>Coil 2</td>
+<td>Tidak ada preset untuk board ini. Jangan sambungkan coil ke D43.</td>
+</tr>
+<tr>
+<td>DIY-EFI CORE4 v1.0</td>
+<td>Kabel kedua valve idle 2 kabel</td>
+<td>Lepas kabel itu dari valve. Preset membiarkan pin ini kosong, tetapi kabelnya tetap tersambung di board.</td>
+</tr>
+<tr>
+<td>v0.2, v0.4, BMW PnP</td>
+<td>Reset control</td>
+<td>Tidak ada. Fungsi ini tidak dipakai.</td>
 </tr>
 </tbody>
 </table>
@@ -547,6 +608,7 @@
 <h2 id="preset-pin-board-speeduino">Preset Pin Board Speeduino<a class="headerlink" href="#preset-pin-board-speeduino" title="Permanent link">&para;</a></h2>
 <p>Pin injektor, coil, trigger, sensor dan output berbeda antar board Speeduino. Firmware menyediakan preset untuk mengisi semuanya sekaligus.</p>
 <p>Di TunerStudio, buka <strong>Controller → Base Tunes</strong>, lalu tekan tombol <strong>Speeduino pins</strong> yang sesuai board Anda. Tersedia preset untuk Speeduino v0.2, v0.3, v0.4, 96-97 MX5 PNP, NA6 MX5 PNP, UA4C, dan beberapa board Speeduino lain. Daftar lengkapnya terlihat di menu tersebut.</p>
+<p>TunerStudio menampilkan pin dengan nama pin MCU, bukan nomor pin Arduino Mega. Contoh: D12 tampil sebagai <code>PA8</code>. Lihat <a href="#tabel-pin">Tabel Pin Arduino Mega ke Pin MCU</a>.</p>
 <p>Setelah tombol ditekan, ECU langsung menyimpan pin baru. Sambungkan ulang TunerStudio supaya nilai baru terbaca, lalu matikan dan nyalakan ECU.</p>
 <p>Preset mengisi:</p>
 <ul>
@@ -563,7 +625,7 @@
 <p>Preset untuk 01-05 MX5 PNP tidak tersedia, karena coil 2 board itu ada di D43 (LED status) dan injektor 2 di D46 (tidak tersambung).</p>
 </div>
 <h2 id="contoh-pin-mapping">Contoh Pin Mapping<a class="headerlink" href="#contoh-pin-mapping" title="Permanent link">&para;</a></h2>
-<p>Dua contoh hasil preset. Pin header adalah nomor pin di header Arduino Mega, dan pin STM32 adalah nama yang tampil di TunerStudio.</p>
+<p>Dua contoh hasil preset. Pin header adalah nomor pin di header Arduino Mega, dan pin STM32 adalah nama yang tampil di TunerStudio. Daftar semua pin ada di <a href="#tabel-pin">Tabel Pin Arduino Mega ke Pin MCU</a>, misalnya D12 = <code>PA8</code>.</p>
 <h3 id="speeduino-v04">Speeduino v0.4<a class="headerlink" href="#speeduino-v04" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -892,8 +954,27 @@
 <p>Software knock membaca pin <strong>PA3</strong>, yaitu <strong>A3</strong> di header Mega. Pada preset yang memakai A3 untuk sensor, misalnya MAP di Speeduino v0.4 atau TPS di UA4C, biarkan knock tetap mati.</p>
 <h3 id="sd-card">SD Card<a class="headerlink" href="#sd-card" title="Permanent link">&para;</a></h3>
 <p>Firmware <code>mazduino-mega100</code> memakai slot microSD di board untuk data logging. Firmware <code>mazduino-mega100-512</code> tidak punya SD card logging.</p>
-<h2 id="tabel-pin-header-ke-stm32">Tabel Pin Header ke STM32<a class="headerlink" href="#tabel-pin-header-ke-stm32" title="Permanent link">&para;</a></h2>
-<p>Di TunerStudio, pin ditampilkan dengan nama pin STM32. Tabel ini dipakai saat mengubah pin secara manual.</p>
+<p><a id="tabel-pin"></a></p>
+<h2 id="tabel-pin-arduino-mega-ke-pin-mcu">Tabel Pin Arduino Mega ke Pin MCU<a class="headerlink" href="#tabel-pin-arduino-mega-ke-pin-mcu" title="Permanent link">&para;</a></h2>
+<p>TunerStudio menampilkan pin dengan nama pin MCU, misalnya D12 = <code>PA8</code> dan A1 = <code>PA1</code>. Pakai tabel ini saat mengubah pin secara manual.</p>
+<h3 id="pin-sensor-tertulis-invalid">Pin Sensor Tertulis INVALID<a class="headerlink" href="#pin-sensor-tertulis-invalid" title="Permanent link">&para;</a></h3>
+<p>Pada firmware sebelum <a href="../mazduino-flasher/#nightly-2026-12-29-2">Nightly 2026-12-29-2</a>, pin sensor (CLT, IAT, MAP, TPS dan lainnya) tertulis <code>INVALID</code>. Mulai rilis itu pin tersebut tampil dengan nama pin MCU. Lakukan:</p>
+<ol>
+<li>Simpan tune Anda sebagai file baru.</li>
+<li>Update firmware, lalu pakai file <code>.ini</code> dari firmware yang sama.</li>
+<li>Kalau aplikasi menanyakan tune mana yang dipakai, pilih nilai yang ada di ECU.
+   Kalau firmware lama Anda dari sebelum 2026-08-20,
+   <a href="../mazduino-flasher/#tune-firmware-lama">muat kembali tune Anda</a>.</li>
+<li>Cek pin sensor dan input switch sesuai board Speeduino Anda. Pilih ulang pin yang masih <code>INVALID</code> dengan nama pin MCU dari tabel, misalnya A1 = <code>PA1</code>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">File <code>.msq</code> dari sebelum Nightly 2026-12-29-2</p>
+<p>File itu tidak menyimpan pin MAP, CLT, IAT, TPS, tegangan aki, AFR,
+barometer dan switch launch. Setelah memuatnya, cek pin tersebut dan pilih
+ulang dari <a href="#tabel-pin">tabel pin</a> kalau salah, sebelum mesin dihidupkan.
+Output dan trigger termuat sendiri. Update firmware biasa dari firmware
+2026-08-20 atau lebih baru mempertahankan semua setelan.</p>
+</div>
 <h3 id="pin-digital">Pin Digital<a class="headerlink" href="#pin-digital" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

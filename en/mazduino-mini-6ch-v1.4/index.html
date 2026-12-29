@@ -368,7 +368,7 @@
     <a href="../../mazduino-mini-6ch-v1.4/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:56:11 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:11:49 UTC">December 29, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Note</strong>: v1.4 was produced. After it, the Mini 6CH line went back to the v1.3 series, because that series supports the DRV8825 stepper module, and its revisions continued up to <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, the current production version.</p>
@@ -1086,8 +1086,22 @@
 <li>Pin 6 (BOOST), MCU PB4: low-side PWM output for a boost control solenoid; connect the other side of the solenoid to 12V</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">PB4 and PB6 are also status LED pins</p>
-<p>The <code>mazduino-mini6ch</code> firmware is shared with v1.3C and later, which use PB4 and PB6 for LEDs. On v1.4, open <strong>Status LEDs</strong>: set <strong>Critical error LED</strong> to <strong>Off</strong> and <strong>Trigger error LED</strong> to <strong>NONE</strong>, Burn, then restart the ECU. After that PB4 can be used for boost and PB6 for VVT. The Critical error LED option is in firmware Nightly 2026-12-09 or newer</p>
+<p class="admonition-title">Update the firmware with the ignition OFF</p>
+<p>The boost output can be active while the ECU is being updated. Turn the
+ignition off, then update the firmware on USB power alone. If the boost
+solenoid still has 12V with the ignition off, or the ignition cannot be
+turned off, unplug the boost solenoid first.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Boost on older firmware</p>
+<p>In firmware before <a href="../mazduino-flasher/#nightly-2026-12-29-2">Nightly 2026-12-29-2</a>, the boost output (PB4)
+could switch on when the ECU starts and at a critical error. Update to that
+release or a newer one, with the engine off.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">PB6 for VVT</p>
+<p>Before using PB6 for VVT, open <strong>Status LEDs</strong>, set <strong>Trigger error LED</strong> to
+<strong>NONE</strong>, Burn, then restart the ECU.</p>
 </div>
 <h4 id="dual-electronic-throttle-body-etb">Dual Electronic Throttle Body (ETB)<a class="headerlink" href="#dual-electronic-throttle-body-etb" title="Permanent link">&para;</a></h4>
 <ul>

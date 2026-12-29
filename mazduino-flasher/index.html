@@ -235,6 +235,10 @@
     <li class="toctree-l2"><a class="reference internal" href="#download-dan-instalasi">Download dan Instalasi</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#sebelum-update-ecu">Sebelum Update ECU</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#firmware-ecu-lebih-lama-dari-2026-08-20">Firmware ECU Lebih Lama dari 2026-08-20</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#langkah-update-ecu">Langkah Update ECU</a>
     </li>
@@ -354,7 +358,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-flasher/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 Desember 2026 21:27:43 UTC">9 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
   <h1 id="update-firmware-dengan-mazduino-flasher">Update Firmware dengan Mazduino Flasher<a class="headerlink" href="#update-firmware-dengan-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> adalah aplikasi desktop untuk mengupdate firmware ECU Mazduino, dash Racedash, dan CAN IO Extender. Untuk ECU, aplikasi ini memasukkan ECU ke mode update sendiri, jadi tidak perlu jumper BOOT0, tidak perlu membuka case, dan tidak perlu software lain.</p>
 <p>Cara lain untuk update firmware ECU adalah lewat <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Pakai salah satu saja.</p>
@@ -388,7 +392,41 @@
 <li>Simpan tune ECU dulu (file <code>.msq</code> dari TunerStudio atau proyek dari Mazduino Tuner). Mazduino Flasher hanya menulis firmware dan tidak menyimpan tune.</li>
 <li>Firmware untuk board yang salah membuat ECU mati sampai di-flash ulang secara manual dalam mode update. Pastikan <strong>Board</strong> sesuai dengan ECU Anda.</li>
 </ul>
+<p><a id="tune-firmware-lama"></a></p>
+<h3 id="firmware-ecu-lebih-lama-dari-2026-08-20">Firmware ECU Lebih Lama dari 2026-08-20<a class="headerlink" href="#firmware-ecu-lebih-lama-dari-2026-08-20" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Tune di ECU kembali ke nilai bawaan</p>
+<p>Kalau firmware di ECU lebih lama dari 2026-08-20, update mengembalikan tune
+ke nilai bawaan. Simpan tune ke file sebelum update.</p>
+</div>
+<p>Cek tanggal firmware di signature, misalnya <code>master.2026.08.20</code> = 20 Agustus
+2026:</p>
+<ul>
+<li><strong>Mazduino Tuner</strong>: tertulis di kanan atas saat ECU terhubung.</li>
+<li><strong>Mazduino Flasher</strong>: klik <strong>Read</strong>, lihat tanggal <strong>built</strong>.</li>
+<li><strong>TunerStudio</strong>: baris <code>signature</code> di file
+  <a href="../downloads/#file-ini-per-versi-firmware"><code>projectCfg/mainController.ini</code></a>.</li>
+</ul>
+<p>Update dari firmware yang lebih lama:</p>
+<ol>
+<li>Simpan tune ke file: <code>.msq</code> dari TunerStudio, atau proyek dari Mazduino Tuner.</li>
+<li>Update firmware.</li>
+<li>Pakai file <code>.ini</code> firmware baru, lalu muat kembali tune Anda. Kalau update
+   lewat Mazduino Tuner, pilih <strong>Restore the tune from before the update</strong>.</li>
+<li>Cek injector, coil, trigger, sensor, dwell, dan pin.</li>
+<li>Burn.</li>
+<li>Baru hidupkan mesin.</li>
+</ol>
+<p>Firmware 2026-08-20 atau lebih baru: tune tetap ada saat di-update. Tetap simpan
+tune sebelum setiap update.</p>
 <h2 id="langkah-update-ecu">Langkah Update ECU<a class="headerlink" href="#langkah-update-ecu" title="Permanent link">&para;</a></h2>
+<p><a id="nightly-2026-12-29-2"></a></p>
+<div class="admonition info">
+<p class="admonition-title">Ada dua rilis tanggal 29 Desember 2026</p>
+<p>Pakai yang berakhiran <strong>-2</strong>:
+<a href="https://github.com/mazduino/mazduino-fw/releases/tag/2026-12-29-2">Nightly 2026-12-29-2</a>,
+bukan <code>2026-12-29</code>.</p>
+</div>
 <ol>
 <li>Pilih tab <strong>ECU</strong> di bagian atas.</li>
 <li>Hubungkan ECU ke Mac dengan kabel USB. Dalam beberapa detik ECU muncul di <strong>Serial port</strong>. Hanya ECU Mazduino yang ditampilkan di daftar ini.</li>

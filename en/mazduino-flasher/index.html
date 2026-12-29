@@ -235,6 +235,10 @@
     <li class="toctree-l2"><a class="reference internal" href="#download-and-installation">Download and Installation</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#before-updating-an-ecu">Before Updating an ECU</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ecu-firmware-older-than-2026-08-20">ECU Firmware Older than 2026-08-20</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#updating-an-ecu">Updating an ECU</a>
     </li>
@@ -354,7 +358,7 @@
     <a href="../../mazduino-flasher/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:16:29 UTC">November 30, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:11:49 UTC">December 29, 2026</span></em></p>
   <h1 id="updating-firmware-with-mazduino-flasher">Updating Firmware with Mazduino Flasher<a class="headerlink" href="#updating-firmware-with-mazduino-flasher" title="Permanent link">&para;</a></h1>
 <p><strong>Mazduino Flasher</strong> is a desktop app for updating the firmware on Mazduino ECUs, Racedash dashes and the CAN IO Extender. For an ECU, it puts the ECU into update mode by itself, so there is no BOOT0 jumper to set, no case to open and no other software to install.</p>
 <p>The other way to update ECU firmware is through <a href="../mazduino-tuner-update-firmware/">Mazduino Tuner</a>. Use either one.</p>
@@ -388,7 +392,44 @@
 <li>Save the ECU's tune first (an <code>.msq</code> file from TunerStudio or a project from Mazduino Tuner). Mazduino Flasher only writes firmware and does not save the tune.</li>
 <li>Firmware for the wrong board leaves the ECU dead until it is reflashed by hand in update mode. Make sure <strong>Board</strong> matches your ECU.</li>
 </ul>
+<p><a id="tune-firmware-lama"></a></p>
+<h3 id="ecu-firmware-older-than-2026-08-20">ECU Firmware Older than 2026-08-20<a class="headerlink" href="#ecu-firmware-older-than-2026-08-20" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">The tune in the ECU goes back to the defaults</p>
+<p>If the firmware on the ECU is older than 2026-08-20, an update returns the
+tune to the defaults. Save the tune to a file before the update.</p>
+</div>
+<p>Check the firmware date in the signature, for example <code>master.2026.08.20</code> =
+20 August 2026:</p>
+<ul>
+<li><strong>Mazduino Tuner</strong>: shown at the top right while the ECU is connected.</li>
+<li><strong>Mazduino Flasher</strong>: click <strong>Read</strong> and look at the <strong>built</strong> date.</li>
+<li><strong>TunerStudio</strong>: the <code>signature</code> line in the
+  <a href="../downloads/#file-ini-per-versi-firmware"><code>projectCfg/mainController.ini</code></a>
+  file.</li>
+</ul>
+<p>Updating from an older firmware:</p>
+<ol>
+<li>Save the tune to a file: an <code>.msq</code> from TunerStudio, or a project from
+   Mazduino Tuner.</li>
+<li>Update the firmware.</li>
+<li>Use the <code>.ini</code> file of the new firmware, then load your tune again. If you
+   update from Mazduino Tuner, choose
+   <strong>Restore the tune from before the update</strong>.</li>
+<li>Check the injectors, coils, trigger, sensors, dwell and pins.</li>
+<li>Burn.</li>
+<li>Only then start the engine.</li>
+</ol>
+<p>Firmware 2026-08-20 or newer: the tune stays through an update. Still save the
+tune before every update.</p>
 <h2 id="updating-an-ecu">Updating an ECU<a class="headerlink" href="#updating-an-ecu" title="Permanent link">&para;</a></h2>
+<p><a id="nightly-2026-12-29-2"></a></p>
+<div class="admonition info">
+<p class="admonition-title">There are two releases of 29 December 2026</p>
+<p>Use the one ending in <strong>-2</strong>:
+<a href="https://github.com/mazduino/mazduino-fw/releases/tag/2026-12-29-2">Nightly 2026-12-29-2</a>,
+not <code>2026-12-29</code>.</p>
+</div>
 <ol>
 <li>Select the <strong>ECU</strong> tab at the top.</li>
 <li>Connect the ECU to the Mac with a USB cable. Within a few seconds it shows up under <strong>Serial port</strong>. Only Mazduino ECUs are listed there.</li>

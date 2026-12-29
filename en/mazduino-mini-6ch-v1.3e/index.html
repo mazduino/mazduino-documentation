@@ -416,7 +416,7 @@
     <a href="../../mazduino-mini-6ch-v1.3e/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:56:11 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:11:49 UTC">December 29, 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13e">Mazduino Mini 6CH (v1.3E)<a class="headerlink" href="#mazduino-mini-6ch-v13e" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3E is the <strong>current production version</strong> of the Mini 6CH line. The connector pinout and MCU pin mapping are the same as v1.3D; what changed are the analog input and temperature sensor settings, and the stepper driver socket. This compact board uses a 32-bit <strong>ARM Cortex-M4 180 MHz</strong> processor and suits 6-cylinder engines, or 4-cylinder engines with additional high-current outputs.</p>
@@ -1272,7 +1272,7 @@
 <li><strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>: Mazduino's firmware based on rusEFI, compatible with the official rusEFI firmware. Use the <code>mazduino-mini6ch</code> build, the same as v1.3C and v1.3D</li>
 <li><strong>Analog divider ratio</strong> (Analog Input Settings): set to <strong>1.56</strong>. Tunes from v1.3D or older boards use 1.516; with that value every analog sensor reads about 3% low</li>
 <li><strong>Pullup resistor</strong> (CLT sensor and IAT sensor): <strong>2700</strong> Ω</li>
-<li><strong>Status LEDs</strong>: The firmware drives the three LEDs on the board: PB7 as <strong>Community Comms LED</strong>, PB6 as <strong>Trigger error LED</strong> and PB4 as <strong>Critical error LED</strong>. All of them are in the <strong>Status LEDs</strong> menu. A new tune already uses these pins. On an older tune, pick <strong>LED 2 v1.3C+ / VVT v1.4 (PB6)</strong> in <strong>Trigger error LED</strong>. Available in firmware Nightly 2026-12-09 or newer</li>
+<li><strong>Status LEDs</strong>: the <strong>Community Comms LED</strong> (PB7) blinks with communication, and the <strong>Critical error LED</strong> (PB4) lights on a critical error. The <strong>Trigger error LED</strong> (PB6) lights on a trigger error and goes off again once the trigger signal reads correctly. All LED pins are in the <strong>Status LEDs</strong> menu, and a new tune already uses them. On an older tune, pick <strong>LED 2 v1.3C+ / VVT v1.4 (PB6)</strong> in <strong>Trigger error LED</strong>. Available in firmware Nightly 2026-12-09 or newer</li>
 <li><strong>Trigger Oscilloscope</strong>: v1.3E routes the crank signal from the VR1 input to the MCU, so its waveform can be viewed in the <strong>Trigger Oscilloscope</strong> logger (Diagnostics &amp; High Speed Loggers tab in TunerStudio). Knock sensing and the trigger scope share one ADC, so first turn off <strong>Knock sensing</strong> in <strong>Knock Control</strong>, Burn, then restart the ECU. Turn it back on when you are done. Available in firmware Nightly 2026-12-09 or newer</li>
 <li><strong>Download</strong>: Firmware and configuration files are on the <a href="../downloads/">downloads page</a></li>
 </ul>
