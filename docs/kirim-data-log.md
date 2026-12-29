@@ -36,11 +36,12 @@ Lihat [Logger dan Real Time](mazduino-tuner-logger.md).
 
 ## 2. Unggah ke mazduino.com/tune
 
-1. Buka [mazduino.com/tune](https://mazduino.com/tune), lalu klik
+1. Masuk dulu ke akun Anda di [mazduino.com](https://mazduino.com/auth/login).
+2. Buka [mazduino.com/tune](https://mazduino.com/tune), lalu klik
    **Buka file tune** dan pilih file `.msq` atau `.mdt`. Kalau diminta INI,
    pilih atau upload file `.ini` firmware ECU Anda.
-2. Di bagian **Bagikan tune ini**, isi **Kendaraan dan mesin**.
-3. Klik **Masuk untuk membagikan**, masuk ke akun Anda, lalu klik **Buat link**.
+3. Di bagian **Bagikan tune ini**, isi **Kendaraan dan mesin**, lalu klik
+   **Buat link**.
 4. Klik **Buka** di samping link.
 5. Di halaman tune itu, klik **Buka log** dan pilih file log.
 6. Klik **Lampirkan log**, lalu tunggu sampai selesai.
