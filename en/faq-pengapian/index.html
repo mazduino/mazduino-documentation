@@ -363,7 +363,7 @@
     <a href="../../faq-pengapian/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:11:49 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 19:07:47 UTC">December 29, 2026</span></em></p>
   <h1 id="ignition-faq">Ignition FAQ<a class="headerlink" href="#ignition-faq" title="Permanent link">&para;</a></h1>
 <p>This page helps you identify the coils on your engine, then choose how to
 connect them to a Mazduino ECU.</p>
@@ -515,9 +515,12 @@ the dwell from the data of that coil.</p>
 <p>These coils are smart coils according to
 <a href="#sources-and-further-reading">Haltech data</a>:</p>
 <ul>
-<li><strong>Honda L12, L13 and L15 non-turbo</strong>, not i-DSI (Jazz, Brio, City and others),
-  and <strong>Honda K20</strong>. Pin 1 = signal, pin 2 = ground to the cylinder head,
-  pin 3 = +12V.</li>
+<li><strong>Honda L12, L13 and L15 non-turbo</strong>, not i-DSI (Jazz, Brio, City and others).
+  Pin 1 = signal, pin 2 = ground to the cylinder head, pin 3 = +12V. These are
+  Haltech's pin numbers, so measure the positions first.</li>
+<li><strong>Honda K20</strong>. Signal = the pin on the latch side, ground to the cylinder
+  head = the middle pin, +12V = the pin on the round side. See the
+  <a href="../pinout-konektor-sensor/#coil-honda-k20-k24">connector photo</a>.</li>
 <li><strong>Toyota 1NZ</strong> (Yaris), <strong>1ZZ and 2ZZ</strong> (Corolla). For the pins, see the car's
   wiring diagram.</li>
 </ul>
