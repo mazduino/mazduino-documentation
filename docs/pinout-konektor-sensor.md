@@ -6,7 +6,7 @@ dihitung dari kiri. Samakan dulu posisi pengunci.
 !!! warning "Ukur dulu sebelum menyambung"
     Urutan pin dan warna kabel bisa berbeda antar mobil. Ukur 12V, 5V dan GND
     dengan multimeter sebelum disambung ke ECU. Jangan pernah memberi 12V ke
-    TPS, TPS memakai 5V.
+    TPS atau MAP, keduanya memakai 5V.
 
 ## Coil Honda K20 / K24
 
@@ -40,6 +40,20 @@ Pengunci di **atas**.
 
 Mobil lain bisa memakai konektor yang sama, tetapi pinnya harus diukur dulu.
 Setelah tersambung, lakukan [Kalibrasi TPS](kalibrasi-tps.md).
+
+## MAP Toyota
+
+![Konektor MAP Toyota](img/pinout/map-toyota.jpg)
+
+Pengunci di **atas**.
+
+| Pin | Fungsi | Sambungkan ke |
+|---|---|---|
+| 1 (kiri) | GND | Ground sensor di ECU |
+| 2 (tengah) | MAP | Input MAP di ECU |
+| 3 (kanan) | 5V | Referensi 5V dari ECU |
+
+Toyota lain biasanya sama, tetapi ukur dulu.
 
 ## Idle Great Corolla
 
