@@ -211,6 +211,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#great-corolla-tps">Great Corolla TPS</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#toyota-map">Toyota MAP</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#great-corolla-idle">Great Corolla Idle</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#honda-jazz-cmp">Honda Jazz CMP</a>
@@ -347,15 +349,15 @@
     <a href="../../pinout-konektor-sensor/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 18:49:01 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 18:55:32 UTC">December 29, 2026</span></em></p>
   <h1 id="sensor-connector-pinouts">Sensor Connector Pinouts<a class="headerlink" href="#sensor-connector-pinouts" title="Permanent link">&para;</a></h1>
 <p>The photos show the <strong>harness connector, seen from the front</strong>. Pins are counted
 from the left. Match the latch position first.</p>
 <div class="admonition warning">
 <p class="admonition-title">Measure before you connect</p>
 <p>Pin order and wire colours can differ between cars. Measure 12V, 5V and GND
-with a multimeter before connecting to the ECU. Never put 12V on the TPS, it
-runs on 5V.</p>
+with a multimeter before connecting to the ECU. Never put 12V on the TPS or MAP,
+they run on 5V.</p>
 </div>
 <h2 id="honda-k20-k24-coil">Honda K20 / K24 Coil<a class="headerlink" href="#honda-k20-k24-coil" title="Permanent link">&para;</a></h2>
 <p><img alt="Honda K20/K24 coil connector" src="../../img/pinout/coil-honda-k20-k24.jpg" /></p>
@@ -426,6 +428,36 @@ the <a href="../faq-pengapian/#jumper-tegangan-ignition">ignition voltage jumper
 </table>
 <p>Other cars may use the same connector, but measure the pins first. Once
 connected, calibrate the TPS in <strong>Sensors → TPS</strong>.</p>
+<h2 id="toyota-map">Toyota MAP<a class="headerlink" href="#toyota-map" title="Permanent link">&para;</a></h2>
+<p><img alt="Toyota MAP connector" src="../../img/pinout/map-toyota.jpg" /></p>
+<p>Latch on <strong>top</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Function</th>
+<th>Connect to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (left)</td>
+<td>GND</td>
+<td>Sensor ground on the ECU</td>
+</tr>
+<tr>
+<td>2 (middle)</td>
+<td>MAP</td>
+<td>MAP input on the ECU</td>
+</tr>
+<tr>
+<td>3 (right)</td>
+<td>5V</td>
+<td>5V reference from the ECU</td>
+</tr>
+</tbody>
+</table>
+<p>Other Toyotas are usually the same, but measure first.</p>
 <h2 id="great-corolla-idle">Great Corolla Idle<a class="headerlink" href="#great-corolla-idle" title="Permanent link">&para;</a></h2>
 <p><img alt="Great Corolla idle connector" src="../../img/pinout/idle-great-corolla.jpg" /></p>
 <p>Latch on <strong>top</strong>.</p>

@@ -211,6 +211,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#tps-great-corolla">TPS Great Corolla</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#map-toyota">MAP Toyota</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#idle-great-corolla">Idle Great Corolla</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#cmp-honda-jazz">CMP Honda Jazz</a>
@@ -347,7 +349,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/pinout-konektor-sensor/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 18:49:01 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 18:55:32 UTC">29 Desember 2026</span></em></p>
   <h1 id="pinout-konektor-sensor">Pinout Konektor Sensor<a class="headerlink" href="#pinout-konektor-sensor" title="Permanent link">&para;</a></h1>
 <p>Foto menunjukkan <strong>konektor di sisi harness, dilihat dari depan</strong>. Nomor pin
 dihitung dari kiri. Samakan dulu posisi pengunci.</p>
@@ -355,7 +357,7 @@ dihitung dari kiri. Samakan dulu posisi pengunci.</p>
 <p class="admonition-title">Ukur dulu sebelum menyambung</p>
 <p>Urutan pin dan warna kabel bisa berbeda antar mobil. Ukur 12V, 5V dan GND
 dengan multimeter sebelum disambung ke ECU. Jangan pernah memberi 12V ke
-TPS, TPS memakai 5V.</p>
+TPS atau MAP, keduanya memakai 5V.</p>
 </div>
 <h2 id="coil-honda-k20-k24">Coil Honda K20 / K24<a class="headerlink" href="#coil-honda-k20-k24" title="Permanent link">&para;</a></h2>
 <p><img alt="Konektor coil Honda K20/K24" src="../img/pinout/coil-honda-k20-k24.jpg" /></p>
@@ -425,6 +427,36 @@ TPS, TPS memakai 5V.</p>
 </table>
 <p>Mobil lain bisa memakai konektor yang sama, tetapi pinnya harus diukur dulu.
 Setelah tersambung, lakukan <a href="../kalibrasi-tps/">Kalibrasi TPS</a>.</p>
+<h2 id="map-toyota">MAP Toyota<a class="headerlink" href="#map-toyota" title="Permanent link">&para;</a></h2>
+<p><img alt="Konektor MAP Toyota" src="../img/pinout/map-toyota.jpg" /></p>
+<p>Pengunci di <strong>atas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Fungsi</th>
+<th>Sambungkan ke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (kiri)</td>
+<td>GND</td>
+<td>Ground sensor di ECU</td>
+</tr>
+<tr>
+<td>2 (tengah)</td>
+<td>MAP</td>
+<td>Input MAP di ECU</td>
+</tr>
+<tr>
+<td>3 (kanan)</td>
+<td>5V</td>
+<td>Referensi 5V dari ECU</td>
+</tr>
+</tbody>
+</table>
+<p>Toyota lain biasanya sama, tetapi ukur dulu.</p>
 <h2 id="idle-great-corolla">Idle Great Corolla<a class="headerlink" href="#idle-great-corolla" title="Permanent link">&para;</a></h2>
 <p><img alt="Konektor idle Great Corolla" src="../img/pinout/idle-great-corolla.jpg" /></p>
 <p>Pengunci di <strong>atas</strong>.</p>
