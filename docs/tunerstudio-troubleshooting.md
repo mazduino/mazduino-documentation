@@ -45,6 +45,8 @@ Mesin belum pernah hidup dengan ECU ini? Ikuti [Start Pertama](start-pertama.md)
    - Verifikasi bentuk gelombang sesuai dengan tipe sensor
    - Ganti sensor jika diperlukan
 
+Masih RPM 0 atau tidak sinkron? [Kirim data log](kirim-data-log.md).
+
 ### 2. Pembacaan Wideband O2 Sensor Tidak Benar
 
 **Gejala**:

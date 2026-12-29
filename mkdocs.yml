@@ -25,6 +25,7 @@ nav:
     - 9. Start Mesin: start-mesin.md
     - 10. Setelah Mesin Hidup: start-setelah-hidup.md
     - Troubleshooting Start: start-troubleshooting.md
+    - Kirim Data Log: kirim-data-log.md
     - AC dan Aksesori: start-aksesori.md
   - ECU:
       - Mazduino LITE:
@@ -161,6 +162,7 @@ plugins:
             9. Start Mesin: 9. Starting the Engine
             10. Setelah Mesin Hidup: 10. After the Engine Runs
             Troubleshooting Start: First Start Troubleshooting
+            Kirim Data Log: Send a Data Log
             AC dan Aksesori: AC and Accessories
             Dash R4 (4" bulat): Dash R4 (4" round)
             Input Tambahan Dash R4: Dash R4 Extra Inputs
