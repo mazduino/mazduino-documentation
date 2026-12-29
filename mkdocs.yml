@@ -71,6 +71,7 @@ nav:
       - IGBT 8CH: igbt-8ch.md
   - Sensor dan Wiring: 
     - Persiapan: persiapan-sensor-wiring.md
+    - Pinout Konektor Sensor: pinout-konektor-sensor.md
     - Rekomendasi Ukuran Kabel: rekomendasi-ukuran-kabel.md
     - FAQ Pengapian: faq-pengapian.md
   - Manual Mazduino Tuner:
@@ -171,6 +172,7 @@ plugins:
             Aksesori: Accessories
             Sensor dan Wiring: Sensors and Wiring
             Persiapan: Preparation
+            Pinout Konektor Sensor: Sensor Connector Pinouts
             Rekomendasi Ukuran Kabel: Wire Size Guide
             FAQ Pengapian: Ignition FAQ
             Manual Mazduino Tuner: Mazduino Tuner Manual

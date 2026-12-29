@@ -26,6 +26,8 @@ jadi tidak wajar saat tuning.
 Belum yakin coil Anda smart coil atau dumb coil? Cek dulu di
 [FAQ Pengapian](faq-pengapian.md).
 
+Pin konektor coil: [Pinout Konektor Sensor](pinout-konektor-sensor.md).
+
 **Kipas radiator** (**Setup → Cooling Fans**):
 
 - **Output** Fan 1 sesuai pin relay kipas. Fan 2 = NONE kalau tidak dipakai.
