@@ -5,8 +5,8 @@ from the left. Match the latch position first.
 
 !!! warning "Measure before you connect"
     Pin order and wire colours can differ between cars. Measure 12V, 5V and GND
-    with a multimeter before connecting to the ECU. Never put 12V on the TPS, it
-    runs on 5V.
+    with a multimeter before connecting to the ECU. Never put 12V on the TPS or MAP,
+    they run on 5V.
 
 ## Honda K20 / K24 Coil
 
@@ -42,6 +42,20 @@ Latch on **top**.
 
 Other cars may use the same connector, but measure the pins first. Once
 connected, calibrate the TPS in **Sensors → TPS**.
+
+## Toyota MAP
+
+![Toyota MAP connector](img/pinout/map-toyota.jpg)
+
+Latch on **top**.
+
+| Pin | Function | Connect to |
+|---|---|---|
+| 1 (left) | GND | Sensor ground on the ECU |
+| 2 (middle) | MAP | MAP input on the ECU |
+| 3 (right) | 5V | 5V reference from the ECU |
+
+Other Toyotas are usually the same, but measure first.
 
 ## Great Corolla Idle
 
