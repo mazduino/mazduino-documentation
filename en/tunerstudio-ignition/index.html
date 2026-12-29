@@ -381,7 +381,7 @@
     <a href="../../tunerstudio-ignition/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:11:19 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 07:15:20 UTC">December 29, 2026</span></em></p>
   <h1 id="ignition-menu">Ignition Menu<a class="headerlink" href="#ignition-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Ignition</strong> menu holds every spark setting: the timing table, temperature timing corrections, coil dwell, coil outputs and knock control. It is the <strong>Ignition</strong> button in the TunerStudio top menu bar.</p>
 <p>Trigger settings (CKP/CMP, Trigger Angle Advance) are not here but in the Setup menu. See <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. A correct timing table means nothing until the trigger offset has been checked with a timing light.</p>
@@ -484,6 +484,20 @@
 <p><strong>Ignition → Dwell</strong></p>
 <p><img alt="Dwell" src="../../img/tunerstudio/ignition-dwell.jpg" /></p>
 <p>Dwell is how long the coil charges before it fires. Too short gives a weak spark and misfires at high RPM or high load. Too long heats up the coil and its driver until they fail.</p>
+<div class="admonition note">
+<p class="admonition-title">Dwell can be changed in TunerStudio</p>
+<p>The dwell that comes with the firmware is a base map, a starting value. Set it
+to the data of your coil:</p>
+<ol>
+<li>Make sure the battery voltage in TunerStudio matches a multimeter. If it
+   differs, <a href="../kalibrasi-tegangan-aki/">calibrate it first</a>.</li>
+<li>Running dwell: <strong>Ignition → Dwell → Dwell time base</strong>.</li>
+<li>Battery voltage correction: <strong>Ignition → Dwell → Dwell voltage
+   correction</strong>.</li>
+<li>Cranking dwell: <strong>Cranking → Cranking settings → Fixed Cranking Dwell</strong>.
+   The battery voltage correction does not apply to it.</li>
+</ol>
+</div>
 <p><strong>Dwell time base</strong> (top curve): dwell in ms against RPM, 8 points.</p>
 <p><strong>Dwell voltage correction</strong> (bottom curve): dwell multiplier against battery voltage. 1.00 = no correction. At low voltage (for example while cranking) the coil needs longer to charge, so the multiplier goes above 1.00. At high voltage it goes below 1.00 so the coil does not overheat.</p>
 <p>The screenshot shows a flat 4.00 ms dwell and a flat 1.00 multiplier. Those are sample project values, not your coil's specification.</p>

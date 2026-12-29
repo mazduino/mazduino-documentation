@@ -381,7 +381,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-ignition/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:11:19 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 07:15:20 UTC">29 Desember 2026</span></em></p>
   <h1 id="menu-ignition">Menu Ignition<a class="headerlink" href="#menu-ignition" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Ignition</strong> berisi semua pengaturan pengapian: tabel timing, koreksi timing dari suhu, dwell coil, output coil, dan knock control. Menu ini ada di tombol <strong>Ignition</strong> pada baris menu atas TunerStudio.</p>
 <p>Pengaturan trigger (CKP/CMP, Trigger Angle Advance) tidak ada di sini, tapi di menu Setup. Lihat <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. Timing yang benar di tabel tidak ada artinya kalau trigger offset belum dicek dengan timing light.</p>
@@ -484,6 +484,19 @@
 <p><strong>Ignition → Dwell</strong></p>
 <p><img alt="Dwell" src="../img/tunerstudio/ignition-dwell.jpg" /></p>
 <p>Dwell adalah lama coil diisi sebelum spark. Terlalu pendek membuat spark lemah dan misfire di RPM tinggi atau beban tinggi. Terlalu panjang membuat coil dan driver panas, sampai rusak.</p>
+<div class="admonition note">
+<p class="admonition-title">Dwell bisa diubah di TunerStudio</p>
+<p>Dwell bawaan firmware adalah base map, yaitu nilai awal. Sesuaikan dengan
+data coil Anda:</p>
+<ol>
+<li>Pastikan tegangan aki di TunerStudio sama dengan multimeter. Kalau beda,
+   <a href="../kalibrasi-tegangan-aki/">kalibrasi dulu</a>.</li>
+<li>Dwell saat mesin jalan: <strong>Ignition → Dwell → Dwell time base</strong>.</li>
+<li>Koreksi tegangan aki: <strong>Ignition → Dwell → Dwell voltage correction</strong>.</li>
+<li>Dwell saat cranking: <strong>Cranking → Cranking settings → Fixed Cranking
+   Dwell</strong>. Nilai ini tidak kena koreksi tegangan aki.</li>
+</ol>
+</div>
 <p><strong>Dwell time base</strong> (kurva atas): dwell dalam ms terhadap RPM, 8 titik.</p>
 <p><strong>Dwell voltage correction</strong> (kurva bawah): pengali dwell terhadap tegangan aki. 1.00 = tanpa koreksi. Saat tegangan rendah (misalnya saat cranking) coil butuh waktu lebih lama untuk terisi, jadi pengali di atas 1.00. Saat tegangan tinggi, pengali di bawah 1.00 supaya coil tidak terlalu panas.</p>
 <p>Di screenshot, dwell rata 4.00 ms dan pengali rata 1.00. Itu nilai project contoh, bukan spesifikasi coil Anda.</p>
