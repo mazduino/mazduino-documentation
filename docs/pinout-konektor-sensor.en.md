@@ -8,6 +8,8 @@ from the left. Match the latch position first.
     with a multimeter before connecting to the ECU. Never put 12V on the TPS or MAP,
     they run on 5V.
 
+<a id="coil-honda-k20-k24"></a>
+
 ## Honda K20 / K24 Coil
 
 ![Honda K20/K24 coil connector](img/pinout/coil-honda-k20-k24.jpg)
@@ -16,11 +18,11 @@ Latch on the **right**.
 
 | Pin | Function | Connect to |
 |---|---|---|
-| 1 (left) | 12V | 12V from a fused ignition relay |
-| 2 (middle) | GND | Engine ground |
-| 3 (right) | SIG | ECU ignition output (not the LITE IGBT variant) |
+| Left (round side) | 12V | 12V from a fused ignition relay |
+| Middle | GND | Engine ground |
+| Right (latch side) | SIG | ECU ignition output (not the LITE IGBT variant) |
 
-Pins count from the left of the photo. The Ignition FAQ counts from the other end (pin 1 = signal, pin 3 = 12V), so follow the position in the photo.
+Pin numbers differ between sources, so follow the latch position in the photo.
 
 This is a **smart coil**, so no IGBT module is needed. Before connecting, check
 the [ignition voltage jumper](faq-pengapian.md#jumper-tegangan-ignition).
