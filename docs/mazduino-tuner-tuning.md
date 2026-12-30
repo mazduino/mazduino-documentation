@@ -12,39 +12,24 @@ Setiap perubahan melewati tiga tahap:
 2. **RAM ECU** — perubahan dikirim ke ECU dan langsung dipakai mesin, tetapi hilang jika ECU mati.
 3. **Flash** — perubahan disimpan permanen dengan **Burn**.
 
-Secara default aplikasi **tidak boleh menulis** ke ECU. Selama itu, semua edit hanya lokal dan
-aman untuk dicoba.
+Saat ECU terhubung, setiap edit langsung dikirim ke RAM ECU dan dipakai mesin. Tanpa ECU, edit
+hanya lokal.
 
 ![Edit lokal yang belum dikirim](img/mazduino-tuner/ve-edit.png)
 
-Pada contoh di atas sembilan sel dinaikkan. Sel-selnya bergaris putus-putus, tertulis
-**9 cells not sent**, dan tombol **Send to ECU (15 B)** menyala. Klik **Undo** (Ctrl+Z) untuk
-membatalkan.
+Pada contoh di atas sembilan sel dinaikkan dan belum dikirim: sel-selnya bergaris putus-putus,
+tertulis **9 cells not sent**, dan tombol **Send to ECU (15 B)** menyala. Klik **Undo** (Ctrl+Z)
+untuk membatalkan.
 
-### Allow writes
+### Kirim dan Burn
 
-Klik **Allow writes** di toolbar untuk mengizinkan aplikasi menulis ke ECU. Aplikasi meminta
-konfirmasi:
-
-![Konfirmasi Allow writes](img/mazduino-tuner/allow-writes-dialog.png)
-
-Setelah diizinkan, tombol berwarna oranye dan label halaman berubah menjadi **writes allowed**:
-
-![Toolbar saat menulis diizinkan](img/mazduino-tuner/toolbar-writes-on.png)
-
-Selama Allow writes aktif:
-
-- Setiap edit langsung dikirim ke **RAM ECU** dan langsung dipakai mesin.
-- **Send to ECU** mengirim perubahan yang tertunda (misalnya yang dibuat sebelum Allow writes
-  dinyalakan).
-- **Burn** (Ctrl+B) menyimpan ke flash. Status bar menampilkan **Saved to flash** jika semua sudah
-  tersimpan.
-
-Izin ini hanya berlaku sampai disconnect. Klik **Allow writes** lagi untuk mematikannya.
+- **Send to ECU** mengirim perubahan yang tertunda, misalnya yang dibuat saat ECU belum terhubung.
+- **Burn** (Ctrl+B) menyimpan ke flash. Status bar menampilkan **Saved in the ECU** (Tersimpan di
+  ECU) jika semua sudah tersimpan.
 
 !!! warning "Perhatikan kondisi mesin"
-    Dengan Allow writes aktif, perubahan langsung dipakai mesin. Pastikan Anda memahami nilai yang
-    diubah, terutama saat mesin menyala.
+    Perubahan langsung dipakai mesin. Pastikan Anda memahami nilai yang diubah, terutama saat
+    mesin menyala.
 
 ## Halaman Pengaturan
 
@@ -89,7 +74,7 @@ Saat ECU terhubung, sel yang sedang dipakai mesin ditandai di tabel.
 
 Tombol **AT** di tabel VE membuka panel autotune. Panel ini mengusulkan koreksi VE dari lambda
 terukur dibanding target, sel per sel. **Ctrl+T** menerapkan koreksi pada sel di posisi mesin.
-Jika Allow writes mati, koreksi hanya mengubah tune lokal dan bisa dikirim ke ECU nanti. Saat
+Tanpa ECU, koreksi hanya mengubah tune lokal dan bisa dikirim ke ECU nanti. Saat
 autotune berjalan, status bar menampilkan penandanya.
 
 ## Kurva

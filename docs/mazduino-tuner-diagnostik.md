@@ -60,7 +60,7 @@ Silinder menyala kembali sendiri:
 
 Syarat:
 
-- **Allow writes** aktif.
+- ECU terhubung.
 - Mesin menyala.
 - **Injection mode = Sequential**. Pada mode batch atau simultaneous, satu injektor juga mengisi
   silinder lain, jadi fitur ini ditolak.

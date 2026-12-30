@@ -6,7 +6,7 @@ The Mazduino Compact v2.2 ECU is the latest evolution of the 4-channel standalon
 
 **New in v2.2:**
 
-- **High Side Switching**: High-side MOSFET output for alternator control, VVT and other 12V switching
+- **High Side Switching**: High-side 12 V signal output, to a relay or an external driver
 
 - **Enhanced Pin Mapping**: Connector pin 22 is assigned to the High Side output
 
@@ -28,7 +28,7 @@ The Mazduino Compact v2.2 ECU is the latest evolution of the 4-channel standalon
 
 - 5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan and tachometer control
 - 4x 12V or 5V outputs for ignition coil signals
-- **NEW: 1x High Side Switching** for alternator/VVT/12V switching control
+- **1x High Side Switching** (12 V signal, to a relay or an external driver)
 
 - 168 MHz ARM Cortex-M4 processor
 - Data communication via CANbus
@@ -43,13 +43,8 @@ The Mazduino Compact v2.2 ECU is the latest evolution of the 4-channel standalon
 
 - **Voltage**: 12V switching capability
 
-- **Current Rating**: High current handling for heavy loads
+- **Applications**: 12 V signal to a relay or an external driver
 
-- **Applications**: 
-  - Alternator field control
-  - Variable Valve Timing (VVT) solenoid
-  - High current 12V loads
-  - Auxiliary systems control
 - **MCU Control**: Pin PA8 for PWM control and digital switching
 
 ## Wiring and Installation
@@ -195,15 +190,8 @@ For advanced users and firmware development, here is the STM32F407VGT6 pin assig
 
 - **Output Type**: High-side P-channel MOSFET, 12V, PWM/digital support
 
-- **Applications**: Alternator field control, VVT solenoid, or other 12V loads
-
-Wiring example:
-```
-Pin 22 (High Side) → VVT Solenoid (+)
-VVT Solenoid (-) → Vehicle Ground
-```
-
-> Always use a fuse that matches the load rating. Turn off power before wiring.
+!!! warning "A signal only"
+    Never connect a solenoid to pin 22 directly. Use a relay or an external driver.
 
 ## Notes
 

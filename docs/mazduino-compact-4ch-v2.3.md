@@ -32,7 +32,7 @@ ECU Mazduino Compact v2.3 adalah versi terbaru dari Engine Control Unit standalo
 
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - 4x output 12V atau 5V untuk sinyal koil pengapian
-- **1x High Side Switching** untuk kontrol alternator/VVT/12V switching
+- **1x High Side Switching** (sinyal 12 V, ke relay atau driver eksternal)
 - Prosesor 168 MHz ARM Cortex-M4
 - Komunikasi data via CANbus
 - Komunikasi data via USB Type-C

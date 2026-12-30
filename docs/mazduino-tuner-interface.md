@@ -23,7 +23,7 @@ dilepas sehingga bisa dipakai aplikasi lain.
 | Bagian | Letak | Fungsi |
 |---|---|---|
 | **Judul jendela** | paling atas | Versi aplikasi, status koneksi, nama proyek, dan firmware |
-| **Toolbar** | atas | Open/Save proyek, port, Connect, Allow writes, Send to ECU, Burn, Firmware, Settings |
+| **Toolbar** | atas | Open/Save proyek, port, Connect, Send to ECU, Burn, Firmware, Settings |
 | **Menu** | kiri | Semua halaman pengaturan ECU, dikelompokkan per sistem mesin, dengan pencarian |
 | **Halaman** | tengah | Pengaturan, tabel, atau kurva dari menu yang dipilih |
 | **Panel bawah** | bawah | Logger, Real Time, dan Shortcuts |
@@ -44,15 +44,12 @@ Judul jendela menunjukkan:
 
 ### Toolbar
 
-![Toolbar](img/mazduino-tuner/toolbar.png)
-
 | Tombol | Fungsi |
 |---|---|
 | **Open** | Membuka proyek tune `.mdt`. Bisa diedit tanpa ECU; saat ECU terhubung tune dibandingkan. |
 | **Save** | Menyimpan tune ke proyek `.mdt`. Shift+klik untuk menyimpan sebagai file baru. |
 | **Port** | Memilih port USB ECU |
 | **Connect / Disconnect** | Menghubungkan atau melepas ECU |
-| **Allow writes** | Mengizinkan aplikasi menulis ke ECU (hanya sesi ini) |
 | **Send to ECU** | Mengirim perubahan yang tertunda ke RAM ECU |
 | **Burn** | Menyimpan isi RAM ECU ke flash agar tetap ada setelah ECU mati |
 | **Firmware** | Update firmware ECU. Lihat [Update Firmware](mazduino-tuner-update-firmware.md). |
@@ -122,7 +119,7 @@ Baris nilai di bawah panel selalu terlihat. Ada beberapa tab (General Tuning, Id
 |---|---|
 | **Connected · COM5** | ECU terhubung di port tersebut |
 | **ECU OK** | Tidak ada error kritis di ECU |
-| **Saved to flash** | Semua perubahan sudah di-burn. Jika belum, tombol Burn ikut menyala. |
+| **Saved in the ECU** | Semua perubahan sudah di-burn. Jika belum, tombol Burn ikut menyala. |
 | Pesan | Pesan terakhir aplikasi, misalnya hasil edit atau burn |
 | `50 Hz · 1 ms · 2216 B` | Kecepatan data live, waktu respons ECU, dan ukuran data per baca |
 | **INI** | Sumber file definisi (cache, unduhan, atau file) |
