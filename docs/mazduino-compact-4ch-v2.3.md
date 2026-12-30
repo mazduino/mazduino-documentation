@@ -110,7 +110,7 @@ ECU Mazduino Compact v2.3 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 22 | High Side Out | Output High Side MOSFET |
 | 23 | CLT | Suhu coolant |
 | 24 | TPS | Sensor posisi throttle |
-| 25 | O2 | Sensor oksigen |
+| 25 | O2 | O2 sensor |
 | 26 | MAP | Tekanan absolut manifold |
 | 27 | IAT | Suhu udara masuk |
 | 28 | Spare Analog | Input analog cadangan |

@@ -60,7 +60,7 @@ Kalau TunerStudio menampilkan pesan **signature** tidak cocok, berarti file `.in
 | **Fuel** | VE, injector, target AFR, warmup, DFCO, closed loop, acceleration enrichment | [Menu Fuel](tunerstudio-fuel-system.md) |
 | **Ignition** | Tabel ignition, koreksi CLT/IAT, dwell, hardware coil, multispark, knock | [Menu Ignition](tunerstudio-ignition.md) |
 | **Cranking** | Bahan bakar dan timing saat starter, priming, after-start enrichment | [Menu Cranking](tunerstudio-cranking.md) |
-| **Idle** | Kontrol idle, target RPM, katup idle, rotational idle | [Menu Idle](tunerstudio-idle.md) |
+| **Idle** | Kontrol idle, target RPM, idle valve, rotational idle | [Menu Idle](tunerstudio-idle.md) |
 | **Advanced** | Launch control, boost, VVT, GPPWM, analog multi-switch, Lua, transmisi | [Menu Advanced](tunerstudio-advanced.md) |
 | **Sensors** | Kalibrasi CLT, IAT, TPS, MAP, O2 dan sensor lain | [Menu Sensors](tunerstudio-sensors.md) |
 | **CAN-bus** | Setting CAN, broadcast ke dash, CAN input dan output | [Menu CAN-bus](tunerstudio-canbus.md) |

@@ -233,7 +233,7 @@ DFCO hanya aktif kalau **semua** syarat di bawah terpenuhi: CLT, TPS, MAP, RPM, 
 
 **Inhibit closed loop fuel after cut**: closed loop (STFT) berhenti selama sekian detik setelah bahan bakar kembali disuntik, supaya pembacaan O2 yang lean sisa cut tidak dikoreksi.
 
-**Ignition retard during cut**: Timing dimundurkan sebanyak ini (maksimal 30°) selama cut, supaya hentakan saat fuel kembali lebih halus.
+**Ignition retard during cut**: Timing di-retard sebanyak ini (maksimal 30°) selama cut, supaya hentakan saat fuel kembali lebih halus.
 
 **After cut timing ramp-in time**: Waktu untuk mengembalikan timing ke normal setelah fuel kembali disuntik.
 

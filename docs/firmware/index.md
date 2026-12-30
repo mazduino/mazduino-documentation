@@ -100,7 +100,7 @@ ECU dapat menerima data dari bus CAN dan menggunakannya sebagai input sensor ata
 
 | Fitur | Kegunaan |
 |---|---|
-| [AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map) | Tambahan bahan bakar saat AC menyala, untuk mesin Alpha-N dengan katup idle bypass |
+| [AC Idle fuel adder](../tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map) | Tambahan bahan bakar saat AC menyala, untuk mesin Alpha-N dengan idle valve bypass |
 | [STFT enable switch](../tunerstudio-fuel-system.md#enable-switch-stft-opsional) | Switch untuk menyalakan atau mematikan short term fuel trim |
 | [DFCO enable switch](../tunerstudio-fuel-system.md#enable-switch-opsional) | Switch untuk menyalakan atau mematikan DFCO dari kabin |
 

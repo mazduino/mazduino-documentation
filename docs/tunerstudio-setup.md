@@ -70,7 +70,7 @@ Kesalahan umum: firing order salah (idle kasar, misfire), displacement tidak ses
 |---|---|
 | **Cut fuel on RPM limit** | Limiter memotong bahan bakar. Lebih halus dan paling aman untuk mesin. |
 | **Cut spark on RPM limit** | Limiter memotong pengapian. Bisa menimbulkan letupan di knalpot. Beberapa mesin bisa rusak di valvetrain dengan spark cut; fuel cut jauh lebih aman. |
-| **Use Engine Temperature RPM limit curve** | **yes** = batas RPM diambil dari kurva suhu mesin di kanan (4 titik CLT → RPM). **RPM hard limit** dan Soft RPM Limit jadi abu-abu. Berguna untuk membatasi RPM saat mesin masih dingin. |
+| **Use Engine Temperature RPM limit curve** | **yes** = rev limit diambil dari kurva suhu mesin di kanan (4 titik CLT → RPM). **RPM hard limit** dan Soft RPM Limit jadi abu-abu. Berguna untuk membatasi RPM saat mesin masih dingin. |
 | **RPM hard limit** | RPM maksimum. Isi di bawah redline mesin, misalnya 500-1000 RPM di bawahnya untuk mesin standar. |
 | **RPM limit hysteresis** | Cut berhenti setelah RPM turun sebesar nilai ini. Contoh: limit 7200, hysteresis 200, cut aktif sampai RPM turun ke 7000. |
 | **Boost cut pressure** | Tekanan MAP absolut yang memicu fuel cut (overboost). **0 = boost cut mati.** |
@@ -121,7 +121,7 @@ Tips:
 
 ![Lambda Protection](img/tunerstudio/setup-lambda-protection.jpg)
 
-Memotong bahan bakar kalau campuran terlalu kurus dibanding target, misalnya karena pompa bensin lemah saat beban tinggi. Butuh sensor wideband. Menu ini hanya muncul kalau injeksi aktif.
+Memotong bahan bakar kalau campuran terlalu lean dibanding target, misalnya karena pompa bensin lemah saat beban tinggi. Butuh sensor wideband. Menu ini hanya muncul kalau injeksi aktif.
 
 1. **Lambda protection**: **enabled**. Field lain abu-abu selama disabled.
 2. Kondisi pengecekan, semua harus terpenuhi: **Check above load**, **and above TPS**, **and above RPM**. Lambda harus di luar batas selama **and after delay** sebelum cut.
@@ -129,7 +129,7 @@ Memotong bahan bakar kalau campuran terlalu kurus dibanding target, misalnya kar
 4. **Lambda Difference Table** (Maximum Lambda Deviation, sumbu RPM x load): selisih lambda yang diizinkan di atas target. Nilai dalam lambda, bukan AFR.
 
 !!! warning
-    Isi tabel deviasi sebelum mengaktifkan proteksi. Dengan tabel 0 seperti di screenshot, campuran sedikit saja lebih kurus dari target sudah dianggap bahaya. Contoh titik awal 0.10 (sekitar 1.5 AFR untuk bensin).
+    Isi tabel deviasi sebelum mengaktifkan proteksi. Dengan tabel 0 seperti di screenshot, campuran sedikit saja lebih lean dari target sudah dianggap bahaya. Contoh titik awal 0.10 (sekitar 1.5 AFR untuk bensin).
 
 Pengecekan berhenti sementara selama sekitar 2 detik setelah ada fuel cut lain dan setelah DFCO, dan tidak dilakukan kalau sinyal wideband tidak valid. Kalau proteksi terlalu sensitif, naikkan ambang load/RPM, perbesar deviasi, atau tambah delay.
 
@@ -141,7 +141,7 @@ Pengecekan berhenti sementara selama sekitar 2 detik setelah ada fuel cut lain d
 
 ![Misfire Detection](img/tunerstudio/setup-misfire-detection.jpg)
 
-Deteksi misfire dari putaran poros engkol, hanya saat idle dan untuk mesin secara keseluruhan (tidak per silinder). ECU mengukur waktu setiap langkah pembakaran dan membandingkannya dengan rata-rata (baseline) ditambah K kali variasi normal (wobble). Langkah yang terlalu lambat ditandai sebagai misfire. Setelah jumlah misfire mencapai ambang, ECU mencatat kode **P0300** dan lampu CEL menyala sampai ECU dimatikan.
+Deteksi misfire dari putaran crankshaft, hanya saat idle dan untuk mesin secara keseluruhan (tidak per silinder). ECU mengukur waktu setiap langkah pembakaran dan membandingkannya dengan rata-rata (baseline) ditambah K kali variasi normal (wobble). Langkah yang terlalu lambat ditandai sebagai misfire. Setelah jumlah misfire mencapai ambang, ECU mencatat kode **P0300** dan lampu CEL menyala sampai ECU dimatikan.
 
 !!! warning "Belum aktif di board Mazduino"
     Dialog ini tampil di TunerStudio, tetapi pada firmware Mazduino saat ini kode deteksinya tidak ikut di-build untuk prosesor STM32F4 yang dipakai semua board Mazduino. Karena itu indikator **misfireDetectionActive** tetap **No** dan grafik di kanan menampilkan angka acak seperti di screenshot. Biarkan **disabled**.
@@ -153,7 +153,7 @@ Field yang muncul setelah **Enable misfire detection** = enabled:
 | **Count threshold (latches MIL)** | Jumlah misfire sampai lampu CEL menyala. 0 = hanya memantau. |
 | **Min flagged firings in window** / **Window size (recent firings)** | Misfire baru dihitung kalau minimal N langkah ditandai dalam M langkah terakhir. |
 | **K multiplier (sensitivity)** | Ambang = baseline + K x wobble. Lebih besar = kurang sensitif. |
-| **Window start / Window end (deg after TDC)** | Jendela pengukuran setelah TDC tiap silinder. Harus lebih lebar dari jarak antar gigi trigger. |
+| **Window start / Window end (deg after TDC)** | Jendela pengukuran setelah TDC tiap silinder. Harus lebih lebar dari jarak antar tooth trigger. |
 | **EMA alpha** dan **Wobble alpha** | Kecepatan baseline dan wobble mengikuti perubahan. Biarkan nilai bawaan. |
 | **Settle cycles before detection** | Jumlah langkah setelah masuk idle sebelum deteksi dimulai. |
 
@@ -165,21 +165,21 @@ Field yang muncul setelah **Enable misfire detection** = enabled:
 
 ![Trigger](img/tunerstudio/setup-trigger.jpg)
 
-Trigger memberi tahu ECU posisi poros engkol. Tanpa sinkronisasi trigger yang benar, mesin tidak akan hidup, atau timing tidak sesuai tabel.
+Trigger memberi tahu ECU posisi crankshaft. Tanpa sinkronisasi trigger yang benar, mesin tidak akan hidup, atau timing tidak sesuai tabel.
 
 ### Primary Trigger
 
 | Field | Keterangan |
 |---|---|
 | **Strokes** | **Four Stroke** untuk mesin mobil dan motor 4-tak. |
-| **Trigger type** | Jenis roda trigger, misalnya **60-2** atau **36-1**, atau pola khusus mesin tertentu. **custom toothed wheel** untuk roda dengan gigi hilang yang tidak ada di daftar: isi **Total tooth count** dan **Missing/skipped tooth count**. |
+| **Trigger type** | Jenis roda trigger, misalnya **60-2** atau **36-1**, atau pola khusus mesin tertentu. **custom toothed wheel** untuk roda dengan missing tooth yang tidak ada di daftar: isi **Total tooth count** dan **Missing/skipped tooth count**. |
 | **Skipped wheel location** | **On crankshaft** atau **On camshaft**, tempat roda bergigi itu dipasang. |
 | **Trigger Angle Advance** | Sudut antara titik sinkron trigger dan TDC silinder 1, dalam derajat. Positif kalau titik sinkron sebelum TDC. |
 | **Crank Sensor (Primary channel)** | Input sensor crank. Sudah terisi sesuai board. Labelnya menjadi **Cam Sensor (Primary channel)** kalau roda trigger ada di cam. |
 | **Primary Edge** | **Rising** atau **Falling**, sisi sinyal yang dibaca. |
 | **Secondary channel** / **Secondary Edge** | Hanya untuk jenis trigger dengan dua roda. Abu-abu untuk trigger lain. |
 
-Satu siklus 4-tak = 720°. Untuk jenis trigger khusus mesin tertentu, offset sudah ada di dalam pola, jadi mulai dari **0**. Untuk roda umum seperti 60-2 dan 36-1, isi sudut dari gigi hilang ke TDC, lalu **selalu** cek dengan timing light: lihat [Cek Timing dengan Timing Light](tunerstudio-ignition.md#cek-timing-dengan-timing-light).
+Satu siklus 4-tak = 720°. Untuk jenis trigger khusus mesin tertentu, offset sudah ada di dalam pola, jadi mulai dari **0**. Untuk roda umum seperti 60-2 dan 36-1, isi sudut dari missing tooth ke TDC, lalu **selalu** cek dengan timing light: lihat [Cek Timing dengan Timing Light](tunerstudio-ignition.md#cek-timing-dengan-timing-light).
 
 Pin input bawaan sudah sesuai revisi terbaru tiap board. Untuk revisi lama, lihat [pin yang perlu diubah](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
@@ -200,7 +200,7 @@ Tanpa sensor cam, ECU tidak tahu fase 720°, jadi pengapian harus **Wasted Spark
 Buka gauge RPM dan indikator trigger error, lalu cranking:
 
 1. **RPM 0 saat cranking**: cek pin **Crank Sensor**, kabel sensor, dan jenis sensor (VR atau Hall) sesuai input board.
-2. **RPM terbaca tapi tidak pernah sinkron**, atau trigger error terus bertambah: **Trigger type** atau jumlah gigi salah, atau **Primary Edge** terbalik. Coba edge yang lain.
+2. **RPM terbaca tapi tidak pernah sinkron**, atau trigger error terus bertambah: **Trigger type** atau jumlah tooth salah, atau **Primary Edge** terbalik. Coba edge yang lain.
 3. **Sinkron tapi mesin tidak mau hidup atau meletup**: **Trigger Angle Advance** salah atau firing order salah. Cek dengan timing light.
 4. **Sequential tidak jalan**: cek **Cam mode** dan pin sensor cam, lalu indikator sinkron cam.
 
@@ -311,7 +311,7 @@ ECU bisa mengendalikan dua kipas radiator secara terpisah. Fan 2 biasanya dipaka
 | **Disable when engine stopped** | Kipas tidak menyala saat mesin mati, supaya aki tidak terkuras. |
 | **Disable above vehicle speed** | Kipas dimatikan di atas kecepatan ini (km/jam), karena aliran udara sudah cukup. 0 = tidak dipakai. Butuh sensor kecepatan (VSS). |
 | **Manual switch** / **Manual switch mode** | Switch untuk menyalakan kipas secara manual, misalnya **CAN Switch N** dari Switch Panel Racedash. Switch ON = kipas menyala berapa pun suhunya. Switch OFF atau NONE = kipas diatur otomatis seperti biasa. Lihat [Kipas manual](#kipas-manual). |
-| **Idle adder** | Tambahan bukaan katup idle (%) saat kipas menyala, supaya RPM tidak turun. |
+| **Idle adder** | Tambahan bukaan idle valve (%) saat kipas menyala, supaya RPM tidak turun. |
 | **On temperature** / **Off temperature** | Kipas menyala di atas On dan mati di bawah Off. Buat Off 3-5 °C di bawah On supaya kipas tidak sering on-off. Fan 2 biasanya beberapa derajat di atas Fan 1. |
 
 Kipas tidak pernah menyala saat cranking, dan menyala kalau sensor CLT error. Kolom **Status** di tengah menunjukkan alasannya: **cranking**, **notRunning**, **brokenClt**, **enabledForAc**, **hot**, **cold**, **disabledBySpeed**, **pwmActive**. Tombol **Test Fan 1** / **Test Fan 2** untuk cek wiring.
@@ -375,7 +375,7 @@ Perbedaan dengan mode on/off:
 | **Max RPM** | AC mati di atas RPM ini. 0 = tidak dicek. |
 | **Max CLT** | AC mati di atas suhu mesin ini, mencegah overheat. 0 = tidak dicek. |
 | **Max TPS** | AC mati di atas bukaan gas ini, supaya tenaga penuh saat akselerasi. 0 = tidak dicek. |
-| **A/C Idle adder** | Tambahan bukaan katup idle (%) saat AC aktif. |
+| **A/C Idle adder** | Tambahan bukaan idle valve (%) saat AC aktif. |
 | **A/C Idle RPM** | Target idle mutlak saat AC aktif (bukan tambahan). |
 | **A/C Idle fuel adder** | Tambahan bahan bakar saat idle selama AC request menyala. Hanya aktif kalau Fuel strategy = **Alpha-N** (abu-abu di screenshot karena project memakai Speed Density). Lihat [Mesin Alpha-N](#mesin-alpha-n-tanpa-sensor-map). |
 | **RPM low threshold** | AC mati di bawah RPM ini, mencegah mesin mati. |
@@ -402,9 +402,9 @@ Indikator di kanan dialog menunjukkan kenapa kompresor tidak masuk. Nyalakan AC 
 
 ### Kenapa RPM Turun Saat AC Menyala
 
-Pada mode Alpha-N, ECU menghitung udara yang masuk hanya dari TPS dan RPM. Saat AC menyala, katup idle (stepper atau solenoid) membuka lebih lebar untuk menambah udara. Udara ini lewat jalur bypass, bukan lewat throttle, jadi TPS tidak berubah dan ECU tidak menambah bahan bakar.
+Pada mode Alpha-N, ECU menghitung udara yang masuk hanya dari TPS dan RPM. Saat AC menyala, idle valve (stepper atau solenoid) membuka lebih lebar untuk menambah udara. Udara ini lewat jalur bypass, bukan lewat throttle, jadi TPS tidak berubah dan ECU tidak menambah bahan bakar.
 
-Akibatnya campuran menjadi kurus tepat saat kompresor masuk, RPM turun tajam, dan katup idle membuka lebih lebar lagi sehingga campuran makin kurus. Gejala yang sama bisa muncul saat kipas radiator menyala atau setir diputar.
+Akibatnya campuran menjadi lean tepat saat kompresor masuk, RPM turun tajam, dan idle valve membuka lebih lebar lagi sehingga campuran makin lean. Gejala yang sama bisa muncul saat kipas radiator menyala atau setir diputar.
 
 Mulai firmware Nightly 9 November 2026 ada **A/C Idle fuel adder** untuk masalah ini (langkah 3). Pengaturan AC lainnya berupa tambahan udara, target RPM, dan jeda kompresor. Pada mesin dengan sensor MAP, masalah ini tidak terjadi karena tekanan manifold ikut naik saat ada beban.
 
@@ -423,13 +423,13 @@ Kerjakan berurutan, dan rekam log setiap selesai satu langkah.
 
 **2. Aktifkan idle timing PID**
 
-Timing pengapian bereaksi jauh lebih cepat dari katup idle, sehingga paling efektif menahan RPM saat kompresor masuk. Buka [Idle → Closed-loop Ignition idle timing](tunerstudio-idle.md#closed-loop-ignition-idle-timing):
+Ignition timing bereaksi jauh lebih cepat dari idle valve, sehingga paling efektif menahan RPM saat kompresor masuk. Buka [Idle → Closed-loop Ignition idle timing](tunerstudio-idle.md#closed-loop-ignition-idle-timing):
 
 - **Enable closed loop idle ignition timing**: aktifkan.
 - **Proportional gain**: mulai dari 0,1 (sekitar 10° per 100 RPM dari target).
 - **Min / Max adjustment**: -10° / +10°.
 
-Lalu aktifkan **Separate idle ignition table** dan isi **Idle Ignition advance** sedikit mundur, misalnya 10-14°, agar PID punya ruang untuk memajukan timing.
+Lalu aktifkan **Separate idle ignition table** dan isi **Idle Ignition advance** sedikit retard, misalnya 10-14°, agar PID punya ruang untuk meng-advance timing.
 
 **3. Tambah bahan bakar saat AC menyala**
 
@@ -441,7 +441,7 @@ Buka **Setup → Air Conditioning → A/C Idle fuel adder** (firmware Nightly 9 
 - Mulai dari 5-10%. Rekam log saat AC menyala setelah STFT stabil, lalu pindahkan sisa koreksi STFT idle ke nilai ini. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.
 - Biarkan 0 kalau idle diatur lewat throttle elektronik (ETB), karena TPS sudah melihat udara itu.
 
-Fuel adder ini hanya untuk AC. Untuk beban lain seperti kipas radiator atau power steering, atau pada firmware lama, pakai cara di bawah: bahan bakar mengikuti bukaan katup idle lewat Lua.
+Fuel adder ini hanya untuk AC. Untuk beban lain seperti kipas radiator atau power steering, atau pada firmware lama, pakai cara di bawah: bahan bakar mengikuti bukaan idle valve lewat Lua.
 
 Cara ini membutuhkan Lua, yang tersedia di semua board Mazduino kecuali Mega100-512.
 
@@ -457,7 +457,7 @@ end
 Setelah itu buka **Fuel → VE blend tables → VE blend 1 settings**:
 
 - **Blend parameter**: Lua Gauge 1.
-- **Blend bins**: posisi katup idle (%). Isi bias 0% pada posisi katup saat idle normal tanpa beban, dan 100% pada posisi katup saat AC menyala. Contoh: katup di 25% saat idle normal dan 40% saat AC menyala, maka isi 25 → 0% dan 40 → 100%.
+- **Blend bins**: posisi idle valve (%). Isi bias 0% pada posisi katup saat idle normal tanpa beban, dan 100% pada posisi katup saat AC menyala. Contoh: katup di 25% saat idle normal dan 40% saat AC menyala, maka isi 25 → 0% dan 40 → 100%.
 - **VE blend table 1**: isi +5% sampai +10% di area idle (600-1200 RPM, TPS 0-3%), dan 0 di area lain.
 
 Untuk menyetelnya, rekam log saat AC menyala setelah koreksi STFT stabil. Jika STFT idle masih menambah sekitar 4%, naikkan nilai tabel kira-kira sebesar itu. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.
@@ -481,13 +481,13 @@ Fuel strategy tetap Alpha-N, lalu pakai VE blend dengan Blend parameter **MAP**.
 Rekam di idle saat mesin panas, nyalakan dan matikan AC beberapa kali dengan jeda sekitar 10 detik:
 
 - RPM dan target idle
-- Posisi katup idle (IAC)
+- Posisi idle valve (IAC)
 - AFR atau lambda
 - Koreksi timing idle
 - Status AC request dan relay kompresor
 - Koreksi STFT
 
-Jika AFR naik (kurus) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).
+Jika AFR naik (lean) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).
 
 ---
 

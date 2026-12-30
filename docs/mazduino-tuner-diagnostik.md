@@ -72,7 +72,7 @@ Syarat:
 ![Trigger logger](img/mazduino-tuner/trigger-logger.png)
 
 Merekam sinyal **CKP** (primary), **CMP** (cam), **sync**, dan **TDC** saat cranking atau mesin
-menyala, lalu mengenali pola roda trigger dari waktu antar gigi. Gigi yang hilang (missing tooth)
+menyala, lalu mengenali pola roda trigger dari waktu antar tooth. Missing tooth
 tampil sebagai batang tinggi berwarna oranye.
 
 1. Klik **Start**, lalu crank atau nyalakan mesin.
@@ -94,8 +94,8 @@ dengan RPM setiap siklus. Bisa dipakai di semua board Mazduino kecuali varian
 [BIGFUEL](firmware/bigfuel.md), yang tidak punya engine sniffer.
 
 1. Klik **Start**. Setiap siklus mesin yang diterima menambah **Charts received**.
-2. Garis oranye **TDC** menandai titik mati atas silinder 1 beserta RPM saat itu.
-3. Batang di bawah adalah waktu antar gigi; batang oranye adalah gigi yang hilang.
+2. Garis oranye **TDC** menandai TDC silinder 1 beserta RPM saat itu.
+3. Batang di bawah adalah waktu antar tooth; batang oranye adalah missing tooth.
 4. Bandingkan **Detected wheel** dengan **Trigger setting**, dan perhatikan **Trigger errors**.
 
 Firmware hanya merekam di bawah batas RPM engine sniffer. Jika RPM di atas batas itu, halaman ini

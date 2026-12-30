@@ -131,7 +131,7 @@ ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 | 30 | CLT | Coolant temperature |
 | 31 | AC Switch Input | Input switch AC (Aktif Ground) |
 | 32 | VSS/Digital4 | Vehicle speed sensor |
-| 33 | O2 Sensor | Sensor oksigen |
+| 33 | O2 Sensor | O2 sensor |
 
 **Perbedaan Penting terhadap v0.1**: Pin 7 dan 9 **ditukar** sejak v0.2 — Pin 7 adalah **Ground Coil**, Pin 9 adalah **Ignition 2**. Pinout v0.3 sama persis dengan v0.2
 

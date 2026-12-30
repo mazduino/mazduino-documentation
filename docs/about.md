@@ -8,7 +8,7 @@ ECU Mazduino adalah Engine Control Unit (ECU) standalone open-source yang dibang
 
 Mazduino menggunakan **rusEFI** sebagai firmware utama — firmware manajemen mesin open-source yang mendukung:
 
-- Injeksi bahan bakar dan timing pengapian
+- Injeksi bahan bakar dan ignition timing
 - Tuning real-time via TunerStudio
 - Data logging, CAN Bus, dan diagnostik
 

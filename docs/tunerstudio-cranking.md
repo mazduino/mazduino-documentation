@@ -72,7 +72,7 @@ Urutan setting yang disarankan: Cranking settings, Cranking Base Fuel, lalu Cran
 
 **Cranking → Cranking Air Amount vs CLT**
 
-Posisi katup idle (%) saat cranking terhadap suhu coolant. Default firmware 50% di semua suhu. Setelah mesin hidup, posisi pindah pelan-pelan ke kontrol idle normal (lihat [Menu Idle](tunerstudio-idle.md)).
+Posisi idle valve (%) saat cranking terhadap suhu coolant. Default firmware 50% di semua suhu. Setelah mesin hidup, posisi pindah pelan-pelan ke kontrol idle normal (lihat [Menu Idle](tunerstudio-idle.md)).
 
 - Mesin dingin biasanya butuh udara lebih banyak.
 - Dialog juga memuat **ETB idle maximum angle**: hanya berlaku untuk throttle elektronik (ETB). Di sana nilai kurva adalah persen dari sudut ini, misalnya 10 dan 70% = bukaan ETB 7%.

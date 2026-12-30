@@ -105,7 +105,7 @@ Solder jumper di bagian belakang PCB menentukan fungsi beberapa input dan output
 - **Lokasi**: Vdrive 1-2-3-4 dan Vdrive 5-6 adalah dua jumper yang **berbeda**, keduanya di bagian bawah PCB (lihat foto jumper). Atur sebelum instalasi final
 
 #### Knock/PC13 Input Selection (JP9)
-- **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default pabrik)
+- **Mode Knock**: Input sensor knock untuk deteksi knock (default pabrik)
 
 - **Mode PC13**: Akses langsung ke pin MCU untuk fungsi custom
 
@@ -218,7 +218,7 @@ Mazduino Mini 6CH v1.3E menggunakan konektor ECU Yamaha 48-pin dengan pin assign
 | 40 | **Spare Input 3 / TPS2** | Input cadangan 3 atau TPS2 untuk ETB |
 | 41 | VR1+ | Sensor VR 1 positif |
 | 42 | VR2+ | Sensor VR 2 positif |
-| 43 | **O2** | Sensor oksigen (analog 5V, dari wideband controller analog output 1-5V) |
+| 43 | **O2** | O2 sensor (analog 5V, dari wideband controller analog output 1-5V) |
 | 44 | IAT | Suhu udara masuk |
 | 45 | CLT | Suhu coolant |
 | 46 | Injector 2 | Channel injektor 2 |

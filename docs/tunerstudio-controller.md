@@ -49,7 +49,7 @@ Untuk sinyal crank dan cam yang lebih realistis di bench, pakai alat simulator t
 
 ![Bench Test & Commands](img/tunerstudio/controller-bench-test.jpg)
 
-Mengetes output satu per satu dengan mesin mati: coil, injektor, solenoid transmisi, output Lua, relay A/C, dan katup idle.
+Mengetes output satu per satu dengan mesin mati: coil, injektor, solenoid transmisi, output Lua, relay A/C, dan idle valve.
 
 - **Count**: jumlah pulsa.
 - **On Time**: lama output menyala per pulsa (ms).

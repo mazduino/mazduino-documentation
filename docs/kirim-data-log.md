@@ -57,5 +57,5 @@ Tempel link di chat toko di [mazduino.com](https://mazduino.com), lalu tulis:
 
 - board dan revisinya, misalnya LITE v0.3;
 - mesin;
-- trigger: jenis dan jumlah gigi, sensor crank dan cam;
+- trigger: jenis dan jumlah tooth, sensor crank dan cam;
 - apa yang terjadi, dan kapan.

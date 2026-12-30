@@ -22,7 +22,7 @@ Masih sama? [Kirim data log](kirim-data-log.md).
 
 ## RPM terbaca tapi tidak sinkron, atau trigger error terus bertambah
 
-- **Trigger type** atau jumlah gigi salah.
+- **Trigger type** atau jumlah tooth salah.
 - **Primary Edge** terbalik. Coba sisi yang lain.
 - Sinyal kotor: kabel sensor berdekatan dengan kabel coil, atau ground kurang
   baik. Lihat [Persiapan Sensor dan Wiring](persiapan-sensor-wiring.md#kabel-sensor-trigger-ckpcmp).
@@ -69,7 +69,7 @@ Perbaiki data injector dulu sebelum mengubah tabel VE.
 
 - Bensin kurang setelah start. Naikkan
   [After-start enrichment](tunerstudio-cranking.md#after-start-enrichment).
-- Udara idle kurang. Cek katup idle dan
+- Udara idle kurang. Cek idle valve dan
   [Cranking Air Amount vs CLT](tunerstudio-cranking.md#cranking-air-amount-vs-clt).
 - **Cranking RPM limit** di atas RPM idle.
 

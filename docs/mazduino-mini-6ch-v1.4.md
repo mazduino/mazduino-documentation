@@ -24,7 +24,7 @@ Mazduino Mini 6CH v1.4 adalah Engine Control Unit 6-channel untuk firmware rusEF
 - 8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - 6x output 12V atau 5V untuk sinyal koil pengapian
-- Knock Input untuk deteksi ketukan mesin
+- Knock Input untuk deteksi knock
 - Dukungan untuk Modul VR Conditioner tambahan
 - Prosesor 168 MHz ARM Cortex-M4
 - Komunikasi data via CANbus
@@ -56,7 +56,7 @@ Fungsi board disesuaikan dengan jumper solder, tanpa mengubah firmware.
 - **Dumb coil**: harus lewat modul IGBT ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
-- **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)
+- **Mode Knock**: Input sensor knock untuk deteksi knock (default)
 
 - **Mode PC13**: Akses langsung ke pin MCU untuk fungsi custom
 
@@ -153,7 +153,7 @@ Mazduino Mini 6CH v1.4 menggunakan konektor ECU Yamaha 48-pin dengan pin assignm
 | 40 | **Launch Control** | Input launch control |
 | 41 | **VR1+** | Sensor VR 1 positif |
 | 42 | **VR2+** | Sensor VR 2 positif |
-| 43 | **O2/TPS2** | Sensor oksigen (1-5V dari kontroler wideband) atau TPS2 untuk ETB |
+| 43 | **O2/TPS2** | O2 sensor (1-5V dari kontroler wideband) atau TPS2 untuk ETB |
 | 44 | **IAT** | Sensor suhu udara masuk |
 | 45 | **CLT** | Sensor suhu coolant |
 | 46 | **Injector 2** | Channel injektor 2 |
@@ -202,7 +202,7 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | TPS | PA2 | Input sensor TPS1 |
 | IAT Sensor | PA5 | Input sensor suhu udara |
 | CLT Sensor | PA4 | Input sensor suhu coolant |
-| O2 Sensor | PA0 | Input sensor oksigen |
+| O2 Sensor | PA0 | Input O2 sensor |
 | Battery/Voltage Ref | PA7 | Referensi tegangan baterai |
 | Analog Spare Input 1 | PB0 | Input analog cadangan 1 |
 | Analog Spare Input 2 | PB1 | Input analog cadangan 2 |

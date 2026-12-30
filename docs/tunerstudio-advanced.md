@@ -38,7 +38,7 @@ Membatasi RPM saat mobil diam menunggu start, supaya start konsisten. Dialog men
 - **Launch Button** / **Clutch Down** dan mode pin-nya: pin input sesuai Activation Mode. Pin kopling sudah ter-preset pada beberapa board. Untuk switch ke ground pilih mode **INVERTED PULLUP**, seperti preset Clutch Down di screenshot.
 - **Speed Threshold**: launch mati di atas kecepatan ini (kalau lebih dari 0).
 
-### Batas RPM dan Koreksi
+### Rev Limit dan Koreksi { #batas-rpm-dan-koreksi }
 
 | Field | Keterangan |
 |---|---|
@@ -84,7 +84,7 @@ Pengaturan, tombol lewat CAN, lampu indikator, dan live data dijelaskan di [Pit 
 
 **Advanced → Anti-Lag ALS**
 
-Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan menambah udara, bahan bakar, dan timing mundur. Dialog bertuliskan "Also known as Rotational Idle", tapi ini bukan [Rotational Idle](tunerstudio-idle.md#rotational-idle) di menu Idle.
+Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan menambah udara, bahan bakar, dan timing retard. Dialog bertuliskan "Also known as Rotational Idle", tapi ini bukan [Rotational Idle](tunerstudio-idle.md#rotational-idle) di menu Idle.
 
 !!! warning
     ALS memberi beban panas besar ke turbo, manifold, dan knalpot. Pakai hanya untuk balap, dengan batas waktu pendek.
@@ -93,7 +93,7 @@ Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan
 - **Activation Mode**: **Switch Input**, **Always Active**, atau **Lua**. Switch Input memakai **Switch Input** dan **ALS Button mode**.
 - **ALS timeout**: batas lama ALS aktif (detik, maksimal 10). Firmware saat ini belum memakai nilai ini, jadi ALS tetap aktif selama input aktivasi ON dan syaratnya terpenuhi.
 - **Max TPS**, **Min RPM** / **Max RPM**, **Min CLT** / **Max CLT**: syarat ALS boleh aktif.
-- **Idle Air Add** / **ETB Air Add**: tambahan udara lewat katup idle atau throttle elektronik.
+- **Idle Air Add** / **ETB Air Add**: tambahan udara lewat idle valve atau throttle elektronik.
 - **Fuel adjustment** dan **Ignition adjustment**: tabel RPM x TPS untuk bahan bakar dan timing selama ALS.
 
 ---
@@ -144,7 +144,7 @@ VVL mencakup Honda VTEC, Toyota VVTL-i, Nissan VVL, dan Mitsubishi MIVEC yang me
 
 **Advanced → Cylinder offsets**
 
-Offset sudut per silinder untuk mesin **odd fire** (misalnya V-twin atau sebagian V6/V10). Angka positif = retard, negatif = advance. Berlaku untuk timing pengapian dan injeksi. Mesin 4 silinder biasa: biarkan semua 0.
+Offset sudut per silinder untuk mesin **odd fire** (misalnya V-twin atau sebagian V6/V10). Angka positif = retard, negatif = advance. Berlaku untuk ignition timing dan injeksi. Mesin 4 silinder biasa: biarkan semua 0.
 
 ---
 
@@ -323,7 +323,7 @@ Lua tersedia di semua board Mazduino kecuali Mega100-512. Script Lua diedit lewa
 - **Lua Script Settings**: nilai bernama yang dibaca script.
 - **Script Table #1-4**, **Script Curve #1-6**: tabel dan kurva yang bisa diisi dari TunerStudio dan dibaca script.
 
-Contoh script untuk menambah bahan bakar mengikuti katup idle ada di [halaman AC](tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map).
+Contoh script untuk menambah bahan bakar mengikuti idle valve ada di [halaman AC](tunerstudio-setup.md#mesin-alpha-n-tanpa-sensor-map).
 
 ---
 
@@ -347,7 +347,7 @@ Halaman lain:
 | Halaman | Isi |
 |---|---|
 | **Gear Selection Settings** | Pin tombol upshift/downshift dan input range selector |
-| **Input Speed Sensor** | Pin dan jumlah gigi sensor putaran input |
+| **Input Speed Sensor** | Pin dan jumlah tooth sensor putaran input |
 | **Automatic Shift Points** | Kecepatan pindah gigi terhadap TPS |
 | **Shift Solenoids** | Solenoid mana yang aktif di tiap gigi |
 | **TCC Lock/Unlock Speed** | Kecepatan lock dan unlock torque converter |

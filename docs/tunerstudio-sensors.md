@@ -49,7 +49,7 @@ Banyak dialog di menu ini punya gauge **Raw ...** di sisi kanan. Gauge itu menun
 
 | Field | Keterangan |
 |---|---|
-| **Clutch Down** / **Clutch Down mode** | Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai pemicu launch control dan flat shift. |
+| **Clutch Down** / **Clutch Down mode** | Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai trigger launch control dan flat shift. |
 | **Clutch Up** / **Clutch Up mode** | Switch kopling saat pedal dilepas penuh. |
 | **Brake Pedal** / **Brake Pedal Mode** | Switch rem. |
 | **Turbo Speed Sensor** / **Turbo Speed Multiplier** | Input sensor putaran turbo. Multiplier aktif setelah pin diisi. |
@@ -113,7 +113,7 @@ Cek hasilnya: mesin dingin yang sudah semalaman, CLT harus mendekati suhu udara 
 Sama seperti CLT: **Input channel**, **Pullup resistor**, preset **Common IAT Sensors** (GM IAT, Miata NA/NB, Miata MSM IAT2, Bosch Various), lalu tiga titik suhu dan resistansi. Preset dan field kalibrasi baru aktif setelah **Input channel** diisi.
 
 !!! warning "IAT tanpa input"
-    Kalau **Input channel** IAT dibiarkan **NONE**, firmware menganggap suhu udara masuk 0 °C saat menghitung suhu muatan (charge temperature). Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih kaya dan berubah ketika suhu mesin berubah.
+    Kalau **Input channel** IAT dibiarkan **NONE**, firmware menganggap suhu udara masuk 0 °C saat menghitung charge temperature. Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih rich dan berubah ketika suhu mesin berubah.
 
     Isi **Input channel** dengan pin IAT bawaan board dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai [CAN Sensor Input](firmware/can-sensor-input.md) dengan target IAT.
 
@@ -275,7 +275,7 @@ Untuk WBO CAN Controller Mazduino, ikuti juga [Setelan di ECU](wbo-can-controlle
 
 **Sensors → ETB-style Idle valve position sensor**
 
-Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai katup idle. Isi **Input**, lalu **Min (valve closed, low idle)** dan **Max (valve open, high idle)** dari tegangan sensor posisi katup.
+Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai idle valve. Isi **Input**, lalu **Min (valve closed, low idle)** dan **Max (valve open, high idle)** dari tegangan sensor posisi katup.
 
 ## SENT Inputs
 

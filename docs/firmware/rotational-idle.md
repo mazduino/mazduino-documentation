@@ -25,11 +25,11 @@ Rotational idle aktif kalau ketiga syarat ini terpenuhi:
 
 1. **Enable** aktif.
 2. **Semua batas terpenuhi**: RPM di antara Minimum dan Maximum RPM, CLT di atas Minimum CLT, dan TPS/PPS tidak di atas Maximum TPS/PPS.
-3. **Salah satu pemicu aktif**: switch ON, atau auto enable CLT, atau auto enable TPS/PPS.
+3. **Salah satu trigger aktif**: switch ON, atau auto enable CLT, atau auto enable TPS/PPS.
 
-Batas di poin 2 berlaku untuk semua pemicu, **termasuk saat switch ON**. Jadi switch ON saat mesin dingin atau saat gas diinjak tidak menyalakan rotational idle.
+Batas di poin 2 berlaku untuk semua trigger, **termasuk saat switch ON**. Jadi switch ON saat mesin dingin atau saat gas diinjak tidak menyalakan rotational idle.
 
-| Pemicu | Aktif kalau |
+| Trigger | Aktif kalau |
 |---|---|
 | Switch | Pin switch diisi dan switch ON |
 | Auto enable based on CLT | CLT di atas "Engage above this CLT" |
@@ -51,13 +51,13 @@ Kalau hanya ingin dinyalakan dari switch, matikan kedua auto enable. Rotational 
 | **Add idle air while active** | Menambah udara idle selama aktif, untuk mengganti tenaga silinder yang di-cut. |
 | **Idle air adder** | Persentase yang ditambahkan ke posisi idle valve open loop. Nilai negatif mengurangi udara. |
 | **Fuel multiplier while active** | Pengali bahan bakar selama aktif. 1.00 = normal, 1.20 = 20% lebih banyak, 0.80 = 20% lebih sedikit. Range 0.50 sampai 2.50: di bawah 0.50 mesin misfire atau mati. Tune lama terbaca 1.00. |
-| **Timing while active** | Timing pengapian selama aktif, menggantikan timing normal termasuk semua koreksinya. 0 = timing normal. Negatif berarti setelah TDC: -30 = 30° ATDC. Range -40 sampai 10. |
+| **Timing while active** | Ignition timing selama aktif, menggantikan timing normal termasuk semua koreksinya. 0 = timing normal. Negatif berarti setelah TDC: -30 = 30° ATDC. Range -40 sampai 10. |
 
 Kenapa STFT perlu dihentikan: silinder yang di-cut memompa udara (dan bahan bakar, pada mode Spark) ke exhaust. Sensor O2 membaca lean, lalu STFT menambah bahan bakar ke silinder yang masih menyala. Saat dihentikan, status STFT di dashboard tampil **Rotational idle**.
 
 Timing while active tidak berlaku saat **Timing mode** diset fixed (untuk cek timing light). Timing fixed tetap dipakai.
 
-### Pemicu
+### Trigger { #pemicu }
 
 | Field | Keterangan |
 |---|---|
@@ -95,7 +95,7 @@ Event di-cut kalau salah satu accumulator meminta cut. Di contoh pola di halaman
 
 #### Offset
 
-Offset memajukan posisi cut sebanyak Offset event. Contoh Max 7 Adder 1:
+Offset meng-advance posisi cut sebanyak Offset event. Contoh Max 7 Adder 1:
 
 ```
 Offset 0:  xxxxxx_
@@ -177,10 +177,10 @@ Pola di tabel preset berlaku untuk spark, dan untuk fuel pada injeksi **sequenti
 
 Untuk letupan di knalpot, pakai cut mode **Spark** dengan **Fuel multiplier while active** sedikit di atas 1.00, misalnya 1.10 sampai 1.30. Bensin tambahan dari silinder yang di-cut terbakar di exhaust, jadi suhu exhaust ikut naik.
 
-**Timing while active** di 0 memakai timing normal. Timing mundur, misalnya 0 sampai -10 (ATDC), membuat suara lebih berat tapi menaikkan suhu exhaust. Mulai dari nilai kecil, dan pantau EGT kalau ada sensornya.
+**Timing while active** di 0 memakai timing normal. Timing retard, misalnya 0 sampai -10 (ATDC), membuat suara lebih berat tapi menaikkan suhu exhaust. Mulai dari nilai kecil, dan pantau EGT kalau ada sensornya.
 
 !!! warning "Jangan dipakai terus-menerus"
-    Preset berat, cut mode Spark, dan timing yang sangat mundur sama-sama menaikkan suhu exhaust. Untuk pemakaian show, nyalakan dari **switch** saja, bukan auto enable.
+    Preset berat, cut mode Spark, dan timing yang sangat retard sama-sama menaikkan suhu exhaust. Untuk pemakaian show, nyalakan dari **switch** saja, bukan auto enable.
 
 ---
 
@@ -221,6 +221,6 @@ Panel live data ada di sebelah kanan dialog Rotational Idle:
 
 1. **Enable** aktif dan tune sudah di-burn.
 2. **Accumulator Max** tidak semuanya 0.
-3. **Pemicu**: switch ON, atau salah satu auto enable aktif. Kalau memakai auto TPS/PPS, "Engage at or below this TPS/PPS" tidak 0.
+3. **Trigger**: switch ON, atau salah satu auto enable aktif. Kalau memakai auto TPS/PPS, "Engage at or below this TPS/PPS" tidak 0.
 4. **Batas**: cek indikator live data di atas untuk melihat batas mana yang menahan.
 5. **Switch**: pin mode sesuai rangkaian, dan firmware Nightly 20 November 2026 atau lebih baru.

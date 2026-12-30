@@ -69,7 +69,7 @@ ECU Mazduino Compact menggunakan konektor 30-pin dengan pin assignment sebagai b
 | 27 | CKP | Sensor posisi crankshaft |
 | 28 | IAT | Suhu udara masuk |
 | 29 | CLT | Suhu coolant |
-| 30 | O2 | Sensor oksigen |
+| 30 | O2 | O2 sensor |
 
 ### Batas Arus Output Relay
 

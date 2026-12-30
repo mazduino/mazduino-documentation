@@ -64,8 +64,8 @@ Mazduino, Wideband Tools di TunerStudio tidak menampilkan tombol
 yang terpasang **LSU ADV** atau **LSU 4.2**, ganti tipenya dengan skrip Lua di
 bawah. Cukup dijalankan sekali, karena tipe sensor tersimpan di modul.
 
-Tanda tipe sensor belum cocok: AFR melompat-lompat dari sangat kaya ke sangat
-miskin walaupun mesin stabil, dan status valid-nya sering mati.
+Tanda tipe sensor belum cocok: AFR melompat-lompat dari sangat rich ke sangat
+lean walaupun mesin stabil, dan status valid-nya sering mati.
 
 1. Download skrip **[wbo_set_sensor_type.lua](../myfiles/wbo/wbo_set_sensor_type.lua)**.
 2. Buka skrip dengan text editor dan cek tiga baris di bagian atas:

@@ -44,7 +44,7 @@ Tabel timing utama dalam derajat BTDC. Sumbu X = RPM, sumbu Y = load (default MA
 ### Panduan Mengisi
 
 - **Area boost** (MAP di atas 100 kPa): timing konservatif untuk mencegah knock. Naikkan sedikit demi sedikit sambil memantau knock.
-- **Area load rendah / cruise**: timing paling maju, misalnya 30-40°, karena campuran tipis terbakar lebih lambat.
+- **Area load rendah / cruise**: timing paling advance, misalnya 30-40°, karena campuran lean terbakar lebih lambat.
 - **Area deselerasi**: timing rendah atau negatif hanya untuk efek burble, dan sebaiknya hanya di area yang fuel-nya di-cut oleh DFCO, supaya tidak membuang bahan bakar.
 - **RPM tinggi**: timing biasanya naik dari mid-range lalu mendatar.
 - Mulai dari tabel yang aman, lalu tambah timing bertahap. Tambahan timing yang tidak menambah tenaga hanya mendekatkan mesin ke knock.
@@ -69,8 +69,8 @@ Penjelasan lengkap, termasuk catatan firmware lama, ada di [Second VE Table dan 
 
 Dialog berjudul **Warmup timing correction**. Tabel 5x5 dalam derajat yang **ditambahkan** ke timing: sumbu X = suhu CLT, sumbu Y = ignition load.
 
-- Nilai positif = timing maju, negatif = timing mundur. 0 = tidak ada koreksi (seperti di screenshot).
-- Mesin dingin biasanya boleh sedikit lebih maju untuk idle dan respon yang lebih baik saat warm-up.
+- Nilai positif = timing advance, negatif = timing retard. 0 = tidak ada koreksi (seperti di screenshot).
+- Mesin dingin biasanya boleh sedikit lebih advance untuk idle dan respon yang lebih baik saat warm-up.
 - Mesin terlalu panas (misalnya di atas 100 °C) bisa diberi sedikit retard sebagai pengaman knock.
 
 ## IAT Timing Correction
@@ -152,7 +152,7 @@ Tips:
 |---|---|
 | **Spark** | **enabled** untuk menyalakan pengapian. Menu timing abu-abu selama disabled. |
 | **Mode** | **Single Coil** (distributor), **Individual Coils** (satu coil per silinder, butuh mode sequential dengan sensor cam), **Wasted Spark** (dua silinder berpasangan menyala bersamaan, tidak butuh sensor cam), **Two Distributors**. |
-| **Spark hardware latency correction** | Kompensasi delay dalam µs. Menaikkan nilai ini **memajukan** timing. Biarkan 0 kecuali timing light menunjukkan selisih yang naik seiring RPM. |
+| **Spark hardware latency correction** | Kompensasi delay dalam µs. Menaikkan nilai ini **meng-advance** timing. Biarkan 0 kecuali timing light menunjukkan selisih yang naik seiring RPM. |
 | **Individually wired Wasted Spark** | Muncul pada mode Wasted Spark. **yes** kalau setiap silinder punya coil sendiri (COP) yang dikabel ke output masing-masing, tapi tetap dijalankan wasted spark. |
 | **Override ignition table load axis** | Sama dengan field di Ignition advance. |
 | **Timing Mode** | **dynamic** = timing dari tabel. **fixed** = timing dikunci ke **Fixed Timing**. |
@@ -303,7 +303,7 @@ Tabel gain per silinder dalam dB (RPM x load). Muncul setelah Knock sensing enab
 
 - Ambang knock terlalu rendah atau terlalu tinggi dibanding derau latar di log.
 - Sensor knock longgar, kabel tidak berpelindung, atau board tidak membawa input knock (lihat tabel board di atas).
-- Timing terlalu maju di area boost.
+- Timing terlalu advance di area boost.
 
 ---
 

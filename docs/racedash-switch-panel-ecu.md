@@ -220,7 +220,7 @@ Switch inputs**, lalu pilih **CAN Switch N** di field fitur itu dengan mode
 | A/C | Setup → Air Conditioning | **A/C switch** | SWITCH |
 | Rekam log ke SD card | Controller → SD Card Logger | **Toggle button pin** | PUSH |
 | Pindah gigi (transmisi dikontrol ECU) | Advanced → Transmission Settings | **Upshift Pin** dan **Downshift Pin** | PUSH |
-| Kirim perintah CAN ke modul lain | CAN-bus → Triggered CAN Outputs | Pin pemicu | SWITCH |
+| Kirim perintah CAN ke modul lain | CAN-bus → Triggered CAN Outputs | Pin trigger | SWITCH |
 | Script Lua sendiri | Advanced → Lua | **Lua Digital Inputs** (Digital #1–#8) | sesuai script |
 
 - **Pindah ke map kedua**: satu switch boleh dipakai untuk VE dan Ignition
