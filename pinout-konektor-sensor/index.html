@@ -211,7 +211,9 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#coil-suzuki-swift-ertiga">Coil Suzuki Swift / Ertiga</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#tps-great-corolla">TPS Great Corolla</a>
+    <li class="toctree-l2"><a class="reference internal" href="#tps-great-corolla-4-pin">TPS Great Corolla (4 pin)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tps-toyota-3-pin">TPS Toyota (3 pin)</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#map-toyota">MAP Toyota</a>
     </li>
@@ -351,7 +353,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/pinout-konektor-sensor/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:28:55 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 19:54:48 UTC">29 Desember 2026</span></em></p>
   <h1 id="pinout-konektor-sensor">Pinout Konektor Sensor<a class="headerlink" href="#pinout-konektor-sensor" title="Permanent link">&para;</a></h1>
 <p>Foto menunjukkan <strong>konektor di sisi harness, dilihat dari depan</strong>. Nomor pin
 dihitung dari kiri. Samakan dulu posisi pengunci.</p>
@@ -426,7 +428,8 @@ ignition ECU Mazduino bawaannya <strong>5V</strong>, jadi aman kecuali
 <p>Coil ini <strong>smart coil</strong>, jadi tidak perlu modul IGBT. Output
 ignition ECU Mazduino bawaannya <strong>5V</strong>, jadi aman kecuali
 <a href="../faq-pengapian/#jumper-tegangan-ignition">jumper</a> pernah diubah.</p>
-<h2 id="tps-great-corolla">TPS Great Corolla<a class="headerlink" href="#tps-great-corolla" title="Permanent link">&para;</a></h2>
+<p><a id="tps-great-corolla"></a></p>
+<h2 id="tps-great-corolla-4-pin">TPS Great Corolla (4 pin)<a class="headerlink" href="#tps-great-corolla-4-pin" title="Permanent link">&para;</a></h2>
 <p><img alt="Konektor TPS Great Corolla" src="../img/pinout/tps-great-corolla.jpg" /></p>
 <p>Pengunci di <strong>atas</strong>.</p>
 <table>
@@ -460,8 +463,43 @@ ignition ECU Mazduino bawaannya <strong>5V</strong>, jadi aman kecuali
 </tr>
 </tbody>
 </table>
-<p>Mobil lain bisa memakai konektor yang sama, tetapi pinnya harus diukur dulu.
-Setelah tersambung, lakukan <a href="../kalibrasi-tps/">Kalibrasi TPS</a>.</p>
+<p>Untuk mesin Toyota 4A-FE dan 5A-FE.</p>
+<p>Ada sensor dengan sinyal di pin 3. Setelah tersambung, injak gas pelan-pelan:
+TPS harus naik halus. Kalau melompat dari 0 ke 100%, pindahkan kabel sinyal ke
+pin 3.</p>
+<p>Setelah tersambung, lakukan <a href="../kalibrasi-tps/">Kalibrasi TPS</a>.</p>
+<h2 id="tps-toyota-3-pin">TPS Toyota (3 pin)<a class="headerlink" href="#tps-toyota-3-pin" title="Permanent link">&para;</a></h2>
+<p><img alt="Konektor TPS Toyota 3 pin" src="../img/pinout/tps-toyota-3pin.jpg" /></p>
+<p>Pengunci di <strong>atas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Fungsi</th>
+<th>Sambungkan ke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (kiri)</td>
+<td>5V</td>
+<td>Referensi 5V dari ECU</td>
+</tr>
+<tr>
+<td>2 (tengah)</td>
+<td>GND</td>
+<td>Ground sensor di ECU</td>
+</tr>
+<tr>
+<td>3 (kanan)</td>
+<td>SIG</td>
+<td>Input TPS di ECU</td>
+</tr>
+</tbody>
+</table>
+<p>Nomor pin tercetak di belakang konektor.</p>
+<p>Cocok untuk Corolla 1NZ-FE, 2NZ-FE, 1ZZ-FE dan 3ZZ-FE. Mesin Toyota lain bisa
+berbeda, misalnya 2ZZ-GE dan 3RZ-FE, jadi ukur dulu.</p>
 <h2 id="map-toyota">MAP Toyota<a class="headerlink" href="#map-toyota" title="Permanent link">&para;</a></h2>
 <p><img alt="Konektor MAP Toyota" src="../img/pinout/map-toyota.jpg" /></p>
 <p>Pengunci di <strong>atas</strong>.</p>

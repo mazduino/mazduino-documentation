@@ -211,7 +211,9 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#suzuki-swift-ertiga-coil">Suzuki Swift / Ertiga Coil</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#great-corolla-tps">Great Corolla TPS</a>
+    <li class="toctree-l2"><a class="reference internal" href="#great-corolla-tps-4-pin">Great Corolla TPS (4-pin)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#toyota-tps-3-pin">Toyota TPS (3-pin)</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#toyota-map">Toyota MAP</a>
     </li>
@@ -351,7 +353,7 @@
     <a href="../../pinout-konektor-sensor/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 19:28:55 UTC">December 29, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 19:54:48 UTC">December 29, 2026</span></em></p>
   <h1 id="sensor-connector-pinouts">Sensor Connector Pinouts<a class="headerlink" href="#sensor-connector-pinouts" title="Permanent link">&para;</a></h1>
 <p>The photos show the <strong>harness connector, seen from the front</strong>. Pins are counted
 from the left. Match the latch position first.</p>
@@ -429,7 +431,7 @@ ignition output of a Mazduino ECU is <strong>5V</strong> by default, so it is sa
 ignition output of a Mazduino ECU is <strong>5V</strong> by default, so it is safe unless
 <a href="../faq-pengapian/#jumper-tegangan-ignition">the jumper</a> was changed.</p>
 <p><a id="tps-great-corolla"></a></p>
-<h2 id="great-corolla-tps">Great Corolla TPS<a class="headerlink" href="#great-corolla-tps" title="Permanent link">&para;</a></h2>
+<h2 id="great-corolla-tps-4-pin">Great Corolla TPS (4-pin)<a class="headerlink" href="#great-corolla-tps-4-pin" title="Permanent link">&para;</a></h2>
 <p><img alt="Great Corolla TPS connector" src="../../img/pinout/tps-great-corolla.jpg" /></p>
 <p>Latch on <strong>top</strong>.</p>
 <table>
@@ -463,8 +465,44 @@ ignition output of a Mazduino ECU is <strong>5V</strong> by default, so it is sa
 </tr>
 </tbody>
 </table>
-<p>Other cars may use the same connector, but measure the pins first. Once
-connected, calibrate the TPS in <strong>Sensors → TPS</strong>.</p>
+<p>For the Toyota 4A-FE and 5A-FE.</p>
+<p>Some sensors have the signal on pin 3. Once connected, press the throttle
+slowly: TPS must rise smoothly. If it jumps from 0 to 100%, move the signal
+wire to pin 3.</p>
+<p>Once connected, calibrate the TPS in <strong>Sensors → TPS</strong>.</p>
+<p><a id="tps-toyota-3-pin"></a></p>
+<h2 id="toyota-tps-3-pin">Toyota TPS (3-pin)<a class="headerlink" href="#toyota-tps-3-pin" title="Permanent link">&para;</a></h2>
+<p><img alt="Toyota 3-pin TPS connector" src="../../img/pinout/tps-toyota-3pin.jpg" /></p>
+<p>Latch on <strong>top</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Function</th>
+<th>Connect to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (left)</td>
+<td>5V</td>
+<td>5V reference from the ECU</td>
+</tr>
+<tr>
+<td>2 (middle)</td>
+<td>GND</td>
+<td>Sensor ground on the ECU</td>
+</tr>
+<tr>
+<td>3 (right)</td>
+<td>SIG</td>
+<td>TPS input on the ECU</td>
+</tr>
+</tbody>
+</table>
+<p>The pin numbers are printed on the back of the connector.</p>
+<p>Fits the Corolla 1NZ-FE, 2NZ-FE, 1ZZ-FE and 3ZZ-FE. Other Toyota engines can
+differ, for example 2ZZ-GE and 3RZ-FE, so measure first.</p>
 <h2 id="toyota-map">Toyota MAP<a class="headerlink" href="#toyota-map" title="Permanent link">&para;</a></h2>
 <p><img alt="Toyota MAP connector" src="../../img/pinout/map-toyota.jpg" /></p>
 <p>Latch on <strong>top</strong>.</p>
