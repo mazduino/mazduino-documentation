@@ -240,6 +240,10 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
     Di Mazduino Tuner, menunya **Inputs → ECU supply → Battery and alternator** dan **Inputs → Sensors → TPS sensor**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Jalankan kalibrasi ETB setelah semua pin benar. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya **Spare Analog 3 (PA2)**; yang penting kode pin di dalam kurung sama. Pin lain yang perlu diubah ada di [tabel revisi lama](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
+
 ### Catatan Wiring
 - **ETB**: ETB dihubungkan ke pin 33 (ETB-) dan 34 (ETB+), dengan dual TPS di pin 30 (TPS) dan 43 (TPS2) serta dual Pedal Position Sensor di pin 18 (PPS1) dan 35 (PPS2)
 - Wiring kompatibel dengan standar wiring Speeduino

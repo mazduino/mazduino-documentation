@@ -17,7 +17,7 @@ Semua sensor analog dibaca lewat setelan ini, jadi cek paling awal.
 | Mazduino LITE v0.1 dan v0.2 | 1.5165 | 3.3 V | 2700 Ω |
 | Compact 4 Channel v2.5 | 1.56 | 3.2 V * | 2700 Ω |
 | Compact 4 Channel revisi sebelumnya | 1.56 | 3.3 V | 2700 Ω |
-| Mini 6 Channel v1.4 | 1.5165 | 3.3 V | 2700 Ω |
+| Mini 6 Channel v1.4 | 1.5165 | 3.3 V | 2490 Ω ** |
 | Mini 6 Channel v1.3E | 1.56 | 3.3 V | 2700 Ω |
 | Mini 6 Channel v1.3D dan sebelumnya | 1.5165 | 3.3 V | 2700 Ω |
 | Mazduino Core | 1.5165 | 3.3 V | 2700 Ω |
@@ -25,6 +25,9 @@ Semua sensor analog dibaca lewat setelan ini, jadi cek paling awal.
 
 \* Firmware mengisi 3.3 V untuk board ini. Ubah **ADC vRef voltage** ke 3.2 V
 sendiri.
+
+\*\* Firmware mengisi 2700 Ω untuk board ini. Ubah **Pullup resistor** CLT dan
+IAT ke 2490 Ω sendiri.
 
 Varian BIGFUEL memakai nilai yang sama dengan board dasarnya.
 

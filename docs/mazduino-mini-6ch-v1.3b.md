@@ -266,6 +266,10 @@ Pin assignment **STM32F427VGT6** yang telah diperbaiki untuk v1.3B:
 
     Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor**. Burn dan restart ECU, lalu jalankan kalibrasi ETB. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya **Spare Analog 3 (PA2)**; yang penting kode pin di dalam kurung sama.
 
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
+
 ### Catatan Wiring v1.3B
 - **O2 Sensor**: Pin 43 khusus untuk O2 sensor dengan path analog yang dioptimalkan (1-5V dari wideband controller)
 

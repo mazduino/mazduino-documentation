@@ -163,6 +163,10 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 
     Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
 
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
+
 ### Fitur Khusus v2.1
 
 #### Konektor Yamaha 33-pin (Baru di v2.1)

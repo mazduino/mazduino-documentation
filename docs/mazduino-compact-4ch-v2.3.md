@@ -120,6 +120,9 @@ ECU Mazduino Compact v2.3 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 32 | Clutch | Input posisi kopling |
 | 33 | VSS | Sensor kecepatan kendaraan |
 
+!!! warning "Memakai harness lama?"
+    Cek pin 22 dulu: GND di v2.1, output 12 V di v2.2 dan v2.3, HS1 di v2.5.
+
 ### Batas Arus Output Relay
 
 Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan **coil relay**, bukan untuk menggerakkan beban besar secara langsung.

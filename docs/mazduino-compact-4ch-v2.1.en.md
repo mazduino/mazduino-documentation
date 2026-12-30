@@ -163,6 +163,10 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
 
     In Mazduino Tuner the menus are **Inputs → Sensors → TPS sensor** and **Inputs → ECU supply → Battery and alternator**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware Nightly 2026-12-06 or newer. Software knock cannot be used, because the firmware only reads knock on PA3; leave knock off.
 
+!!! warning "Knock sensor"
+    Mazduino-FW does not read the knock sensor on this board. Leave **Knock
+    control** off.
+
 ### v2.1 Specific Features
 
 #### 33-pin Yamaha Connector (New in v2.1)

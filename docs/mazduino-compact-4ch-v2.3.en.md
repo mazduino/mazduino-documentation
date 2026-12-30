@@ -120,6 +120,9 @@ The Mazduino Compact v2.3 ECU uses a Yamaha 33-pin connector with the following 
 | 32 | Clutch | Clutch position input |
 | 33 | VSS | Vehicle speed sensor |
 
+!!! warning "Reusing a loom?"
+    Check pin 22 first: GND on v2.1, 12 V output on v2.2 and v2.3, HS1 on v2.5.
+
 ### Relay Output Current Limits
 
 The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a **relay coil**, not to drive a large load directly.

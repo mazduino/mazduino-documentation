@@ -204,8 +204,11 @@ Below is a typical function mapping for the firmware setup. The assignment can b
 | Typical Function | Default Channel |
 |------------|---------------|
 | Ignition 1-6 | Ign 1 to Ign 6 |
-| Injector 1-10 | Low Side 1 to Low Side 10 |
-| Main Relay / Fuel Pump / Fan / AC / Tacho | Low Side Low Current 11 to 15 |
+| Injector 1-6 | Low Side 1 to Low Side 6 |
+| Idle | Low Side 7 and Low Side 8 |
+| Boost | Low Side 9 |
+| VVT | Low Side 10 |
+| Tacho / Fuel Pump / Fan / AC / Main Relay | Low Side Low Current 11 to 15 |
 | MAP / TPS / O2 / PPS / Pressure sensors | Analog Volt 1 to 7 |
 | CLT / IAT / Additional temp | Analog Temp 1 to 4 |
 | CKP / CMP Hall | Digital 1 and Digital 2 |

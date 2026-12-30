@@ -240,6 +240,10 @@ For advanced users and firmware development, this is the STM32F407VGT6 pin assig
     In Mazduino Tuner the menus are **Inputs → ECU supply → Battery and alternator** and **Inputs → Sensors → TPS sensor**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. Run the ETB calibration after all pins are right. Older firmware shows shorter names without the revision, for example **Spare Analog 3 (PA2)**; what matters is the pin code in brackets. The other pins to change are in the [older revisions table](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
 
+!!! warning "Knock sensor"
+    Mazduino-FW does not read the knock sensor on this board. Leave **Knock
+    control** off.
+
 ### Wiring Notes
 - **ETB**: Connect the ETB to pins 33 (ETB-) and 34 (ETB+), with dual TPS on pins 30 (TPS) and 43 (TPS2) and dual Pedal Position Sensors on pins 18 (PPS1) and 35 (PPS2)
 - Wiring is compatible with the Speeduino wiring standard

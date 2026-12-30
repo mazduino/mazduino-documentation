@@ -176,8 +176,11 @@ Berikut mapping fungsi umum untuk setup firmware. Assignment dapat disesuaikan d
 | Fungsi Umum | Jalur Default |
 |------------|---------------|
 | Ignition 1-6 | Ign 1 sampai Ign 6 |
-| Injector 1-10 | Low Side 1 sampai Low Side 10 |
-| Main Relay / Fuel Pump / Fan / AC / Tacho | Low Side Low Current 11 sampai 15 |
+| Injector 1-6 | Low Side 1 sampai Low Side 6 |
+| Idle | Low Side 7 dan Low Side 8 |
+| Boost | Low Side 9 |
+| VVT | Low Side 10 |
+| Tacho / Fuel Pump / Fan / AC / Main Relay | Low Side Low Current 11 sampai 15 |
 | MAP / TPS / O2 / PPS / Sensor tekanan | Analog Volt 1 sampai 8 |
 | CLT / IAT / Temp tambahan | Analog Temp 1 sampai 4 |
 | CKP / CMP Hall | Digital 1 dan Digital 2 |

@@ -41,7 +41,7 @@ Foto pin konektor beberapa mobil ada di [Pinout Konektor Sensor](pinout-konektor
 Sensor CKP dan CMP umumnya tersedia dalam 2 jenis, dengan cara wiring yang berbeda:
 
 - **Hall/Optical (3 kabel)**: terdiri dari **12V (VCC)**, **Signal**, dan **Ground**. Ground sensor **wajib diambil dari ground ECU**, bukan dari body atau titik ground lain, agar referensi sinyal konsisten.
-- **VR (Variable Reluctance, 2 kabel)**: tidak memiliki suplai tegangan, cukup hubungkan 2 kabel sensor ke input **VR+** dan **VR-** pada ECU. Umumnya **VR1+/VR1-** dipakai untuk CKP dan **VR2+/VR2-** untuk CMP — sesuaikan dengan pin mapping board yang dipakai.
+- **VR (Variable Reluctance, 2 kabel)**: tidak memiliki suplai tegangan, cukup hubungkan 2 kabel sensor ke input **VR+** dan **VR-** pada ECU yang punya input VR. Mazduino Compact hanya menerima sensor Hall/optical. Umumnya **VR1+/VR1-** dipakai untuk CKP dan **VR2+/VR2-** untuk CMP — sesuaikan dengan pin mapping board yang dipakai.
 
 Catatan wiring kabel trigger secara umum:
 

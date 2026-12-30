@@ -242,6 +242,9 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 | SPI3 MISO | PC11 | SPI3 master in |
 | SPI3 MOSI | PC12 | SPI3 master out |
 
+!!! warning "Pull-up CLT dan IAT: 2490 Ω"
+    Isi **Pullup resistor** di setelan CLT dan IAT dengan **2490** Ω.
+
 ### Fitur Khusus v1.4
 
 #### Variable Valve Timing (VVT)

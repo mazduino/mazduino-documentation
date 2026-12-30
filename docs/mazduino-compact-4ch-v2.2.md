@@ -105,6 +105,9 @@ ECU Mazduino Compact v2.2 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 32 | Clutch | Input posisi kopling |
 | 33 | VSS | Sensor kecepatan kendaraan |
 
+!!! warning "Memakai harness lama?"
+    Cek pin 22 dulu: GND di v2.1, output 12 V di v2.2 dan v2.3, HS1 di v2.5.
+
 ### Batas Arus Output Relay
 
 Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan **coil relay**, bukan untuk menggerakkan beban besar secara langsung.
@@ -181,6 +184,10 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
     | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
 
     Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
+
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
 
 ## High Side Switching
 

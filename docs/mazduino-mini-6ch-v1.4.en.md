@@ -242,6 +242,9 @@ For advanced users and firmware development, here is the STM32F407VGT6 pin assig
 | SPI3 MISO | PC11 | SPI3 master in |
 | SPI3 MOSI | PC12 | SPI3 master out |
 
+!!! warning "CLT and IAT pull-up: 2490 Ω"
+    Set **Pullup resistor** in the CLT and IAT settings to **2490** Ω.
+
 ### v1.4 Special Features
 
 #### Variable Valve Timing (VVT)

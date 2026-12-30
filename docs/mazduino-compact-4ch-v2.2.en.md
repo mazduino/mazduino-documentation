@@ -105,6 +105,9 @@ The Mazduino Compact v2.2 ECU uses a Yamaha 33-pin connector with the following 
 | 32 | Clutch | Clutch position input |
 | 33 | VSS | Vehicle speed sensor |
 
+!!! warning "Reusing a loom?"
+    Check pin 22 first: GND on v2.1, 12 V output on v2.2 and v2.3, HS1 on v2.5.
+
 ### Relay Output Current Limits
 
 The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a **relay coil**, not to drive a large load directly.
@@ -181,6 +184,10 @@ For advanced users and firmware development, here is the STM32F407VGT6 pin assig
     | **Battery Input Divider Coefficient** | Setup → Battery and alternator | **7.43** |
 
     In Mazduino Tuner the menus are **Inputs → Sensors → TPS sensor** and **Inputs → ECU supply → Battery and alternator**. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware Nightly 2026-12-06 or newer. Software knock cannot be used, because the firmware only reads knock on PA3; leave knock off.
+
+!!! warning "Knock sensor"
+    Mazduino-FW does not read the knock sensor on this board. Leave **Knock
+    control** off.
 
 ## High Side Switching
 
