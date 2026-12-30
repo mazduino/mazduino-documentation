@@ -220,7 +220,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 
 - **BARO SDA**: PB11 (shared dengan RXD3)
 
-Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10/PB11 dipakai bus I2C barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial pada saat yang sama.
+Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10 dan PB11 dipakai barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial.
 
 ## Konfigurasi Hardware
 
@@ -296,8 +296,6 @@ Sisi yang bertanda segitiga di silkscreen adalah sisi **12V**. Pad tengah hanya 
 **Spesifikasi:**
 
 - **Sensor Type**: Barometric Pressure Sensor
-
-- **Interface**: I2C
 
 - **Pin MCU**: BARO SCL (PB10), BARO SDA (PB11)
 

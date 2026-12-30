@@ -60,7 +60,7 @@ Pengunci di **atas**.
 Untuk mesin Toyota 4A-FE dan 5A-FE.
 
 Ada sensor dengan sinyal di pin 3. Setelah tersambung, injak gas pelan-pelan:
-TPS harus naik halus. Kalau melompat dari 0 ke 100%, pindahkan kabel sinyal ke
+TPS harus naik halus. Kalau melompat dari 0 ke 100% atau tidak bergerak, pindahkan kabel sinyal ke
 pin 3.
 
 Setelah tersambung, lakukan [Kalibrasi TPS](kalibrasi-tps.md).

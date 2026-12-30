@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.
+Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. It is used the same way as v0.2.
 
 ![Mazduino LITE ECU](img/lite/mazduino-lite-with-case.jpeg)
 
@@ -10,10 +10,6 @@ Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is 
 > Mazduino's firmware based on rusEFI and compatible with the official rusEFI
 > firmware. See the [Downloads page](downloads.md#firmware-ecu).
 
-
-**Changes in v0.3 from v0.2:**
-
-- **I2C Header (J10)**: The two pins SDA and SCL are brought out to a header, in line with the existing RX/TX serial header. It is the same bus used by the internal barometric sensor
 
 !!! info "Pinout unchanged"
     The 33-pin main connector and the MCU pin mapping are **identical to v0.2** (verified pin by pin from the design files). A v0.2 wiring harness and firmware configuration can be used directly without changes.
@@ -78,8 +74,6 @@ does not fire, check the wiring, ground and signal.
 - **CAN Bus**: 4-pin connector with power selection (5V/12V)
 
 - **Serial**: RX/TX header for additional communication
-
-- **I2C (New in v0.3)**: SDA/SCL header for add-on I2C devices
 
 ### Storage and Timing
 - **SD Card**: Micro SD for onboard data logging (max 32GB)
@@ -229,7 +223,7 @@ For advanced users and firmware development:
 
 - **BARO SDA**: PB11 (shared with RXD3)
 
-The barometer is optional and only fitted when chosen at purchase. When it is fitted, PB10/PB11 carry its I2C bus, so TXD3/RXD3 cannot be used as a serial port at the same time.
+The barometer is optional and only fitted when chosen at purchase. When it is fitted, it uses PB10 and PB11, so TXD3/RXD3 cannot be used as a serial port.
 
 ## Hardware Configuration
 
@@ -298,27 +292,6 @@ The side marked with a triangle on the silkscreen is the **12V** side. Join the 
 
 - **Pin Assignment**: Optimized pin assignment for the 33-pin connector
 
-### I2C Header (New in v0.3)
-
-The two I2C bus pins are brought out to header **J10**, in line with the RX/TX serial header that already existed on v0.2.
-
-| J10 Pin | Signal | MCU Pin |
-|---------|--------|---------|
-| 1 | SDA | PB11 |
-| 2 | SCL | PB10 |
-
-**Things to watch:**
-
-- **3.3V level**: This bus runs at 3.3V; both lines are already pulled up to 3.3V on the board. **Do not connect an I2C module whose lines run at 5V** without a level shifter, because that voltage goes straight into the MCU pins
-
-- **Pull-ups already fitted**: Add-on modules do not need their own pull-ups
-
-- **Only two lines**: This header carries only SDA and SCL. There is no power or ground on it, so an add-on module has to take power and ground from somewhere else
-
-- **Shared bus**: This is the same bus as the internal barometric sensor. An add-on module must use an I2C address different from the barometer
-
-- **Firmware support**: This header only provides the lines; the connected device must still be supported by the firmware you use
-
 ### Internal Barometric Sensor (Optional)
 
 An internal barometric sensor has been available as an option since v0.2
@@ -326,8 +299,6 @@ An internal barometric sensor has been available as an option since v0.2
 **Specifications:**
 
 - **Sensor Type**: Barometric Pressure Sensor
-
-- **Interface**: I2C
 
 - **MCU Pins**: BARO SCL (PB10), BARO SDA (PB11)
 
@@ -381,7 +352,6 @@ Contact the Mazduino team and mention that you need the "internal barometer" whe
 | **Pin 9** | Ground Coil | Ignition 2 | Ignition 2 |
 | **Internal Barometer** | Not available | Optional | Optional |
 | **PCB Traces** | Standard | Improved | Improved |
-| **I2C Header** | None | None | Yes (J10) |
 | **Recommendation** | COP/External IGBT ([IGBT 4CH](igbt-4ch.md)) | All applications | All applications |
 
 Upgrading from v0.2 to v0.3 requires no changes to the harness or the firmware configuration.

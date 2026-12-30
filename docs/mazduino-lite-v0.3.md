@@ -2,7 +2,7 @@
 
 ## Pengantar
 
-Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Dibanding v0.2, board ini praktis sama — yang ditambahkan adalah header I2C untuk perangkat tambahan.
+Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Cara pakainya sama dengan v0.2.
 
 ![Mazduino LITE ECU](img/lite/mazduino-lite-with-case.jpeg)
 
@@ -10,10 +10,6 @@ Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Diranca
 > firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi
 > rusEFI. Lihat [halaman Downloads](downloads.md#firmware-ecu).
 
-
-**Perubahan v0.3 dari v0.2:**
-
-- **Header I2C (J10)**: Dua pin SDA dan SCL dibawa keluar ke header, sebaris dengan header serial RX/TX yang sudah ada. Bus-nya sama dengan yang dipakai sensor barometer internal
 
 !!! info "Pinout tidak berubah"
     Konektor utama 33-pin dan pemetaan pin MCU **identik dengan v0.2** (diverifikasi pin per pin dari file desain). Wiring harness dan konfigurasi firmware v0.2 dapat dipakai langsung tanpa perubahan.
@@ -78,8 +74,6 @@ ikuti [4 dumb coil dengan LITE](igbt-4ch.md#4-dumb-coil-dengan-lite).
 - **CAN Bus**: 4-pin connector dengan power selection (5V/12V)
 
 - **Serial**: Header RX/TX untuk komunikasi tambahan
-
-- **I2C (Baru di v0.3)**: Header SDA/SCL untuk perangkat I2C tambahan
 
 ### Penyimpanan dan Timing
 - **SD Card**: Micro SD untuk onboard data logging (max 32GB)
@@ -229,7 +223,7 @@ Untuk pengguna lanjutan dan pengembangan firmware:
 
 - **BARO SDA**: PB11 (shared dengan RXD3)
 
-Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10/PB11 dipakai bus I2C barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial pada saat yang sama.
+Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10 dan PB11 dipakai barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial.
 
 ## Konfigurasi Hardware
 
@@ -298,27 +292,6 @@ Sisi yang bertanda segitiga di silkscreen adalah sisi **12V**. Pad tengah hanya 
 
 - **Pin Assignment**: Optimasi pin assignment untuk konektor 33-pin
 
-### Header I2C (Baru di v0.3)
-
-Dua pin bus I2C dibawa keluar ke header **J10**, sebaris dengan header serial RX/TX yang sudah ada di v0.2.
-
-| Pin J10 | Sinyal | Pin MCU |
-|---------|--------|---------|
-| 1 | SDA | PB11 |
-| 2 | SCL | PB10 |
-
-**Yang perlu diperhatikan:**
-
-- **Level 3.3V**: Bus ini bekerja di 3.3V — kedua jalur sudah di-pullup ke 3.3V di board. **Jangan sambungkan modul I2C yang jalurnya bekerja di 5V** tanpa level shifter, karena tegangan itu masuk langsung ke pin MCU
-
-- **Pull-up sudah ada**: Modul tambahan tidak perlu membawa pull-up sendiri
-
-- **Hanya dua jalur**: Header ini hanya membawa SDA dan SCL — tidak ada power maupun ground di situ, jadi modul tambahan perlu mengambil power dan ground dari tempat lain
-
-- **Bus dipakai bersama**: Ini bus yang sama dengan sensor barometer internal. Modul tambahan harus memakai alamat I2C yang berbeda dari barometer
-
-- **Dukungan firmware**: Header ini hanya menyediakan jalurnya — perangkat yang disambungkan tetap harus didukung firmware yang Anda pakai
-
 ### Sensor Barometer Internal (Optional)
 
 Sensor barometer internal tersedia sebagai opsi sejak v0.2
@@ -326,8 +299,6 @@ Sensor barometer internal tersedia sebagai opsi sejak v0.2
 **Spesifikasi:**
 
 - **Sensor Type**: Barometric Pressure Sensor
-
-- **Interface**: I2C
 
 - **Pin MCU**: BARO SCL (PB10), BARO SDA (PB11)
 
@@ -381,7 +352,6 @@ Hubungi tim Mazduino dan sebutkan kebutuhan "barometer internal" saat pembelian 
 | **Pin 9** | Ground Coil | Ignition 2 | Ignition 2 |
 | **Barometer Internal** | Tidak tersedia | Optional | Optional |
 | **Jalur PCB** | Standard | Diperbaiki | Diperbaiki |
-| **Header I2C** | Tidak ada | Tidak ada | Ada (J10) |
 | **Rekomendasi** | COP/IGBT Eksternal ([IGBT 4CH](igbt-4ch.md)) | Semua aplikasi | Semua aplikasi |
 
 Upgrade dari v0.2 ke v0.3 tidak menuntut perubahan apa pun pada harness maupun konfigurasi firmware.
