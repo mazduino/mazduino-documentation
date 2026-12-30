@@ -48,7 +48,7 @@ ignition output of a Mazduino ECU is **5V** by default, so it is safe unless
 
 <a id="tps-great-corolla"></a>
 
-## Great Corolla TPS
+## Great Corolla TPS (4-pin)
 
 ![Great Corolla TPS connector](img/pinout/tps-great-corolla.jpg)
 
@@ -61,8 +61,32 @@ Latch on **top**.
 | 3 | Not used | - |
 | 4 (right) | 5V | 5V reference from the ECU |
 
-Other cars may use the same connector, but measure the pins first. Once
-connected, calibrate the TPS in **Sensors → TPS**.
+For the Toyota 4A-FE and 5A-FE.
+
+Some sensors have the signal on pin 3. Once connected, press the throttle
+slowly: TPS must rise smoothly. If it jumps from 0 to 100%, move the signal
+wire to pin 3.
+
+Once connected, calibrate the TPS in **Sensors → TPS**.
+
+<a id="tps-toyota-3-pin"></a>
+
+## Toyota TPS (3-pin)
+
+![Toyota 3-pin TPS connector](img/pinout/tps-toyota-3pin.jpg)
+
+Latch on **top**.
+
+| Pin | Function | Connect to |
+|---|---|---|
+| 1 (left) | 5V | 5V reference from the ECU |
+| 2 (middle) | GND | Sensor ground on the ECU |
+| 3 (right) | SIG | TPS input on the ECU |
+
+The pin numbers are printed on the back of the connector.
+
+Fits the Corolla 1NZ-FE, 2NZ-FE, 1ZZ-FE and 3ZZ-FE. Other Toyota engines can
+differ, for example 2ZZ-GE and 3RZ-FE, so measure first.
 
 ## Toyota MAP
 
