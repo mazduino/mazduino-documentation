@@ -132,7 +132,13 @@ Mengurangi tenaga sesaat saat pindah gigi tanpa melepas gas.
 
 **Advanced → VVL Control**
 
+Di Mazduino Tuner: **VVT → VVL / VTEC control**.
+
 Untuk cam yang berpindah profil lewat relay atau solenoid on/off (VVL / switched cam). Field-nya mirip Nitrous: **VVL Relay**, syarat TPS, CLT, MAP, AFR, **Activation RPM**, **Deactivation RPM** dan window, serta **Fuel Adder** dan **Ignition Retard** saat profil kedua aktif.
+
+VVL mencakup Honda VTEC, Toyota VVTL-i, Nissan VVL, dan Mitsubishi MIVEC yang mengubah lift. VVT-i, Honda VTC, dan VANOS diatur di [VVT](#vvt).
+
+**Deactivation RPM** adalah batas atas: isi di atas putaran yang Anda pakai. Dengan 0, output tidak pernah menyala.
 
 ## Cylinder Offsets
 
