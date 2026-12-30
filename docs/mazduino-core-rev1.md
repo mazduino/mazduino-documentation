@@ -30,6 +30,9 @@ Dokumentasi ini disusun berdasarkan spesifikasi produk Mazduino Core dan referen
 - Komunikasi USB, Serial, dan CAN
 - Dukungan firmware **rusEFI based** saja (official atau custom firmware dengan MCU F4)
 
+Sebagian board Core punya barometer onboard (LPS25), tidak semua. Firmware mendeteksinya sendiri;
+tanpa barometer, tidak ada koreksi barometrik.
+
 ## Perubahan pada Rev1
 
 Dibanding Rev0, perbaikan/perubahan pada Rev1 adalah sebagai berikut:

@@ -30,6 +30,9 @@ This documentation is based on the Mazduino Core product specification and the h
 - USB, Serial, and CAN communication
 - Firmware support for **rusEFI based** firmware only (official or custom firmware for the F4 MCU)
 
+Some Core boards have an on-board barometer (LPS25), not all. The firmware detects it by itself;
+without it there is no barometric correction.
+
 ## Changes in Rev1
 
 Compared with Rev0, Rev1 has the following fixes and changes:
