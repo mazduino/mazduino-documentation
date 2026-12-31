@@ -32,7 +32,7 @@ ECU Mazduino Compact v2.3 adalah versi terbaru dari Engine Control Unit standalo
 
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - 4x output 12V atau 5V untuk sinyal koil pengapian
-- **1x High Side Switching** untuk kontrol alternator/VVT/12V switching
+- **1x High Side Switching** (sinyal 12 V, ke relay atau driver eksternal)
 - Prosesor 168 MHz ARM Cortex-M4
 - Komunikasi data via CANbus
 - Komunikasi data via USB Type-C
@@ -110,7 +110,7 @@ ECU Mazduino Compact v2.3 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 22 | High Side Out | Output High Side MOSFET |
 | 23 | CLT | Suhu coolant |
 | 24 | TPS | Sensor posisi throttle |
-| 25 | O2 | Sensor oksigen |
+| 25 | O2 | O2 sensor |
 | 26 | MAP | Tekanan absolut manifold |
 | 27 | IAT | Suhu udara masuk |
 | 28 | Spare Analog | Input analog cadangan |
@@ -119,6 +119,9 @@ ECU Mazduino Compact v2.3 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 31 | AC Switch | Input switch AC (aktif ground) |
 | 32 | Clutch | Input posisi kopling |
 | 33 | VSS | Sensor kecepatan kendaraan |
+
+!!! warning "Memakai harness lama?"
+    Cek pin 22 dulu: GND di v2.1, output 12 V di v2.2 dan v2.3, HS1 di v2.5.
 
 ### Batas Arus Output Relay
 

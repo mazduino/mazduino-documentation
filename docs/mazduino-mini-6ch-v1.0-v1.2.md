@@ -85,7 +85,7 @@ Mazduino Mini 6CH menggunakan konektor ECU Yamaha 48-pin dengan pin assignment s
 | 40 | Launch Control | Input launch control |
 | 41 | VR1+ | Sensor VR 1 positif |
 | 42 | VR2+ | Sensor VR 2 positif |
-| 43 | O2 | Sensor oksigen (1-5V dari kontroler wideband) |
+| 43 | O2 | O2 sensor (1-5V dari kontroler wideband) |
 | 44 | IAT | Suhu udara masuk |
 | 45 | CLT | Suhu coolant |
 | 46 | Injector 2 | Channel injektor 2 |

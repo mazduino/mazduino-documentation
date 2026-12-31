@@ -64,7 +64,7 @@ Latch on **top**.
 For the Toyota 4A-FE and 5A-FE.
 
 Some sensors have the signal on pin 3. Once connected, press the throttle
-slowly: TPS must rise smoothly. If it jumps from 0 to 100%, move the signal
+slowly: TPS must rise smoothly. If it jumps from 0 to 100% or does not move, move the signal
 wire to pin 3.
 
 Once connected, calibrate the TPS in **Sensors → TPS**.

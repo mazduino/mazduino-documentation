@@ -223,7 +223,7 @@ Penjelasan lengkap, contoh, dan checklist: [CAN Output](firmware/can-output.md).
 
 **CAN-bus → Triggered CAN Outputs → Triggered CAN Output 1–8**
 
-Delapan frame yang dikirim sekali setiap input pemicu berubah, misalnya tombol di kabin yang menyalakan output di modul CAN lain. Pengaturannya: CAN ID, CAN Bus, byte order, DLC, isi byte, lalu input pemicu, mode pin, dan edge (rising, falling, atau keduanya). Tombol **Send frame** mengirim frame sekali untuk pengetesan.
+Delapan frame yang dikirim sekali setiap input trigger berubah, misalnya tombol di kabin yang menyalakan output di modul CAN lain. Pengaturannya: CAN ID, CAN Bus, byte order, DLC, isi byte, lalu input trigger, mode pin, dan edge (rising, falling, atau keduanya). Tombol **Send frame** mengirim frame sekali untuk pengetesan.
 
 Penjelasan lengkap: [Triggered CAN Output](firmware/can-output.md#triggered-can-output).
 

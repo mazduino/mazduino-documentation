@@ -8,7 +8,7 @@ ECU Mazduino Compact v2.1 adalah Engine Control Unit standalone 4-channel yang d
 
 - **Konektor Yamaha 33-pin**: Upgrade dari Microfit ke konektor otomotif grade profesional
 
-- **Knock Sensor Input**: IC khusus untuk membaca sensor knock dan deteksi ketukan mesin
+- **Knock Sensor Input**: IC khusus untuk membaca sensor knock dan deteksi knock
 
 - **6 MOSFET High Current**: Penambahan 1 MOSFET arus tinggi (dari 5 menjadi 6) untuk kontrol Idle 2/Boost/VVT
 
@@ -77,7 +77,7 @@ ECU Mazduino Compact v2.1 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 22 | GND | Ground |
 | 23 | CLT | Suhu coolant |
 | 24 | TPS | Sensor posisi throttle |
-| 25 | O2 | Sensor oksigen |
+| 25 | O2 | O2 sensor |
 | 26 | MAP | Tekanan absolut manifold |
 | 27 | IAT | Suhu udara masuk |
 | 28 | Spare Analog | Input analog cadangan |
@@ -163,6 +163,10 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 
     Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
 
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
+
 ### Fitur Khusus v2.1
 
 #### Konektor Yamaha 33-pin (Baru di v2.1)
@@ -181,7 +185,7 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 
 - **MCU Pin PA6**: Pin khusus untuk input knock sensor
 
-- **Aplikasi**: Deteksi ketukan mesin untuk perlindungan dan optimasi timing
+- **Aplikasi**: Deteksi knock untuk perlindungan dan optimasi timing
 
 #### Enhanced High Current Outputs (v2.1)
 - **6 MOSFET High Current**: Upgrade dari 5 menjadi 6 MOSFET arus tinggi 3A

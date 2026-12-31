@@ -32,7 +32,7 @@ The Mazduino Compact v2.3 ECU is the latest version of the 4-channel standalone 
 
 - 5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan and tachometer control
 - 4x 12V or 5V outputs for ignition coil signals
-- **1x High Side Switching** for alternator/VVT/12V switching control
+- **1x High Side Switching** (12 V signal, to a relay or an external driver)
 - 168 MHz ARM Cortex-M4 processor
 - Data communication via CANbus
 - Data communication via USB Type-C
@@ -119,6 +119,9 @@ The Mazduino Compact v2.3 ECU uses a Yamaha 33-pin connector with the following 
 | 31 | AC Switch | AC switch input (active ground) |
 | 32 | Clutch | Clutch position input |
 | 33 | VSS | Vehicle speed sensor |
+
+!!! warning "Reusing a loom?"
+    Check pin 22 first: GND on v2.1, 12 V output on v2.2 and v2.3, HS1 on v2.5.
 
 ### Relay Output Current Limits
 

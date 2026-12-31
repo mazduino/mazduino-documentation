@@ -17,4 +17,4 @@ thermostat.
 
 !!! warning "IAT jangan dibiarkan kosong"
     Kalau **Input channel** IAT = **NONE**, ECU menganggap udara masuk 0 °C dan
-    campuran jadi terlalu kaya. Pasang sensornya dan isi pin bawaan board.
+    campuran jadi terlalu rich. Pasang sensornya dan isi pin bawaan board.

@@ -225,7 +225,7 @@ bus CAN.
 1. Putar kunci kontak ke ON, tapi jangan hidupkan mesin. Buka kartu
    **Wideband**, lalu ketuk **Pindai**. Modul yang terdeteksi tampil lengkap
    dengan ID dan tanggal firmware-nya.
-2. Di **Jenis sensor**, pilih sensor oksigen yang terpasang. Setelah disimpan,
+2. Di **Jenis sensor**, pilih O2 sensor yang terpasang. Setelah disimpan,
    matikan kunci kontak lalu nyalakan lagi supaya setelan barunya terpakai.
 3. Ketuk **Update firmware** untuk memasang versi terbaru. Butuh versi
    tertentu, termasuk versi lama? Pakai **Pilih versi**. Pilih **Firmware
@@ -386,9 +386,9 @@ kerusakan.
 - Cek seluruh enam kabel sensor terpasang di posisi yang benar
 - Cek ground modul dan ECU berada di titik yang sama
 - Cek tidak ada kebocoran knalpot sebelum posisi sensor; udara luar yang masuk
-  membuat pembacaan tampak jauh lebih miskin (lean) dari sebenarnya
+  membuat pembacaan tampak jauh lebih lean dari sebenarnya
 
-**AFR melompat-lompat antara sangat kaya dan sangat miskin**
+**AFR melompat-lompat antara sangat rich dan sangat lean**
 
 - Tipe sensor di modul tidak cocok dengan sensor yang terpasang, misalnya sensor
   LSU ADV dengan modul masih di LSU 4.9. Set tipe sensor lewat Wideband Tools,
@@ -400,7 +400,7 @@ kerusakan.
 - Sensor LSU 4.9 non-Bosch butuh gain pompa lebih rendah. Lihat
   [AFR berayun di sekitar lambda 1](firmware/wbo-ecu.md#afr-berayun-di-sekitar-lambda-1-sensor-lsu-49-non-bosch).
 
-**AFR selalu menunjukkan sangat miskin (lean)**
+**AFR selalu menunjukkan sangat lean**
 
 - Kebocoran knalpot di antara mesin dan sensor adalah penyebab paling umum
 - Pada mesin yang baru dihidupkan, tunggu sampai sensor mencapai suhu kerja

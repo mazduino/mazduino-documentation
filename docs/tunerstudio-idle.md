@@ -1,6 +1,6 @@
 # Menu Idle
 
-Menu **Idle** mengatur putaran mesin saat gas dilepas: hardware katup idle, target RPM, posisi katup open loop, kontrol closed loop, timing idle, dan tabel khusus idle. Menu ini ada di tombol **Idle** pada baris menu atas TunerStudio.
+Menu **Idle** mengatur putaran mesin saat gas dilepas: hardware idle valve, target RPM, posisi katup open loop, kontrol closed loop, timing idle, dan tabel khusus idle. Menu ini ada di tombol **Idle** pada baris menu atas TunerStudio.
 
 Urutan setting yang disarankan: **Idle hardware** dulu, lalu **Idle settings** dengan mode **Open Loop**, isi **Idle Target RPM** dan **Idle Position** sampai RPM idle mendekati target tanpa bantuan PID, baru setelah itu nyalakan closed loop.
 
@@ -9,7 +9,7 @@ Urutan setting yang disarankan: **Idle hardware** dulu, lalu **Idle settings** d
 | Item | Fungsi |
 |---|---|
 | [**Idle settings**](#idle-settings) | Mode idle, batas deteksi idle, adder A/C dan fan, PID, fitur tambahan |
-| [**Idle hardware**](#idle-hardware) | Katup idle: solenoid, stepper, atau ETB |
+| [**Idle hardware**](#idle-hardware) | Idle valve: solenoid, stepper, atau ETB |
 | [**Idle Target RPM from CLT**](#idle-target-rpm) | Target RPM idle terhadap suhu mesin |
 | [**Idle Position from CLT vs Idle Target RPM**](#idle-position) | Posisi katup open loop |
 | [**Idle After Start (Crank-to-Run) Taper vs CLT**](#idle-after-start-taper) | Transisi posisi katup dari cranking ke idle |
@@ -92,7 +92,7 @@ Aktif hanya pada mode **Open Loop + Closed Loop**.
 
 Kotak merah: **ECU reboot needed to apply these settings**. Setelah burn, matikan dan nyalakan ECU.
 
-- **Use Stepper**: hanya ada pada Mazduino Core dan Mini 6CH. **yes** untuk katup idle stepper, **no** untuk solenoid. LITE dan Compact hanya mendukung solenoid, jadi field ini tidak muncul (seperti di screenshot dari LITE).
+- **Use Stepper**: hanya ada pada Mazduino Core dan Mini 6CH. **yes** untuk idle valve stepper, **no** untuk solenoid. LITE dan Compact hanya mendukung solenoid, jadi field ini tidak muncul (seperti di screenshot dari LITE).
 - **Electronic throttle idle range**: hanya berlaku kalau idle diatur lewat throttle elektronik (ETB). Bukaan throttle maksimal (%) untuk idle saat posisi idle 100%.
 
 ### Solenoid
@@ -100,7 +100,7 @@ Kotak merah: **ECU reboot needed to apply these settings**. Setelah burn, matika
 | Field | Keterangan |
 |---|---|
 | **Idle Solenoid Primary output** | Output solenoid. Sudah ter-preset per board. |
-| **Double Solenoid Mode** | Untuk katup dua kumparan (gaya Subaru/BMW): solenoid pertama membuka lebih lebar, solenoid kedua menutup lebih rapat dari posisi diam. Katup idle biasa dua kabel: **no**. |
+| **Double Solenoid Mode** | Untuk katup dua kumparan (gaya Subaru/BMW): solenoid pertama membuka lebih lebar, solenoid kedua menutup lebih rapat dari posisi diam. Idle valve biasa dua kabel: **no**. |
 | **Idle Solenoid Secondary output** | Output solenoid kedua, hanya dipakai pada Double Solenoid Mode. |
 | **Idle Solenoid output(s) Mode** | Biarkan **default**. |
 | **Idle Solenoid Frequency** | Frekuensi PWM katup (Hz). Ikuti spesifikasi katup. Katup yang berdengung keras atau tidak bergerak halus bisa dicoba frekuensi lain. |
@@ -140,7 +140,7 @@ Cara mengisi: dengan mode **Open Loop**, ubah nilai di suhu saat ini sampai RPM 
 
 **Idle → Idle After Start (Crank-to-Run) Taper vs CLT**
 
-Lama (dalam siklus mesin) katup idle bergerak dari posisi cranking ke posisi idle normal, terhadap CLT. Nilai lebih besar menahan idle lebih tinggi beberapa detik setelah start, membantu start dingin. Help dialog menyarankan sekitar 100 setelah tune sudah baik.
+Lama (dalam siklus mesin) idle valve bergerak dari posisi cranking ke posisi idle normal, terhadap CLT. Nilai lebih besar menahan idle lebih tinggi beberapa detik setelah start, membantu start dingin. Help dialog menyarankan sekitar 100 setelah tune sudah baik.
 
 ---
 
@@ -148,7 +148,7 @@ Lama (dalam siklus mesin) katup idle bergerak dari posisi cranking ke posisi idl
 
 **Idle → Closed-loop Ignition idle timing**
 
-Timing pengapian bereaksi jauh lebih cepat dari katup idle, jadi PID timing efektif menahan RPM saat ada beban tiba-tiba (A/C masuk, setir diputar, kipas menyala).
+Ignition timing bereaksi jauh lebih cepat dari idle valve, jadi PID timing efektif menahan RPM saat ada beban tiba-tiba (A/C masuk, setir diputar, kipas menyala).
 
 | Field | Keterangan |
 |---|---|
@@ -158,13 +158,13 @@ Timing pengapian bereaksi jauh lebih cepat dari katup idle, jadi PID timing efek
 | **Min adjustment (retard)** / **Max adjustment (advance)** | Batas koreksi, misalnya -10 / +10. |
 | **Soft entry time** | Masuk ke closed loop secara halus saat mulai idle, berguna kalau gain agresif. |
 
-Aktifkan juga **Separate idle ignition table** dan isi [Idle Ignition advance](#idle-ignition-advance) sedikit mundur, misalnya 10-14°, supaya PID punya ruang untuk memajukan timing.
+Aktifkan juga **Separate idle ignition table** dan isi [Idle Ignition advance](#idle-ignition-advance) sedikit retard, misalnya 10-14°, supaya PID punya ruang untuk meng-advance timing.
 
 ## IAC PID Multiplier
 
 **Idle → IAC PID multiplier**
 
-Tabel 8x8 (RPM x load) pengali PID katup idle, untuk mengkompensasi respon katup yang tidak linier. Muncul hanya kalau mode **Open Loop + Closed Loop** dan **Use IAC PID Multiplier Table** = yes.
+Tabel 8x8 (RPM x load) pengali PID idle valve, untuk mengkompensasi respon katup yang tidak linier. Muncul hanya kalau mode **Open Loop + Closed Loop** dan **Use IAC PID Multiplier Table** = yes.
 
 ## Coasting Idle Position
 
@@ -186,7 +186,7 @@ Tabel VE 4x4 khusus idle (RPM x load). Muncul kalau **Separate idle VE table** e
 
 Kurva timing idle terhadap RPM, 8 titik. Muncul kalau **Separate idle ignition table** enabled. Saat aktif, indikator di [Ignition advance](tunerstudio-ignition.md#ignition-advance) menunjukkan **Using idle ignition table**.
 
-Pola yang umum: timing lebih maju di RPM sedikit di bawah target (tenaga naik, mesin tidak mati) dan lebih mundur di RPM di atas target (tenaga turun, RPM kembali turun). Dengan cara ini timing ikut menstabilkan idle.
+Pola yang umum: timing lebih advance di RPM sedikit di bawah target (tenaga naik, mesin tidak mati) dan lebih retard di RPM di atas target (tenaga turun, RPM kembali turun). Dengan cara ini timing ikut menstabilkan idle.
 
 Tabel idle ini tetap dipakai di area idle walaupun Second Ignition Table sedang aktif.
 
@@ -200,7 +200,7 @@ Tabel idle ini tetap dipakai di area idle walaupun Second Ignition Table sedang 
 
 Memotong spark, fuel, atau keduanya secara bergiliran antar silinder untuk suara idle "lumpy". Fitur experimental. Menu ini pindah dari Advanced ke Idle di firmware Mazduino.
 
-Semua pengaturan (cut mode, pemicu, batas CLT/TPS/RPM, accumulator, preset, live data) dijelaskan di halaman [Rotational Idle](firmware/rotational-idle.md). Nilai di screenshot hanya contoh.
+Semua pengaturan (cut mode, trigger, batas CLT/TPS/RPM, accumulator, preset, live data) dijelaskan di halaman [Rotational Idle](firmware/rotational-idle.md). Nilai di screenshot hanya contoh.
 
 !!! note
     Dialog **Advanced → Anti-Lag ALS** juga bertuliskan "Also known as Rotational Idle". Itu fitur anti-lag turbo yang berbeda. Rotational idle untuk suara idle ada di menu ini.
@@ -209,8 +209,8 @@ Semua pengaturan (cut mode, pemicu, batas CLT/TPS/RPM, accumulator, preset, live
 
 ## Idle Tidak Stabil? Cek Ini
 
-1. **Mode Open Loop dulu**: kalau RPM tidak bisa mendekati target dengan Idle Position saja, masalahnya bukan di PID. Cek kebocoran vakum, katup idle, dan campuran.
-2. **Katup bergerak**: tes output katup idle lewat bench test. Solenoid tidak bekerja saat RPM nol.
+1. **Mode Open Loop dulu**: kalau RPM tidak bisa mendekati target dengan Idle Position saja, masalahnya bukan di PID. Cek kebocoran vakum, idle valve, dan campuran.
+2. **Katup bergerak**: tes output idle valve lewat bench test. Solenoid tidak bekerja saat RPM nol.
 3. **Idle terdeteksi**: TPS saat gas dilepas di bawah **TPS threshold**, dan RPM di bawah target + **RPM upper limit**. Kalau tidak, ECU menganggap mesin coasting.
 4. **Hunting (RPM naik-turun)**: kurangi gain PID, naikkan **RPM deadzone** sedikit, atau pakai PID timing dengan gain lebih kecil.
 5. **RPM drop saat A/C atau kipas**: isi **A/C adder**, **Fan #1/#2 adder**, dan aktifkan closed-loop ignition idle timing.

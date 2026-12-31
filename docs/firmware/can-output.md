@@ -17,7 +17,7 @@ Lokasi menu:
 | Jenis | Kapan dikirim | Jumlah slot |
 |---|---|---|
 | **CAN Output** | Terus-menerus pada data rate yang dipilih | 8 |
-| **Triggered CAN Output** | Satu kali setiap ada perubahan pada input pemicu | 8 |
+| **Triggered CAN Output** | Satu kali setiap ada perubahan pada input trigger | 8 |
 
 CAN Output cocok untuk dashboard yang butuh data terus-menerus. Triggered CAN Output cocok untuk mengirim perintah atau event, misalnya tombol di kabin yang menyalakan sesuatu di modul CAN lain.
 
@@ -42,11 +42,11 @@ Field CAN ID, CAN Bus, Byte order, dan DLC sama seperti di atas. Ditambah:
 
 | Field | Keterangan |
 |---|---|
-| **Trigger input** | Pin input pemicu. Bisa pin fisik atau CAN Switch dari [CAN Virtual Input](can-virtual-input.md). |
+| **Trigger input** | Pin input trigger. Bisa pin fisik atau CAN Switch dari [CAN Virtual Input](can-virtual-input.md). |
 | **Trigger input mode** | Mode pin. Untuk switch yang menghubungkan pin ke ground, pilih **INVERTED PULLUP**. |
 | **Trigger edge** | **Rising edge**: kirim saat input menjadi aktif. **Falling edge**: kirim saat input berhenti aktif. **Both edges**: kirim pada keduanya. |
 
-Input pemicu di-debounce 150 ms. Tombol **Send frame** di dialog mengirim frame itu sekali secara manual, untuk mengetes tanpa menekan switch.
+Input trigger di-debounce 150 ms. Tombol **Send frame** di dialog mengirim frame itu sekali secara manual, untuk mengetes tanpa menekan switch.
 
 ---
 

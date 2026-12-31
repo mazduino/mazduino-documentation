@@ -114,7 +114,7 @@ otomatis.
 Apa yang harus diaktifkan di masing-masing ECU dibahas di
 [Konfigurasi ECU untuk Racedash](setting-ecu-racedash.md).
 
-Data yang tampil di semua ECU: RPM, MAP, TPS, timing pengapian, duty injektor,
+Data yang tampil di semua ECU: RPM, MAP, TPS, ignition timing, duty injektor,
 AFR/lambda, tekanan dan suhu (air, oli, bahan bakar, udara masuk), EGT 1–4,
 gigi, kadar etanol, dan tegangan aki.
 

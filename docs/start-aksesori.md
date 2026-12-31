@@ -24,7 +24,7 @@ tambahan idle ikut berhenti.
    halaman board Anda.
 2. Nyalakan AC dengan mesin idle. Kompresor harus masuk. Kalau tidak, lihat
    [AC Tidak Menyala? Cek Ini](tunerstudio-setup.md#ac-tidak-menyala-cek-ini).
-3. **A/C Idle adder**: tambahan bukaan katup idle saat AC menyala. Naikkan
+3. **A/C Idle adder**: tambahan bukaan idle valve saat AC menyala. Naikkan
    3–5% per percobaan sampai RPM hampir tidak turun saat kompresor masuk.
 4. **A/C compressor delay**: 0,3–0,5 detik, supaya udara idle bertambah dulu
    sebelum kompresor masuk.
@@ -36,8 +36,8 @@ tambahan idle ikut berhenti.
 ### Mesin Alpha-N
 
 Pada Speed Density, beban AC terbaca sendiri karena MAP ikut naik. Pada
-Alpha-N, TPS tidak berubah saat katup idle membuka, jadi ECU tidak tahu ada
-udara tambahan dan campuran jadi kurus.
+Alpha-N, TPS tidak berubah saat idle valve membuka, jadi ECU tidak tahu ada
+udara tambahan dan campuran jadi lean.
 
 1. **Udara dulu.** Mesin tetap butuh tambahan udara saat AC menyala, dari katup
    idle yang diatur ECU (**A/C Idle adder**) atau dari idle-up. Tanpa tambahan

@@ -112,9 +112,9 @@ Isi logic output 1: kondisi 1 **CAN switch 1 / equal to / 1**, **Conditions** = 
 
 Kondisi 1 **MAP / above / 180**, **1 turns on, 2 turns off**, kondisi 2 **MAP / below / 120**. Pompa menyala saat boost melewati 180 kPa dan tetap menyala sampai MAP turun di bawah 120 kPa.
 
-### Peringatan campuran terlalu kurus
+### Peringatan campuran terlalu lean { #peringatan-campuran-terlalu-kurus }
 
-Kondisi 1 **AFR / above live value / Target AFR / 0.8**, **Conditions** = **1 and 2 and 3**, kondisi 2 **MAP / above / 150**, kondisi 3 **RPM / above / 3000**, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih kurus 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.
+Kondisi 1 **AFR / above live value / Target AFR / 0.8**, **Conditions** = **1 and 2 and 3**, kondisi 2 **MAP / above / 150**, kondisi 3 **RPM / above / 3000**, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih lean 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.
 
 ---
 

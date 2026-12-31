@@ -6,7 +6,7 @@ ECU Mazduino Compact v2.2 adalah evolusi terbaru dari Engine Control Unit standa
 
 **Fitur Baru v2.2:**
 
-- **High Side Switching**: Output high-side MOSFET untuk kontrol alternator, VVT, dan switching 12V lainnya
+- **High Side Switching**: Output sinyal 12 V high-side, ke relay atau driver eksternal
 
 - **Enhanced Pin Mapping**: Pin 22 konektor dialokasikan untuk output High Side
 
@@ -28,7 +28,7 @@ ECU Mazduino Compact v2.2 adalah evolusi terbaru dari Engine Control Unit standa
 
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - 4x output 12V atau 5V untuk sinyal koil pengapian
-- **NEW: 1x High Side Switching** untuk kontrol alternator/VVT/12V switching
+- **1x High Side Switching** (sinyal 12 V, ke relay atau driver eksternal)
 
 - Prosesor 168 MHz ARM Cortex-M4
 - Komunikasi data via CANbus
@@ -43,13 +43,8 @@ ECU Mazduino Compact v2.2 adalah evolusi terbaru dari Engine Control Unit standa
 
 - **Voltage**: 12V switching capability
 
-- **Current Rating**: High current handling untuk beban berat
+- **Applications**: sinyal 12 V ke relay atau driver eksternal
 
-- **Applications**: 
-  - Kontrol alternator field
-  - Variable Valve Timing (VVT) solenoid
-  - High current 12V loads
-  - Auxiliary systems control
 - **MCU Control**: Pin PA8 untuk kontrol PWM dan digital switching
 
 ## Wiring dan Instalasi
@@ -95,7 +90,7 @@ ECU Mazduino Compact v2.2 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | **22** | **High Side Out** | **Output High Side MOSFET** |
 | 23 | CLT | Suhu coolant |
 | 24 | TPS | Sensor posisi throttle |
-| 25 | O2 | Sensor oksigen |
+| 25 | O2 | O2 sensor |
 | 26 | MAP | Tekanan absolut manifold |
 | 27 | IAT | Suhu udara masuk |
 | 28 | Spare Analog | Input analog cadangan |
@@ -104,6 +99,9 @@ ECU Mazduino Compact v2.2 menggunakan konektor Yamaha 33-pin dengan pin assignme
 | 31 | AC Switch | Input switch AC (aktif ground) |
 | 32 | Clutch | Input posisi kopling |
 | 33 | VSS | Sensor kecepatan kendaraan |
+
+!!! warning "Memakai harness lama?"
+    Cek pin 22 dulu: GND di v2.1, output 12 V di v2.2 dan v2.3, HS1 di v2.5.
 
 ### Batas Arus Output Relay
 
@@ -182,21 +180,18 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 
     Di Mazduino Tuner, menunya **Inputs → Sensors → TPS sensor** dan **Inputs → ECU supply → Battery and alternator**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.
 
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
+
 ## High Side Switching
 
 - **MCU Pin**: PA8, **Connector Pin**: Pin 22
 
 - **Output Type**: High-side P-channel MOSFET, 12V, PWM/digital support
 
-- **Aplikasi**: Kontrol alternator field, VVT solenoid, atau beban 12V lainnya
-
-Contoh wiring:
-```
-Pin 22 (High Side) → VVT Solenoid (+)
-VVT Solenoid (-) → Vehicle Ground
-```
-
-> Selalu gunakan fuse sesuai rating beban. Matikan power sebelum wiring.
+!!! warning "Hanya sinyal"
+    Jangan sambungkan solenoid langsung ke pin 22. Pakai relay atau driver eksternal.
 
 ## Catatan
 

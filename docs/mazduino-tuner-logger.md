@@ -83,7 +83,7 @@ Tab **Shortcuts** berisi daftar tombol keyboard. Klik baris halaman untuk langsu
 | Space | Follow: ikuti sel yang dipakai mesin |
 | Ctrl+Z / Ctrl+Y | Undo / Redo |
 | Ctrl+S | Simpan proyek `.mdt` |
-| Ctrl+B | Burn ke flash (perlu Allow writes) |
+| Ctrl+B | Burn ke flash (ECU terhubung) |
 
 ## Nilai Utama
 

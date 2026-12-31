@@ -274,14 +274,14 @@ kerusakan.
 - Cek seluruh enam kabel sensor terpasang di posisi yang benar
 - Cek ground modul dan ECU berada di titik yang sama
 - Cek tidak ada kebocoran knalpot sebelum posisi sensor; udara luar yang masuk
-  membuat pembacaan tampak jauh lebih miskin (lean) dari sebenarnya
+  membuat pembacaan tampak jauh lebih lean dari sebenarnya
 
 **AFR berayun di kisaran 13–15 saat mesin stabil di sekitar stoikiometri**
 
 - Sensor LSU 4.9 non-Bosch butuh gain pompa lebih rendah. Lihat
   [AFR berayun di sekitar lambda 1](firmware/wbo-ecu.md#afr-berayun-di-sekitar-lambda-1-sensor-lsu-49-non-bosch).
 
-**AFR selalu menunjukkan sangat miskin (lean)**
+**AFR selalu menunjukkan sangat lean**
 
 - Kebocoran knalpot di antara mesin dan sensor adalah penyebab paling umum
 - Pada mesin yang baru dihidupkan, tunggu sampai sensor mencapai suhu kerja

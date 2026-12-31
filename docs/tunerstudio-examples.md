@@ -133,7 +133,7 @@ pengurangan** yang diberikan ke tabel utama di kondisi tertentu.
 | Blend table | Menu | Isi tabel berarti |
 | :--- | :--- | :--- |
 | VE blend 1–4 | **Fuel → VE blend tables** | % VE: `+5` = VE naik 5%, `-5` = turun 5% |
-| Ignition blend 1–4 | **Ignition → Ignition blend tables** | Derajat timing: `+2` = maju 2°, `-2` = mundur 2° |
+| Ignition blend 1–4 | **Ignition → Ignition blend tables** | Derajat timing: `+2` = advance 2°, `-2` = retard 2° |
 | Target AFR adder 1–2 | **Fuel → Target AFR adder tables** | Tambahan target AFR |
 | Boost blend | **Advanced → Boost blend tables** | Tambahan duty atau target boost |
 

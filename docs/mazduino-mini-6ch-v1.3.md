@@ -15,7 +15,7 @@ Mazduino Mini 6CH v1.3 adalah Engine Control Unit 6-channel yang kompak dirancan
 - 8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya
 - 5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer
 - 6x output 12V atau 5V untuk sinyal koil pengapian
-- **Knock Input (baru di v1.3)**: Input sensor knock untuk deteksi ketukan mesin
+- **Knock Input (baru di v1.3)**: Input sensor knock untuk deteksi knock
 - **ETB Support (baru di v1.3)**: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2
 - Dukungan untuk Modul VR Conditioner tambahan
 - Dukungan untuk Modul Stepper Idle tambahan
@@ -45,7 +45,7 @@ Beberapa fungsi Mazduino Mini 6CH v1.3 dipilih dengan jumper solder, tanpa mengu
 - **Dumb coil**: harus lewat modul IGBT ([IGBT 4CH](igbt-4ch.md), [IGBT 8CH](igbt-8ch.md)). Posisi jumper: [Jumper tegangan ignition](faq-pengapian.md#jumper-tegangan-ignition)
 
 #### Knock/PC13 Input Selection
-- **Mode Knock**: Input sensor knock untuk deteksi ketukan mesin (default)
+- **Mode Knock**: Input sensor knock untuk deteksi knock (default)
 - **Mode PC13**: Akses langsung ke pin MCU untuk fungsi custom
 
 ![Mazduino Mini 6ch](img/mini6ch/IMG_6229.jpeg)
@@ -143,7 +143,7 @@ Mazduino Mini 6CH v1.3 menggunakan konektor ECU Yamaha 48-pin dengan pin assignm
 | 40 | Launch Control | Input launch control |
 | 41 | VR1+ | Sensor VR 1 positif |
 | 42 | VR2+ | Sensor VR 2 positif |
-| 43 | **O2/TPS2** | Sensor oksigen (1-5V dari kontroler wideband) atau TPS2 untuk ETB |
+| 43 | **O2/TPS2** | O2 sensor (1-5V dari kontroler wideband) atau TPS2 untuk ETB |
 | 44 | IAT | Suhu udara masuk |
 | 45 | CLT | Suhu coolant |
 | 46 | Injector 2 | Channel injektor 2 |
@@ -239,6 +239,10 @@ Untuk pengguna lanjutan dan pengembangan firmware, berikut adalah pin assignment
 
     Di Mazduino Tuner, menunya **Inputs → ECU supply → Battery and alternator** dan **Inputs → Sensors → TPS sensor**. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Jalankan kalibrasi ETB setelah semua pin benar. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya **Spare Analog 3 (PA2)**; yang penting kode pin di dalam kurung sama. Pin lain yang perlu diubah ada di [tabel revisi lama](downloads.md#pin-yang-perlu-diubah-pada-revisi-lama).
 
+
+!!! warning "Sensor knock"
+    Mazduino-FW tidak membaca sensor knock di board ini. Biarkan **Knock
+    control** mati.
 
 ### Catatan Wiring
 - **ETB**: ETB dihubungkan ke pin 33 (ETB-) dan 34 (ETB+), dengan dual TPS di pin 30 (TPS) dan 43 (TPS2) serta dual Pedal Position Sensor di pin 18 (PPS1) dan 35 (PPS2)

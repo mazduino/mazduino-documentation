@@ -132,7 +132,13 @@ Cuts power briefly for a gear change without lifting.
 
 **Advanced → VVL Control**
 
+In Mazduino Tuner: **VVT → VVL / VTEC control**.
+
 For cams that switch profile through a relay or an on/off solenoid (VVL / switched cam). The fields are like Nitrous: **VVL Relay**, TPS, CLT, MAP and AFR conditions, **Activation RPM**, **Deactivation RPM** and window, plus **Fuel Adder** and **Ignition Retard** while the second profile is active.
+
+VVL covers Honda VTEC, Toyota VVTL-i, Nissan VVL and Mitsubishi MIVEC with lift switching. VVT-i, Honda VTC and VANOS are set up under [VVT](#vvt).
+
+**Deactivation RPM** is the upper limit: set it above the engine speed you use. With 0, the output never switches on.
 
 ## Cylinder Offsets
 

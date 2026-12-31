@@ -17,6 +17,6 @@ output ada di grup **Diagnostics**.
    **Spark #1** dan lihat percikannya. Ulangi untuk setiap silinder.
 4. **Kipas radiator:** buka **Setup → Cooling Fans**, tekan **Test Fan 1**
    (dan **Test Fan 2** kalau ada). Kipas harus berputar.
-5. **Relay lain** (katup idle): tes dari tombolnya masing-masing.
+5. **Relay lain** (idle valve): tes dari tombolnya masing-masing.
 
 Kalau urutannya tertukar, perbaiki kabelnya atau pin output di menu Setup.

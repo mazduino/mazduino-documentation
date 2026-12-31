@@ -17,7 +17,7 @@ dengan firmware yang terpasang. Firmware ECU juga bisa diupdate langsung dari ap
 |---|---|
 | [Instalasi](#instalasi) | Unduh, pasang, dan jalankan pertama kali |
 | [Koneksi dan Tampilan](mazduino-tuner-interface.md) | Menghubungkan ECU, toolbar, menu, panel bawah, status |
-| [Mengubah Tune](mazduino-tuner-tuning.md) | Halaman pengaturan, tabel dan kurva, Allow writes, Send, Burn |
+| [Mengubah Tune](mazduino-tuner-tuning.md) | Halaman pengaturan, tabel dan kurva, Send, Burn |
 | [Proyek dan File Tune](mazduino-tuner-proyek.md) | Proyek `.mdt`, edit offline, tune laptop vs ECU, file `.msq` |
 | [Update Firmware](mazduino-tuner-update-firmware.md) | Update firmware ECU lewat USB dan memeriksa tune setelahnya |
 | [Logger dan Real Time](mazduino-tuner-logger.md) | Data log, grafik, daftar channel, shortcut |
