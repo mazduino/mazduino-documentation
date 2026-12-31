@@ -259,7 +259,7 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#aktivasi">Aktivasi</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#batas-rpm-dan-koreksi">Batas RPM dan Koreksi</a>
+    <li class="toctree-l3"><a class="reference internal" href="#batas-rpm-dan-koreksi">Rev Limit dan Koreksi</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#hard-cut-mode">Hard Cut Mode</a>
     </li>
@@ -401,7 +401,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-advanced/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="menu-advanced">Menu Advanced<a class="headerlink" href="#menu-advanced" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Advanced</strong> berisi fitur tambahan di luar fuel, ignition, dan idle dasar: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, output PWM umum, throttle elektronik, VVT, analog multi-switch, logic output, Lua, dan transmisi. Menu ini ada di tombol <strong>Advanced</strong> pada baris menu atas TunerStudio.</p>
 <p>Hampir semua fitur di sini <strong>mati secara default</strong>. Field di dialog abu-abu sampai fitur dinyalakan dengan field pertamanya (misalnya <strong>Launch Control</strong> = enabled). Isi dan tes satu fitur sekaligus.</p>
@@ -462,7 +462,7 @@
 <li><strong>Launch Button</strong> / <strong>Clutch Down</strong> dan mode pin-nya: pin input sesuai Activation Mode. Pin kopling sudah ter-preset pada beberapa board. Untuk switch ke ground pilih mode <strong>INVERTED PULLUP</strong>, seperti preset Clutch Down di screenshot.</li>
 <li><strong>Speed Threshold</strong>: launch mati di atas kecepatan ini (kalau lebih dari 0).</li>
 </ul>
-<h3 id="batas-rpm-dan-koreksi">Batas RPM dan Koreksi<a class="headerlink" href="#batas-rpm-dan-koreksi" title="Permanent link">&para;</a></h3>
+<h3 id="batas-rpm-dan-koreksi">Rev Limit dan Koreksi<a class="headerlink" href="#batas-rpm-dan-koreksi" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -525,7 +525,7 @@
 <hr />
 <h2 id="anti-lag-als">Anti-Lag ALS<a class="headerlink" href="#anti-lag-als" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Anti-Lag ALS</strong></p>
-<p>Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan menambah udara, bahan bakar, dan timing mundur. Dialog bertuliskan "Also known as Rotational Idle", tapi ini bukan <a href="../tunerstudio-idle/#rotational-idle">Rotational Idle</a> di menu Idle.</p>
+<p>Anti-lag untuk mesin turbo: menjaga turbo tetap berputar saat gas dilepas dengan menambah udara, bahan bakar, dan timing retard. Dialog bertuliskan "Also known as Rotational Idle", tapi ini bukan <a href="../tunerstudio-idle/#rotational-idle">Rotational Idle</a> di menu Idle.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>ALS memberi beban panas besar ke turbo, manifold, dan knalpot. Pakai hanya untuk balap, dengan batas waktu pendek.</p>
@@ -535,7 +535,7 @@
 <li><strong>Activation Mode</strong>: <strong>Switch Input</strong>, <strong>Always Active</strong>, atau <strong>Lua</strong>. Switch Input memakai <strong>Switch Input</strong> dan <strong>ALS Button mode</strong>.</li>
 <li><strong>ALS timeout</strong>: batas lama ALS aktif (detik, maksimal 10). Firmware saat ini belum memakai nilai ini, jadi ALS tetap aktif selama input aktivasi ON dan syaratnya terpenuhi.</li>
 <li><strong>Max TPS</strong>, <strong>Min RPM</strong> / <strong>Max RPM</strong>, <strong>Min CLT</strong> / <strong>Max CLT</strong>: syarat ALS boleh aktif.</li>
-<li><strong>Idle Air Add</strong> / <strong>ETB Air Add</strong>: tambahan udara lewat katup idle atau throttle elektronik.</li>
+<li><strong>Idle Air Add</strong> / <strong>ETB Air Add</strong>: tambahan udara lewat idle valve atau throttle elektronik.</li>
 <li><strong>Fuel adjustment</strong> dan <strong>Ignition adjustment</strong>: tabel RPM x TPS untuk bahan bakar dan timing selama ALS.</li>
 </ul>
 <hr />
@@ -564,10 +564,13 @@
 </ul>
 <h2 id="vvl-control">VVL Control<a class="headerlink" href="#vvl-control" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → VVL Control</strong></p>
+<p>Di Mazduino Tuner: <strong>VVT → VVL / VTEC control</strong>.</p>
 <p>Untuk cam yang berpindah profil lewat relay atau solenoid on/off (VVL / switched cam). Field-nya mirip Nitrous: <strong>VVL Relay</strong>, syarat TPS, CLT, MAP, AFR, <strong>Activation RPM</strong>, <strong>Deactivation RPM</strong> dan window, serta <strong>Fuel Adder</strong> dan <strong>Ignition Retard</strong> saat profil kedua aktif.</p>
+<p>VVL mencakup Honda VTEC, Toyota VVTL-i, Nissan VVL, dan Mitsubishi MIVEC yang mengubah lift. VVT-i, Honda VTC, dan VANOS diatur di <a href="#vvt">VVT</a>.</p>
+<p><strong>Deactivation RPM</strong> adalah batas atas: isi di atas putaran yang Anda pakai. Dengan 0, output tidak pernah menyala.</p>
 <h2 id="cylinder-offsets">Cylinder Offsets<a class="headerlink" href="#cylinder-offsets" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Cylinder offsets</strong></p>
-<p>Offset sudut per silinder untuk mesin <strong>odd fire</strong> (misalnya V-twin atau sebagian V6/V10). Angka positif = retard, negatif = advance. Berlaku untuk timing pengapian dan injeksi. Mesin 4 silinder biasa: biarkan semua 0.</p>
+<p>Offset sudut per silinder untuk mesin <strong>odd fire</strong> (misalnya V-twin atau sebagian V6/V10). Angka positif = retard, negatif = advance. Berlaku untuk ignition timing dan injeksi. Mesin 4 silinder biasa: biarkan semua 0.</p>
 <hr />
 <h2 id="boost-control">Boost Control<a class="headerlink" href="#boost-control" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Boost Control → Boost control options</strong></p>
@@ -792,7 +795,7 @@
 <li><strong>Lua Script Settings</strong>: nilai bernama yang dibaca script.</li>
 <li><strong>Script Table #1-4</strong>, <strong>Script Curve #1-6</strong>: tabel dan kurva yang bisa diisi dari TunerStudio dan dibaca script.</li>
 </ul>
-<p>Contoh script untuk menambah bahan bakar mengikuti katup idle ada di <a href="../tunerstudio-setup/#mesin-alpha-n-tanpa-sensor-map">halaman AC</a>.</p>
+<p>Contoh script untuk menambah bahan bakar mengikuti idle valve ada di <a href="../tunerstudio-setup/#mesin-alpha-n-tanpa-sensor-map">halaman AC</a>.</p>
 <hr />
 <h2 id="transmission-alpha">Transmission (alpha)<a class="headerlink" href="#transmission-alpha" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Transmission Settings (alpha)</strong> dan halaman lain bertanda (alpha)</p>
@@ -821,7 +824,7 @@
 </tr>
 <tr>
 <td><strong>Input Speed Sensor</strong></td>
-<td>Pin dan jumlah gigi sensor putaran input</td>
+<td>Pin dan jumlah tooth sensor putaran input</td>
 </tr>
 <tr>
 <td><strong>Automatic Shift Points</strong></td>

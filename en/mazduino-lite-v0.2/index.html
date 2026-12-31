@@ -388,7 +388,7 @@
     <a href="../../mazduino-lite-v0.2/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:52:17 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 14:21:51 UTC">December 30, 2026</span></em></p>
   <h1 id="mazduino-lite-v02">Mazduino LITE v0.2<a class="headerlink" href="#mazduino-lite-v02" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.2 is the improved and recommended version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels, with significant improvements to the IGBT footprint and an added internal barometric sensor.</p>
@@ -947,7 +947,7 @@ does not fire, check the wiring, ground and signal.</p>
 <p><strong>BARO SDA</strong>: PB11 (shared with RXD3)</p>
 </li>
 </ul>
-<p>The barometer is optional and only fitted when chosen at purchase. When it is fitted, PB10/PB11 carry its I2C bus, so TXD3/RXD3 cannot be used as a serial port at the same time.</p>
+<p>The barometer is optional and only fitted when chosen at purchase. When it is fitted, it uses PB10 and PB11, so TXD3/RXD3 cannot be used as a serial port.</p>
 <h2 id="hardware-configuration">Hardware Configuration<a class="headerlink" href="#hardware-configuration" title="Permanent link">&para;</a></h2>
 <h3 id="critical-jumper-settings">Critical Jumper Settings<a class="headerlink" href="#critical-jumper-settings" title="Permanent link">&para;</a></h3>
 <p><strong>IMPORTANT</strong>: The jumper configuration must be correct before power-up!</p>
@@ -1045,9 +1045,6 @@ does not fire, check the wiring, ground and signal.</p>
 <ul>
 <li>
 <p><strong>Sensor Type</strong>: Barometric Pressure Sensor</p>
-</li>
-<li>
-<p><strong>Interface</strong>: I2C</p>
 </li>
 <li>
 <p><strong>MCU Pins</strong>: BARO SCL (PB10), BARO SDA (PB11)</p>

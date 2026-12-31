@@ -401,7 +401,7 @@
     <a href="../../tunerstudio-advanced/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 06:29:09 UTC">December 8, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:35:24 UTC">December 30, 2026</span></em></p>
   <h1 id="advanced-menu">Advanced Menu<a class="headerlink" href="#advanced-menu" title="Permanent link">&para;</a></h1>
 <p>The <strong>Advanced</strong> menu holds the extra features beyond basic fuel, ignition and idle: launch control, pit limiter, anti-lag, flat shift, nitrous, boost control, general purpose PWM outputs, electronic throttle, VVT, analog multi-switch, logic outputs, Lua and transmission. It is the <strong>Advanced</strong> button in the TunerStudio top menu bar.</p>
 <p>Almost every feature here is <strong>off by default</strong>. Dialog fields stay greyed out until the feature is turned on with its first field (for example <strong>Launch Control</strong> = enabled). Set up and test one feature at a time.</p>
@@ -564,7 +564,10 @@
 </ul>
 <h2 id="vvl-control">VVL Control<a class="headerlink" href="#vvl-control" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → VVL Control</strong></p>
+<p>In Mazduino Tuner: <strong>VVT → VVL / VTEC control</strong>.</p>
 <p>For cams that switch profile through a relay or an on/off solenoid (VVL / switched cam). The fields are like Nitrous: <strong>VVL Relay</strong>, TPS, CLT, MAP and AFR conditions, <strong>Activation RPM</strong>, <strong>Deactivation RPM</strong> and window, plus <strong>Fuel Adder</strong> and <strong>Ignition Retard</strong> while the second profile is active.</p>
+<p>VVL covers Honda VTEC, Toyota VVTL-i, Nissan VVL and Mitsubishi MIVEC with lift switching. VVT-i, Honda VTC and VANOS are set up under <a href="#vvt">VVT</a>.</p>
+<p><strong>Deactivation RPM</strong> is the upper limit: set it above the engine speed you use. With 0, the output never switches on.</p>
 <h2 id="cylinder-offsets">Cylinder Offsets<a class="headerlink" href="#cylinder-offsets" title="Permanent link">&para;</a></h2>
 <p><strong>Advanced → Cylinder offsets</strong></p>
 <p>Angle offset per cylinder for <strong>odd fire</strong> engines (for example a V-twin or some V6/V10s). Positive = retard, negative = advance. Applies to both ignition and injection timing. A normal 4-cylinder: leave them all at 0.</p>

@@ -382,7 +382,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-core-rev0/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:39:43 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-core">Mazduino Core<a class="headerlink" href="#mazduino-core" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Core adalah ECU generasi baru berbasis konektor otomotif 48-pin dengan arsitektur I/O yang lebih lengkap dari lini Mini 6CH. Produk ini menggunakan <strong>ARM Cortex-M4 180 MHz</strong> sebagai MCU utama untuk kebutuhan kontrol mesin advanced, termasuk dukungan <strong>dual ETB</strong>, <strong>dual CAN bus</strong>, kombinasi input <strong>Hall + VR</strong>, serta output aktuator yang lebih banyak untuk mesin modern.</p>
@@ -817,11 +817,23 @@
 <td>Ign 1 sampai Ign 6</td>
 </tr>
 <tr>
-<td>Injector 1-10</td>
-<td>Low Side 1 sampai Low Side 10</td>
+<td>Injector 1-6</td>
+<td>Low Side 1 sampai Low Side 6</td>
 </tr>
 <tr>
-<td>Main Relay / Fuel Pump / Fan / AC / Tacho</td>
+<td>Idle</td>
+<td>Low Side 7 dan Low Side 8</td>
+</tr>
+<tr>
+<td>Boost</td>
+<td>Low Side 9</td>
+</tr>
+<tr>
+<td>VVT</td>
+<td>Low Side 10</td>
+</tr>
+<tr>
+<td>Tacho / Fuel Pump / Fan / AC / Main Relay</td>
 <td>Low Side Low Current 11 sampai 15</td>
 </tr>
 <tr>

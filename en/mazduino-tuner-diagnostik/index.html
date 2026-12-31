@@ -357,7 +357,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 November 2026 14:59:46 UTC">19 November 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="diagnostik-di-mazduino-tuner">Diagnostik di Mazduino Tuner<a class="headerlink" href="#diagnostik-di-mazduino-tuner" title="Permanent link">&para;</a></h1>
 <p>Alat diagnostik ada di grup <strong>Diagnostics</strong> pada menu. Ketik namanya di pencarian menu untuk
 membukanya dengan cepat.</p>
@@ -443,7 +443,7 @@ ada di Mazduino Tuner.</p>
 </ul>
 <p>Syarat:</p>
 <ul>
-<li><strong>Allow writes</strong> aktif.</li>
+<li>ECU terhubung.</li>
 <li>Mesin menyala.</li>
 <li><strong>Injection mode = Sequential</strong>. Pada mode batch atau simultaneous, satu injektor juga mengisi
   silinder lain, jadi fitur ini ditolak.</li>
@@ -453,7 +453,7 @@ ada di Mazduino Tuner.</p>
 <h2 id="trigger-logger">Trigger Logger<a class="headerlink" href="#trigger-logger" title="Permanent link">&para;</a></h2>
 <p><img alt="Trigger logger" src="../../img/mazduino-tuner/trigger-logger.png" /></p>
 <p>Merekam sinyal <strong>CKP</strong> (primary), <strong>CMP</strong> (cam), <strong>sync</strong>, dan <strong>TDC</strong> saat cranking atau mesin
-menyala, lalu mengenali pola roda trigger dari waktu antar gigi. Gigi yang hilang (missing tooth)
+menyala, lalu mengenali pola roda trigger dari waktu antar tooth. Missing tooth
 tampil sebagai batang tinggi berwarna oranye.</p>
 <ol>
 <li>Klik <strong>Start</strong>, lalu crank atau nyalakan mesin.</li>
@@ -471,8 +471,8 @@ dengan RPM setiap siklus. Bisa dipakai di semua board Mazduino kecuali varian
 <a href="../firmware/bigfuel/">BIGFUEL</a>, yang tidak punya engine sniffer.</p>
 <ol>
 <li>Klik <strong>Start</strong>. Setiap siklus mesin yang diterima menambah <strong>Charts received</strong>.</li>
-<li>Garis oranye <strong>TDC</strong> menandai titik mati atas silinder 1 beserta RPM saat itu.</li>
-<li>Batang di bawah adalah waktu antar gigi; batang oranye adalah gigi yang hilang.</li>
+<li>Garis oranye <strong>TDC</strong> menandai TDC silinder 1 beserta RPM saat itu.</li>
+<li>Batang di bawah adalah waktu antar tooth; batang oranye adalah missing tooth.</li>
 <li>Bandingkan <strong>Detected wheel</strong> dengan <strong>Trigger setting</strong>, dan perhatikan <strong>Trigger errors</strong>.</li>
 </ol>
 <p>Firmware hanya merekam di bawah batas RPM engine sniffer. Jika RPM di atas batas itu, halaman ini

@@ -373,7 +373,7 @@
     <p class="admonition-title">Note</p>
     <p>This page is not translated yet and is shown in Indonesian.</p>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 18:49:01 UTC">29 Desember 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:39:43 UTC">30 Desember 2026</span></em></p>
   <h1 id="persiapan-sensor-dan-wiring">Persiapan Sensor dan Wiring<a class="headerlink" href="#persiapan-sensor-dan-wiring" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Sebelum masuk ke konfigurasi TunerStudio, ECU perlu dipasang dengan sensor yang lengkap dan wiring yang benar. Kesalahan wiring adalah penyebab paling umum mesin tidak mau start atau tuning yang tidak stabil, jadi tahap persiapan ini sebaiknya tidak dilewati.</p>
@@ -465,7 +465,7 @@
 <p>Sensor CKP dan CMP umumnya tersedia dalam 2 jenis, dengan cara wiring yang berbeda:</p>
 <ul>
 <li><strong>Hall/Optical (3 kabel)</strong>: terdiri dari <strong>12V (VCC)</strong>, <strong>Signal</strong>, dan <strong>Ground</strong>. Ground sensor <strong>wajib diambil dari ground ECU</strong>, bukan dari body atau titik ground lain, agar referensi sinyal konsisten.</li>
-<li><strong>VR (Variable Reluctance, 2 kabel)</strong>: tidak memiliki suplai tegangan, cukup hubungkan 2 kabel sensor ke input <strong>VR+</strong> dan <strong>VR-</strong> pada ECU. Umumnya <strong>VR1+/VR1-</strong> dipakai untuk CKP dan <strong>VR2+/VR2-</strong> untuk CMP — sesuaikan dengan pin mapping board yang dipakai.</li>
+<li><strong>VR (Variable Reluctance, 2 kabel)</strong>: tidak memiliki suplai tegangan, cukup hubungkan 2 kabel sensor ke input <strong>VR+</strong> dan <strong>VR-</strong> pada ECU yang punya input VR. Mazduino Compact hanya menerima sensor Hall/optical. Umumnya <strong>VR1+/VR1-</strong> dipakai untuk CKP dan <strong>VR2+/VR2-</strong> untuk CMP — sesuaikan dengan pin mapping board yang dipakai.</li>
 </ul>
 <p>Catatan wiring kabel trigger secara umum:</p>
 <ul>

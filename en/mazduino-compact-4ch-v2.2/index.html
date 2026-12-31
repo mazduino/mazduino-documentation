@@ -366,14 +366,14 @@
     <a href="../../mazduino-compact-4ch-v2.2/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:53:47 UTC">December 30, 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v22">ECU Mazduino Compact (v2.2)<a class="headerlink" href="#ecu-mazduino-compact-v22" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Compact v2.2 ECU is the latest evolution of the 4-channel standalone Engine Control Unit, designed for versatile engine management applications. Built specifically for rusEFI and Speeduino firmware, it provides comprehensive engine control in a compact package suited to fully sequential 4-cylinder or paired 8-cylinder operation.</p>
 <p><strong>New in v2.2:</strong></p>
 <ul>
 <li>
-<p><strong>High Side Switching</strong>: High-side MOSFET output for alternator control, VVT and other 12V switching</p>
+<p><strong>High Side Switching</strong>: High-side 12 V signal output, to a relay or an external driver</p>
 </li>
 <li>
 <p><strong>Enhanced Pin Mapping</strong>: Connector pin 22 is assigned to the High Side output</p>
@@ -404,7 +404,7 @@
 </li>
 <li>4x 12V or 5V outputs for ignition coil signals</li>
 <li>
-<p><strong>NEW: 1x High Side Switching</strong> for alternator/VVT/12V switching control</p>
+<p><strong>1x High Side Switching</strong> (12 V signal, to a relay or an external driver)</p>
 </li>
 <li>
 <p>168 MHz ARM Cortex-M4 processor</p>
@@ -428,16 +428,11 @@
 <p><strong>Voltage</strong>: 12V switching capability</p>
 </li>
 <li>
-<p><strong>Current Rating</strong>: High current handling for heavy loads</p>
+<p><strong>Applications</strong>: 12 V signal to a relay or an external driver</p>
 </li>
 <li>
-<p><strong>Applications</strong>: </p>
+<p><strong>MCU Control</strong>: Pin PA8 for PWM control and digital switching</p>
 </li>
-<li>Alternator field control</li>
-<li>Variable Valve Timing (VVT) solenoid</li>
-<li>High current 12V loads</li>
-<li>Auxiliary systems control</li>
-<li><strong>MCU Control</strong>: Pin PA8 for PWM control and digital switching</li>
 </ul>
 <h2 id="wiring-and-installation">Wiring and Installation<a class="headerlink" href="#wiring-and-installation" title="Permanent link">&para;</a></h2>
 <h3 id="connector-pin-mapping">Connector Pin Mapping<a class="headerlink" href="#connector-pin-mapping" title="Permanent link">&para;</a></h3>
@@ -625,6 +620,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Reusing a loom?</p>
+<p>Check pin 22 first: GND on v2.1, 12 V output on v2.2 and v2.3, HS1 on v2.5.</p>
+</div>
 <h3 id="relay-output-current-limits">Relay Output Current Limits<a class="headerlink" href="#relay-output-current-limits" title="Permanent link">&para;</a></h3>
 <p>The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a <strong>relay coil</strong>, not to drive a large load directly.</p>
 <table>
@@ -872,6 +871,11 @@
 </table>
 <p>In Mazduino Tuner the menus are <strong>Inputs → Sensors → TPS sensor</strong> and <strong>Inputs → ECU supply → Battery and alternator</strong>. Burn, restart the ECU, then compare the battery voltage with a multimeter and adjust the coefficient slightly if needed. The PA3 choice is in firmware Nightly 2026-12-06 or newer. Software knock cannot be used, because the firmware only reads knock on PA3; leave knock off.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Knock sensor</p>
+<p>Mazduino-FW does not read the knock sensor on this board. Leave <strong>Knock
+control</strong> off.</p>
+</div>
 <h2 id="high-side-switching">High Side Switching<a class="headerlink" href="#high-side-switching" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
@@ -880,17 +884,11 @@
 <li>
 <p><strong>Output Type</strong>: High-side P-channel MOSFET, 12V, PWM/digital support</p>
 </li>
-<li>
-<p><strong>Applications</strong>: Alternator field control, VVT solenoid, or other 12V loads</p>
-</li>
 </ul>
-<p>Wiring example:</p>
-<pre><code>Pin 22 (High Side) → VVT Solenoid (+)
-VVT Solenoid (-) → Vehicle Ground
-</code></pre>
-<blockquote>
-<p>Always use a fuse that matches the load rating. Turn off power before wiring.</p>
-</blockquote>
+<div class="admonition warning">
+<p class="admonition-title">A signal only</p>
+<p>Never connect a solenoid to pin 22 directly. Use a relay or an external driver.</p>
+</div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>

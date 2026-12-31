@@ -388,7 +388,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:52:17 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v02">Mazduino LITE v0.2<a class="headerlink" href="#mazduino-lite-v02" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
 <p>Mazduino LITE v0.2 adalah versi yang diperbaiki dan direkomendasikan dari keluarga ECU Mazduino LITE. Versi ini dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition, dengan perbaikan signifikan pada IGBT footprint dan penambahan sensor barometer internal.</p>
@@ -685,7 +685,7 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <tr>
 <td>33</td>
 <td>O2 Sensor</td>
-<td>Sensor oksigen</td>
+<td>O2 sensor</td>
 </tr>
 </tbody>
 </table>
@@ -947,7 +947,7 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <p><strong>BARO SDA</strong>: PB11 (shared dengan RXD3)</p>
 </li>
 </ul>
-<p>Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10/PB11 dipakai bus I2C barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial pada saat yang sama.</p>
+<p>Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10 dan PB11 dipakai barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial.</p>
 <h2 id="konfigurasi-hardware">Konfigurasi Hardware<a class="headerlink" href="#konfigurasi-hardware" title="Permanent link">&para;</a></h2>
 <h3 id="pengaturan-jumper-kritis">Pengaturan Jumper Kritis<a class="headerlink" href="#pengaturan-jumper-kritis" title="Permanent link">&para;</a></h3>
 <p><strong>PENTING</strong>: Konfigurasi jumper harus benar sebelum power-up!</p>
@@ -1045,9 +1045,6 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <ul>
 <li>
 <p><strong>Sensor Type</strong>: Barometric Pressure Sensor</p>
-</li>
-<li>
-<p><strong>Interface</strong>: I2C</p>
 </li>
 <li>
 <p><strong>Pin MCU</strong>: BARO SCL (PB10), BARO SDA (PB11)</p>

@@ -382,7 +382,7 @@
     <a href="../../mazduino-core-rev0/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:39:43 UTC">December 30, 2026</span></em></p>
   <h1 id="mazduino-core">Mazduino Core<a class="headerlink" href="#mazduino-core" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Core is a new-generation ECU built on a 48-pin automotive connector, with a more complete I/O architecture than the Mini 6CH line. It uses an <strong>ARM Cortex-M4 180 MHz</strong> as its main MCU for advanced engine control, including support for <strong>dual ETB</strong>, <strong>dual CAN bus</strong>, combined <strong>Hall + VR</strong> inputs, and more actuator outputs for modern engines.</p>
@@ -817,11 +817,23 @@
 <td>Ign 1 to Ign 6</td>
 </tr>
 <tr>
-<td>Injector 1-10</td>
-<td>Low Side 1 to Low Side 10</td>
+<td>Injector 1-6</td>
+<td>Low Side 1 to Low Side 6</td>
 </tr>
 <tr>
-<td>Main Relay / Fuel Pump / Fan / AC / Tacho</td>
+<td>Idle</td>
+<td>Low Side 7 and Low Side 8</td>
+</tr>
+<tr>
+<td>Boost</td>
+<td>Low Side 9</td>
+</tr>
+<tr>
+<td>VVT</td>
+<td>Low Side 10</td>
+</tr>
+<tr>
+<td>Tacho / Fuel Pump / Fan / AC / Main Relay</td>
 <td>Low Side Low Current 11 to 15</td>
 </tr>
 <tr>

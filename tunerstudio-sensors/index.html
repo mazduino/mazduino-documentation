@@ -391,7 +391,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-sensors/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 November 2026 12:19:51 UTC">30 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="menu-sensors">Menu Sensors<a class="headerlink" href="#menu-sensors" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Sensors</strong> berisi input, kalibrasi, dan filter untuk semua sensor yang dibaca ECU: suhu, TPS, pedal, MAP, baro, MAF, O2, sampai sensor oli, bahan bakar, turbo, dan sensor tambahan. Kalau angka sensor di dashboard TunerStudio salah, perbaikannya hampir selalu ada di menu ini.</p>
 <p>Menu ini ada di tombol <strong>Sensors</strong> di bagian atas jendela TunerStudio.</p>
@@ -444,7 +444,7 @@
 <tbody>
 <tr>
 <td><strong>Clutch Down</strong> / <strong>Clutch Down mode</strong></td>
-<td>Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai pemicu launch control dan flat shift.</td>
+<td>Switch kopling saat pedal diinjak penuh. Bisa dipakai sebagai trigger launch control dan flat shift.</td>
 </tr>
 <tr>
 <td><strong>Clutch Up</strong> / <strong>Clutch Up mode</strong></td>
@@ -525,7 +525,7 @@
 <p>Sama seperti CLT: <strong>Input channel</strong>, <strong>Pullup resistor</strong>, preset <strong>Common IAT Sensors</strong> (GM IAT, Miata NA/NB, Miata MSM IAT2, Bosch Various), lalu tiga titik suhu dan resistansi. Preset dan field kalibrasi baru aktif setelah <strong>Input channel</strong> diisi.</p>
 <div class="admonition warning">
 <p class="admonition-title">IAT tanpa input</p>
-<p>Kalau <strong>Input channel</strong> IAT dibiarkan <strong>NONE</strong>, firmware menganggap suhu udara masuk 0 °C saat menghitung suhu muatan (charge temperature). Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih kaya dan berubah ketika suhu mesin berubah.</p>
+<p>Kalau <strong>Input channel</strong> IAT dibiarkan <strong>NONE</strong>, firmware menganggap suhu udara masuk 0 °C saat menghitung charge temperature. Hasilnya bahan bakar dihitung untuk udara yang lebih padat dari kenyataan, sehingga campuran lebih rich dan berubah ketika suhu mesin berubah.</p>
 <p>Isi <strong>Input channel</strong> dengan pin IAT bawaan board dan pasang sensornya. Kalau suhu udara masuk datang dari perangkat lain di bus CAN, pakai <a href="../firmware/can-sensor-input/">CAN Sensor Input</a> dengan target IAT.</p>
 </div>
 <p>Pengaruh IAT ke bahan bakar diatur di menu Fuel (charge temperature), lihat <a href="../tunerstudio-fuel-system/">Menu Fuel</a>.</p>
@@ -649,7 +649,7 @@
 <p>Untuk WBO CAN Controller Mazduino, ikuti juga <a href="../wbo-can-controller/#setelan-di-ecu">Setelan di ECU</a>.</p>
 <h2 id="etb-style-idle-valve-position-sensor">ETB-style Idle Valve Position Sensor<a class="headerlink" href="#etb-style-idle-valve-position-sensor" title="Permanent link">&para;</a></h2>
 <p><strong>Sensors → ETB-style Idle valve position sensor</strong></p>
-<p>Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai katup idle. Isi <strong>Input</strong>, lalu <strong>Min (valve closed, low idle)</strong> dan <strong>Max (valve open, high idle)</strong> dari tegangan sensor posisi katup.</p>
+<p>Aktif hanya kalau salah satu H-bridge ETB dipakai sebagai idle valve. Isi <strong>Input</strong>, lalu <strong>Min (valve closed, low idle)</strong> dan <strong>Max (valve open, high idle)</strong> dari tegangan sensor posisi katup.</p>
 <h2 id="sent-inputs">SENT Inputs<a class="headerlink" href="#sent-inputs" title="Permanent link">&para;</a></h2>
 <p><strong>Sensors → SENT inputs</strong></p>
 <p>Input untuk sensor digital protokol SENT. Saat ini hanya ETB pertama yang mendukung TPS SENT. Sebagian besar instalasi Mazduino tidak memakai ini.</p>

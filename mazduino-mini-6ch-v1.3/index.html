@@ -382,7 +382,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:56:11 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13">Mazduino Mini 6CH (v1.3)<a class="headerlink" href="#mazduino-mini-6ch-v13" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3 adalah Engine Control Unit 6-channel yang kompak dirancang untuk digunakan dengan firmware rusEFI dan Speeduino. Dibangun di sekitar prosesor ARM Cortex-M4 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -397,7 +397,7 @@
 <li>8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya</li>
 <li>5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer</li>
 <li>6x output 12V atau 5V untuk sinyal koil pengapian</li>
-<li><strong>Knock Input (baru di v1.3)</strong>: Input sensor knock untuk deteksi ketukan mesin</li>
+<li><strong>Knock Input (baru di v1.3)</strong>: Input sensor knock untuk deteksi knock</li>
 <li><strong>ETB Support (baru di v1.3)</strong>: Kontrol Electronic Throttle Body dengan TPS1 dan TPS2</li>
 <li>Dukungan untuk Modul VR Conditioner tambahan</li>
 <li>Dukungan untuk Modul Stepper Idle tambahan</li>
@@ -426,7 +426,7 @@
 </ul>
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Mode Knock</strong>: Input sensor knock untuk deteksi ketukan mesin (default)</li>
+<li><strong>Mode Knock</strong>: Input sensor knock untuk deteksi knock (default)</li>
 <li><strong>Mode PC13</strong>: Akses langsung ke pin MCU untuk fungsi custom</li>
 </ul>
 <p><img alt="Mazduino Mini 6ch" src="../img/mini6ch/IMG_6229.jpeg" /></p>
@@ -695,7 +695,7 @@
 <tr>
 <td>43</td>
 <td><strong>O2/TPS2</strong></td>
-<td>Sensor oksigen (1-5V dari kontroler wideband) atau TPS2 untuk ETB</td>
+<td>O2 sensor (1-5V dari kontroler wideband) atau TPS2 untuk ETB</td>
 </tr>
 <tr>
 <td>44</td>
@@ -1019,6 +1019,11 @@
 </tbody>
 </table>
 <p>Di Mazduino Tuner, menunya <strong>Inputs → ECU supply → Battery and alternator</strong> dan <strong>Inputs → Sensors → TPS sensor</strong>. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Jalankan kalibrasi ETB setelah semua pin benar. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya <strong>Spare Analog 3 (PA2)</strong>; yang penting kode pin di dalam kurung sama. Pin lain yang perlu diubah ada di <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">tabel revisi lama</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Sensor knock</p>
+<p>Mazduino-FW tidak membaca sensor knock di board ini. Biarkan <strong>Knock
+control</strong> mati.</p>
 </div>
 <h3 id="catatan-wiring">Catatan Wiring<a class="headerlink" href="#catatan-wiring" title="Permanent link">&para;</a></h3>
 <ul>

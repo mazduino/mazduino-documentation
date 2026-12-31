@@ -146,8 +146,6 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#perbaikan-yang-dibawa-dari-v02">Perbaikan yang Dibawa dari v0.2</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#header-i2c-baru-di-v03">Header I2C (Baru di v0.3)</a>
-    </li>
     <li class="toctree-l4"><a class="reference internal" href="#sensor-barometer-internal-optional">Sensor Barometer Internal (Optional)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#rekomendasi-penggunaan-v03">Rekomendasi Penggunaan v0.3</a>
@@ -390,20 +388,16 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-lite-v0.3/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:52:17 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="pengantar">Pengantar<a class="headerlink" href="#pengantar" title="Permanent link">&para;</a></h2>
-<p>Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Dibanding v0.2, board ini praktis sama — yang ditambahkan adalah header I2C untuk perangkat tambahan.</p>
+<p>Mazduino LITE v0.3 adalah versi terbaru dari keluarga ECU Mazduino LITE. Dirancang untuk aplikasi engine 4-silinder dengan 4 channel injector dan 2 channel ignition. Cara pakainya sama dengan v0.2.</p>
 <p><img alt="Mazduino LITE ECU" src="../img/lite/mazduino-lite-with-case.jpeg" /></p>
 <blockquote>
 <p><strong>Firmware</strong>: LITE memakai <strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>,
 firmware Mazduino berbasis rusEFI yang kompatibel dengan firmware resmi
 rusEFI. Lihat <a href="../downloads/#firmware-ecu">halaman Downloads</a>.</p>
 </blockquote>
-<p><strong>Perubahan v0.3 dari v0.2:</strong></p>
-<ul>
-<li><strong>Header I2C (J10)</strong>: Dua pin SDA dan SCL dibawa keluar ke header, sebaris dengan header serial RX/TX yang sudah ada. Bus-nya sama dengan yang dipakai sensor barometer internal</li>
-</ul>
 <div class="admonition info">
 <p class="admonition-title">Pinout tidak berubah</p>
 <p>Konektor utama 33-pin dan pemetaan pin MCU <strong>identik dengan v0.2</strong> (diverifikasi pin per pin dari file desain). Wiring harness dan konfigurasi firmware v0.2 dapat dipakai langsung tanpa perubahan.</p>
@@ -500,9 +494,6 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 </li>
 <li>
 <p><strong>Serial</strong>: Header RX/TX untuk komunikasi tambahan</p>
-</li>
-<li>
-<p><strong>I2C (Baru di v0.3)</strong>: Header SDA/SCL untuk perangkat I2C tambahan</p>
 </li>
 </ul>
 <h3 id="penyimpanan-dan-timing">Penyimpanan dan Timing<a class="headerlink" href="#penyimpanan-dan-timing" title="Permanent link">&para;</a></h3>
@@ -698,7 +689,7 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <tr>
 <td>33</td>
 <td>O2 Sensor</td>
-<td>Sensor oksigen</td>
+<td>O2 sensor</td>
 </tr>
 </tbody>
 </table>
@@ -960,7 +951,7 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <p><strong>BARO SDA</strong>: PB11 (shared dengan RXD3)</p>
 </li>
 </ul>
-<p>Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10/PB11 dipakai bus I2C barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial pada saat yang sama.</p>
+<p>Barometer bersifat opsional dan hanya terpasang jika dipilih saat pembelian. Jika terpasang, PB10 dan PB11 dipakai barometer, sehingga TXD3/RXD3 tidak bisa dipakai sebagai serial.</p>
 <h2 id="konfigurasi-hardware">Konfigurasi Hardware<a class="headerlink" href="#konfigurasi-hardware" title="Permanent link">&para;</a></h2>
 <h3 id="pengaturan-jumper-kritis">Pengaturan Jumper Kritis<a class="headerlink" href="#pengaturan-jumper-kritis" title="Permanent link">&para;</a></h3>
 <p><strong>PENTING</strong>: Konfigurasi jumper harus benar sebelum power-up!</p>
@@ -1052,56 +1043,12 @@ ikuti <a href="../igbt-4ch/#4-dumb-coil-dengan-lite">4 dumb coil dengan LITE</a>
 <p><strong>Pin Assignment</strong>: Optimasi pin assignment untuk konektor 33-pin</p>
 </li>
 </ul>
-<h3 id="header-i2c-baru-di-v03">Header I2C (Baru di v0.3)<a class="headerlink" href="#header-i2c-baru-di-v03" title="Permanent link">&para;</a></h3>
-<p>Dua pin bus I2C dibawa keluar ke header <strong>J10</strong>, sebaris dengan header serial RX/TX yang sudah ada di v0.2.</p>
-<table>
-<thead>
-<tr>
-<th>Pin J10</th>
-<th>Sinyal</th>
-<th>Pin MCU</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>SDA</td>
-<td>PB11</td>
-</tr>
-<tr>
-<td>2</td>
-<td>SCL</td>
-<td>PB10</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Yang perlu diperhatikan:</strong></p>
-<ul>
-<li>
-<p><strong>Level 3.3V</strong>: Bus ini bekerja di 3.3V — kedua jalur sudah di-pullup ke 3.3V di board. <strong>Jangan sambungkan modul I2C yang jalurnya bekerja di 5V</strong> tanpa level shifter, karena tegangan itu masuk langsung ke pin MCU</p>
-</li>
-<li>
-<p><strong>Pull-up sudah ada</strong>: Modul tambahan tidak perlu membawa pull-up sendiri</p>
-</li>
-<li>
-<p><strong>Hanya dua jalur</strong>: Header ini hanya membawa SDA dan SCL — tidak ada power maupun ground di situ, jadi modul tambahan perlu mengambil power dan ground dari tempat lain</p>
-</li>
-<li>
-<p><strong>Bus dipakai bersama</strong>: Ini bus yang sama dengan sensor barometer internal. Modul tambahan harus memakai alamat I2C yang berbeda dari barometer</p>
-</li>
-<li>
-<p><strong>Dukungan firmware</strong>: Header ini hanya menyediakan jalurnya — perangkat yang disambungkan tetap harus didukung firmware yang Anda pakai</p>
-</li>
-</ul>
 <h3 id="sensor-barometer-internal-optional">Sensor Barometer Internal (Optional)<a class="headerlink" href="#sensor-barometer-internal-optional" title="Permanent link">&para;</a></h3>
 <p>Sensor barometer internal tersedia sebagai opsi sejak v0.2</p>
 <p><strong>Spesifikasi:</strong></p>
 <ul>
 <li>
 <p><strong>Sensor Type</strong>: Barometric Pressure Sensor</p>
-</li>
-<li>
-<p><strong>Interface</strong>: I2C</p>
 </li>
 <li>
 <p><strong>Pin MCU</strong>: BARO SCL (PB10), BARO SDA (PB11)</p>
@@ -1191,12 +1138,6 @@ Hubungi tim Mazduino dan sebutkan kebutuhan "barometer internal" saat pembelian 
 <td>Standard</td>
 <td>Diperbaiki</td>
 <td>Diperbaiki</td>
-</tr>
-<tr>
-<td><strong>Header I2C</strong></td>
-<td>Tidak ada</td>
-<td>Tidak ada</td>
-<td>Ada (J10)</td>
 </tr>
 <tr>
 <td><strong>Rekomendasi</strong></td>

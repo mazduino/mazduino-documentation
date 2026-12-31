@@ -370,7 +370,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.4/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v14">Mazduino Mini 6CH (v1.4)<a class="headerlink" href="#mazduino-mini-6ch-v14" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>Catatan</strong>: v1.4 sempat diproduksi. Setelah itu lini Mini 6CH kembali ke seri v1.3, karena seri tersebut mendukung modul stepper DRV8825, dan revisinya berlanjut hingga <strong><a href="../mazduino-mini-6ch-v1.3e/">v1.3E</a></strong>, versi produksi terbaru.</p>
@@ -395,7 +395,7 @@
 <li>8x driver low-side arus tinggi 3A untuk injektor high-impedance, idle PWM (ISC), Boost, VVT dan lainnya</li>
 <li>5x driver low-side arus rendah untuk relay utama, pompa bahan bakar, kompresor AC, kipas, dan kontrol tachometer</li>
 <li>6x output 12V atau 5V untuk sinyal koil pengapian</li>
-<li>Knock Input untuk deteksi ketukan mesin</li>
+<li>Knock Input untuk deteksi knock</li>
 <li>Dukungan untuk Modul VR Conditioner tambahan</li>
 <li>Prosesor 168 MHz ARM Cortex-M4</li>
 <li>Komunikasi data via CANbus</li>
@@ -435,7 +435,7 @@
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi ketukan mesin (default)</p>
+<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi knock (default)</p>
 </li>
 <li>
 <p><strong>Mode PC13</strong>: Akses langsung ke pin MCU untuk fungsi custom</p>
@@ -713,7 +713,7 @@
 <tr>
 <td>43</td>
 <td><strong>O2/TPS2</strong></td>
-<td>Sensor oksigen (1-5V dari kontroler wideband) atau TPS2 untuk ETB</td>
+<td>O2 sensor (1-5V dari kontroler wideband) atau TPS2 untuk ETB</td>
 </tr>
 <tr>
 <td>44</td>
@@ -884,7 +884,7 @@
 <tr>
 <td>O2 Sensor</td>
 <td>PA0</td>
-<td>Input sensor oksigen</td>
+<td>Input O2 sensor</td>
 </tr>
 <tr>
 <td>Battery/Voltage Ref</td>
@@ -1078,6 +1078,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Pull-up CLT dan IAT: 2490 Ω</p>
+<p>Isi <strong>Pullup resistor</strong> di setelan CLT dan IAT dengan <strong>2490</strong> Ω.</p>
+</div>
 <h3 id="fitur-khusus-v14">Fitur Khusus v1.4<a class="headerlink" href="#fitur-khusus-v14" title="Permanent link">&para;</a></h3>
 <h4 id="variable-valve-timing-vvt">Variable Valve Timing (VVT)<a class="headerlink" href="#variable-valve-timing-vvt" title="Permanent link">&para;</a></h4>
 <ul>

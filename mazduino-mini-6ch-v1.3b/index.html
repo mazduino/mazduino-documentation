@@ -396,7 +396,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-mini-6ch-v1.3b/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 Desember 2026 20:56:11 UTC">28 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-mini-6ch-v13b">Mazduino Mini 6CH (v1.3B)<a class="headerlink" href="#mazduino-mini-6ch-v13b" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Mini 6CH v1.3B adalah perbaikan dari v1.3: Engine Control Unit 6-channel dengan prosesor <strong>ARM Cortex-M4 180 MHz</strong> 32-bit, dalam faktor bentuk kompak yang cocok untuk mesin 6-silinder atau mesin 4-silinder dengan output arus tinggi tambahan.</p>
@@ -464,7 +464,7 @@
 <h4 id="knockpc13-input-selection">Knock/PC13 Input Selection<a class="headerlink" href="#knockpc13-input-selection" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
-<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi ketukan mesin (default)</p>
+<p><strong>Mode Knock</strong>: Input sensor knock untuk deteksi knock (default)</p>
 </li>
 <li>
 <p><strong>Mode PC13</strong>: Akses langsung ke pin MCU untuk fungsi custom</p>
@@ -766,7 +766,7 @@
 <tr>
 <td>43</td>
 <td><strong>O2</strong></td>
-<td>Sensor oksigen (analog 5V, dari wideband controller analog output 1-5V)</td>
+<td>O2 sensor (analog 5V, dari wideband controller analog output 1-5V)</td>
 </tr>
 <tr>
 <td>44</td>
@@ -1080,6 +1080,11 @@
 </tbody>
 </table>
 <p>Di Mazduino Tuner, menunya <strong>Inputs → Sensors → TPS sensor</strong>. Burn dan restart ECU, lalu jalankan kalibrasi ETB. Firmware yang lebih lama menampilkan nama lebih pendek tanpa keterangan revisi, misalnya <strong>Spare Analog 3 (PA2)</strong>; yang penting kode pin di dalam kurung sama.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Sensor knock</p>
+<p>Mazduino-FW tidak membaca sensor knock di board ini. Biarkan <strong>Knock
+control</strong> mati.</p>
 </div>
 <h3 id="catatan-wiring-v13b">Catatan Wiring v1.3B<a class="headerlink" href="#catatan-wiring-v13b" title="Permanent link">&para;</a></h3>
 <ul>

@@ -364,7 +364,7 @@
     <a href="../../mazduino-compact-4ch-v2.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 21:21:32 UTC">December 9, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:53:47 UTC">December 30, 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v23">ECU Mazduino Compact (v2.3)<a class="headerlink" href="#ecu-mazduino-compact-v23" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Compact v2.3 ECU is the latest version of the 4-channel standalone Engine Control Unit, bringing important fixes and additional features. Built specifically for rusEFI and Speeduino firmware, it provides comprehensive engine control in a compact package suited to fully sequential 4-cylinder or paired 8-cylinder operation.</p>
@@ -407,7 +407,7 @@
 <p>5x low-current low-side drivers for main relay, fuel pump, AC compressor, fan and tachometer control</p>
 </li>
 <li>4x 12V or 5V outputs for ignition coil signals</li>
-<li><strong>1x High Side Switching</strong> for alternator/VVT/12V switching control</li>
+<li><strong>1x High Side Switching</strong> (12 V signal, to a relay or an external driver)</li>
 <li>168 MHz ARM Cortex-M4 processor</li>
 <li>Data communication via CANbus</li>
 <li>Data communication via USB Type-C</li>
@@ -647,6 +647,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Reusing a loom?</p>
+<p>Check pin 22 first: GND on v2.1, 12 V output on v2.2 and v2.3, HS1 on v2.5.</p>
+</div>
 <h3 id="relay-output-current-limits">Relay Output Current Limits<a class="headerlink" href="#relay-output-current-limits" title="Permanent link">&para;</a></h3>
 <p>The main relay, fuel pump, fan, and AC outputs are low-side outputs (they switch to ground) meant to drive a <strong>relay coil</strong>, not to drive a large load directly.</p>
 <table>

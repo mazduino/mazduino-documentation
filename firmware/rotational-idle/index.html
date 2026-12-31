@@ -298,7 +298,7 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#umum">Umum</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#pemicu">Pemicu</a>
+    <li class="toctree-l3"><a class="reference internal" href="#pemicu">Trigger</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#batas">Batas</a>
     </li>
@@ -381,7 +381,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/rotational-idle/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 November 2026 21:34:02 UTC">23 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="rotational-idle">Rotational Idle<a class="headerlink" href="#rotational-idle" title="Permanent link">&para;</a></h1>
 <p>Rotational idle memotong spark, fuel, atau keduanya pada sebagian siklus secara bergiliran antar silinder. Hasilnya suara idle yang "lumpy" seperti mesin dengan cam besar.</p>
 <p>Fitur ini masih <strong>experimental</strong> dan bukan fitur yang dipakai semua orang.</p>
@@ -405,13 +405,13 @@
 <ol>
 <li><strong>Enable</strong> aktif.</li>
 <li><strong>Semua batas terpenuhi</strong>: RPM di antara Minimum dan Maximum RPM, CLT di atas Minimum CLT, dan TPS/PPS tidak di atas Maximum TPS/PPS.</li>
-<li><strong>Salah satu pemicu aktif</strong>: switch ON, atau auto enable CLT, atau auto enable TPS/PPS.</li>
+<li><strong>Salah satu trigger aktif</strong>: switch ON, atau auto enable CLT, atau auto enable TPS/PPS.</li>
 </ol>
-<p>Batas di poin 2 berlaku untuk semua pemicu, <strong>termasuk saat switch ON</strong>. Jadi switch ON saat mesin dingin atau saat gas diinjak tidak menyalakan rotational idle.</p>
+<p>Batas di poin 2 berlaku untuk semua trigger, <strong>termasuk saat switch ON</strong>. Jadi switch ON saat mesin dingin atau saat gas diinjak tidak menyalakan rotational idle.</p>
 <table>
 <thead>
 <tr>
-<th>Pemicu</th>
+<th>Trigger</th>
 <th>Aktif kalau</th>
 </tr>
 </thead>
@@ -468,13 +468,13 @@
 </tr>
 <tr>
 <td><strong>Timing while active</strong></td>
-<td>Timing pengapian selama aktif, menggantikan timing normal termasuk semua koreksinya. 0 = timing normal. Negatif berarti setelah TDC: -30 = 30° ATDC. Range -40 sampai 10.</td>
+<td>Ignition timing selama aktif, menggantikan timing normal termasuk semua koreksinya. 0 = timing normal. Negatif berarti setelah TDC: -30 = 30° ATDC. Range -40 sampai 10.</td>
 </tr>
 </tbody>
 </table>
 <p>Kenapa STFT perlu dihentikan: silinder yang di-cut memompa udara (dan bahan bakar, pada mode Spark) ke exhaust. Sensor O2 membaca lean, lalu STFT menambah bahan bakar ke silinder yang masih menyala. Saat dihentikan, status STFT di dashboard tampil <strong>Rotational idle</strong>.</p>
 <p>Timing while active tidak berlaku saat <strong>Timing mode</strong> diset fixed (untuk cek timing light). Timing fixed tetap dipakai.</p>
-<h3 id="pemicu">Pemicu<a class="headerlink" href="#pemicu" title="Permanent link">&para;</a></h3>
+<h3 id="pemicu">Trigger<a class="headerlink" href="#pemicu" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -548,7 +548,7 @@
 </ul>
 <p><strong>Kalau semua Max bernilai 0, tidak ada yang di-cut</strong>, walaupun rotational idle aktif.</p>
 <h4 id="offset">Offset<a class="headerlink" href="#offset" title="Permanent link">&para;</a></h4>
-<p>Offset memajukan posisi cut sebanyak Offset event. Contoh Max 7 Adder 1:</p>
+<p>Offset meng-advance posisi cut sebanyak Offset event. Contoh Max 7 Adder 1:</p>
 <pre><code>Offset 0:  xxxxxx_
 Offset 3:  xxx_xxx
 </code></pre>
@@ -720,10 +720,10 @@ Offset 3:  xxx_xxx
 </table>
 <p>Pola di tabel preset berlaku untuk spark, dan untuk fuel pada injeksi <strong>sequential</strong>. Pada injeksi batch atau simultaneous, satu event injeksi melayani lebih dari satu silinder, jadi pola fuel tidak sama dengan tabel. Pakai cut mode <strong>Spark</strong> kalau injeksinya batch.</p>
 <p>Untuk letupan di knalpot, pakai cut mode <strong>Spark</strong> dengan <strong>Fuel multiplier while active</strong> sedikit di atas 1.00, misalnya 1.10 sampai 1.30. Bensin tambahan dari silinder yang di-cut terbakar di exhaust, jadi suhu exhaust ikut naik.</p>
-<p><strong>Timing while active</strong> di 0 memakai timing normal. Timing mundur, misalnya 0 sampai -10 (ATDC), membuat suara lebih berat tapi menaikkan suhu exhaust. Mulai dari nilai kecil, dan pantau EGT kalau ada sensornya.</p>
+<p><strong>Timing while active</strong> di 0 memakai timing normal. Timing retard, misalnya 0 sampai -10 (ATDC), membuat suara lebih berat tapi menaikkan suhu exhaust. Mulai dari nilai kecil, dan pantau EGT kalau ada sensornya.</p>
 <div class="admonition warning">
 <p class="admonition-title">Jangan dipakai terus-menerus</p>
-<p>Preset berat, cut mode Spark, dan timing yang sangat mundur sama-sama menaikkan suhu exhaust. Untuk pemakaian show, nyalakan dari <strong>switch</strong> saja, bukan auto enable.</p>
+<p>Preset berat, cut mode Spark, dan timing yang sangat retard sama-sama menaikkan suhu exhaust. Untuk pemakaian show, nyalakan dari <strong>switch</strong> saja, bukan auto enable.</p>
 </div>
 <hr />
 <h2 id="contoh-setup">Contoh Setup<a class="headerlink" href="#contoh-setup" title="Permanent link">&para;</a></h2>
@@ -778,7 +778,7 @@ Offset 3:  xxx_xxx
 <ol>
 <li><strong>Enable</strong> aktif dan tune sudah di-burn.</li>
 <li><strong>Accumulator Max</strong> tidak semuanya 0.</li>
-<li><strong>Pemicu</strong>: switch ON, atau salah satu auto enable aktif. Kalau memakai auto TPS/PPS, "Engage at or below this TPS/PPS" tidak 0.</li>
+<li><strong>Trigger</strong>: switch ON, atau salah satu auto enable aktif. Kalau memakai auto TPS/PPS, "Engage at or below this TPS/PPS" tidak 0.</li>
 <li><strong>Batas</strong>: cek indikator live data di atas untuk melihat batas mana yang menahan.</li>
 <li><strong>Switch</strong>: pin mode sesuai rangkaian, dan firmware Nightly 20 November 2026 atau lebih baru.</li>
 </ol>

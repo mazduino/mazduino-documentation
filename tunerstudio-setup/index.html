@@ -433,7 +433,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-setup/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 Desember 2026 09:01:24 UTC">23 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="menu-setup">Menu Setup<a class="headerlink" href="#menu-setup" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Setup</strong> berisi pengaturan dasar yang diisi sebelum mesin pertama kali dihidupkan: data mesin, trigger, limiter dan proteksi, output relay, kipas radiator, AC, dan lampu check engine. Menu ini ada di tombol <strong>Setup</strong> pada baris menu atas TunerStudio.</p>
 <p>Untuk unit <strong>Plug and Play</strong>, sebagian besar pengaturan ini sudah diisi oleh basemap; biasanya cukup menyesuaikan nilai yang berbeda di mesin Anda. Untuk unit <strong>wire-in</strong> atau kit, periksa setiap dialog di halaman ini sebelum start pertama.</p>
@@ -585,7 +585,7 @@
 </tr>
 <tr>
 <td><strong>Use Engine Temperature RPM limit curve</strong></td>
-<td><strong>yes</strong> = batas RPM diambil dari kurva suhu mesin di kanan (4 titik CLT → RPM). <strong>RPM hard limit</strong> dan Soft RPM Limit jadi abu-abu. Berguna untuk membatasi RPM saat mesin masih dingin.</td>
+<td><strong>yes</strong> = rev limit diambil dari kurva suhu mesin di kanan (4 titik CLT → RPM). <strong>RPM hard limit</strong> dan Soft RPM Limit jadi abu-abu. Berguna untuk membatasi RPM saat mesin masih dingin.</td>
 </tr>
 <tr>
 <td><strong>RPM hard limit</strong></td>
@@ -658,7 +658,7 @@
 <h2 id="lambda-protection">Lambda Protection<a class="headerlink" href="#lambda-protection" title="Permanent link">&para;</a></h2>
 <p><strong>Setup → Limits and protection → Lambda protection</strong></p>
 <p><img alt="Lambda Protection" src="../img/tunerstudio/setup-lambda-protection.jpg" /></p>
-<p>Memotong bahan bakar kalau campuran terlalu kurus dibanding target, misalnya karena pompa bensin lemah saat beban tinggi. Butuh sensor wideband. Menu ini hanya muncul kalau injeksi aktif.</p>
+<p>Memotong bahan bakar kalau campuran terlalu lean dibanding target, misalnya karena pompa bensin lemah saat beban tinggi. Butuh sensor wideband. Menu ini hanya muncul kalau injeksi aktif.</p>
 <ol>
 <li><strong>Lambda protection</strong>: <strong>enabled</strong>. Field lain abu-abu selama disabled.</li>
 <li>Kondisi pengecekan, semua harus terpenuhi: <strong>Check above load</strong>, <strong>and above TPS</strong>, <strong>and above RPM</strong>. Lambda harus di luar batas selama <strong>and after delay</strong> sebelum cut.</li>
@@ -667,14 +667,14 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Isi tabel deviasi sebelum mengaktifkan proteksi. Dengan tabel 0 seperti di screenshot, campuran sedikit saja lebih kurus dari target sudah dianggap bahaya. Contoh titik awal 0.10 (sekitar 1.5 AFR untuk bensin).</p>
+<p>Isi tabel deviasi sebelum mengaktifkan proteksi. Dengan tabel 0 seperti di screenshot, campuran sedikit saja lebih lean dari target sudah dianggap bahaya. Contoh titik awal 0.10 (sekitar 1.5 AFR untuk bensin).</p>
 </div>
 <p>Pengecekan berhenti sementara selama sekitar 2 detik setelah ada fuel cut lain dan setelah DFCO, dan tidak dilakukan kalau sinyal wideband tidak valid. Kalau proteksi terlalu sensitif, naikkan ambang load/RPM, perbesar deviasi, atau tambah delay.</p>
 <hr />
 <h2 id="misfire-detection">Misfire Detection<a class="headerlink" href="#misfire-detection" title="Permanent link">&para;</a></h2>
 <p><strong>Setup → Limits and protection → Misfire Detection</strong></p>
 <p><img alt="Misfire Detection" src="../img/tunerstudio/setup-misfire-detection.jpg" /></p>
-<p>Deteksi misfire dari putaran poros engkol, hanya saat idle dan untuk mesin secara keseluruhan (tidak per silinder). ECU mengukur waktu setiap langkah pembakaran dan membandingkannya dengan rata-rata (baseline) ditambah K kali variasi normal (wobble). Langkah yang terlalu lambat ditandai sebagai misfire. Setelah jumlah misfire mencapai ambang, ECU mencatat kode <strong>P0300</strong> dan lampu CEL menyala sampai ECU dimatikan.</p>
+<p>Deteksi misfire dari putaran crankshaft, hanya saat idle dan untuk mesin secara keseluruhan (tidak per silinder). ECU mengukur waktu setiap langkah pembakaran dan membandingkannya dengan rata-rata (baseline) ditambah K kali variasi normal (wobble). Langkah yang terlalu lambat ditandai sebagai misfire. Setelah jumlah misfire mencapai ambang, ECU mencatat kode <strong>P0300</strong> dan lampu CEL menyala sampai ECU dimatikan.</p>
 <div class="admonition warning">
 <p class="admonition-title">Belum aktif di board Mazduino</p>
 <p>Dialog ini tampil di TunerStudio, tetapi pada firmware Mazduino saat ini kode deteksinya tidak ikut di-build untuk prosesor STM32F4 yang dipakai semua board Mazduino. Karena itu indikator <strong>misfireDetectionActive</strong> tetap <strong>No</strong> dan grafik di kanan menampilkan angka acak seperti di screenshot. Biarkan <strong>disabled</strong>.</p>
@@ -702,7 +702,7 @@
 </tr>
 <tr>
 <td><strong>Window start / Window end (deg after TDC)</strong></td>
-<td>Jendela pengukuran setelah TDC tiap silinder. Harus lebih lebar dari jarak antar gigi trigger.</td>
+<td>Jendela pengukuran setelah TDC tiap silinder. Harus lebih lebar dari jarak antar tooth trigger.</td>
 </tr>
 <tr>
 <td><strong>EMA alpha</strong> dan <strong>Wobble alpha</strong></td>
@@ -718,7 +718,7 @@
 <h2 id="trigger">Trigger<a class="headerlink" href="#trigger" title="Permanent link">&para;</a></h2>
 <p><strong>Setup → Trigger</strong></p>
 <p><img alt="Trigger" src="../img/tunerstudio/setup-trigger.jpg" /></p>
-<p>Trigger memberi tahu ECU posisi poros engkol. Tanpa sinkronisasi trigger yang benar, mesin tidak akan hidup, atau timing tidak sesuai tabel.</p>
+<p>Trigger memberi tahu ECU posisi crankshaft. Tanpa sinkronisasi trigger yang benar, mesin tidak akan hidup, atau timing tidak sesuai tabel.</p>
 <h3 id="primary-trigger">Primary Trigger<a class="headerlink" href="#primary-trigger" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -734,7 +734,7 @@
 </tr>
 <tr>
 <td><strong>Trigger type</strong></td>
-<td>Jenis roda trigger, misalnya <strong>60-2</strong> atau <strong>36-1</strong>, atau pola khusus mesin tertentu. <strong>custom toothed wheel</strong> untuk roda dengan gigi hilang yang tidak ada di daftar: isi <strong>Total tooth count</strong> dan <strong>Missing/skipped tooth count</strong>.</td>
+<td>Jenis roda trigger, misalnya <strong>60-2</strong> atau <strong>36-1</strong>, atau pola khusus mesin tertentu. <strong>custom toothed wheel</strong> untuk roda dengan missing tooth yang tidak ada di daftar: isi <strong>Total tooth count</strong> dan <strong>Missing/skipped tooth count</strong>.</td>
 </tr>
 <tr>
 <td><strong>Skipped wheel location</strong></td>
@@ -758,7 +758,7 @@
 </tr>
 </tbody>
 </table>
-<p>Satu siklus 4-tak = 720°. Untuk jenis trigger khusus mesin tertentu, offset sudah ada di dalam pola, jadi mulai dari <strong>0</strong>. Untuk roda umum seperti 60-2 dan 36-1, isi sudut dari gigi hilang ke TDC, lalu <strong>selalu</strong> cek dengan timing light: lihat <a href="../tunerstudio-ignition/#cek-timing-dengan-timing-light">Cek Timing dengan Timing Light</a>.</p>
+<p>Satu siklus 4-tak = 720°. Untuk jenis trigger khusus mesin tertentu, offset sudah ada di dalam pola, jadi mulai dari <strong>0</strong>. Untuk roda umum seperti 60-2 dan 36-1, isi sudut dari missing tooth ke TDC, lalu <strong>selalu</strong> cek dengan timing light: lihat <a href="../tunerstudio-ignition/#cek-timing-dengan-timing-light">Cek Timing dengan Timing Light</a>.</p>
 <p>Pin input bawaan sudah sesuai revisi terbaru tiap board. Untuk revisi lama, lihat <a href="../downloads/#pin-yang-perlu-diubah-pada-revisi-lama">pin yang perlu diubah</a>.</p>
 <h3 id="cam-inputs">Cam Inputs<a class="headerlink" href="#cam-inputs" title="Permanent link">&para;</a></h3>
 <table>
@@ -796,7 +796,7 @@
 <p>Buka gauge RPM dan indikator trigger error, lalu cranking:</p>
 <ol>
 <li><strong>RPM 0 saat cranking</strong>: cek pin <strong>Crank Sensor</strong>, kabel sensor, dan jenis sensor (VR atau Hall) sesuai input board.</li>
-<li><strong>RPM terbaca tapi tidak pernah sinkron</strong>, atau trigger error terus bertambah: <strong>Trigger type</strong> atau jumlah gigi salah, atau <strong>Primary Edge</strong> terbalik. Coba edge yang lain.</li>
+<li><strong>RPM terbaca tapi tidak pernah sinkron</strong>, atau trigger error terus bertambah: <strong>Trigger type</strong> atau jumlah tooth salah, atau <strong>Primary Edge</strong> terbalik. Coba edge yang lain.</li>
 <li><strong>Sinkron tapi mesin tidak mau hidup atau meletup</strong>: <strong>Trigger Angle Advance</strong> salah atau firing order salah. Cek dengan timing light.</li>
 <li><strong>Sequential tidak jalan</strong>: cek <strong>Cam mode</strong> dan pin sensor cam, lalu indikator sinkron cam.</li>
 </ol>
@@ -990,7 +990,7 @@
 </tr>
 <tr>
 <td><strong>Idle adder</strong></td>
-<td>Tambahan bukaan katup idle (%) saat kipas menyala, supaya RPM tidak turun.</td>
+<td>Tambahan bukaan idle valve (%) saat kipas menyala, supaya RPM tidak turun.</td>
 </tr>
 <tr>
 <td><strong>On temperature</strong> / <strong>Off temperature</strong></td>
@@ -1088,7 +1088,7 @@
 </tr>
 <tr>
 <td><strong>A/C Idle adder</strong></td>
-<td>Tambahan bukaan katup idle (%) saat AC aktif.</td>
+<td>Tambahan bukaan idle valve (%) saat AC aktif.</td>
 </tr>
 <tr>
 <td><strong>A/C Idle RPM</strong></td>
@@ -1127,8 +1127,8 @@
 <hr />
 <h2 id="mesin-alpha-n-tanpa-sensor-map">Mesin Alpha-N (Tanpa Sensor MAP)<a class="headerlink" href="#mesin-alpha-n-tanpa-sensor-map" title="Permanent link">&para;</a></h2>
 <h3 id="kenapa-rpm-turun-saat-ac-menyala">Kenapa RPM Turun Saat AC Menyala<a class="headerlink" href="#kenapa-rpm-turun-saat-ac-menyala" title="Permanent link">&para;</a></h3>
-<p>Pada mode Alpha-N, ECU menghitung udara yang masuk hanya dari TPS dan RPM. Saat AC menyala, katup idle (stepper atau solenoid) membuka lebih lebar untuk menambah udara. Udara ini lewat jalur bypass, bukan lewat throttle, jadi TPS tidak berubah dan ECU tidak menambah bahan bakar.</p>
-<p>Akibatnya campuran menjadi kurus tepat saat kompresor masuk, RPM turun tajam, dan katup idle membuka lebih lebar lagi sehingga campuran makin kurus. Gejala yang sama bisa muncul saat kipas radiator menyala atau setir diputar.</p>
+<p>Pada mode Alpha-N, ECU menghitung udara yang masuk hanya dari TPS dan RPM. Saat AC menyala, idle valve (stepper atau solenoid) membuka lebih lebar untuk menambah udara. Udara ini lewat jalur bypass, bukan lewat throttle, jadi TPS tidak berubah dan ECU tidak menambah bahan bakar.</p>
+<p>Akibatnya campuran menjadi lean tepat saat kompresor masuk, RPM turun tajam, dan idle valve membuka lebih lebar lagi sehingga campuran makin lean. Gejala yang sama bisa muncul saat kipas radiator menyala atau setir diputar.</p>
 <p>Mulai firmware Nightly 9 November 2026 ada <strong>A/C Idle fuel adder</strong> untuk masalah ini (langkah 3). Pengaturan AC lainnya berupa tambahan udara, target RPM, dan jeda kompresor. Pada mesin dengan sensor MAP, masalah ini tidak terjadi karena tekanan manifold ikut naik saat ada beban.</p>
 <p>Pengecualian: jika idle diatur lewat throttle elektronik (ETB), throttle utama yang membuka sehingga TPS ikut naik dan bahan bakar bertambah dengan sendirinya.</p>
 <h3 id="langkah-mengatasi">Langkah Mengatasi<a class="headerlink" href="#langkah-mengatasi" title="Permanent link">&para;</a></h3>
@@ -1141,13 +1141,13 @@
 <li><strong>Idle adder</strong> kipas di <a href="#cooling-fans">Cooling Fans</a>: isi juga jika kipas membuat RPM turun.</li>
 </ul>
 <p><strong>2. Aktifkan idle timing PID</strong></p>
-<p>Timing pengapian bereaksi jauh lebih cepat dari katup idle, sehingga paling efektif menahan RPM saat kompresor masuk. Buka <a href="../tunerstudio-idle/#closed-loop-ignition-idle-timing">Idle → Closed-loop Ignition idle timing</a>:</p>
+<p>Ignition timing bereaksi jauh lebih cepat dari idle valve, sehingga paling efektif menahan RPM saat kompresor masuk. Buka <a href="../tunerstudio-idle/#closed-loop-ignition-idle-timing">Idle → Closed-loop Ignition idle timing</a>:</p>
 <ul>
 <li><strong>Enable closed loop idle ignition timing</strong>: aktifkan.</li>
 <li><strong>Proportional gain</strong>: mulai dari 0,1 (sekitar 10° per 100 RPM dari target).</li>
 <li><strong>Min / Max adjustment</strong>: -10° / +10°.</li>
 </ul>
-<p>Lalu aktifkan <strong>Separate idle ignition table</strong> dan isi <strong>Idle Ignition advance</strong> sedikit mundur, misalnya 10-14°, agar PID punya ruang untuk memajukan timing.</p>
+<p>Lalu aktifkan <strong>Separate idle ignition table</strong> dan isi <strong>Idle Ignition advance</strong> sedikit retard, misalnya 10-14°, agar PID punya ruang untuk meng-advance timing.</p>
 <p><strong>3. Tambah bahan bakar saat AC menyala</strong></p>
 <p>Buka <strong>Setup → Air Conditioning → A/C Idle fuel adder</strong> (firmware Nightly 9 November 2026 atau lebih baru, semua board):</p>
 <ul>
@@ -1157,7 +1157,7 @@
 <li>Mulai dari 5-10%. Rekam log saat AC menyala setelah STFT stabil, lalu pindahkan sisa koreksi STFT idle ke nilai ini. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.</li>
 <li>Biarkan 0 kalau idle diatur lewat throttle elektronik (ETB), karena TPS sudah melihat udara itu.</li>
 </ul>
-<p>Fuel adder ini hanya untuk AC. Untuk beban lain seperti kipas radiator atau power steering, atau pada firmware lama, pakai cara di bawah: bahan bakar mengikuti bukaan katup idle lewat Lua.</p>
+<p>Fuel adder ini hanya untuk AC. Untuk beban lain seperti kipas radiator atau power steering, atau pada firmware lama, pakai cara di bawah: bahan bakar mengikuti bukaan idle valve lewat Lua.</p>
 <p>Cara ini membutuhkan Lua, yang tersedia di semua board Mazduino kecuali Mega100-512.</p>
 <p>Script Lua dimasukkan lewat <code>rusefi_console.jar</code> (ada di setiap bundle firmware) pada tab Lua, lalu burn. TunerStudio tidak memiliki editor script Lua.</p>
 <pre><code class="language-lua">setTickRate(50)
@@ -1168,7 +1168,7 @@ end
 <p>Setelah itu buka <strong>Fuel → VE blend tables → VE blend 1 settings</strong>:</p>
 <ul>
 <li><strong>Blend parameter</strong>: Lua Gauge 1.</li>
-<li><strong>Blend bins</strong>: posisi katup idle (%). Isi bias 0% pada posisi katup saat idle normal tanpa beban, dan 100% pada posisi katup saat AC menyala. Contoh: katup di 25% saat idle normal dan 40% saat AC menyala, maka isi 25 → 0% dan 40 → 100%.</li>
+<li><strong>Blend bins</strong>: posisi idle valve (%). Isi bias 0% pada posisi katup saat idle normal tanpa beban, dan 100% pada posisi katup saat AC menyala. Contoh: katup di 25% saat idle normal dan 40% saat AC menyala, maka isi 25 → 0% dan 40 → 100%.</li>
 <li><strong>VE blend table 1</strong>: isi +5% sampai +10% di area idle (600-1200 RPM, TPS 0-3%), dan 0 di area lain.</li>
 </ul>
 <p>Untuk menyetelnya, rekam log saat AC menyala setelah koreksi STFT stabil. Jika STFT idle masih menambah sekitar 4%, naikkan nilai tabel kira-kira sebesar itu. Targetnya, STFT idle hampir sama saat AC menyala maupun mati.</p>
@@ -1186,13 +1186,13 @@ end
 <p>Rekam di idle saat mesin panas, nyalakan dan matikan AC beberapa kali dengan jeda sekitar 10 detik:</p>
 <ul>
 <li>RPM dan target idle</li>
-<li>Posisi katup idle (IAC)</li>
+<li>Posisi idle valve (IAC)</li>
 <li>AFR atau lambda</li>
 <li>Koreksi timing idle</li>
 <li>Status AC request dan relay kompresor</li>
 <li>Koreksi STFT</li>
 </ul>
-<p>Jika AFR naik (kurus) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).</p>
+<p>Jika AFR naik (lean) bersamaan dengan RPM turun, penyebabnya kekurangan bahan bakar (langkah 3). Jika AFR stabil tapi RPM tetap turun, penyebabnya udara atau timing (langkah 1 dan 2).</p>
 <hr />
 <h2 id="check-engine-light">Check Engine Light<a class="headerlink" href="#check-engine-light" title="Permanent link">&para;</a></h2>
 <p><strong>Setup → Check Engine Light</strong></p>

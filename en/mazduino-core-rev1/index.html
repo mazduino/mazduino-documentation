@@ -386,7 +386,7 @@
     <a href="../../mazduino-core-rev1/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:50:06 UTC">December 15, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:56:42 UTC">December 30, 2026</span></em></p>
   <h1 id="mazduino-core-rev1">Mazduino Core Rev1<a class="headerlink" href="#mazduino-core-rev1" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The Mazduino Core Rev1 is the follow-up revision of the <a href="../mazduino-core-rev0/">Mazduino Core Rev0</a>, an ECU built on a 48-pin automotive connector with a more complete I/O architecture than the Mini 6CH line. It uses an <strong>ARM Cortex-M4 180 MHz</strong> as its main MCU for advanced engine control, including support for <strong>dual ETB</strong>, <strong>dual CAN bus</strong>, combined <strong>Hall + VR</strong> inputs, and more actuator outputs for modern engines.</p>
@@ -418,6 +418,8 @@
 <li>USB, Serial, and CAN communication</li>
 <li>Firmware support for <strong>rusEFI based</strong> firmware only (official or custom firmware for the F4 MCU)</li>
 </ul>
+<p>Some Core boards have an on-board barometer (LPS25), not all. The firmware detects it by itself;
+without it there is no barometric correction.</p>
 <h2 id="changes-in-rev1">Changes in Rev1<a class="headerlink" href="#changes-in-rev1" title="Permanent link">&para;</a></h2>
 <p>Compared with Rev0, Rev1 has the following fixes and changes:</p>
 <table>
@@ -907,11 +909,23 @@
 <td>Ign 1 to Ign 6</td>
 </tr>
 <tr>
-<td>Injector 1-10</td>
-<td>Low Side 1 to Low Side 10</td>
+<td>Injector 1-6</td>
+<td>Low Side 1 to Low Side 6</td>
 </tr>
 <tr>
-<td>Main Relay / Fuel Pump / Fan / AC / Tacho</td>
+<td>Idle</td>
+<td>Low Side 7 and Low Side 8</td>
+</tr>
+<tr>
+<td>Boost</td>
+<td>Low Side 9</td>
+</tr>
+<tr>
+<td>VVT</td>
+<td>Low Side 10</td>
+</tr>
+<tr>
+<td>Tacho / Fuel Pump / Fan / AC / Main Relay</td>
 <td>Low Side Low Current 11 to 15</td>
 </tr>
 <tr>

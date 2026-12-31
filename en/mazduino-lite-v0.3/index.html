@@ -146,8 +146,6 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#improvements-carried-over-from-v02">Improvements Carried Over from v0.2</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#i2c-header-new-in-v03">I2C Header (New in v0.3)</a>
-    </li>
     <li class="toctree-l4"><a class="reference internal" href="#internal-barometric-sensor-optional">Internal Barometric Sensor (Optional)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#recommended-use-for-v03">Recommended Use for v0.3</a>
@@ -390,20 +388,16 @@
     <a href="../../mazduino-lite-v0.3/" hreflang="id" lang="id">Bahasa Indonesia</a>
     <span class="lang-current" lang="en">English</span>
   </div>
-  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:52:17 UTC">December 28, 2026</span></em></p>
+  <p><em>Last updated: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 14:21:51 UTC">December 30, 2026</span></em></p>
   <h1 id="mazduino-lite-v03">Mazduino LITE v0.3<a class="headerlink" href="#mazduino-lite-v03" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. Compared with v0.2, the board is practically the same; what has been added is an I2C header for add-on devices.</p>
+<p>Mazduino LITE v0.3 is the latest version of the Mazduino LITE ECU family. It is designed for 4-cylinder engines with 4 injector channels and 2 ignition channels. It is used the same way as v0.2.</p>
 <p><img alt="Mazduino LITE ECU" src="../../img/lite/mazduino-lite-with-case.jpeg" /></p>
 <blockquote>
 <p><strong>Firmware</strong>: LITE runs <strong><a href="https://github.com/mazduino/mazduino-fw">Mazduino-FW</a></strong>,
 Mazduino's firmware based on rusEFI and compatible with the official rusEFI
 firmware. See the <a href="../downloads/#firmware-ecu">Downloads page</a>.</p>
 </blockquote>
-<p><strong>Changes in v0.3 from v0.2:</strong></p>
-<ul>
-<li><strong>I2C Header (J10)</strong>: The two pins SDA and SCL are brought out to a header, in line with the existing RX/TX serial header. It is the same bus used by the internal barometric sensor</li>
-</ul>
 <div class="admonition info">
 <p class="admonition-title">Pinout unchanged</p>
 <p>The 33-pin main connector and the MCU pin mapping are <strong>identical to v0.2</strong> (verified pin by pin from the design files). A v0.2 wiring harness and firmware configuration can be used directly without changes.</p>
@@ -500,9 +494,6 @@ does not fire, check the wiring, ground and signal.</p>
 </li>
 <li>
 <p><strong>Serial</strong>: RX/TX header for additional communication</p>
-</li>
-<li>
-<p><strong>I2C (New in v0.3)</strong>: SDA/SCL header for add-on I2C devices</p>
 </li>
 </ul>
 <h3 id="storage-and-timing">Storage and Timing<a class="headerlink" href="#storage-and-timing" title="Permanent link">&para;</a></h3>
@@ -960,7 +951,7 @@ does not fire, check the wiring, ground and signal.</p>
 <p><strong>BARO SDA</strong>: PB11 (shared with RXD3)</p>
 </li>
 </ul>
-<p>The barometer is optional and only fitted when chosen at purchase. When it is fitted, PB10/PB11 carry its I2C bus, so TXD3/RXD3 cannot be used as a serial port at the same time.</p>
+<p>The barometer is optional and only fitted when chosen at purchase. When it is fitted, it uses PB10 and PB11, so TXD3/RXD3 cannot be used as a serial port.</p>
 <h2 id="hardware-configuration">Hardware Configuration<a class="headerlink" href="#hardware-configuration" title="Permanent link">&para;</a></h2>
 <h3 id="critical-jumper-settings">Critical Jumper Settings<a class="headerlink" href="#critical-jumper-settings" title="Permanent link">&para;</a></h3>
 <p><strong>IMPORTANT</strong>: The jumper configuration must be correct before power-up!</p>
@@ -1052,56 +1043,12 @@ does not fire, check the wiring, ground and signal.</p>
 <p><strong>Pin Assignment</strong>: Optimized pin assignment for the 33-pin connector</p>
 </li>
 </ul>
-<h3 id="i2c-header-new-in-v03">I2C Header (New in v0.3)<a class="headerlink" href="#i2c-header-new-in-v03" title="Permanent link">&para;</a></h3>
-<p>The two I2C bus pins are brought out to header <strong>J10</strong>, in line with the RX/TX serial header that already existed on v0.2.</p>
-<table>
-<thead>
-<tr>
-<th>J10 Pin</th>
-<th>Signal</th>
-<th>MCU Pin</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>SDA</td>
-<td>PB11</td>
-</tr>
-<tr>
-<td>2</td>
-<td>SCL</td>
-<td>PB10</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Things to watch:</strong></p>
-<ul>
-<li>
-<p><strong>3.3V level</strong>: This bus runs at 3.3V; both lines are already pulled up to 3.3V on the board. <strong>Do not connect an I2C module whose lines run at 5V</strong> without a level shifter, because that voltage goes straight into the MCU pins</p>
-</li>
-<li>
-<p><strong>Pull-ups already fitted</strong>: Add-on modules do not need their own pull-ups</p>
-</li>
-<li>
-<p><strong>Only two lines</strong>: This header carries only SDA and SCL. There is no power or ground on it, so an add-on module has to take power and ground from somewhere else</p>
-</li>
-<li>
-<p><strong>Shared bus</strong>: This is the same bus as the internal barometric sensor. An add-on module must use an I2C address different from the barometer</p>
-</li>
-<li>
-<p><strong>Firmware support</strong>: This header only provides the lines; the connected device must still be supported by the firmware you use</p>
-</li>
-</ul>
 <h3 id="internal-barometric-sensor-optional">Internal Barometric Sensor (Optional)<a class="headerlink" href="#internal-barometric-sensor-optional" title="Permanent link">&para;</a></h3>
 <p>An internal barometric sensor has been available as an option since v0.2</p>
 <p><strong>Specifications:</strong></p>
 <ul>
 <li>
 <p><strong>Sensor Type</strong>: Barometric Pressure Sensor</p>
-</li>
-<li>
-<p><strong>Interface</strong>: I2C</p>
 </li>
 <li>
 <p><strong>MCU Pins</strong>: BARO SCL (PB10), BARO SDA (PB11)</p>
@@ -1191,12 +1138,6 @@ Contact the Mazduino team and mention that you need the "internal barometer" whe
 <td>Standard</td>
 <td>Improved</td>
 <td>Improved</td>
-</tr>
-<tr>
-<td><strong>I2C Header</strong></td>
-<td>None</td>
-<td>None</td>
-<td>Yes (J10)</td>
 </tr>
 <tr>
 <td><strong>Recommendation</strong></td>

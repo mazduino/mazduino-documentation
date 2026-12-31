@@ -386,7 +386,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-core-rev1/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:56:42 UTC">30 Desember 2026</span></em></p>
   <h1 id="mazduino-core-rev1">Mazduino Core Rev1<a class="headerlink" href="#mazduino-core-rev1" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>Mazduino Core Rev1 adalah revisi lanjutan dari <a href="../mazduino-core-rev0/">Mazduino Core Rev0</a>, ECU berbasis konektor otomotif 48-pin dengan arsitektur I/O yang lebih lengkap dari lini Mini 6CH. Produk ini menggunakan <strong>ARM Cortex-M4 180 MHz</strong> sebagai MCU utama untuk kebutuhan kontrol mesin advanced, termasuk dukungan <strong>dual ETB</strong>, <strong>dual CAN bus</strong>, kombinasi input <strong>Hall + VR</strong>, serta output aktuator yang lebih banyak untuk mesin modern.</p>
@@ -418,6 +418,8 @@
 <li>Komunikasi USB, Serial, dan CAN</li>
 <li>Dukungan firmware <strong>rusEFI based</strong> saja (official atau custom firmware dengan MCU F4)</li>
 </ul>
+<p>Sebagian board Core punya barometer onboard (LPS25), tidak semua. Firmware mendeteksinya sendiri;
+tanpa barometer, tidak ada koreksi barometrik.</p>
 <h2 id="perubahan-pada-rev1">Perubahan pada Rev1<a class="headerlink" href="#perubahan-pada-rev1" title="Permanent link">&para;</a></h2>
 <p>Dibanding Rev0, perbaikan/perubahan pada Rev1 adalah sebagai berikut:</p>
 <table>
@@ -907,11 +909,23 @@
 <td>Ign 1 sampai Ign 6</td>
 </tr>
 <tr>
-<td>Injector 1-10</td>
-<td>Low Side 1 sampai Low Side 10</td>
+<td>Injector 1-6</td>
+<td>Low Side 1 sampai Low Side 6</td>
 </tr>
 <tr>
-<td>Main Relay / Fuel Pump / Fan / AC / Tacho</td>
+<td>Idle</td>
+<td>Low Side 7 dan Low Side 8</td>
+</tr>
+<tr>
+<td>Boost</td>
+<td>Low Side 9</td>
+</tr>
+<tr>
+<td>VVT</td>
+<td>Low Side 10</td>
+</tr>
+<tr>
+<td>Tacho / Fuel Pump / Fan / AC / Main Relay</td>
 <td>Low Side Low Current 11 sampai 15</td>
 </tr>
 <tr>

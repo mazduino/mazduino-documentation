@@ -366,14 +366,14 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-compact-4ch-v2.2/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 Desember 2026 03:50:06 UTC">15 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="ecu-mazduino-compact-v22">ECU Mazduino Compact (v2.2)<a class="headerlink" href="#ecu-mazduino-compact-v22" title="Permanent link">&para;</a></h1>
 <h2 id="gambaran-umum">Gambaran Umum<a class="headerlink" href="#gambaran-umum" title="Permanent link">&para;</a></h2>
 <p>ECU Mazduino Compact v2.2 adalah evolusi terbaru dari Engine Control Unit standalone 4-channel yang dirancang untuk aplikasi manajemen mesin yang serbaguna. Dibuat khusus untuk firmware rusEFI dan Speeduino, memberikan engine control komprehensif dalam paket kompak yang cocok untuk operasi 4-silinder sequential penuh atau 8-silinder paired.</p>
 <p><strong>Fitur Baru v2.2:</strong></p>
 <ul>
 <li>
-<p><strong>High Side Switching</strong>: Output high-side MOSFET untuk kontrol alternator, VVT, dan switching 12V lainnya</p>
+<p><strong>High Side Switching</strong>: Output sinyal 12 V high-side, ke relay atau driver eksternal</p>
 </li>
 <li>
 <p><strong>Enhanced Pin Mapping</strong>: Pin 22 konektor dialokasikan untuk output High Side</p>
@@ -404,7 +404,7 @@
 </li>
 <li>4x output 12V atau 5V untuk sinyal koil pengapian</li>
 <li>
-<p><strong>NEW: 1x High Side Switching</strong> untuk kontrol alternator/VVT/12V switching</p>
+<p><strong>1x High Side Switching</strong> (sinyal 12 V, ke relay atau driver eksternal)</p>
 </li>
 <li>
 <p>Prosesor 168 MHz ARM Cortex-M4</p>
@@ -428,16 +428,11 @@
 <p><strong>Voltage</strong>: 12V switching capability</p>
 </li>
 <li>
-<p><strong>Current Rating</strong>: High current handling untuk beban berat</p>
+<p><strong>Applications</strong>: sinyal 12 V ke relay atau driver eksternal</p>
 </li>
 <li>
-<p><strong>Applications</strong>: </p>
+<p><strong>MCU Control</strong>: Pin PA8 untuk kontrol PWM dan digital switching</p>
 </li>
-<li>Kontrol alternator field</li>
-<li>Variable Valve Timing (VVT) solenoid</li>
-<li>High current 12V loads</li>
-<li>Auxiliary systems control</li>
-<li><strong>MCU Control</strong>: Pin PA8 untuk kontrol PWM dan digital switching</li>
 </ul>
 <h2 id="wiring-dan-instalasi">Wiring dan Instalasi<a class="headerlink" href="#wiring-dan-instalasi" title="Permanent link">&para;</a></h2>
 <h3 id="pin-mapping-konektor">Pin Mapping Konektor<a class="headerlink" href="#pin-mapping-konektor" title="Permanent link">&para;</a></h3>
@@ -581,7 +576,7 @@
 <tr>
 <td>25</td>
 <td>O2</td>
-<td>Sensor oksigen</td>
+<td>O2 sensor</td>
 </tr>
 <tr>
 <td>26</td>
@@ -625,6 +620,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Memakai harness lama?</p>
+<p>Cek pin 22 dulu: GND di v2.1, output 12 V di v2.2 dan v2.3, HS1 di v2.5.</p>
+</div>
 <h3 id="batas-arus-output-relay">Batas Arus Output Relay<a class="headerlink" href="#batas-arus-output-relay" title="Permanent link">&para;</a></h3>
 <p>Output main relay, fuel pump, fan, dan AC adalah output low-side (menyambung ke ground) untuk menggerakkan <strong>coil relay</strong>, bukan untuk menggerakkan beban besar secara langsung.</p>
 <table>
@@ -872,6 +871,11 @@
 </table>
 <p>Di Mazduino Tuner, menunya <strong>Inputs → Sensors → TPS sensor</strong> dan <strong>Inputs → ECU supply → Battery and alternator</strong>. Burn, restart ECU, lalu bandingkan tegangan aki dengan multimeter dan koreksi coefficient sedikit bila perlu. Pilihan PA3 ada di firmware Nightly 2026-12-06 atau yang lebih baru. Software knock tidak bisa dipakai, karena firmware hanya membaca knock di PA3; biarkan knock tetap mati.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Sensor knock</p>
+<p>Mazduino-FW tidak membaca sensor knock di board ini. Biarkan <strong>Knock
+control</strong> mati.</p>
+</div>
 <h2 id="high-side-switching">High Side Switching<a class="headerlink" href="#high-side-switching" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
@@ -880,17 +884,11 @@
 <li>
 <p><strong>Output Type</strong>: High-side P-channel MOSFET, 12V, PWM/digital support</p>
 </li>
-<li>
-<p><strong>Aplikasi</strong>: Kontrol alternator field, VVT solenoid, atau beban 12V lainnya</p>
-</li>
 </ul>
-<p>Contoh wiring:</p>
-<pre><code>Pin 22 (High Side) → VVT Solenoid (+)
-VVT Solenoid (-) → Vehicle Ground
-</code></pre>
-<blockquote>
-<p>Selalu gunakan fuse sesuai rating beban. Matikan power sebelum wiring.</p>
-</blockquote>
+<div class="admonition warning">
+<p class="admonition-title">Hanya sinyal</p>
+<p>Jangan sambungkan solenoid langsung ke pin 22. Pakai relay atau driver eksternal.</p>
+</div>
 <h2 id="catatan">Catatan<a class="headerlink" href="#catatan" title="Permanent link">&para;</a></h2>
 <ul>
 <li>

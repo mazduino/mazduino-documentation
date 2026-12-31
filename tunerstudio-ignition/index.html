@@ -385,7 +385,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/tunerstudio-ignition/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 Desember 2026 15:11:49 UTC">29 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="menu-ignition">Menu Ignition<a class="headerlink" href="#menu-ignition" title="Permanent link">&para;</a></h1>
 <p>Menu <strong>Ignition</strong> berisi semua pengaturan pengapian: tabel timing, koreksi timing dari suhu, dwell coil, output coil, dan knock control. Menu ini ada di tombol <strong>Ignition</strong> pada baris menu atas TunerStudio.</p>
 <p>Pengaturan trigger (CKP/CMP, Trigger Angle Advance) tidak ada di sini, tapi di menu Setup. Lihat <a href="../tunerstudio-setup/#trigger">Setup → Trigger</a>. Timing yang benar di tabel tidak ada artinya kalau trigger offset belum dicek dengan timing light.</p>
@@ -459,7 +459,7 @@
 <h3 id="panduan-mengisi">Panduan Mengisi<a class="headerlink" href="#panduan-mengisi" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Area boost</strong> (MAP di atas 100 kPa): timing konservatif untuk mencegah knock. Naikkan sedikit demi sedikit sambil memantau knock.</li>
-<li><strong>Area load rendah / cruise</strong>: timing paling maju, misalnya 30-40°, karena campuran tipis terbakar lebih lambat.</li>
+<li><strong>Area load rendah / cruise</strong>: timing paling advance, misalnya 30-40°, karena campuran lean terbakar lebih lambat.</li>
 <li><strong>Area deselerasi</strong>: timing rendah atau negatif hanya untuk efek burble, dan sebaiknya hanya di area yang fuel-nya di-cut oleh DFCO, supaya tidak membuang bahan bakar.</li>
 <li><strong>RPM tinggi</strong>: timing biasanya naik dari mid-range lalu mendatar.</li>
 <li>Mulai dari tabel yang aman, lalu tambah timing bertahap. Tambahan timing yang tidak menambah tenaga hanya mendekatkan mesin ke knock.</li>
@@ -475,8 +475,8 @@
 <p><img alt="CLT timing correction" src="../img/tunerstudio/ignition-clt-correction.jpg" /></p>
 <p>Dialog berjudul <strong>Warmup timing correction</strong>. Tabel 5x5 dalam derajat yang <strong>ditambahkan</strong> ke timing: sumbu X = suhu CLT, sumbu Y = ignition load.</p>
 <ul>
-<li>Nilai positif = timing maju, negatif = timing mundur. 0 = tidak ada koreksi (seperti di screenshot).</li>
-<li>Mesin dingin biasanya boleh sedikit lebih maju untuk idle dan respon yang lebih baik saat warm-up.</li>
+<li>Nilai positif = timing advance, negatif = timing retard. 0 = tidak ada koreksi (seperti di screenshot).</li>
+<li>Mesin dingin biasanya boleh sedikit lebih advance untuk idle dan respon yang lebih baik saat warm-up.</li>
 <li>Mesin terlalu panas (misalnya di atas 100 °C) bisa diberi sedikit retard sebagai pengaman knock.</li>
 </ul>
 <h2 id="iat-timing-correction">IAT Timing Correction<a class="headerlink" href="#iat-timing-correction" title="Permanent link">&para;</a></h2>
@@ -592,7 +592,7 @@ jalan bisa mencapai 4,8 ms.</p>
 </tr>
 <tr>
 <td><strong>Spark hardware latency correction</strong></td>
-<td>Kompensasi delay dalam µs. Menaikkan nilai ini <strong>memajukan</strong> timing. Biarkan 0 kecuali timing light menunjukkan selisih yang naik seiring RPM.</td>
+<td>Kompensasi delay dalam µs. Menaikkan nilai ini <strong>meng-advance</strong> timing. Biarkan 0 kecuali timing light menunjukkan selisih yang naik seiring RPM.</td>
 </tr>
 <tr>
 <td><strong>Individually wired Wasted Spark</strong></td>
@@ -783,7 +783,7 @@ jalan bisa mencapai 4,8 ms.</p>
 <ul>
 <li>Ambang knock terlalu rendah atau terlalu tinggi dibanding derau latar di log.</li>
 <li>Sensor knock longgar, kabel tidak berpelindung, atau board tidak membawa input knock (lihat tabel board di atas).</li>
-<li>Timing terlalu maju di area boost.</li>
+<li>Timing terlalu advance di area boost.</li>
 </ul>
 <hr />
 <h2 id="rekomendasi-sesuai-pemakaian">Rekomendasi Sesuai Pemakaian<a class="headerlink" href="#rekomendasi-sesuai-pemakaian" title="Permanent link">&para;</a></h2>

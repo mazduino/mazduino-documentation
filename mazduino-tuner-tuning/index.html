@@ -222,7 +222,7 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#alur-perubahan-lokal-ram-ecu-flash">Alur Perubahan: Lokal, RAM ECU, Flash</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#allow-writes">Allow writes</a>
+    <li class="toctree-l3"><a class="reference internal" href="#kirim-dan-burn">Kirim dan Burn</a>
     </li>
         </ul>
     </li>
@@ -357,7 +357,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../en/mazduino-tuner-tuning/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="9 November 2026 01:04:44 UTC">9 November 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:53:47 UTC">30 Desember 2026</span></em></p>
   <h1 id="mengubah-tune-di-mazduino-tuner">Mengubah Tune di Mazduino Tuner<a class="headerlink" href="#mengubah-tune-di-mazduino-tuner" title="Permanent link">&para;</a></h1>
 <p>Halaman ini menjelaskan cara mengubah pengaturan, tabel, dan kurva, lalu mengirim dan menyimpan
 perubahan ke ECU.</p>
@@ -369,31 +369,22 @@ perubahan ke ECU.</p>
 <li><strong>RAM ECU</strong> — perubahan dikirim ke ECU dan langsung dipakai mesin, tetapi hilang jika ECU mati.</li>
 <li><strong>Flash</strong> — perubahan disimpan permanen dengan <strong>Burn</strong>.</li>
 </ol>
-<p>Secara default aplikasi <strong>tidak boleh menulis</strong> ke ECU. Selama itu, semua edit hanya lokal dan
-aman untuk dicoba.</p>
+<p>Saat ECU terhubung, setiap edit langsung dikirim ke RAM ECU dan dipakai mesin. Tanpa ECU, edit
+hanya lokal.</p>
 <p><img alt="Edit lokal yang belum dikirim" src="../img/mazduino-tuner/ve-edit.png" /></p>
-<p>Pada contoh di atas sembilan sel dinaikkan. Sel-selnya bergaris putus-putus, tertulis
-<strong>9 cells not sent</strong>, dan tombol <strong>Send to ECU (15 B)</strong> menyala. Klik <strong>Undo</strong> (Ctrl+Z) untuk
-membatalkan.</p>
-<h3 id="allow-writes">Allow writes<a class="headerlink" href="#allow-writes" title="Permanent link">&para;</a></h3>
-<p>Klik <strong>Allow writes</strong> di toolbar untuk mengizinkan aplikasi menulis ke ECU. Aplikasi meminta
-konfirmasi:</p>
-<p><img alt="Konfirmasi Allow writes" src="../img/mazduino-tuner/allow-writes-dialog.png" /></p>
-<p>Setelah diizinkan, tombol berwarna oranye dan label halaman berubah menjadi <strong>writes allowed</strong>:</p>
-<p><img alt="Toolbar saat menulis diizinkan" src="../img/mazduino-tuner/toolbar-writes-on.png" /></p>
-<p>Selama Allow writes aktif:</p>
+<p>Pada contoh di atas sembilan sel dinaikkan dan belum dikirim: sel-selnya bergaris putus-putus,
+tertulis <strong>9 cells not sent</strong>, dan tombol <strong>Send to ECU (15 B)</strong> menyala. Klik <strong>Undo</strong> (Ctrl+Z)
+untuk membatalkan.</p>
+<h3 id="kirim-dan-burn">Kirim dan Burn<a class="headerlink" href="#kirim-dan-burn" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Setiap edit langsung dikirim ke <strong>RAM ECU</strong> dan langsung dipakai mesin.</li>
-<li><strong>Send to ECU</strong> mengirim perubahan yang tertunda (misalnya yang dibuat sebelum Allow writes
-  dinyalakan).</li>
-<li><strong>Burn</strong> (Ctrl+B) menyimpan ke flash. Status bar menampilkan <strong>Saved to flash</strong> jika semua sudah
-  tersimpan.</li>
+<li><strong>Send to ECU</strong> mengirim perubahan yang tertunda, misalnya yang dibuat saat ECU belum terhubung.</li>
+<li><strong>Burn</strong> (Ctrl+B) menyimpan ke flash. Status bar menampilkan <strong>Saved in the ECU</strong> (Tersimpan di
+  ECU) jika semua sudah tersimpan.</li>
 </ul>
-<p>Izin ini hanya berlaku sampai disconnect. Klik <strong>Allow writes</strong> lagi untuk mematikannya.</p>
 <div class="admonition warning">
 <p class="admonition-title">Perhatikan kondisi mesin</p>
-<p>Dengan Allow writes aktif, perubahan langsung dipakai mesin. Pastikan Anda memahami nilai yang
-diubah, terutama saat mesin menyala.</p>
+<p>Perubahan langsung dipakai mesin. Pastikan Anda memahami nilai yang diubah, terutama saat
+mesin menyala.</p>
 </div>
 <h2 id="halaman-pengaturan">Halaman Pengaturan<a class="headerlink" href="#halaman-pengaturan" title="Permanent link">&para;</a></h2>
 <p>Halaman pengaturan (ikon <strong>D</strong> di menu) berisi kolom isian, pilihan, dan catatan dari firmware.
@@ -477,7 +468,7 @@ Warna sel menunjukkan besar kecilnya nilai.</p>
 <h3 id="ve-autotune">VE Autotune<a class="headerlink" href="#ve-autotune" title="Permanent link">&para;</a></h3>
 <p>Tombol <strong>AT</strong> di tabel VE membuka panel autotune. Panel ini mengusulkan koreksi VE dari lambda
 terukur dibanding target, sel per sel. <strong>Ctrl+T</strong> menerapkan koreksi pada sel di posisi mesin.
-Jika Allow writes mati, koreksi hanya mengubah tune lokal dan bisa dikirim ke ECU nanti. Saat
+Tanpa ECU, koreksi hanya mengubah tune lokal dan bisa dikirim ke ECU nanti. Saat
 autotune berjalan, status bar menampilkan penandanya.</p>
 <h2 id="kurva">Kurva<a class="headerlink" href="#kurva" title="Permanent link">&para;</a></h2>
 <p>Kurva (ikon <strong>C</strong> di menu) berupa satu baris nilai dengan sumbunya di bawah. Contoh <strong>Warmup

@@ -308,7 +308,7 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#water-spray-dengan-set-dan-reset">Water spray dengan set dan reset</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus</a>
+    <li class="toctree-l3"><a class="reference internal" href="#peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu lean</a>
     </li>
         </ul>
     </li>
@@ -367,7 +367,7 @@
     <span class="lang-current" lang="id">Bahasa Indonesia</span>
     <a href="../../en/firmware/logic-outputs/" hreflang="en" lang="en">English</a>
   </div>
-  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="8 Desember 2026 06:29:09 UTC">8 Desember 2026</span></em></p>
+  <p><em>Terakhir diperbarui: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 Desember 2026 16:55:35 UTC">30 Desember 2026</span></em></p>
   <h1 id="logic-outputs">Logic Outputs<a class="headerlink" href="#logic-outputs" title="Permanent link">&para;</a></h1>
 <p>Logic output adalah output yang menyala dan mati sendiri dari satu sampai empat kondisi pada nilai live ECU, tanpa Lua. Ada 8 logic output. Masing-masing bisa:</p>
 <ul>
@@ -632,8 +632,8 @@
 <p>Isi logic output 1: kondisi 1 <strong>CAN switch 1 / equal to / 1</strong>, <strong>Conditions</strong> = <strong>1 and 2</strong>, kondisi 2 <strong>Vehicle speed / below / 5</strong>. Lalu di <strong>Launch Control</strong>, pilih <strong>Logic Output 1</strong> sebagai pin switch launch dengan mode pin DEFAULT. Tombol CAN hanya mengaktifkan launch selama mobil di bawah 5 km/jam.</p>
 <h3 id="water-spray-dengan-set-dan-reset">Water spray dengan set dan reset<a class="headerlink" href="#water-spray-dengan-set-dan-reset" title="Permanent link">&para;</a></h3>
 <p>Kondisi 1 <strong>MAP / above / 180</strong>, <strong>1 turns on, 2 turns off</strong>, kondisi 2 <strong>MAP / below / 120</strong>. Pompa menyala saat boost melewati 180 kPa dan tetap menyala sampai MAP turun di bawah 120 kPa.</p>
-<h3 id="peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu kurus<a class="headerlink" href="#peringatan-campuran-terlalu-kurus" title="Permanent link">&para;</a></h3>
-<p>Kondisi 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, kondisi 2 <strong>MAP / above / 150</strong>, kondisi 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih kurus 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.</p>
+<h3 id="peringatan-campuran-terlalu-kurus">Peringatan campuran terlalu lean<a class="headerlink" href="#peringatan-campuran-terlalu-kurus" title="Permanent link">&para;</a></h3>
+<p>Kondisi 1 <strong>AFR / above live value / Target AFR / 0.8</strong>, <strong>Conditions</strong> = <strong>1 and 2 and 3</strong>, kondisi 2 <strong>MAP / above / 150</strong>, kondisi 3 <strong>RPM / above / 3000</strong>, On delay 300 ms, Light Flash 5 Hz. Lampu berkedip kalau AFR lebih lean 0,8 dari target selama 0,3 detik saat boost di atas 150 kPa dan RPM di atas 3000.</p>
 <hr />
 <h2 id="menyimpan">Menyimpan<a class="headerlink" href="#menyimpan" title="Permanent link">&para;</a></h2>
 <p>Logic output disimpan di halaman pengaturan tersendiri, terpisah dari tune utama. Tune lama tetap terbaca utuh setelah update firmware, dan semua logic output mulai dalam keadaan mati. Pengaturan dari build lama yang baru punya dua kondisi per logic output tidak terbawa ke versi empat kondisi: semua logic output kembali mati dan perlu diisi ulang. Perubahan berlaku langsung; tekan <strong>Burn</strong> untuk menyimpannya ke ECU. Seperti tune utama, penulisan ke flash menunggu mesin mati. Pengaturan logic output ikut tersimpan di file tune (.msq) project TunerStudio.</p>
